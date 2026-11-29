@@ -117,10 +117,13 @@ class ProgressionRewardsSpec(unittest.TestCase):
         self.assertEqual(catalogue["suit_trenchcoat"]["step"], "v3/suits/suit_trenchcoat_black")
         self.assertFalse([item for item in catalogue if item.startswith("suit_trenchcoat_")])
 
-    def test_suture_variants_exclude_looted_finishes(self):
-        for item, allocation in self.data["variants"].items():
+    def test_suture_variants_include_looted_finishes(self):
+        families = set()
+        for allocation in self.data["variants"].values():
             self.assertEqual(allocation["contact"], "suture")
-            self.assertFalse(item.endswith("_looted"))
+            families.add(allocation["base"])
+        for base in families - {"suit_ssp99"}:
+            self.assertIn(base + "_looted", self.data["variants"])
 
     def test_buyers_and_canned_job_rewards(self):
         for slug in ("ballast", "cleaner", "ledger"):

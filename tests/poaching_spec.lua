@@ -9,8 +9,10 @@ math.Round = function(value) return math.floor(value + 0.5) end
 math.Clamp = function(value, minimum, maximum) return math.max(minimum, math.min(maximum, value)) end
 IsValid = function(value) return type(value) == "table" and not value.invalid end
 istable = function(value) return type(value) == "table" end
-Vector = function() return {Distance = function() return 0 end} end
+local vectorMeta = {__add = function(left) return left end}
+Vector = function() return setmetatable({Distance = function() return 0 end}, vectorMeta) end
 Angle = function() return {} end
+AngleRand = Angle
 KEY_F, IN_USE = 1, 2
 ix = {util = {}, item = {}, weight = {Update = function() end}}
 PLUGIN = {}
@@ -23,6 +25,7 @@ end
 ix.util.PlayerActionInterrupt = function(client) client:SetNetVar("IsPoaching", false) end
 ix.util.GetMutantMeatWeight = function(_, tier) return tier + 1 end
 local pluginPath = "gamemodes/ix_cotz/plugins/mutantpoaching/"
+dofile("gamemodes/ix_cotz/schema/libs/sh_weapontables.lua")
 dofile(pluginPath .. "sh_sharpness.lua")
 dofile(pluginPath .. "sv_plugin.lua")
 
@@ -57,7 +60,16 @@ check(ix.poaching.GetSharpness(knife) == 0, "wear cannot go negative")
 local loot = {}
 local items = {[1] = knife}
 local inventory = {GetItems = function() return items end}
-function inventory:Add(uniqueID, _, data) loot[#loot + 1] = {uniqueID = uniqueID, data = data} return true end
+function inventory:Add(uniqueID, _, data)
+	if self.full then return false end
+	loot[#loot + 1] = {uniqueID = uniqueID, data = data}
+
+	return true
+end
+local drops = {}
+ix.item.SpawnTemporary = function(uniqueID, _, _, data)
+	drops[#drops + 1] = {uniqueID = uniqueID, data = data}
+end
 local character = {data = {}, GetInventory = function() return inventory end}
 function character:GetData(key, default) return self.data[key] or default end
 function character:SetData(key, value) self.data[key] = value end
@@ -144,6 +156,33 @@ knife:SetData("equip", false)
 action(client)
 check(not npc.invalid and ix.poaching.GetSharpness(knife) == 96, "unequipped knife cannot complete poach")
 knife:SetData("equip", true)
+
+local random = math.random
+local upperRoll = false
+math.random = function(minimum, maximum)
+	if minimum == 0 then return 0 end
+
+	return upperRoll and maximum or minimum
+end
+for tier = 0, 4 do
+	inventory.full = tier == 4
+	knife.knifetier = math.min(tier, 3)
+	for _, upper in ipairs({false, true}) do
+		upperRoll = upper
+		knife:SetData("sharpness", tier == 4 and 101 or 100)
+		npc = corpse()
+		PLUGIN:OpenPoachMenu(client, "dog", 1)
+		action(client)
+		local rewards = inventory.full and drops or loot
+		local hide = rewards[#rewards]
+		local expected = 20 + tier * 5 + (upper and 5 or 0)
+		check(hide.uniqueID == "hide_blinddog" and hide.data.hideEffectiveness == expected,
+			"hide saves the rolled tier effectiveness in inventory and on overflow drops")
+		check(rewards[#rewards - 1].data.hideEffectiveness == nil, "other rewards have no hide effectiveness")
+	end
+end
+math.random = random
+inventory.full = false
 
 ITEM = {functions = {}}
 dofile("gamemodes/ix_cotz/schema/items/base/sh_sharpeningstones.lua")

@@ -75,12 +75,10 @@ function playerMeta:getPercentageRadResist()
 						continue
 					end
 
-					for _, attachment in pairs(v) do
-						if not ix.armortables.attachments[attachment] then
-							continue
-						end
-						if ix.armortables.attachments[attachment].radProt then
-							res = res * (1 - ix.armortables.attachments[attachment].radProt)
+					for _, entry in pairs(v) do
+						local attachment, scale = ix.armortables.GetAttachment(entry)
+						if attachment and attachment.radProt then
+							res = res * (1 - attachment.radProt * scale)
 						end
 					end
 				end

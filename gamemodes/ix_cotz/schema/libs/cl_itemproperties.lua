@@ -122,6 +122,9 @@ function ix.itemProperties.Populate(tooltip, item)
 	if tooltip.cotzPropertiesPopulated then return end
 	tooltip.cotzPropertiesPopulated = true
 	if item.entity then
+		for _, row in ipairs(ix.itemProperties.GetHideRows(item)) do
+			ix.itemProperties.AddRow(tooltip, row.id, row.text)
+		end
 		local weight = item.GetWeight and item:GetWeight()
 		if weight then
 			local text = "Weight: " .. ix.weight.WeightString(weight, ix.option.Get("imperial", false))

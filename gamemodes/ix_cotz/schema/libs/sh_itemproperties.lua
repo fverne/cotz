@@ -109,7 +109,8 @@ function ix.itemProperties.GetProtection(item)
 		protection("psychic", "Psychic", reduction("getPR"), item:getFPR())
 		protection("radiation", "Radiation", item:getRadProt())
 	elseif item.attachName and ix.armortables and ix.armortables.attachments[item.attachName] then
-		local attachment = ix.armortables.attachments[item.attachName]
+		local effectiveness = ix.armortables.IsHide(item.attachName) and item:GetData("hideEffectiveness") or nil
+		local attachment, scale = ix.armortables.GetAttachment(item.attachName, effectiveness)
 		for _, entry in ipairs({
 			{"ballistics", "Ballistics", "br", "fbr"}, {"rupture", "Rupture", "sr", "fsr"},
 			{"impact", "Impact", "ar", "far"},
@@ -118,7 +119,8 @@ function ix.itemProperties.GetProtection(item)
 			{"psychic", "Psychic", "pr", "fpr"}, {"radiation", "Radiation", "radProt", "flatRadProt"},
 		}) do
 			if attachment[entry[3]] or attachment[entry[4]] then
-				protection(entry[1], entry[2], attachment[entry[3]] or 0, attachment[entry[4]])
+				local flat = attachment[entry[4]]
+				protection(entry[1], entry[2], (attachment[entry[3]] or 0) * scale, flat and flat * scale)
 			end
 		end
 	end
@@ -274,8 +276,24 @@ function ix.itemProperties.GetAttachmentRows(item)
 	return rows
 end
 
-function ix.itemProperties.GetRows(item)
+function ix.itemProperties.GetHideRows(item)
 	local rows = {}
+	if not item.attachName or not ix.armortables or not ix.armortables.IsHide(item.attachName) then return rows end
+
+	local effectiveness = ix.armortables.NormalizeHideEffectiveness(item:GetData("hideEffectiveness"))
+	add(rows, "hideEffectiveness", "Effectiveness", "percent", effectiveness)
+	local attachment, scale = ix.armortables.GetAttachment(item.attachName, effectiveness)
+	if attachment.hideCarry then
+		local imperial = CLIENT and ix.option.Get("imperial", false) or false
+		local carry = ix.weight.WeightString(attachment.hideCarry * scale, imperial)
+		addText(rows, "carry", "Carry Capacity Increase: " .. carry)
+	end
+
+	return rows
+end
+
+function ix.itemProperties.GetRows(item)
+	local rows = ix.itemProperties.GetHideRows(item)
 	local hunger = item.GetHunger and item:GetHunger() or item.hunger
 	local thirst = item.GetThirst and item:GetThirst() or item.thirst
 	if hunger and hunger ~= 0 then add(rows, "nutrition", "Nutritional energy", "nutrition", hunger, true) end

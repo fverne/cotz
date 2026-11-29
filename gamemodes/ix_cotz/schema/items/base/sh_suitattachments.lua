@@ -11,6 +11,43 @@ ITEM.attachName = "namegoeshere"
 
 ITEM.weight = 0
 
+if CLIENT then
+	local BAR_TEXTURE = Material("cotz/panels/hp1.png", "noclamp smooth")
+	local BAR_TRACK = Color(120, 120, 120)
+	local BAR_COLORS = {
+		Color(255, 120, 120),
+		Color(255, 180, 120),
+		Color(255, 255, 120),
+		Color(180, 255, 120),
+		Color(120, 255, 120),
+	}
+	local BAR_INSET = 5
+	local BAR_BOTTOM_OFFSET = 10
+	local BAR_WIDTH = 38
+	local BAR_HEIGHT = 4.6
+	local BAR_TEXTURE_WIDTH = 0.2
+
+	function ITEM:PaintOver(item, width, height)
+		if not ix.armortables.IsHide(item.attachName) then return end
+		local trackWidth = math.min(BAR_WIDTH, width - BAR_INSET * 2)
+		if trackWidth <= 0 or height < BAR_BOTTOM_OFFSET then return end
+
+		local y = height - BAR_BOTTOM_OFFSET
+		surface.SetMaterial(BAR_TEXTURE)
+		surface.SetDrawColor(BAR_TRACK)
+		surface.DrawTexturedRectUV(BAR_INSET, y, trackWidth, BAR_HEIGHT, 0, 0, BAR_TEXTURE_WIDTH, 1)
+
+		local effectiveness = ix.armortables.NormalizeHideEffectiveness(item:GetData("hideEffectiveness"))
+		if effectiveness == 0 then return end
+
+		local fraction = effectiveness / 100
+		local colorIndex = math.min(math.floor(fraction * #BAR_COLORS) + 1, #BAR_COLORS)
+		surface.SetDrawColor(BAR_COLORS[colorIndex])
+		local fillWidth = trackWidth * fraction
+		surface.DrawTexturedRectUV(BAR_INSET, y, fillWidth, BAR_HEIGHT, 0, 0, BAR_TEXTURE_WIDTH * fraction, 1)
+	end
+end
+
 function ITEM:GetDescription()
 	local description = self:GetData("description", self.description)
 	if self.entity or not self.longdesc or self.longdesc == "" then return description end
@@ -45,6 +82,16 @@ function ITEM:PopulateTooltip(tooltip)
     end
 end
 
+local function getInstallInventory(item)
+	local client = item.player
+	if IsValid(item.entity) or not IsValid(client) then return end
+	local character = client:GetCharacter()
+	local inventory = character and character:GetInventory()
+	if inventory and item.invID == inventory:GetID() then return inventory end
+end
+
+local INSTALL_COOLDOWN = 0.25
+
 ITEM.functions.use = {
 	name = "Install",
 	tip = "useTip",
@@ -52,75 +99,63 @@ ITEM.functions.use = {
 	isMulti = true,
 	multiOptions = function(item, client)
 		local targets = {}
-		local char = client:GetCharacter()         
-		
-		if (char) then
-			local inv = char:GetInventory()
+		local character = client:GetCharacter()
+		local inventory = character and character:GetInventory()
+		local attachment = ix.armortables.attachments[item.attachName]
+		if not inventory or not attachment then return targets end
 
-			if (inv) then
-				local items = inv:GetItems()
-				local slot = ix.armortables.attachments[item.attachName].slot
-				
-				for k, v in pairs(items) do
-					if (v.isBodyArmor and (v:GetData("maxMiscSlots", {["exteriorSlots"] = v.exteriorSlots,["interiorSlots"] = v.interiorSlots,["extraSlots"] = v.extraSlots})[slot] or 0) > 0) then
-						table.insert(targets, {
-							name = L(v.name),
-							data = {v:GetID()},
-						})
-					else
-						continue
-					end
-				end
+		for _, suit in pairs(inventory:GetItems()) do
+			if suit.isBodyArmor and suit.GetMiscSlotLimit and suit:GetMiscSlotLimit(attachment.slot) > 0 then
+				targets[#targets + 1] = {
+					name = L(suit.name),
+					data = {suit:GetID()},
+				}
 			end
 		end
 
 		return targets
-		end,
-	OnCanRun = function(item)				
-		return (!IsValid(item.entity)) and item.invID == item.player:GetCharacter():GetInventory():GetID()
+	end,
+	OnCanRun = function(item)
+		return getInstallInventory(item) ~= nil
 	end,
 	OnRun = function(item, data)
+		local inventory = getInstallInventory(item)
+		if not inventory or type(data) ~= "table" or type(data[1]) ~= "number" then return false end
 		local client = item.player
-		local char = client:GetCharacter()
-		local inv = char:GetInventory()
-		local items = inv:GetItems()
-		local target = data[1]
-		
-		for k, invItem in pairs(items) do
-			if (data[1]) then
-				if (invItem:GetID() == data[1]) then
-					target = invItem
+		local now = CurTime()
+		if now < (client.cotzNextSuitAttachmentInstall or 0) then return false end
+		client.cotzNextSuitAttachmentInstall = now + INSTALL_COOLDOWN
 
-					break
-				end
-			else
-				client:Notify("No armor selected.")
-				return false
-			end
-		end
-		
-		local slot = ix.armortables.attachments[item.attachName].slot
-		local targetAttach = target:GetData("attachments", table.Copy(target.miscSlots)) or {}
-		local targetMiscSlotAttach = targetAttach[slot]
-		if targetMiscSlotAttach then
-			if #targetMiscSlotAttach >= target:GetData("maxMiscSlots", {["exteriorSlots"] = target.exteriorSlots,["interiorSlots"] = target.interiorSlots,["extraSlots"] = target.extraSlots})[slot] then
-				client:Notify("The armor has no free attachment slots.")
-				return false
-			end
+		local items = inventory:GetItems()
+		local target = items[data[1]]
+		if items[item:GetID()] ~= item or not target or not target.isBodyArmor
+			or not target.GetMiscSlotLimit then return false end
+
+		local attachment = ix.armortables.attachments[item.attachName]
+		if not attachment then return false end
+		local attachments = table.Copy(target:GetData("attachments", target.miscSlots))
+		local slot = attachments[attachment.slot]
+		if not slot or #slot >= target:GetMiscSlotLimit(attachment.slot) then
+			client:Notify("The armor has no free attachment slots.")
+
+			return false
 		end
 
-		if( isfunction(ix.armortables.attachments[item.attachName].onAttach) ) then
-			ix.armortables.attachments[item.attachName].onAttach(client, target)
+		local entry = item.attachName
+		if ix.armortables.IsHide(entry) then
+			entry = {
+				id = entry,
+				hideEffectiveness = ix.armortables.NormalizeHideEffectiveness(item:GetData("hideEffectiveness")),
+			}
 		end
-		table.insert(targetMiscSlotAttach,item.attachName)
-		targetAttach[slot] = targetMiscSlotAttach -- Probably isn't required? Since the whole thing with tables is super weird
-
-		target:SetData("attachments", targetAttach)
-		client:Notify("Installed "..item.name.." on "..target.name)
-
-		-- Recalc resistances
+		local _, scale = ix.armortables.GetAttachment(entry)
+		if attachment.onAttach then attachment.onAttach(client, target, scale) end
+		table.insert(slot, entry)
+		target:SetData("attachments", attachments)
+		client:Notify("Installed " .. item.name .. " on " .. target.name)
 		client:RecalculateResistances()
-		ix.weight.Update(char)
+		ix.weight.Update(client:GetCharacter())
+
 		return true
 	end,
 }
@@ -135,10 +170,9 @@ hook.Add("PlayerPostThink", "ixSuitAttachThink", function(client)
 	if (!armor) then return end
 
 	for _, v in pairs(armor:GetData("attachments", armor.miscSlots)) do
-		for _, v2 in pairs(v) do
-			if (isfunction(ix.armortables.attachments[v2].onThink)) then
-				ix.armortables.attachments[v2].onThink(client)
-			end
+		for _, entry in pairs(v) do
+			local attachment, scale = ix.armortables.GetAttachment(entry)
+			if attachment and attachment.onThink then attachment.onThink(client, scale) end
 		end
 	end
 end)

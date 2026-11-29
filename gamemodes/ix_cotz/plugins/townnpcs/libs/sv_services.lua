@@ -169,7 +169,7 @@ function PLUGIN:ConvertSuit(client, target, itemID, variantID)
 	end)
 	-- Create outside the inventory, then use the synchronous existing-instance transfer contract.
 	-- Neither the input nor money is consumed while the database insert is pending.
-	ix.item.Instance(0, variantID, data, nil, nil, function(replacement)
+	ix.item.Instance(0, variantID, data, 0, 0, function(replacement)
 		-- The bundled Instance calls OnInstanced after this callback; suits reset durability there.
 		timer.Simple(0, function() finishConversion(operation, replacement) end)
 	end, character:GetID(), client:SteamID64())

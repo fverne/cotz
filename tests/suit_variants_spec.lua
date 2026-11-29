@@ -250,10 +250,8 @@ check(not equipment:find("\n\tsuit_cs3 = ") and not equipment:find("\n\tsuit_cs3
 for _, id in ipairs({"suit_cs5_authority", "suit_trenchcoat_scavenger", "suit_ssp99_diamond", "suit_cs1_fanatic"}) do
 	check(equipment:find("\n\t" .. id .. " = {", 1, true), id .. " can be unlocked")
 end
-for id, item in pairs(suits) do
-	if item.suitVariant == "looted" then
-		check(not equipment:find("\n\t" .. id .. " = {", 1, true), id .. " stays non-convertible")
-	end
+for _, id in ipairs({"suit_anorak_looted", "suit_cs5_looted", "suit_seva_looted", "suit_skat9_looted"}) do
+	check(equipment:find("\n\t" .. id .. " = {", 1, true), id .. " can be unlocked")
 end
 
 print(string.format("PASS: %d suit variant checks", checks))

@@ -15,7 +15,7 @@ ITEM.repairCost = ITEM.price/100*1
 
 ITEM.weight = 1.150
 
-ITEM.knifetier = 4
+ITEM.knifetier = 2
 ITEM.isPoachKnife = true
 ITEM.canRepair = false
 

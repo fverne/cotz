@@ -40,11 +40,10 @@ ix = {
 	util = {Include = function() end, GetMaterial = function() end},
 	config = {Add = function() end, Get = function(_, default) return default end},
 	temp = {Corpses = {}},
-	armortables = {
-		upgrades = {broad = {ar = 0.05, far = 2}},
-		attachments = {broad = {ar = 0.2, far = 50}},
-	},
 }
+dofile("gamemodes/ix_cotz/schema/libs/sh_weapontables.lua")
+ix.armortables.upgrades.broad = {ar = 0.05, far = 2}
+ix.armortables.attachments.broad = {ar = 0.2, far = 50}
 dofile("gamemodes/ix_cotz/plugins/suits/sh_resistances.lua")
 dofile("gamemodes/ix_cotz/plugins/suits/sh_durability.lua")
 dofile("gamemodes/ix_cotz/schema/libs/sh_suitappearance.lua")
@@ -94,6 +93,8 @@ ix.armortables.upgrades.broad.thermalRes = 0
 ix.armortables.upgrades.broad.flatThermalRes = 0
 near(suit:getAR("thermalRes"), 0.32, "Typed zero upgrade overrides its broad bonus")
 near(suit:getFAR("flatThermalRes"), 8, "Typed zero flat upgrade overrides its broad bonus")
+suit.data.attachments.exteriorSlots = {"hide_boar", {id = "hide_boar", hideEffectiveness = 30}}
+near(suit:getAR("thermalRes"), 0.4 * (1 - 0.02 * 20 / 75) * 0.992, "legacy and harvested hides scale separately")
 suit.data.upgrades, suit.data.attachments = nil, nil
 
 -- Load every concrete definition, including faction variants. Typed percentages are tuned separately;

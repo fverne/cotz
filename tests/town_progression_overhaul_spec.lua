@@ -131,7 +131,7 @@ check(ix.townNPCs:HasService(fresh, "painting", "'Technut'"), "Technut still own
 check(not ix.townNPCs:IsContactCompleted(fresh, technut),
 	"finishing one independent branch cannot select the whole-contact completion greeting")
 for item, allocation in pairs(ix.townNPCs.variantUnlocks) do
-	check(allocation.contact == "suture" and not item:match("_looted$"), "all non-looted conversion unlocks belong to Suture")
+	check(allocation.contact == "suture", item .. " conversion belongs to Suture")
 end
 local hp = stepID("brass", "hp-ammo", "9x19hp")
 local ap = stepID("carbon", "ap-ammo", "9x19ap")

@@ -202,8 +202,9 @@ if (CLIENT) then
 					attachmenttmp:SetTextColor(Color(120,120,120))
 					if(attachmentdata[i]) then
 						attachmentstr = "  ⬛ "
-						if (!ix.armortables.attachments[attachmentdata[i]]) then continue end
-						attachmentstr = attachmentstr..ix.armortables.attachments[attachmentdata[i]].name
+						local attachment = ix.armortables.GetAttachment(attachmentdata[i])
+						if not attachment then continue end
+						attachmentstr = attachmentstr .. attachment.name
 						attachmenttmp:SetTextColor(Color(255,255,255))
 					end
 
@@ -229,8 +230,9 @@ if (CLIENT) then
 					attachmenttmp:SetTextColor(Color(120,120,120))
 					if(attachmentdata[i]) then
 						attachmentstr = "  ⬛ "
-						if (!ix.armortables.attachments[attachmentdata[i]]) then continue end
-						attachmentstr = attachmentstr..ix.armortables.attachments[attachmentdata[i]].name
+						local attachment = ix.armortables.GetAttachment(attachmentdata[i])
+						if not attachment then continue end
+						attachmentstr = attachmentstr .. attachment.name
 						attachmenttmp:SetTextColor(Color(255,255,255))
 					end
 
@@ -256,8 +258,9 @@ if (CLIENT) then
 					attachmenttmp:SetTextColor(Color(120,120,120))
 					if(attachmentdata[i]) then
 						attachmentstr = "  ⬛ "
-						if (!ix.armortables.attachments[attachmentdata[i]]) then continue end
-						attachmentstr = attachmentstr..ix.armortables.attachments[attachmentdata[i]].name
+						local attachment = ix.armortables.GetAttachment(attachmentdata[i])
+						if not attachment then continue end
+						attachmentstr = attachmentstr .. attachment.name
 						attachmenttmp:SetTextColor(Color(255,255,255))
 					end
 
@@ -536,11 +539,22 @@ ITEM.functions.Equip = {
 
 local function getDetachOptions(item)
 	local options = {}
-	for _, slots in pairs(item:GetData("attachments", item.miscSlots)) do
-		for _, id in pairs(slots) do
-			local attachment = ix.armortables.attachments[id]
+	for slot, entries in pairs(item:GetData("attachments", item.miscSlots)) do
+		for index, entry in pairs(entries or {}) do
+			local attachment = ix.armortables.GetAttachment(entry)
 			if attachment then
-				options[#options + 1] = {name = attachment.name, data = {id}}
+				local name = attachment.name
+				local effectiveness
+				if ix.armortables.IsHide(attachment.uID) then
+					effectiveness = ix.armortables.NormalizeHideEffectiveness(
+						type(entry) == "table" and entry.hideEffectiveness
+					)
+					name = string.format("%s (%d%%)", name, math.Round(effectiveness))
+				end
+				options[#options + 1] = {
+					name = name:gsub("%%", "%%%%"),
+					data = {slot, index, attachment.uID, effectiveness},
+				}
 			end
 		end
 	end
@@ -557,43 +571,38 @@ ITEM.functions.detach = {
 		return not IsValid(item.entity) and #getDetachOptions(item) > 0
 	end,
 	OnRun = function(item, data)
-		if data[1] then
-			local curattach = item:GetData("attachments", table.Copy(item.miscSlots))
-			local removedAttachment = false
-			
-			for _, categories in pairs(curattach) do
-				for _, suitAttachment in pairs(categories) do
-					if suitAttachment == data[1] then
-						removedAttachment = table.RemoveByValue(categories, suitAttachment)
-						break
-					end
-				end
-			end
+		if type(data) ~= "table" or type(data[1]) ~= "string" or type(data[2]) ~= "number" then return false end
+		local client = item.player
+		local character = client:GetCharacter()
+		local inventory = character and character:GetInventory()
+		if not inventory then return false end
 
-			if !removedAttachment then
-				item.player:Notify("You are detaching too fast!")
-				return false
-			end
-			
-			if not item.player:GetCharacter():GetInventory():Add(ix.armortables.attachments[data[1]].uID) then
-				local position = item.player:GetItemDropPos()
-				ix.item.SpawnTemporary(ix.armortables.attachments[data[1]].uID, position, AngleRand())
-				position = position + Vector(0, 0, 5)
-				item.player:Notify("No space in your inventory! Items have been dropped.")
-			end			
+		local attachments = table.Copy(item:GetData("attachments", item.miscSlots))
+		local entries = attachments[data[1]]
+		local entry = entries and entries[data[2]]
+		local attachment, scale = ix.armortables.GetAttachment(entry)
+		if not attachment or attachment.uID ~= data[3] then return false end
 
-			if( isfunction(ix.armortables.attachments[data[1]].onDetach) ) then
-				ix.armortables.attachments[data[1]].onDetach(item.player, item)
-			end
-
-			item:SetData("attachments", curattach)
-			-- Recalc resistances
-			item.player:RecalculateResistances()
-			ix.weight.Update(item.player:GetCharacter())
-
-		else
-			item.player:Notify("No attachment selected.")
+		local itemData
+		if ix.armortables.IsHide(attachment.uID) then
+			local effectiveness = ix.armortables.NormalizeHideEffectiveness(
+				type(entry) == "table" and entry.hideEffectiveness
+			)
+			if effectiveness ~= data[4] then return false end
+			itemData = {hideEffectiveness = effectiveness}
 		end
+		if not inventory:Add(attachment.uID, 1, itemData) then
+			ix.item.SpawnTemporary(attachment.uID, client:GetItemDropPos(), AngleRand(), itemData)
+			client:Notify("No space in your inventory! Items have been dropped.")
+		end
+
+		-- Legacy slots stored the full carry bonus in the suit's saved carryinc.
+		if attachment.onDetach then attachment.onDetach(client, item, type(entry) == "table" and scale or 1) end
+		table.remove(entries, data[2])
+		item:SetData("attachments", attachments)
+		client:RecalculateResistances()
+		ix.weight.Update(character)
+
 		return false
 	end,
 }
@@ -657,9 +666,9 @@ function ITEM:getBR()
 		end
 
 		for _, attachment in pairs (v) do
-			if (!ix.armortables.attachments[attachment]) then continue end
-			if ix.armortables.attachments[attachment].br then
-				res = res * (1 - ix.armortables.attachments[attachment].br)
+			local definition, scale = ix.armortables.GetAttachment(attachment)
+			if definition and definition.br then
+				res = res * (1 - definition.br * scale)
 			end
 		end
 	end
@@ -713,9 +722,9 @@ function ITEM:getSR()
 		end
 		
 		for _, attachment in pairs (v) do
-			if (!ix.armortables.attachments[attachment]) then continue end
-			if ix.armortables.attachments[attachment].sr then
-				res = res * (1 - ix.armortables.attachments[attachment].sr)
+			local definition, scale = ix.armortables.GetAttachment(attachment)
+			if definition and definition.sr then
+				res = res * (1 - definition.sr * scale)
 			end
 		end
 	end
@@ -769,9 +778,9 @@ function ITEM:getPR()
 		end
 		
 		for _, attachment in pairs (v) do
-			if (!ix.armortables.attachments[attachment]) then continue end
-			if ix.armortables.attachments[attachment].pr then
-				res = res * (1 - ix.armortables.attachments[attachment].pr)
+			local definition, scale = ix.armortables.GetAttachment(attachment)
+			if definition and definition.pr then
+				res = res * (1 - definition.pr * scale)
 			end
 		end
 	end
@@ -799,9 +808,9 @@ function ITEM:getFPR()
 		end
 		
 		for _, attachment in pairs (v) do
-			if (!ix.armortables.attachments[attachment]) then continue end
-			if ix.armortables.attachments[attachment].fpr then
-				res = res + ix.armortables.attachments[attachment].fpr
+			local definition, scale = ix.armortables.GetAttachment(attachment)
+			if definition and definition.fpr then
+				res = res + definition.fpr * scale
 			end
 		end
 	end
@@ -823,8 +832,8 @@ function ITEM:getAR(field)
 	for _, slots in pairs(self:GetData("attachments", self.miscSlots)) do
 		if slots then
 			for _, attachmentID in pairs(slots) do
-				local attachment = ix.armortables.attachments[attachmentID]
-				if attachment then res = res * (1 - (attachment[field] or attachment.ar or 0)) end
+				local attachment, scale = ix.armortables.GetAttachment(attachmentID)
+				if attachment then res = res * (1 - (attachment[field] or attachment.ar or 0) * scale) end
 			end
 		end
 	end
@@ -860,9 +869,9 @@ function ITEM:getRadProt()
 		end
 		
 		for _, attachment in pairs (v) do
-			if (!ix.armortables.attachments[attachment]) then continue end
-			if ix.armortables.attachments[attachment].radProt then
-				res = res * (1 - ix.armortables.attachments[attachment].radProt )
+			local definition, scale = ix.armortables.GetAttachment(attachment)
+			if definition and definition.radProt then
+				res = res * (1 - definition.radProt * scale)
 			end
 		end
 	end
@@ -881,6 +890,24 @@ function ITEM:getFAR(field)
 	end
 
 	return res
+end
+
+function ITEM:GetCarryInc(raw)
+	local carry = self:GetData("carryinc") or self.carryinc
+	if raw or not carry then return carry end
+
+	-- Show the scaled bonus for legacy legs without rewriting the stored carry total.
+	local attachments = self:GetData("attachments", self.miscSlots)
+	for _, entry in pairs(attachments.extraSlots or {}) do
+		if type(entry) == "string" then
+			local definition, scale = ix.armortables.GetAttachment(entry)
+			if definition and definition.hideCarry then
+				carry = carry - definition.hideCarry * (1 - scale)
+			end
+		end
+	end
+
+	return carry
 end
 
 function ITEM:GetWeight()
@@ -904,9 +931,9 @@ function ITEM:GetWeight()
 		end
 		
 		for _, attachment in pairs (v) do
-			if (!ix.armortables.attachments[attachment]) then continue end
-			if ix.armortables.attachments[attachment].weight then
-				retval = retval + ix.armortables.attachments[attachment].weight
+			local definition = ix.armortables.GetAttachment(attachment)
+			if definition and definition.weight then
+				retval = retval + definition.weight
 			end
 		end
 	end
@@ -925,9 +952,9 @@ function ITEM:RunAllAttachmentAttach()
 		end
 		
 		for _, attachment in pairs (v) do
-			if (!ix.armortables.attachments[attachment]) then continue end
-			if ix.armortables.attachments[attachment].onAttach then
-				ix.armortables.attachments[attachment].onAttach(self:GetOwner(), self)
+			local definition, scale = ix.armortables.GetAttachment(attachment)
+			if definition and definition.onAttach then
+				definition.onAttach(self:GetOwner(), self, type(attachment) == "table" and scale or 1)
 			end
 		end
 	end
@@ -942,9 +969,9 @@ function ITEM:RunAllAttachmentDetach()
 		end
 		
 		for _, attachment in pairs (v) do
-			if (!ix.armortables.attachments[attachment]) then continue end
-			if ix.armortables.attachments[attachment].onDetach then
-				ix.armortables.attachments[attachment].onDetach(self:GetOwner(), self)
+			local definition, scale = ix.armortables.GetAttachment(attachment)
+			if definition and definition.onDetach then
+				definition.onDetach(self:GetOwner(), self, type(attachment) == "table" and scale or 1)
 			end
 		end
 	end

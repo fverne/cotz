@@ -65,12 +65,12 @@ of stages needs an economy review before implementation.
 ## Equipment acquisition policy (November 2026 revision)
 
 The current [unlock ledger](unlock-ledger.md) supersedes the earlier 210-item allocation.
-Sell base suits only; themed and looted versions require suit conversion unlocks. Exclude Radsuits,
+Sell base suits only; themed and looted versions require suit conversion unlocks, which Suture provides. Exclude Radsuits,
 Exoskeleton suits, Nosorog and their variants, the exoskeleton frame, the three top helmets, and
 the eight reserved guns documented in the runtime guide. Other active guns have purchase routes.
 Ammunition and medicine both have independent purchase progression at each seller. Equipment
 tier dependencies use explicit canonical providers; medicine keeps local earlier-tier dependencies. The four most expensive backpacks are reserved. Each suit variant
-requires its own exact conversion milestone as well as its base suit unlock.
+requires its own exact conversion milestone, not the base suit unlock.
 New travel, exchange and information services remain [future work](reward-followups.md).
 
 ### Equipment upgrade order

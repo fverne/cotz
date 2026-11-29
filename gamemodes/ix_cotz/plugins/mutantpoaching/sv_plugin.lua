@@ -182,6 +182,9 @@ ix.poaching.KnifeTime = {
 
 local POACH_DISTANCE = 55
 local DEFAULT_POACH_TIME = 5
+local BASE_HIDE_EFFECTIVENESS = 20
+local HIDE_EFFECTIVENESS_PER_TIER = 5
+local HIDE_EFFECTIVENESS_RANGE = 5
 local activePoaches = {}
 
 local function finishPoach(client, operation)
@@ -254,6 +257,12 @@ local function givePoachingLoot(client, inventory, mutant, knifeTier)
 			weight = ix.util.GetMutantMeatWeight(uniqueID, knifeTier),
 			tier = knifeTier,
 		}
+		if ix.armortables.IsHide(uniqueID) then
+			local minimum = BASE_HIDE_EFFECTIVENESS + HIDE_EFFECTIVENESS_PER_TIER * knifeTier
+			data.hideEffectiveness = ix.armortables.NormalizeHideEffectiveness(
+				math.random(minimum, minimum + HIDE_EFFECTIVENESS_RANGE)
+			)
+		end
 		if not inventory:Add(uniqueID, 1, data) then
 			ix.item.SpawnTemporary(uniqueID, position, AngleRand(), data)
 			position = position + Vector(0, 0, 5)

@@ -675,8 +675,8 @@ PLUGIN:Register("suture", {
 			kind = "delivery",
 			requires = {},
 			crossRequires = {},
-			briefing = "If you want the alternate Anorak finishes, start with this textile delivery. You also need the base suit's purchase unlock. Then the paid conversion service can offer its available variants; I'm not handing over a new suit with the delivery.",
-			completion = "Anorak variants are unlocked. With the base-suit access, you can use the paid conversion service.",
+			briefing = "If you want the alternate Anorak finishes, start with this textile delivery. Then the paid conversion service can offer its available variants; I'm not handing over a new suit with the delivery.",
+			completion = "Anorak variants are unlocked. You can use the paid conversion service.",
 			requirements = {
 				{pool = "town_expansion_9441b17bc45e", quantity = 1, mode = "any"},
 			},
@@ -693,11 +693,9 @@ PLUGIN:Register("suture", {
 			name = "SSP-99 variants",
 			kind = "delivery",
 			requires = {},
-			crossRequires = {
-				{contact = "egghead", step = "v3/science-suits/suit_ssp99"},
-			},
-			briefing = "The SSP-99 can be converted to favour different hazards. Each version strengthens one kind of protection and gives a little ground on the others, so be honest about where you actually go. Bring the materials listed here and earn the suit's purchase access, then the paid conversion can offer them.",
-			completion = "SSP-99 variants are unlocked. The paid conversion opens with the suit's purchase access. Choose for the ground you expect to cross, not just the colour that catches your eye.",
+			crossRequires = {},
+			briefing = "The SSP-99 can be converted to favour different hazards. Each version strengthens one kind of protection and gives a little ground on the others, so be honest about where you actually go. Bring the materials listed here, then the paid conversion can offer them.",
+			completion = "SSP-99 variants are unlocked. The paid conversion is open to you now. Choose for the ground you expect to cross, not just the colour that catches your eye.",
 			requirements = {
 				{pool = "town_expansion_9441b17bc45e", quantity = 2, mode = "any"},
 			},
@@ -715,10 +713,8 @@ PLUGIN:Register("suture", {
 			name = "Mail Jacket variants",
 			kind = "delivery",
 			requires = {"v3/suit-variants/suit_anorak"},
-			crossRequires = {
-				{contact = "technut", step = "v3/suits/suit_mailjacket"},
-			},
-			briefing = "The mail jacket's variants have their own material order. Bring the supplies here and keep the base-suit purchase unlock in mind. Liking a different finish is a perfectly good reason; there's no need to invent an improvement it doesn't claim.",
+			crossRequires = {},
+			briefing = "The mail jacket's variants have their own material order. Bring the supplies here. Liking a different finish is a perfectly good reason; there's no need to invent an improvement it doesn't claim.",
 			completion = "Mail-jacket variants are unlocked. The conversion menu will apply the usual suit and fee requirements.",
 			requirements = {
 				{pool = "town_expansion_4f326e70072d", quantity = 1, mode = "any"},
@@ -736,11 +732,9 @@ PLUGIN:Register("suture", {
 			name = "Trenchcoat variants",
 			kind = "delivery",
 			requires = {},
-			crossRequires = {
-				{contact = "technut", step = "v3/suits/suit_trenchcoat_black"},
-			},
-			briefing = "The trenchcoat has variants now, and they're more than a change of cloth. Each gives something up to do another job better. Bring this material order and make sure the coat's purchase route is open; then my paid conversion can offer them. Read what you're trading before you choose. I'd rather you grumbled at my bench than halfway through a trip.",
-			completion = "Trenchcoat variants are unlocked. With purchase access to the coat, you can use the paid conversion service. Compare them properly; the one that suits your habits may not be the one that flatters you.",
+			crossRequires = {},
+			briefing = "The trenchcoat has variants now, and they're more than a change of cloth. Each gives something up to do another job better. Bring this material order; then my paid conversion can offer them. Read what you're trading before you choose. I'd rather you grumbled at my bench than halfway through a trip.",
+			completion = "Trenchcoat variants are unlocked. You can use the paid conversion service. Compare them properly; the one that suits your habits may not be the one that flatters you.",
 			requirements = {
 				{pool = "town_expansion_9441b17bc45e", quantity = 1, mode = "any"},
 			},
@@ -758,11 +752,9 @@ PLUGIN:Register("suture", {
 			name = "Sunrise STALKER Suit variants",
 			kind = "delivery",
 			requires = {"v3/suit-variants/suit_mailjacket"},
-			crossRequires = {
-				{contact = "technut", step = "v3/suits/suit_sunrise"},
-			},
-			briefing = "For Sunrise variants, this is the textile request. Finish it alongside the base suit's purchase unlock and the paid conversions become available. A familiar suit can be worth keeping even when you're tired of looking at the same finish.",
-			completion = "Sunrise variants are available through conversion, with base access and the ordinary fee.",
+			crossRequires = {},
+			briefing = "For Sunrise variants, this is the textile request. Finish it and the paid conversions become available. A familiar suit can be worth keeping even when you're tired of looking at the same finish.",
+			completion = "Sunrise variants are available through conversion, for the ordinary fee.",
 			requirements = {
 				{pool = "town_expansion_4f326e70072d", quantity = 1, mode = "any"},
 			},
@@ -779,10 +771,8 @@ PLUGIN:Register("suture", {
 			name = "IO7a Suit variants",
 			kind = "delivery",
 			requires = {"v3/suit-variants/suit_sunrise"},
-			crossRequires = {
-				{contact = "technut", step = "v3/suits/suit_io7a"},
-			},
-			briefing = "The IO7a variants require this delivery. I prefer people telling me which finish they want instead of explaining why every other one is wrong. Bring the materials, earn the base-suit access, and the paid conversion options are yours to choose between.",
+			crossRequires = {},
+			briefing = "The IO7a variants require this delivery. I prefer people telling me which finish they want instead of explaining why every other one is wrong. Bring the materials, and the paid conversion options are yours to choose between.",
 			completion = "IO7a variants are unlocked. The existing conversion terms still apply to your suit.",
 			requirements = {
 				{pool = "town_expansion_89449a5e427f", quantity = 1, mode = "random"},
@@ -800,11 +790,9 @@ PLUGIN:Register("suture", {
 			name = "Sky-1 Suit variants",
 			kind = "delivery",
 			requires = {"v3/suit-variants/suit_io7a"},
-			crossRequires = {
-				{contact = "technut", step = "v3/suits/suit_cs1"},
-			},
-			briefing = "Sky-1 finishes have a separate supply agreement. The list is here. Together with the base-suit unlock, completing it opens the paid variant conversions. There's room in that arrangement for a personal preference without a lengthy defence.",
-			completion = "Sky-1 variants are unlocked. Choose through the conversion service once the base access is yours.",
+			crossRequires = {},
+			briefing = "Sky-1 finishes have a separate supply agreement. The list is here. Completing it opens the paid variant conversions. There's room in that arrangement for a personal preference without a lengthy defence.",
+			completion = "Sky-1 variants are unlocked. Choose through the conversion service.",
 			requirements = {
 				{pool = "town_expansion_66b24e939800", quantity = 1, mode = "random"},
 			},
@@ -821,11 +809,9 @@ PLUGIN:Register("suture", {
 			name = "Pathfinder Suit variants",
 			kind = "delivery",
 			requires = {"v3/suit-variants/suit_cs1"},
-			crossRequires = {
-				{contact = "technut", step = "v3/suits/suit_wind"},
-			},
-			briefing = "For Pathfinder variants, I need this textile delivery. Keep the base-suit purchase access separate in your mind; both are required. I enjoy a customer who can say they like a finish and let that be the end of the explanation.",
-			completion = "Pathfinder variants are unlocked. Paid conversion remains subject to your base-suit access.",
+			crossRequires = {},
+			briefing = "For Pathfinder variants, I need this textile delivery. I enjoy a customer who can say they like a finish and let that be the end of the explanation.",
+			completion = "Pathfinder variants are unlocked. Conversions are paid.",
 			requirements = {
 				{pool = "town_expansion_6ffc7ac7f5d1", quantity = 2, mode = "any"},
 				{pool = "town_expansion_2f020af62913", quantity = 1, mode = "random"},
@@ -843,10 +829,8 @@ PLUGIN:Register("suture", {
 			name = "Universal Protection Suit variants",
 			kind = "delivery",
 			requires = {"v3/suit-variants/suit_wind"},
-			crossRequires = {
-				{contact = "technut", step = "v3/suits/suit_ps5m"},
-			},
-			briefing = "The Universal Protection variants come through this material order. Complete it and the base-suit unlock, then use the conversion service at its usual fee. The suit's name needn't supply a technical justification for your favourite colour.",
+			crossRequires = {},
+			briefing = "The Universal Protection variants come through this material order. Complete it, then use the conversion service at its usual fee. The suit's name needn't supply a technical justification for your favourite colour.",
 			completion = "Universal Protection variants are unlocked. The conversion service retains its normal requirements and charge.",
 			requirements = {
 				{pool = "town_expansion_6ffc7ac7f5d1", quantity = 2, mode = "any"},
@@ -865,11 +849,9 @@ PLUGIN:Register("suture", {
 			name = "Sky-2 Suit variants",
 			kind = "delivery",
 			requires = {"v3/suit-variants/suit_ps5m"},
-			crossRequires = {
-				{contact = "technut", step = "v3/suits/suit_cs2"},
-			},
-			briefing = "Sky-2 variants are next. Bring the listed materials and make sure the base suit's purchase route is unlocked as well. I can be exact about the arrangement without deciding what you ought to look like when it's finished.",
-			completion = "Sky-2 variants are unlocked. With base access, the paid conversion options are available.",
+			crossRequires = {},
+			briefing = "Sky-2 variants are next. Bring the listed materials. I can be exact about the arrangement without deciding what you ought to look like when it's finished.",
+			completion = "Sky-2 variants are unlocked. The paid conversion options are available.",
 			requirements = {
 				{pool = "town_expansion_6ffc7ac7f5d1", quantity = 2, mode = "any"},
 				{pool = "town_expansion_2b18fb90c7bf", quantity = 1, mode = "random"},
@@ -887,11 +869,9 @@ PLUGIN:Register("suture", {
 			name = "NBC Suit variants",
 			kind = "delivery",
 			requires = {"v3/suit-variants/suit_cs2"},
-			crossRequires = {
-				{contact = "technut", step = "v3/suits/suit_nbc"},
-			},
-			briefing = "For the NBC variants, complete this textile request alongside the base-suit unlock. We are discussing alternate finishes through the paid service. You needn't tell me where you plan to wear it to ask about how it looks.",
-			completion = "NBC variants are unlocked. The usual fee and base-suit requirements remain in place.",
+			crossRequires = {},
+			briefing = "For the NBC variants, complete this textile request. We are discussing alternate finishes through the paid service. You needn't tell me where you plan to wear it to ask about how it looks.",
+			completion = "NBC variants are unlocked. The usual fee applies.",
 			requirements = {
 				{pool = "town_expansion_6ffc7ac7f5d1", quantity = 2, mode = "any"},
 				{pool = "town_expansion_222a2f2dcf66", quantity = 1, mode = "random"},
@@ -909,11 +889,9 @@ PLUGIN:Register("suture", {
 			name = "Berill-5M variants",
 			kind = "delivery",
 			requires = {"v3/suit-variants/suit_nbc"},
-			crossRequires = {
-				{contact = "technut", step = "v3/suits/suit_berill"},
-			},
-			briefing = "The Berill variants have this material order. Bring it back complete and earn the base-suit purchase access; then the service can offer its supported finishes. I won't turn the choice into an inspection of the rest of your equipment.",
-			completion = "Berill variants are unlocked. You can arrange a paid conversion with the required base access.",
+			crossRequires = {},
+			briefing = "The Berill variants have this material order. Bring it back complete; then the service can offer its supported finishes. I won't turn the choice into an inspection of the rest of your equipment.",
+			completion = "Berill variants are unlocked. You can arrange a paid conversion.",
 			requirements = {
 				{pool = "town_expansion_6ffc7ac7f5d1", quantity = 3, mode = "any"},
 				{pool = "town_expansion_6f85ea5be266", quantity = 2, mode = "any"},
@@ -932,10 +910,8 @@ PLUGIN:Register("suture", {
 			name = "Sky-5 Suit variants",
 			kind = "delivery",
 			requires = {"v3/suit-variants/suit_berill"},
-			crossRequires = {
-				{contact = "technut", step = "v3/suits/suit_cs3"},
-			},
-			briefing = "Sky-5 variants require the supplies listed below. Complete the request and the base-suit unlock to use them through the paid service. A long equipment list doesn't make an ordinary preference less worth hearing.",
+			crossRequires = {},
+			briefing = "Sky-5 variants require the supplies listed below. Complete the request to use them through the paid service. A long equipment list doesn't make an ordinary preference less worth hearing.",
 			completion = "Sky-5 variants are unlocked. Their conversion uses the usual suit checks and fee.",
 			requirements = {
 				{pool = "town_expansion_6ffc7ac7f5d1", quantity = 3, mode = "any"},
@@ -960,11 +936,9 @@ PLUGIN:Register("suture", {
 			name = "SEVA Suit variants",
 			kind = "delivery",
 			requires = {"v3/suit-variants/suit_cs3"},
-			crossRequires = {
-				{contact = "egghead", step = "v3/science-suits/suit_seva"},
-			},
-			briefing = "For the SEVA variants, this is the textile delivery. Base-suit purchase access is also required. I sometimes hear remarkably elaborate arguments for a finish somebody simply likes; you can save us both the argument.",
-			completion = "SEVA variants are unlocked. With the base access, you can choose a paid conversion.",
+			crossRequires = {},
+			briefing = "For the SEVA variants, this is the textile delivery. I sometimes hear remarkably elaborate arguments for a finish somebody simply likes; you can save us both the argument.",
+			completion = "SEVA variants are unlocked. You can choose a paid conversion.",
 			requirements = {
 				{pool = "town_expansion_6ffc7ac7f5d1", quantity = 3, mode = "any"},
 				{pool = "town_expansion_02c827324460", quantity = 2, mode = "any"},
@@ -988,11 +962,9 @@ PLUGIN:Register("suture", {
 			name = "Skat-10 Armored Suit variants",
 			kind = "delivery",
 			requires = {"v3/suit-variants/suit_seva"},
-			crossRequires = {
-				{contact = "technut", step = "v3/suits/suit_skat10"},
-			},
-			briefing = "Skat-10 variants have their own supply request. Bring the full list and unlock the base suit too. The existing conversion service handles the change, for its usual fee; this delivery buys no replacement suit.",
-			completion = "Skat-10 variants are unlocked. Base access and the ordinary conversion charge still apply.",
+			crossRequires = {},
+			briefing = "Skat-10 variants have their own supply request. Bring the full list. The existing conversion service handles the change, for its usual fee; this delivery buys no replacement suit.",
+			completion = "Skat-10 variants are unlocked. The ordinary conversion charge still applies.",
 			requirements = {
 				{pool = "town_expansion_6ffc7ac7f5d1", quantity = 3, mode = "any"},
 				{pool = "town_expansion_02c827324460", quantity = 2, mode = "any"},
@@ -1016,10 +988,8 @@ PLUGIN:Register("suture", {
 			name = "Skat-9 Armored Suit variants",
 			kind = "delivery",
 			requires = {"v3/suit-variants/suit_skat10"},
-			crossRequires = {
-				{contact = "technut", step = "v3/suits/suit_skat9"},
-			},
-			briefing = "The Skat-9 variants are the last finish arrangement here. Complete this textile order alongside the base-suit unlock. I'll be glad to finish discussing what is required and let you spend a moment choosing what you actually want.",
+			crossRequires = {},
+			briefing = "The Skat-9 variants are the last finish arrangement here. Complete this textile order. I'll be glad to finish discussing what is required and let you spend a moment choosing what you actually want.",
 			completion = "Skat-9 variants are unlocked. That's the finish arrangements complete; the paid service is there when you're ready.",
 			requirements = {
 				{pool = "town_expansion_6ffc7ac7f5d1", quantity = 4, mode = "any"},

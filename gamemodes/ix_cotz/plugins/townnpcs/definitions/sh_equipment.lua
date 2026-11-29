@@ -694,6 +694,81 @@ PLUGIN.variantUnlocks = {
 		step = "v3/suit-variants/suit_ssp99",
 		base = "suit_ssp99",
 	},
+	suit_anorak_looted = {
+		contact = "suture",
+		step = "v3/suit-variants/suit_anorak",
+		base = "suit_anorak",
+	},
+	suit_mailjacket_looted = {
+		contact = "suture",
+		step = "v3/suit-variants/suit_mailjacket",
+		base = "suit_mailjacket",
+	},
+	suit_trenchcoat_looted = {
+		contact = "suture",
+		step = "v3/suit-variants/suit_trenchcoat",
+		base = "suit_trenchcoat",
+	},
+	suit_sunrise_looted = {
+		contact = "suture",
+		step = "v3/suit-variants/suit_sunrise",
+		base = "suit_sunrise",
+	},
+	suit_io7a_looted = {
+		contact = "suture",
+		step = "v3/suit-variants/suit_io7a",
+		base = "suit_io7a",
+	},
+	suit_cs1_looted = {
+		contact = "suture",
+		step = "v3/suit-variants/suit_cs1",
+		base = "suit_cs1",
+	},
+	suit_wind_looted = {
+		contact = "suture",
+		step = "v3/suit-variants/suit_wind",
+		base = "suit_wind",
+	},
+	suit_ps5m_looted = {
+		contact = "suture",
+		step = "v3/suit-variants/suit_ps5m",
+		base = "suit_ps5m",
+	},
+	suit_cs2_looted = {
+		contact = "suture",
+		step = "v3/suit-variants/suit_cs2",
+		base = "suit_cs2",
+	},
+	suit_nbc_looted = {
+		contact = "suture",
+		step = "v3/suit-variants/suit_nbc",
+		base = "suit_nbc",
+	},
+	suit_berill_looted = {
+		contact = "suture",
+		step = "v3/suit-variants/suit_berill",
+		base = "suit_berill",
+	},
+	suit_cs5_looted = {
+		contact = "suture",
+		step = "v3/suit-variants/suit_cs3",
+		base = "suit_cs5",
+	},
+	suit_seva_looted = {
+		contact = "suture",
+		step = "v3/suit-variants/suit_seva",
+		base = "suit_seva",
+	},
+	suit_skat10_looted = {
+		contact = "suture",
+		step = "v3/suit-variants/suit_skat10",
+		base = "suit_skat10",
+	},
+	suit_skat9_looted = {
+		contact = "suture",
+		step = "v3/suit-variants/suit_skat9",
+		base = "suit_skat9",
+	},
 }
 
 PLUGIN.canonicalSellers = {

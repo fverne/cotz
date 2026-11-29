@@ -187,8 +187,8 @@ partial stacks can be combined. HP/AP cash sales are removed. Debit credit survi
 and paid outputs use the existing stored-reward queue, including full-inventory and asynchronous
 delivery recovery. Collect pending outputs through stored rewards after making room.
 
-Suture's menu starts available. A base-suit unlock and Suture's matching conversion milestone are both
-required; that milestone covers all its non-looted finishes. Suits with no alternate finishes have no
+Suture's menu starts available. Only Suture's matching conversion milestone is required, not the base-suit
+unlock; that milestone covers all its finishes, including looted. Suits with no alternate finishes have no
 empty conversion milestone. Conversions preserve the existing fee, ownership, attachment and condition rules.
 Technut retains paid painting behind his own hand-in milestone. Bank/Computer progression access,
 town service credit and town repair/treatment discounts are retired; ordinary paid repair/treatment remain.

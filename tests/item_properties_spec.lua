@@ -24,6 +24,7 @@ math.Round = function(value, decimals)
 
 	return math.tointeger(result) or result
 end
+math.Clamp = function(value, minimum, maximum) return math.max(minimum, math.min(maximum, value)) end
 weapons = {Get = function() return {Primary = {Ammo = "5.45x39MM", ClipSize = 30}, FireDelay = 0.1} end}
 dofile("gamemodes/ix_cotz/schema/libs/sh_itemproperties.lua")
 dofile("gamemodes/ix_cotz/schema/libs/cl_itemproperties.lua")
@@ -268,7 +269,18 @@ local gear = {GetDurabilityScale = function() return 0.5 end}
 for key, value in pairs(suit) do if gear[key] == nil then gear[key] = value end end
 gear.isBodyArmor = false
 check(ix.itemProperties.GetProtection(gear)[1].text == "Ballistics: 80% + 4", "gear shows flat absorption")
-ix.armortables = {attachments = {plate = {br = 0.05, ar = -0.05}}}
+local boar = item(root .. "suitattachments/sh_hide_boar.lua")
+check(rowsById(boar).hideEffectiveness == "Effectiveness: 20%", "legacy hides preview at 20% effectiveness")
+near(ix.itemProperties.GetProtection(boar)[1].value, 0.08 * 20 / 75, "legacy hide protection scales from 20%")
+boar.data.hideEffectiveness = 75
+near(ix.itemProperties.GetProtection(boar)[1].value, 0.08, "75% still yields the original protection")
+boar.data.hideEffectiveness = 25
+check(rowsById(boar).hideEffectiveness == "Effectiveness: 25%", "harvested hides show saved effectiveness")
+near(ix.itemProperties.GetProtection(boar)[1].value, 0.08 / 3, "hide preview scales its protection")
+local sprig = item(root .. "suitattachments/sh_hide_sprig.lua")
+sprig.data.hideEffectiveness = 25
+check(rowsById(sprig).carry == "Carry Capacity Increase: 6 kg", "hide preview scales carry capacity")
+ix.armortables.attachments.plate = {br = 0.05, ar = -0.05}
 local attachment = {attachName = "plate"}
 local attachmentRows = ix.itemProperties.GetProtection(attachment)
 check(attachmentRows[1].text == "Ballistics: 5%", "attachment resistance uses percentages")

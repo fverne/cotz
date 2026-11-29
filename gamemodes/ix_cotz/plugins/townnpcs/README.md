@@ -126,9 +126,9 @@ are removed. Suture's conversion milestones explicitly say "variants". Old Timer
 Mode and candidate-pool authoring still applies to these contacts.
 Technut also declares it to preserve the suit route without regenerating stock intermissions.
 Technut keeps painting and all ordinary suits; Egghead owns science suits. Technut sells one Trenchcoat on the former black trenchcoat step. Sky-5 uses the former Sky-3 step IDs;
-Sky-3, Sky-4 and Expedition are not in progression. Suture converts every non-looted variant of the suits it
+Sky-3, Sky-4 and Expedition are not in progression. Suture converts every variant, including looted ones, of the suits it
 serves, with separate one-step branches for Trenchcoat and SSP-99 variants. Suture owns the starting
-conversion menu and per-suit non-looted finishes. Intern owns artifact detectors. Brass/Carbon provide
+conversion menu and per-suit finishes. Intern owns artifact detectors. Brass/Carbon provide
 HP/AP barter only, gated by regular/HP completions respectively. Starter stock is explicitly declared.
 Ballast, Cleaner and Ledger buy all at 0.3 and provide twelve local hideout improvement stages.
 
@@ -815,8 +815,8 @@ reserved: backpack_4 and backpack_5 (20,000 each), backpack_4_large (32,500), an
 backpack_5_large (34,500). Themed and looted suits are excluded even if a saved vendor
 still lists them. Existing stock rows are retained; authoritative purchase checks enforce exclusion.
 Suit and gear chains follow master prices. Equal-price backpack alternatives use carrying capacity.
-Trenchcoat colours remain equivalent equipment with separate local purchase milestones. Variants require both base and exact variant conversion
-milestones; variants in the same family have separate milestones; existing conversion conversations enforce those checks on the server as well as previews.
+Trenchcoat colours remain equivalent equipment with separate local purchase milestones. Variants require only the exact variant conversion
+milestone; variants in the same family have separate milestones; existing conversion conversations enforce those checks on the server as well as previews.
 
 Medicine has independent local progressions at Jitters, Wake, Quartermaster and appropriate
 scientists, including local earlier-tier prerequisites. Ammunition and its variants have local purchase

@@ -693,22 +693,22 @@ The first 20% of actual unlocks in each branch, rounded up, are category-only. S
 | suture | v3/suit-attachments/attachment_ceramicplate_3 | Purchase: attachment_ceramicplate_3 | — | 60% of accepted hand-in value on completion; Sources: rp_marsh_cs, rp_garbage_cotz, rp_waystation, rp_pripyat_remaster |
 | suture | v3/suit-attachments/attachment_kevlar_2/stock | Stock: attachment_ceramicplate_3 +1 total | — | 60% of accepted hand-in value on completion; Sources: rp_marsh_cs, rp_garbage_cotz, rp_waystation, rp_pripyat_remaster |
 | suture | v3/suit-attachments/attachment_kevlar_2 | Purchase: attachment_kevlar_2 | — | 60% of accepted hand-in value on completion; Sources: rp_marsh_cs, rp_garbage_cotz, rp_waystation, rp_pripyat_remaster |
-| suture | v3/suit-variants/suit_anorak | Conversion: suit_anorak_anarchist; Conversion: suit_anorak_authority; Conversion: suit_anorak_ecologist; Conversion: suit_anorak_fanatic; Conversion: suit_anorak_mercenary; Conversion: suit_anorak_scavenger | — | 60% of accepted hand-in value on completion; Sources: rp_waystation |
+| suture | v3/suit-variants/suit_anorak | Conversion: suit_anorak_anarchist; Conversion: suit_anorak_authority; Conversion: suit_anorak_ecologist; Conversion: suit_anorak_fanatic; Conversion: suit_anorak_looted; Conversion: suit_anorak_mercenary; Conversion: suit_anorak_scavenger | — | 60% of accepted hand-in value on completion; Sources: rp_waystation |
 | suture | v3/suit-variants/suit_ssp99 | Conversion: suit_ssp99_amethyst; Conversion: suit_ssp99_diamond; Conversion: suit_ssp99_emerald; Conversion: suit_ssp99_ruby; Conversion: suit_ssp99_sapphire | — | 60% of accepted hand-in value on completion; Sources: rp_waystation |
-| suture | v3/suit-variants/suit_mailjacket | Conversion: suit_mailjacket_anarchist; Conversion: suit_mailjacket_authority; Conversion: suit_mailjacket_ecologist; Conversion: suit_mailjacket_fanatic; Conversion: suit_mailjacket_mercenary; Conversion: suit_mailjacket_scavenger | — | 60% of accepted hand-in value on completion; Sources: rp_marsh_cs, rp_garbage_cotz, rp_waystation |
-| suture | v3/suit-variants/suit_trenchcoat | Conversion: suit_trenchcoat_anarchist; Conversion: suit_trenchcoat_authority; Conversion: suit_trenchcoat_ecologist; Conversion: suit_trenchcoat_fanatic; Conversion: suit_trenchcoat_mercenary; Conversion: suit_trenchcoat_scavenger | — | 60% of accepted hand-in value on completion; Sources: rp_waystation |
-| suture | v3/suit-variants/suit_sunrise | Conversion: suit_sunrise_anarchist; Conversion: suit_sunrise_authority; Conversion: suit_sunrise_ecologist; Conversion: suit_sunrise_fanatic; Conversion: suit_sunrise_mercenary; Conversion: suit_sunrise_scavenger | — | 60% of accepted hand-in value on completion; Sources: rp_marsh_cs, rp_garbage_cotz, rp_waystation |
-| suture | v3/suit-variants/suit_io7a | Conversion: suit_io7a_anarchist; Conversion: suit_io7a_authority; Conversion: suit_io7a_ecologist; Conversion: suit_io7a_fanatic; Conversion: suit_io7a_mercenary; Conversion: suit_io7a_scavenger | — | 60% of accepted hand-in value on completion; Sources: rp_marsh_cs, rp_garbage_cotz, rp_waystation |
-| suture | v3/suit-variants/suit_cs1 | Conversion: suit_cs1_anarchist; Conversion: suit_cs1_authority; Conversion: suit_cs1_ecologist; Conversion: suit_cs1_fanatic; Conversion: suit_cs1_mercenary; Conversion: suit_cs1_scavenger | — | 60% of accepted hand-in value on completion; Sources: rp_marsh_cs, rp_garbage_cotz, rp_waystation |
-| suture | v3/suit-variants/suit_wind | Conversion: suit_wind_anarchist; Conversion: suit_wind_authority; Conversion: suit_wind_ecologist; Conversion: suit_wind_fanatic; Conversion: suit_wind_mercenary; Conversion: suit_wind_scavenger | — | 60% of accepted hand-in value on completion; Sources: rp_marsh_cs, rp_garbage_cotz, rp_waystation |
-| suture | v3/suit-variants/suit_ps5m | Conversion: suit_ps5m_anarchist; Conversion: suit_ps5m_authority; Conversion: suit_ps5m_ecologist; Conversion: suit_ps5m_fanatic; Conversion: suit_ps5m_mercenary; Conversion: suit_ps5m_scavenger | — | 60% of accepted hand-in value on completion; Sources: rp_marsh_cs, rp_garbage_cotz, rp_waystation |
-| suture | v3/suit-variants/suit_cs2 | Conversion: suit_cs2_anarchist; Conversion: suit_cs2_authority; Conversion: suit_cs2_ecologist; Conversion: suit_cs2_fanatic; Conversion: suit_cs2_mercenary; Conversion: suit_cs2_scavenger | — | 60% of accepted hand-in value on completion; Sources: rp_marsh_cs, rp_garbage_cotz, rp_waystation |
-| suture | v3/suit-variants/suit_nbc | Conversion: suit_nbc_anarchist; Conversion: suit_nbc_authority; Conversion: suit_nbc_ecologist; Conversion: suit_nbc_fanatic; Conversion: suit_nbc_mercenary; Conversion: suit_nbc_scavenger | — | 60% of accepted hand-in value on completion; Sources: rp_marsh_cs, rp_garbage_cotz, rp_waystation |
-| suture | v3/suit-variants/suit_berill | Conversion: suit_berill_anarchist; Conversion: suit_berill_authority; Conversion: suit_berill_ecologist; Conversion: suit_berill_fanatic; Conversion: suit_berill_mercenary; Conversion: suit_berill_scavenger | — | 60% of accepted hand-in value on completion; Sources: rp_marsh_cs, rp_garbage_cotz, rp_waystation |
-| suture | v3/suit-variants/suit_cs3 | Conversion: suit_cs5_anarchist; Conversion: suit_cs5_authority; Conversion: suit_cs5_ecologist; Conversion: suit_cs5_fanatic; Conversion: suit_cs5_mercenary; Conversion: suit_cs5_scavenger | — | 60% of accepted hand-in value on completion; Sources: rp_marsh_cs, rp_garbage_cotz, rp_waystation, rp_pripyat_remaster |
-| suture | v3/suit-variants/suit_seva | Conversion: suit_seva_anarchist; Conversion: suit_seva_authority; Conversion: suit_seva_ecologist; Conversion: suit_seva_fanatic; Conversion: suit_seva_mercenary; Conversion: suit_seva_scavenger | — | 60% of accepted hand-in value on completion; Sources: rp_marsh_cs, rp_garbage_cotz, rp_waystation, rp_pripyat_remaster |
-| suture | v3/suit-variants/suit_skat10 | Conversion: suit_skat10_anarchist; Conversion: suit_skat10_authority; Conversion: suit_skat10_ecologist; Conversion: suit_skat10_fanatic; Conversion: suit_skat10_mercenary; Conversion: suit_skat10_scavenger | — | 60% of accepted hand-in value on completion; Sources: rp_marsh_cs, rp_garbage_cotz, rp_waystation, rp_pripyat_remaster |
-| suture | v3/suit-variants/suit_skat9 | Conversion: suit_skat9_anarchist; Conversion: suit_skat9_authority; Conversion: suit_skat9_ecologist; Conversion: suit_skat9_fanatic; Conversion: suit_skat9_mercenary; Conversion: suit_skat9_scavenger | — | 60% of accepted hand-in value on completion; Sources: rp_marsh_cs, rp_garbage_cotz, rp_waystation, rp_pripyat_remaster |
+| suture | v3/suit-variants/suit_mailjacket | Conversion: suit_mailjacket_anarchist; Conversion: suit_mailjacket_authority; Conversion: suit_mailjacket_ecologist; Conversion: suit_mailjacket_fanatic; Conversion: suit_mailjacket_looted; Conversion: suit_mailjacket_mercenary; Conversion: suit_mailjacket_scavenger | — | 60% of accepted hand-in value on completion; Sources: rp_marsh_cs, rp_garbage_cotz, rp_waystation |
+| suture | v3/suit-variants/suit_trenchcoat | Conversion: suit_trenchcoat_anarchist; Conversion: suit_trenchcoat_authority; Conversion: suit_trenchcoat_ecologist; Conversion: suit_trenchcoat_fanatic; Conversion: suit_trenchcoat_looted; Conversion: suit_trenchcoat_mercenary; Conversion: suit_trenchcoat_scavenger | — | 60% of accepted hand-in value on completion; Sources: rp_waystation |
+| suture | v3/suit-variants/suit_sunrise | Conversion: suit_sunrise_anarchist; Conversion: suit_sunrise_authority; Conversion: suit_sunrise_ecologist; Conversion: suit_sunrise_fanatic; Conversion: suit_sunrise_looted; Conversion: suit_sunrise_mercenary; Conversion: suit_sunrise_scavenger | — | 60% of accepted hand-in value on completion; Sources: rp_marsh_cs, rp_garbage_cotz, rp_waystation |
+| suture | v3/suit-variants/suit_io7a | Conversion: suit_io7a_anarchist; Conversion: suit_io7a_authority; Conversion: suit_io7a_ecologist; Conversion: suit_io7a_fanatic; Conversion: suit_io7a_looted; Conversion: suit_io7a_mercenary; Conversion: suit_io7a_scavenger | — | 60% of accepted hand-in value on completion; Sources: rp_marsh_cs, rp_garbage_cotz, rp_waystation |
+| suture | v3/suit-variants/suit_cs1 | Conversion: suit_cs1_anarchist; Conversion: suit_cs1_authority; Conversion: suit_cs1_ecologist; Conversion: suit_cs1_fanatic; Conversion: suit_cs1_looted; Conversion: suit_cs1_mercenary; Conversion: suit_cs1_scavenger | — | 60% of accepted hand-in value on completion; Sources: rp_marsh_cs, rp_garbage_cotz, rp_waystation |
+| suture | v3/suit-variants/suit_wind | Conversion: suit_wind_anarchist; Conversion: suit_wind_authority; Conversion: suit_wind_ecologist; Conversion: suit_wind_fanatic; Conversion: suit_wind_looted; Conversion: suit_wind_mercenary; Conversion: suit_wind_scavenger | — | 60% of accepted hand-in value on completion; Sources: rp_marsh_cs, rp_garbage_cotz, rp_waystation |
+| suture | v3/suit-variants/suit_ps5m | Conversion: suit_ps5m_anarchist; Conversion: suit_ps5m_authority; Conversion: suit_ps5m_ecologist; Conversion: suit_ps5m_fanatic; Conversion: suit_ps5m_looted; Conversion: suit_ps5m_mercenary; Conversion: suit_ps5m_scavenger | — | 60% of accepted hand-in value on completion; Sources: rp_marsh_cs, rp_garbage_cotz, rp_waystation |
+| suture | v3/suit-variants/suit_cs2 | Conversion: suit_cs2_anarchist; Conversion: suit_cs2_authority; Conversion: suit_cs2_ecologist; Conversion: suit_cs2_fanatic; Conversion: suit_cs2_looted; Conversion: suit_cs2_mercenary; Conversion: suit_cs2_scavenger | — | 60% of accepted hand-in value on completion; Sources: rp_marsh_cs, rp_garbage_cotz, rp_waystation |
+| suture | v3/suit-variants/suit_nbc | Conversion: suit_nbc_anarchist; Conversion: suit_nbc_authority; Conversion: suit_nbc_ecologist; Conversion: suit_nbc_fanatic; Conversion: suit_nbc_looted; Conversion: suit_nbc_mercenary; Conversion: suit_nbc_scavenger | — | 60% of accepted hand-in value on completion; Sources: rp_marsh_cs, rp_garbage_cotz, rp_waystation |
+| suture | v3/suit-variants/suit_berill | Conversion: suit_berill_anarchist; Conversion: suit_berill_authority; Conversion: suit_berill_ecologist; Conversion: suit_berill_fanatic; Conversion: suit_berill_looted; Conversion: suit_berill_mercenary; Conversion: suit_berill_scavenger | — | 60% of accepted hand-in value on completion; Sources: rp_marsh_cs, rp_garbage_cotz, rp_waystation |
+| suture | v3/suit-variants/suit_cs3 | Conversion: suit_cs5_anarchist; Conversion: suit_cs5_authority; Conversion: suit_cs5_ecologist; Conversion: suit_cs5_fanatic; Conversion: suit_cs5_looted; Conversion: suit_cs5_mercenary; Conversion: suit_cs5_scavenger | — | 60% of accepted hand-in value on completion; Sources: rp_marsh_cs, rp_garbage_cotz, rp_waystation, rp_pripyat_remaster |
+| suture | v3/suit-variants/suit_seva | Conversion: suit_seva_anarchist; Conversion: suit_seva_authority; Conversion: suit_seva_ecologist; Conversion: suit_seva_fanatic; Conversion: suit_seva_looted; Conversion: suit_seva_mercenary; Conversion: suit_seva_scavenger | — | 60% of accepted hand-in value on completion; Sources: rp_marsh_cs, rp_garbage_cotz, rp_waystation, rp_pripyat_remaster |
+| suture | v3/suit-variants/suit_skat10 | Conversion: suit_skat10_anarchist; Conversion: suit_skat10_authority; Conversion: suit_skat10_ecologist; Conversion: suit_skat10_fanatic; Conversion: suit_skat10_looted; Conversion: suit_skat10_mercenary; Conversion: suit_skat10_scavenger | — | 60% of accepted hand-in value on completion; Sources: rp_marsh_cs, rp_garbage_cotz, rp_waystation, rp_pripyat_remaster |
+| suture | v3/suit-variants/suit_skat9 | Conversion: suit_skat9_anarchist; Conversion: suit_skat9_authority; Conversion: suit_skat9_ecologist; Conversion: suit_skat9_fanatic; Conversion: suit_skat9_looted; Conversion: suit_skat9_mercenary; Conversion: suit_skat9_scavenger | — | 60% of accepted hand-in value on completion; Sources: rp_marsh_cs, rp_garbage_cotz, rp_waystation, rp_pripyat_remaster |
 | technut | v3/suits/suit_mailjacket | Purchase: suit_mailjacket | — | 60% of accepted hand-in value on completion; Sources: rp_marsh_cs |
 | technut | v3/suits/suit_trenchcoat_black | Purchase: suit_trenchcoat | — | 60% of accepted hand-in value on completion; Sources: rp_marsh_cs |
 | technut | v3/suits/suit_sunrise | Purchase: suit_sunrise | — | 60% of accepted hand-in value on completion; Sources: rp_marsh_cs |
@@ -1135,7 +1135,7 @@ The first 20% of actual unlocks in each branch, rounded up, are category-only. S
 
 ## Suit conversion unlocks
 
-Both canonical base-suit and exact variant milestones are required.
+Only the exact variant milestone is required; base-suit purchase access is not.
 
 | Variant | Contact | Milestone | Base suit |
 | --- | --- | --- | --- |
@@ -1143,72 +1143,84 @@ Both canonical base-suit and exact variant milestones are required.
 | suit_anorak_authority | suture | v3/suit-variants/suit_anorak | suit_anorak |
 | suit_anorak_ecologist | suture | v3/suit-variants/suit_anorak | suit_anorak |
 | suit_anorak_fanatic | suture | v3/suit-variants/suit_anorak | suit_anorak |
+| suit_anorak_looted | suture | v3/suit-variants/suit_anorak | suit_anorak |
 | suit_anorak_mercenary | suture | v3/suit-variants/suit_anorak | suit_anorak |
 | suit_anorak_scavenger | suture | v3/suit-variants/suit_anorak | suit_anorak |
 | suit_berill_anarchist | suture | v3/suit-variants/suit_berill | suit_berill |
 | suit_berill_authority | suture | v3/suit-variants/suit_berill | suit_berill |
 | suit_berill_ecologist | suture | v3/suit-variants/suit_berill | suit_berill |
 | suit_berill_fanatic | suture | v3/suit-variants/suit_berill | suit_berill |
+| suit_berill_looted | suture | v3/suit-variants/suit_berill | suit_berill |
 | suit_berill_mercenary | suture | v3/suit-variants/suit_berill | suit_berill |
 | suit_berill_scavenger | suture | v3/suit-variants/suit_berill | suit_berill |
 | suit_cs1_anarchist | suture | v3/suit-variants/suit_cs1 | suit_cs1 |
 | suit_cs1_authority | suture | v3/suit-variants/suit_cs1 | suit_cs1 |
 | suit_cs1_ecologist | suture | v3/suit-variants/suit_cs1 | suit_cs1 |
 | suit_cs1_fanatic | suture | v3/suit-variants/suit_cs1 | suit_cs1 |
+| suit_cs1_looted | suture | v3/suit-variants/suit_cs1 | suit_cs1 |
 | suit_cs1_mercenary | suture | v3/suit-variants/suit_cs1 | suit_cs1 |
 | suit_cs1_scavenger | suture | v3/suit-variants/suit_cs1 | suit_cs1 |
 | suit_cs2_anarchist | suture | v3/suit-variants/suit_cs2 | suit_cs2 |
 | suit_cs2_authority | suture | v3/suit-variants/suit_cs2 | suit_cs2 |
 | suit_cs2_ecologist | suture | v3/suit-variants/suit_cs2 | suit_cs2 |
 | suit_cs2_fanatic | suture | v3/suit-variants/suit_cs2 | suit_cs2 |
+| suit_cs2_looted | suture | v3/suit-variants/suit_cs2 | suit_cs2 |
 | suit_cs2_mercenary | suture | v3/suit-variants/suit_cs2 | suit_cs2 |
 | suit_cs2_scavenger | suture | v3/suit-variants/suit_cs2 | suit_cs2 |
 | suit_cs5_anarchist | suture | v3/suit-variants/suit_cs3 | suit_cs5 |
 | suit_cs5_authority | suture | v3/suit-variants/suit_cs3 | suit_cs5 |
 | suit_cs5_ecologist | suture | v3/suit-variants/suit_cs3 | suit_cs5 |
 | suit_cs5_fanatic | suture | v3/suit-variants/suit_cs3 | suit_cs5 |
+| suit_cs5_looted | suture | v3/suit-variants/suit_cs3 | suit_cs5 |
 | suit_cs5_mercenary | suture | v3/suit-variants/suit_cs3 | suit_cs5 |
 | suit_cs5_scavenger | suture | v3/suit-variants/suit_cs3 | suit_cs5 |
 | suit_io7a_anarchist | suture | v3/suit-variants/suit_io7a | suit_io7a |
 | suit_io7a_authority | suture | v3/suit-variants/suit_io7a | suit_io7a |
 | suit_io7a_ecologist | suture | v3/suit-variants/suit_io7a | suit_io7a |
 | suit_io7a_fanatic | suture | v3/suit-variants/suit_io7a | suit_io7a |
+| suit_io7a_looted | suture | v3/suit-variants/suit_io7a | suit_io7a |
 | suit_io7a_mercenary | suture | v3/suit-variants/suit_io7a | suit_io7a |
 | suit_io7a_scavenger | suture | v3/suit-variants/suit_io7a | suit_io7a |
 | suit_mailjacket_anarchist | suture | v3/suit-variants/suit_mailjacket | suit_mailjacket |
 | suit_mailjacket_authority | suture | v3/suit-variants/suit_mailjacket | suit_mailjacket |
 | suit_mailjacket_ecologist | suture | v3/suit-variants/suit_mailjacket | suit_mailjacket |
 | suit_mailjacket_fanatic | suture | v3/suit-variants/suit_mailjacket | suit_mailjacket |
+| suit_mailjacket_looted | suture | v3/suit-variants/suit_mailjacket | suit_mailjacket |
 | suit_mailjacket_mercenary | suture | v3/suit-variants/suit_mailjacket | suit_mailjacket |
 | suit_mailjacket_scavenger | suture | v3/suit-variants/suit_mailjacket | suit_mailjacket |
 | suit_nbc_anarchist | suture | v3/suit-variants/suit_nbc | suit_nbc |
 | suit_nbc_authority | suture | v3/suit-variants/suit_nbc | suit_nbc |
 | suit_nbc_ecologist | suture | v3/suit-variants/suit_nbc | suit_nbc |
 | suit_nbc_fanatic | suture | v3/suit-variants/suit_nbc | suit_nbc |
+| suit_nbc_looted | suture | v3/suit-variants/suit_nbc | suit_nbc |
 | suit_nbc_mercenary | suture | v3/suit-variants/suit_nbc | suit_nbc |
 | suit_nbc_scavenger | suture | v3/suit-variants/suit_nbc | suit_nbc |
 | suit_ps5m_anarchist | suture | v3/suit-variants/suit_ps5m | suit_ps5m |
 | suit_ps5m_authority | suture | v3/suit-variants/suit_ps5m | suit_ps5m |
 | suit_ps5m_ecologist | suture | v3/suit-variants/suit_ps5m | suit_ps5m |
 | suit_ps5m_fanatic | suture | v3/suit-variants/suit_ps5m | suit_ps5m |
+| suit_ps5m_looted | suture | v3/suit-variants/suit_ps5m | suit_ps5m |
 | suit_ps5m_mercenary | suture | v3/suit-variants/suit_ps5m | suit_ps5m |
 | suit_ps5m_scavenger | suture | v3/suit-variants/suit_ps5m | suit_ps5m |
 | suit_seva_anarchist | suture | v3/suit-variants/suit_seva | suit_seva |
 | suit_seva_authority | suture | v3/suit-variants/suit_seva | suit_seva |
 | suit_seva_ecologist | suture | v3/suit-variants/suit_seva | suit_seva |
 | suit_seva_fanatic | suture | v3/suit-variants/suit_seva | suit_seva |
+| suit_seva_looted | suture | v3/suit-variants/suit_seva | suit_seva |
 | suit_seva_mercenary | suture | v3/suit-variants/suit_seva | suit_seva |
 | suit_seva_scavenger | suture | v3/suit-variants/suit_seva | suit_seva |
 | suit_skat10_anarchist | suture | v3/suit-variants/suit_skat10 | suit_skat10 |
 | suit_skat10_authority | suture | v3/suit-variants/suit_skat10 | suit_skat10 |
 | suit_skat10_ecologist | suture | v3/suit-variants/suit_skat10 | suit_skat10 |
 | suit_skat10_fanatic | suture | v3/suit-variants/suit_skat10 | suit_skat10 |
+| suit_skat10_looted | suture | v3/suit-variants/suit_skat10 | suit_skat10 |
 | suit_skat10_mercenary | suture | v3/suit-variants/suit_skat10 | suit_skat10 |
 | suit_skat10_scavenger | suture | v3/suit-variants/suit_skat10 | suit_skat10 |
 | suit_skat9_anarchist | suture | v3/suit-variants/suit_skat9 | suit_skat9 |
 | suit_skat9_authority | suture | v3/suit-variants/suit_skat9 | suit_skat9 |
 | suit_skat9_ecologist | suture | v3/suit-variants/suit_skat9 | suit_skat9 |
 | suit_skat9_fanatic | suture | v3/suit-variants/suit_skat9 | suit_skat9 |
+| suit_skat9_looted | suture | v3/suit-variants/suit_skat9 | suit_skat9 |
 | suit_skat9_mercenary | suture | v3/suit-variants/suit_skat9 | suit_skat9 |
 | suit_skat9_scavenger | suture | v3/suit-variants/suit_skat9 | suit_skat9 |
 | suit_ssp99_amethyst | suture | v3/suit-variants/suit_ssp99 | suit_ssp99 |
@@ -1220,18 +1232,21 @@ Both canonical base-suit and exact variant milestones are required.
 | suit_sunrise_authority | suture | v3/suit-variants/suit_sunrise | suit_sunrise |
 | suit_sunrise_ecologist | suture | v3/suit-variants/suit_sunrise | suit_sunrise |
 | suit_sunrise_fanatic | suture | v3/suit-variants/suit_sunrise | suit_sunrise |
+| suit_sunrise_looted | suture | v3/suit-variants/suit_sunrise | suit_sunrise |
 | suit_sunrise_mercenary | suture | v3/suit-variants/suit_sunrise | suit_sunrise |
 | suit_sunrise_scavenger | suture | v3/suit-variants/suit_sunrise | suit_sunrise |
 | suit_trenchcoat_anarchist | suture | v3/suit-variants/suit_trenchcoat | suit_trenchcoat |
 | suit_trenchcoat_authority | suture | v3/suit-variants/suit_trenchcoat | suit_trenchcoat |
 | suit_trenchcoat_ecologist | suture | v3/suit-variants/suit_trenchcoat | suit_trenchcoat |
 | suit_trenchcoat_fanatic | suture | v3/suit-variants/suit_trenchcoat | suit_trenchcoat |
+| suit_trenchcoat_looted | suture | v3/suit-variants/suit_trenchcoat | suit_trenchcoat |
 | suit_trenchcoat_mercenary | suture | v3/suit-variants/suit_trenchcoat | suit_trenchcoat |
 | suit_trenchcoat_scavenger | suture | v3/suit-variants/suit_trenchcoat | suit_trenchcoat |
 | suit_wind_anarchist | suture | v3/suit-variants/suit_wind | suit_wind |
 | suit_wind_authority | suture | v3/suit-variants/suit_wind | suit_wind |
 | suit_wind_ecologist | suture | v3/suit-variants/suit_wind | suit_wind |
 | suit_wind_fanatic | suture | v3/suit-variants/suit_wind | suit_wind |
+| suit_wind_looted | suture | v3/suit-variants/suit_wind | suit_wind |
 | suit_wind_mercenary | suture | v3/suit-variants/suit_wind | suit_wind |
 | suit_wind_scavenger | suture | v3/suit-variants/suit_wind | suit_wind |
 

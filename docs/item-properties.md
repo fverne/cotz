@@ -53,6 +53,10 @@ HP to Hollow Point. Long ammunition lists wrap within the tooltip width. Firearm
 attachments (when any) and compatible attachments by `ix.weapontables` name, before cleanliness. Melee weapons have no cartridge, magazine capacity or cyclic-rate rows. Unsupported or missing SWEP definitions
 do not produce invented capacities.
 
+Hide inventory icons show effectiveness with a bar styled like the durability bar. Tooltips show the
+exact percentage, including on world drops. Inventory and vendor protection previews and the carry
+bonuses shown on Sprig and Spider legs use the same scaling as installed hides.
+
 ## Cosmetic conversions
 
 These are game presentation scales, not physical simulation. **100 COTZ survival, health or radiation

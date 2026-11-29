@@ -280,7 +280,7 @@ TODO plans alone never satisfy reward coverage. Empty steps are reported without
                 "| --- | --- | --- | --- | --- |\n" + "\n".join(rows),
                 "## Purchase catalogue\n\n| Item | Seller | Local milestone | Canonical tier owner |\n"
                 "| --- | --- | --- | --- |\n" + "\n".join(purchases),
-                "## Suit conversion unlocks\n\nBoth canonical base-suit and exact variant milestones are required.\n\n"
+                "## Suit conversion unlocks\n\nOnly the exact variant milestone is required; base-suit purchase access is not.\n\n"
                 "| Variant | Contact | Milestone | Base suit |\n| --- | --- | --- | --- |\n" + "\n".join(conversions),
                 "## Unimplemented unlock terms\n\nEvery entry has an adjacent TODO in its contact definition.\n\n"
                 "| ID | Kind | Intended effect | Proposed terms |\n| --- | --- | --- | --- |\n" + "\n".join(details)]

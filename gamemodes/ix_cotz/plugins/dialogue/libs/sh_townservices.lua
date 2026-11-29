@@ -1,5 +1,11 @@
 ix.dialogue = ix.dialogue or {}
 
+local CONVERSION_RESPONSES = {
+	ready = "Here's what I can change. Any attachments need to come off the suit before you choose.",
+	worn = "Take the suit off first. I can't change it while you're wearing it.",
+	none = "I can't change anything you're carrying. Bring me a suit whose variant order you've completed.",
+}
+
 local function serviceVisible(client, target, service)
 	return ix.townNPCs:HasService(client:GetCharacter(), service, target:GetDisplayName())
 end
@@ -47,7 +53,7 @@ local function addStorage(dialogue)
 end
 
 local function appendVariants(options, character, target, item, id)
-	if not item.baseSuit or item:GetData("equip", false) then return end
+	if not item.baseSuit then return end
 	for variantID, variant in pairs(ix.item.list) do
 		if variant.baseSuit == item.baseSuit and variantID ~= item.uniqueID
 			and ix.townNPCs:CanChangeSuitVariant(character, variantID, target:GetDisplayName()) then
@@ -56,6 +62,22 @@ local function appendVariants(options, character, target, item, id)
 				dyndata = {item = id, variant = variantID}}
 		end
 	end
+end
+
+-- The option list silently omits worn and locked suits, so the reply has to say why it is empty.
+local function conversionResponse(client, target)
+	local character = client:GetCharacter()
+	local worn = false
+	for id, item in pairs(character:GetInventory():GetItems()) do
+		local options = {}
+		appendVariants(options, character, target, item, id)
+		if #options > 0 then
+			if not item:GetData("equip", false) then return CONVERSION_RESPONSES.ready end
+			worn = true
+		end
+	end
+
+	return worn and CONVERSION_RESPONSES.worn or CONVERSION_RESPONSES.none
 end
 
 local function hasSuitConversions(client, target)
@@ -75,14 +97,17 @@ end
 local function addConversions(dialogue)
 	dialogue.addTopic("ChangeSuitVariant", {
 		statement = "Can you change my suit to another variant?",
-		response = "Take it off and remove the attachments first. I'll show you which changes are available.",
+		response = CONVERSION_RESPONSES.ready,
 		IsDynamic = true, options = {"BackTopic"},
+		preCallback = function(self, client, target)
+			if CLIENT then self.response = conversionResponse(client, target) end
+		end,
 		ShouldAdd = function(_, client, target) return hasSuitConversions(client, target) end,
 		GetDynamicOptions = function(_, client, target)
 			local options = {}
 			local character = client:GetCharacter()
 			for id, item in pairs(character:GetInventory():GetItems()) do
-				appendVariants(options, character, target, item, id)
+				if not item:GetData("equip", false) then appendVariants(options, character, target, item, id) end
 			end
 			table.sort(options, function(first, second) return first.statement < second.statement end)
 

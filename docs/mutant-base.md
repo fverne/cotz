@@ -253,6 +253,22 @@ add them only when asked. `tests/mutant_harvest_spec.lua` checks steps 3 and 4 f
 The swamp bloodsucker, mimic and poltergeists are only admin-spawnable (apart from mimic ambushes). Their
 health and damage values are first-pass tuning.
 
+## Hide effectiveness
+
+Poaching rolls a whole-number effectiveness for each hide. Knife tiers 0 through 3 roll
+20–25%, 25–30%, 30–35%, and 35–40% respectively. An over-sharpened knife gets its existing
+one-poach tier bonus, so an over-sharpened tier 3 knife rolls 40–45%.
+
+Hide protection and carry bonuses scale by effectiveness divided by 75. A 75% hide gives the
+existing attachment stats, including any protection penalties. Hides without saved effectiveness
+use 20%, whether loose or already installed. Installation and detachment preserve each hide's own
+effectiveness, including when a detached hide drops on the ground. Price and weight are independent
+of effectiveness.
+
+A future material upgrade can raise the loose hide's server-side `hideEffectiveness` item data
+after validating and consuming its materials. Use `ix.armortables.NormalizeHideEffectiveness` to
+bound it to 0–100%. Material costs and the upgrade interaction are pending design.
+
 ## Checks
 
 `tests/mutant_abilities_spec.lua`, `tests/mutant_flight_spec.lua`, `tests/burer_stamina_spec.lua` and

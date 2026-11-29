@@ -67,7 +67,33 @@ ix.weapontables.ammosubtypes["41"] = {uID = "am_410buck"}
 ix.armortables = {}
 ix.armortables.attachments = {} -- Artifacts, kevlar plates, mutant hides etc.
 
+local BASELINE_HIDE_EFFECTIVENESS = 75
+local DEFAULT_HIDE_EFFECTIVENESS = 20
 
+function ix.armortables.IsHide(attachmentID)
+	return type(attachmentID) == "string" and attachmentID:sub(1, 5) == "hide_"
+		and ix.armortables.attachments[attachmentID] ~= nil
+end
+
+function ix.armortables.NormalizeHideEffectiveness(value)
+	if type(value) ~= "number" or value ~= value then return DEFAULT_HIDE_EFFECTIVENESS end
+
+	return math.Clamp(value, 0, 100)
+end
+
+-- Legacy saves and ordinary attachments store only the definition ID.
+function ix.armortables.GetAttachment(entry, effectiveness)
+	if type(entry) == "table" then
+		effectiveness = entry.hideEffectiveness
+		entry = entry.id
+	end
+
+	if not ix.armortables.IsHide(entry) then return ix.armortables.attachments[entry], 1 end
+
+	local scale = ix.armortables.NormalizeHideEffectiveness(effectiveness) / BASELINE_HIDE_EFFECTIVENESS
+
+	return ix.armortables.attachments[entry], scale
+end
 
 
 -- ATTACHMENTS --
@@ -197,12 +223,12 @@ ix.armortables.attachments["steelframe"] = {
 	tooltip = "Carry Capacity Increase: 25 kg",
 	onAttach = function(player, armor)
 		if armor then
-			armor:SetData("carryinc", armor:GetCarryInc() + 25)
+			armor:SetData("carryinc", armor:GetCarryInc(true) + 25)
 		end
 	end,
 	onDetach = function(player, armor)
 		if armor then
-			armor:SetData("carryinc", armor:GetCarryInc() - 25)
+			armor:SetData("carryinc", armor:GetCarryInc(true) - 25)
 		end
 	end,
 	slot = "extraSlots",
@@ -216,12 +242,12 @@ ix.armortables.attachments["aluframe"] = {
 	tooltip = "Carry Capacity Increase: 15 kg",
 	onAttach = function(player, armor)
 		if armor then
-			armor:SetData("carryinc", armor:GetCarryInc() + 15)
+			armor:SetData("carryinc", armor:GetCarryInc(true) + 15)
 		end
 	end,
 	onDetach = function(player, armor)
 		if armor then
-			armor:SetData("carryinc", armor:GetCarryInc() - 15)
+			armor:SetData("carryinc", armor:GetCarryInc(true) - 15)
 		end
 	end,
 	slot = "extraSlots",
@@ -356,19 +382,22 @@ ix.armortables.attachments["hide_vareshka"] = {
 	slot = "exteriorSlots",
 }
 
+local SPRIG_CARRY = 18
+local SPIDER_CARRY = 12
+
 ix.armortables.attachments["hide_sprig"] = {
 	name = "Sprig Leg",
 	weight = 0.500,
 	uID = "hide_sprig",
-		tooltip = "Carry Capacity Increase: 18 kg",
-	onAttach = function(player, armor)
+	hideCarry = SPRIG_CARRY,
+	onAttach = function(_, armor, scale)
 		if armor then
-			armor:SetData("carryinc", armor:GetCarryInc() + 18)
+			armor:SetData("carryinc", armor:GetCarryInc(true) + SPRIG_CARRY * (scale or 1))
 		end
 	end,
-	onDetach = function(player, armor)
+	onDetach = function(_, armor, scale)
 		if armor then
-			armor:SetData("carryinc", armor:GetCarryInc() - 18)
+			armor:SetData("carryinc", armor:GetCarryInc(true) - SPRIG_CARRY * (scale or 1))
 		end
 	end,
 	slot = "extraSlots",
@@ -378,15 +407,15 @@ ix.armortables.attachments["hide_spider"] = {
 	name = "Spider Leg",
 	weight = 0.850,
 	uID = "hide_spider",
-		tooltip = "Carry Capacity Increase: 12 kg",
-	onAttach = function(player, armor)
+	hideCarry = SPIDER_CARRY,
+	onAttach = function(_, armor, scale)
 		if armor then
-			armor:SetData("carryinc", armor:GetCarryInc() + 12)
+			armor:SetData("carryinc", armor:GetCarryInc(true) + SPIDER_CARRY * (scale or 1))
 		end
 	end,
-	onDetach = function(player, armor)
+	onDetach = function(_, armor, scale)
 		if armor then
-			armor:SetData("carryinc", armor:GetCarryInc() - 12)
+			armor:SetData("carryinc", armor:GetCarryInc(true) - SPIDER_CARRY * (scale or 1))
 		end
 	end,
 	slot = "extraSlots",

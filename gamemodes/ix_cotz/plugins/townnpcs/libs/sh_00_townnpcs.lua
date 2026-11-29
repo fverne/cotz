@@ -260,12 +260,10 @@ function PLUGIN:CanChangeSuitVariant(character, itemID, npc)
 	for _, reserved in ipairs(self.reservedEquipment or {}) do
 		if item.baseSuit == reserved then return false end
 	end
-	local gate = self.itemGates[item.baseSuit]
 
 	local variant = self.variantUnlocks[itemID]
 	local id = variant and self:StepID(variant.contact, variant.step)
 		or itemID == item.baseSuit and (self.variantBaseGates or {})[item.baseSuit]
-	local unlocked = id and ix.progression.IsCompleted(character, id)
 
-	return gate ~= nil and unlocked and (gate.ungated == true or ix.progression.IsCompleted(character, gate.id))
+	return id ~= nil and id ~= false and ix.progression.IsCompleted(character, id)
 end
