@@ -1,12 +1,8 @@
-
-gamemodes/STALKER_Roleplay/plugins/bodygrouphelpercancer.lua
-.idea/misc.xml
-.idea/modules.xml
-.idea/srpgamemode.iml
-.idea/vcs.xml
-
 # Generated balancing exports and Python caches.
 /docs/balance/output/
 /outputs/
 __pycache__/
 *.pyc
+
+# Dev tools for content too big to put on github
+cotz_content/
