@@ -21,7 +21,7 @@ SWEP.DisplayMode = "screen"
 -- Bone-local lifts along the outward normal for the power light and radar screen glows.
 SWEP.OverlayLifts = {
 	["light_bone_1"] = Vector(0, 0, 0.05),
-	["cover_power"] = Vector(0, 0, 0.03),
+	["cover_power"] = Vector(0, 0.03, 0.06),
 }
 SWEP.ExtraArtifactModels = {
 	["models/nasca/etherealsrp_artifacts/compass.mdl"] = true,
