@@ -269,6 +269,7 @@ PLUGIN.buffs[ "buff_meditation" ] = {
 		or (player:Health() == player:GetMaxHealth() and not parameter.healthNoStop) 
 		or not player:GetNetVar("ix_hasBlackScreen") then 
 			player:RemoveBuff("buff_meditation")  
+			return
 		end
 
 		player.meditationHealth = player:Health()
