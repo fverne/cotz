@@ -83,6 +83,19 @@ local function createParticle(entity)
 	entity.cotzIdleCreated = true
 end
 
+-- Classes with an IdleCycle swap idle systems on the shared clock, so neighbouring anomalies change together.
+local function updateIdleCycle(entity, now)
+	if not entity.IdleCycle then return end
+
+	local index = math.floor(now / entity.IdleCycleInterval) % #entity.IdleCycle + 1
+	local name = entity.IdleCycle[index]
+	if entity.IdleParticle == name then return end
+
+	entity.IdleParticle = name
+	entity.IdleLayers = entity.IdleCycleLayers and entity.IdleCycleLayers[name]
+	stopParticle(entity)
+end
+
 local function updateLight(entity, now)
 	local preset = LIGHTS[entity.IdleLight]
 	local activated = entity:GetNWBool("Activated", false)
@@ -156,6 +169,8 @@ function ENT:Think()
 		self:EmitSound(self.IdleSound)
 		self.PlayingSound = true
 	end
+
+	updateIdleCycle(self, now)
 
 	if self:GetNWBool("StopParticle", false) then
 		stopParticle(self)

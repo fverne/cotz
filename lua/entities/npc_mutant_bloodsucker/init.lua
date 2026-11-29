@@ -60,7 +60,7 @@ ENT.navigationLeapSpeed = 2
 local FEED_HEAL = 125
 local FEED_FLEE_SECONDS = 10
 local CLOAK_RANGE_SQR = 225 ^ 2
-local CLOAK_ALPHA = 55
+local CLOAK_MATERIAL = "models/shadertest/predator"
 local CLOAK_CHECK_INTERVAL = 0.35
 
 ENT.Abilities = {
@@ -173,27 +173,30 @@ function ENT:Initialize()
 
 	self.NextAbilityTime = CurTime()+1
 
-	self:SetRenderMode(RENDERMODE_TRANSCOLOR)
-	self:DrawShadow(false)
-	self:SetCloakAlpha(255)
+	self:SetRenderMode(RENDERMODE_TRANSALPHA)
+	self:SetCloaked(false)
 end
 
--- Server-side alpha, networked through the entity color, so every client sees the same cloak.
-function ENT:SetCloakAlpha(alpha)
-	if self.cloakAlpha == alpha then return end
-	self.cloakAlpha = alpha
-	self:SetColor(Color(255, 255, 255, alpha))
+-- Set on the server so the material and shadow are networked and every client sees the same cloak.
+function ENT:SetCloaked(cloaked)
+	if self.cloaked == cloaked then return end
+	self.cloaked = cloaked
+	-- Clearing the override restores the skin's own material.
+	self:SetMaterial(cloaked and CLOAK_MATERIAL or "")
+	self:DrawShadow(not cloaked)
 end
 
--- Cloaked until the enemy comes close or the bloodsucker is mid-ability, which reveals it.
+-- Cloaked only in combat. A close enemy or an attack or ability animation reveals it.
 function ENT:UpdateCloak()
 	local now = CurTime()
 	if now < (self.cloakNextCheck or 0) then return end
 	self.cloakNextCheck = now + CLOAK_CHECK_INTERVAL
 
 	local target = self:GetEnemy()
-	local near = IsValid(target) and self:GetPos():DistToSqr(target:GetPos()) <= CLOAK_RANGE_SQR
-	self:SetCloakAlpha((near or self.PlayingAnimation) and 255 or CLOAK_ALPHA)
+	local fighting = IsValid(target) and target:Health() > 0
+	local hidden = fighting and not self.PlayingAnimation
+		and self:GetPos():DistToSqr(target:GetPos()) > CLOAK_RANGE_SQR
+	self:SetCloaked(hidden)
 end
 
 function ENT:STALKERNPCThinkEnemyValid()

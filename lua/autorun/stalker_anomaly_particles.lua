@@ -1,6 +1,7 @@
 if SERVER then
 	AddCSLuaFile("cotz/anomalies/cl_idle.lua")
 	AddCSLuaFile("cotz/anomalies/cl_psy.lua")
+	AddCSLuaFile("cotz/anomalies/cl_zonetint.lua")
 else
 	-- These resource entities also run outside Helix, so use the engine hook dispatcher.
 	hook.Add("NotifyShouldTransmit", "cotz/anomalies/idle-transmission", function(entity, shouldTransmit)
@@ -27,6 +28,7 @@ for _, name in ipairs({
 	"cotz_anom_tramplin_blast", "cotz_anom_tesla_idle", "cotz_anom_tesla_charge", "cotz_anom_tesla_blast",
 	"cotz_anom_psy_idle", "cotz_anom_psy_glow", "cotz_anom_psy_pulse", "cotz_anom_zone_fire", "cotz_anom_zone_acid",
 	"cotz_anom_zone_electro", "cotz_anom_comet_fire", "cotz_anom_comet_electra", "wick_gore_bloodsplash_new",
+	"cotz_anom_burner_idle_ember",
 }) do
 	PrecacheParticleSystem(name)
 end

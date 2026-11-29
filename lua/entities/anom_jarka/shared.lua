@@ -21,6 +21,10 @@ if CLIENT then
 	})
 
 	ENT.IdleParticle = "cotz_anom_burner_idle"
+	ENT.IdleCycle = {"cotz_anom_burner_idle", "jarka_inactive"}
+	ENT.IdleCycleInterval = 5
+	-- The new idle already contains these fire sparks; the original system has none.
+	ENT.IdleCycleLayers = {jarka_inactive = {"cotz_anom_burner_idle_ember"}}
 	ENT.IdleSound = "par_idle"
 	ENT.IdleLight = "thermal"
 	ENT.IdleLightOffset = Vector(0, 0, 40)

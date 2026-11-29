@@ -162,6 +162,11 @@ The server's `StopParticle` cooldown state suppresses idle particles. Removal al
 particles, sound and lighting. Activation effects remain server-triggered. Burner/steam cooldowns
 let the client recreate their idle particles instead of creating a second server-driven idle system.
 
+The Burner (`anom_jarka`) alternates its idle particles between `cotz_anom_burner_idle` and the original
+`jarka_inactive` every five seconds. `IdleCycle` and `IdleCycleInterval` on the entity set the systems and
+timing. The original system gets the pack's fire sparks (`cotz_anom_burner_idle_ember`) as a layer through
+`IdleCycleLayers`. The swap follows the client clock, so all visible Burners change together.
+
 Dynamic lights update once per awake check, only when visible lighting is required. Each class names a light
 preset in `cl_idle.lua`. A light only shows while the server flags the anomaly as activated (the burner's
 flare, an electrical discharge, a gravity burst, Kisel's chemical flare, Tesla's discharge, Psy Pocket's

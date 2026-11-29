@@ -183,6 +183,29 @@ for _, definition in ipairs(definitions) do
 	check(state.starts == 4 and entity.IsSleeping, "dormant entities cannot restart effects")
 end
 
+local burner, burnerState, burnerEnvironment = fixture(definitions[9])
+local created = {}
+burnerEnvironment.CreateParticleSystem = function(_, name)
+	local particle = {valid = true, IsValid = function(self) return self.valid end}
+	particle.StopEmission = function(self) self.valid = false end
+	created[#created + 1] = {name = name, particle = particle}
+
+	return particle
+end
+burnerState.viewerX = 0
+burner:Initialize()
+for _, step in ipairs({{10, 1}, {14.9, 1}, {15, 3}, {19.9, 3}, {20, 4}}) do
+	burnerState.now = step[1]
+	burner:Think()
+	check(#created == step[2], "the burner only replaces its idle particles on five-second boundaries")
+end
+local names = {}
+for index, entry in ipairs(created) do names[index] = entry.name end
+check(table.concat(names, " ") == "cotz_anom_burner_idle jarka_inactive cotz_anom_burner_idle_ember cotz_anom_burner_idle",
+	"the burner alternates its two idle systems and adds sparks to the original")
+check(not created[1].particle.valid and not created[2].particle.valid and not created[3].particle.valid
+	and created[4].particle.valid, "swapping stops the previous idle system and its sparks")
+
 local chemical, state = fixture(definitions[4])
 chemical:Initialize()
 state.viewerX = 0
