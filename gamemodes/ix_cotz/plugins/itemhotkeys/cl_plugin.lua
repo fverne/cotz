@@ -26,7 +26,7 @@ function PLUGIN:HUDPaint()
             for k, v in pairs(hotkeys.hotkeyitems) do
                 if items[1].uniqueID == k then
                     for _, j in pairs(items) do
-                        if j:GetData("cooldown",0) < os.time() then
+                        if j:GetData("cooldown",0) < os.time() - 1 then
                             count = count + j:GetData("quantity", j.quantity or 1)
                         end
                     end
