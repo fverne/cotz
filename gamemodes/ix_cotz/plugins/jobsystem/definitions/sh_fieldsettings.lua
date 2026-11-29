@@ -73,7 +73,7 @@ ix.jobs.field.settings = {
 			npc_mutant_spider = 150,
 			-- npc_mutant_sprig = 95,
 			npc_mutant_tark = 130,
-			npc_mutant_vareshka = 150,
+			-- npc_mutant_vareshka = 150,
 		},
 	},
 }
