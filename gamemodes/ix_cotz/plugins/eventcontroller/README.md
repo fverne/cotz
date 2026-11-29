@@ -56,10 +56,11 @@ Connected graph nodes may use authored static-prop walkways; arbitrary prop tops
 the fallback. There is no unchecked center fallback. An individual spawn is skipped only when both
 the node candidates and ordinary floor checks fail. Fully rejected encounters do not issue PDA reports.
 
-Routine queued mutants recheck clearance immediately before creation, so another queued NPC or a
-new blocker cannot occupy the same placement unnoticed. Population limits, player exclusion and pack
-ownership remain in effect. Existing event points and saves need no migration. Advanced event dupes
-and scripted advanced-event spawns retain their own behavior. Research-defence attackers request
+Routine encounter NPCs try another placement when their hull would overlap a queued mutant's
+reserved hull. Queued mutants also recheck clearance immediately before creation for new blockers.
+Population limits, player exclusion and pack ownership remain in effect. Existing event points and
+saves need no migration. Advanced event dupes and scripted advanced-event spawns retain their own
+behavior. Research-defence attackers request
 nodes connected by ground links to their sampler's approach node. That search skips floor fallback
 and can follow a route around obstacles between the spawn and sampler.
 

@@ -4,11 +4,18 @@ local MAX_SPAWN_ATTEMPTS = 24
 local MIN_GROUND_NORMAL = 0.7
 -- Covers current encounter actors, including the bear's width and scaled hellhound's height.
 local NPC_MINS, NPC_MAXS = Vector(-56, -56, 0), Vector(56, 56, 112)
+local NPC_HULL_SIZE = NPC_MAXS - NPC_MINS
 local GROUND_UP, GROUND_DOWN = Vector(0, 0, 32), Vector(0, 0, 128)
 local CLEARANCE = Vector(0, 0, 2)
 local SEARCH_OFFSET = Vector(0, 0, 16)
 local NODE_HEIGHT_RANGE = 128
 local NODE_FLOOR_TOLERANCE = 18
+
+function PLUGIN:GetEncounterSpawnLocation(origin)
+	return self:GetSpawnLocation(origin, nil, nil, function(position)
+		return self:IsQueuedMutantLocationClear(position, NPC_HULL_SIZE)
+	end)
+end
 
 function PLUGIN:IsSpawnLocationClear(position)
 	if not util.IsInWorld(position) then return false end

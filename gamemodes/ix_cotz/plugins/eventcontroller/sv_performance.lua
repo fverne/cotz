@@ -166,6 +166,23 @@ function PLUGIN:QueueMutant(class, position, safeRange, targetLimited, pack, val
 	return true
 end
 
+function PLUGIN:IsQueuedMutantLocationClear(position, hullSize)
+	local now = CurTime()
+	for i = spawnHead, spawnTail do
+		local request = spawnQueue[i]
+		if request and now < request.expires then
+			local reserved = request.position
+			if math.abs(position.x - reserved.x) < hullSize.x
+				and math.abs(position.y - reserved.y) < hullSize.y
+				and math.abs(position.z - reserved.z) < hullSize.z then
+				return false
+			end
+		end
+	end
+
+	return true
+end
+
 function PLUGIN:ProcessMutantQueue()
 	for _ = 1, ix.config.Get("mutantSpawnBudget", 2) do
 		local request = spawnQueue[spawnHead]

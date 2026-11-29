@@ -238,25 +238,75 @@ PLUGIN.HasPlayerNear = function() return false end
 PLUGIN.RegisterMutant = function() registered = registered + 1 end
 PLUGIN.RegisterCombatActor = function() registered = registered + 1 end
 local pack = {}
-PLUGIN.GetSpawnLocation = function() end
+local findSpawnLocation = PLUGIN.GetEncounterSpawnLocation
+PLUGIN.GetEncounterSpawnLocation = function() end
 check(not PLUGIN:SpawnEncounterEntity("npc_mutant_dog", Vector(0, 0, 0), pack)
 	and not PLUGIN:SpawnEncounterEntity("npc_human_bandit", Vector(0, 0, 0), pack) and created == 0,
 	"failed placement creates neither queued mutants nor humans")
-PLUGIN.GetSpawnLocation = function() return Vector(100, 0, 2) end
+PLUGIN.GetEncounterSpawnLocation = function() return Vector(100, 0, 2) end
 resetFloor()
 check(PLUGIN:SpawnEncounterEntity("npc_mutant_dog", Vector(0, 0, 0), pack), "routine spawn enters the queue")
 blocked = true
 PLUGIN:ProcessMutantQueue()
 check(created == 0, "new blockers cancel queued routine spawns before entity creation")
 blocked = false
-PLUGIN:SpawnEncounterEntity("npc_mutant_dog", Vector(0, 0, 0), pack)
-PLUGIN:SpawnEncounterEntity("npc_mutant_dog", Vector(0, 0, 0), pack)
-PLUGIN:ProcessMutantQueue()
-check(created == 1 and registered == 1, "first queued mutant prevents a later overlapping queued spawn")
-blocked = false
 local human = PLUGIN:SpawnEncounterEntity("npc_human_bandit", Vector(0, 0, 0), pack)
-check(human and human.cotzCombatPack == pack and created == 2 and registered == 2,
+check(human and human.cotzCombatPack == pack and created == 1 and registered == 1,
 	"humans use validated placement and retain encounter pack registration")
+
+PLUGIN.GetEncounterSpawnLocation = findSpawnLocation
+local origin = Vector(0, 0, 0)
+local encounterNodes = {Vector(100, 0, 0), Vector(160, 0, 0), Vector(300, 0, 0),
+	Vector(500, 0, 0), Vector(700, 0, 0)}
+PLUGIN.GetSpawnNodes = function() return encounterNodes end
+math.random = function() return 1 end
+util.TraceLine = function(data)
+	return {Hit = true, HitWorld = true, HitNormal = Vector(0, 0, 1), HitPos = Vector(data.start.x, data.start.y, 0)}
+end
+local spawned = {}
+util.TraceHull = function(data)
+	for _, entity in ipairs(spawned) do
+		if math.abs(data.start.x - entity.position.x) < 72 then return {Hit = true} end
+	end
+
+	return {Hit = false}
+end
+ents.Create = function(class)
+	return {
+		class = class,
+		SetPos = function(self, position) self.position = position end,
+		Spawn = function(self) spawned[#spawned + 1] = self end,
+		DropToFloor = function() end,
+	}
+end
+local definitionsFile = assert(io.open(root .. "sh_eventdefs.lua"))
+local definitions = definitionsFile:read("*a"):gsub("/%*.-%*/", "")
+definitionsFile:close()
+PLUGIN.eventdefs = {}
+assert(load(definitions))()
+for _, entry in ipairs(PLUGIN.eventdefs.garbage_radioactive_zombies.entities) do
+	for _ = 1, entry[2] do
+		check(PLUGIN:SpawnEncounterEntity(entry[1], origin, pack), "a Garbage pack member finds an unreserved node")
+	end
+end
+check(#spawned == 0, "mutants reserve positions before the spawn queue runs")
+PLUGIN:ProcessMutantQueue()
+PLUGIN:ProcessMutantQueue()
+check(#spawned == 4 and spawned[1].class == "npc_mutant_classiczombie_radio",
+	"all four Garbage zombies spawn even when every search tries the radioactive zombie's node first")
+for index = 2, #spawned do
+	check(spawned[index].class == "npc_mutant_classiczombie" and spawned[index].cotzCombatPack == pack,
+		"classic zombies retain the configured class and pack")
+end
+
+spawned = {}
+encounterNodes = {Vector(100, 0, 0), Vector(300, 0, 0), Vector(160, 0, 0)}
+check(PLUGIN:SpawnEncounterEntity("npc_mutant_controller", origin, pack), "the controller reserves a node")
+local gunman = PLUGIN:SpawnEncounterEntity("npc_human_z_rookie_pistolman", origin, pack)
+check(gunman and gunman.position.x >= 300, "a gunman skips the node and nearby space reserved by its controller")
+PLUGIN:ProcessMutantQueue()
+check(#spawned == 2 and spawned[2].class == "npc_mutant_controller", "the gunman does not block the queued controller")
+math.random = originalRandom
 
 -- Optional compatibility check against installed AIN files supplied on the command line.
 for index = 1, #arg do

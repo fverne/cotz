@@ -78,7 +78,7 @@ if SERVER then
 	end
 
 	function PLUGIN:SpawnEncounterEntity(class, origin, pack)
-		local position = self:GetSpawnLocation(origin)
+		local position = self:GetEncounterSpawnLocation(origin)
 		if not position then return end
 		if class:sub(1, 11) == "npc_mutant_" then
 			if not self:CanPopulateMutant(position, true) then return end
