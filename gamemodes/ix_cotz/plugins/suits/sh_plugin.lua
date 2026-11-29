@@ -22,6 +22,8 @@ function PLUGIN:EntityTakeDamage(target, dmginfo)
 		return true
 	end
 	if target:IsPlayer() and not target:Alive() then return end
+	-- Players still in the character menu count as alive and can be hit by world damage such as weather.
+	if target:IsPlayer() and not target:GetCharacter() then return end
 	--disable pvp
 	local attacker = dmginfo:GetAttacker()
 	if ix.config.Get("disablePVP", true) then

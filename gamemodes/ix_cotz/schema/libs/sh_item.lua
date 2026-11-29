@@ -192,6 +192,12 @@ if SERVER then
 			return
 		end
 
+		-- net.ReadEntity yields NULL for an already removed item (e.g. a repeated pickup request),
+		-- and clients can send any entity. Reject both before hooks call item entity methods.
+		if isentity(item) and not (IsValid(item) and item.ixItemID) then
+			return
+		end
+
 		if hook.Run("CanPlayerInteractItem", client, action, item, data) == false then
 			return
 		end
