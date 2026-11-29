@@ -9,7 +9,7 @@ standalone/admin cameras do not grant job credit. There is no battery mechanic.
 See the [job implementation guide](../../../../docs/npc-overhaul/repeatable-jobs.md).
 
 Merge the `models/`, `materials/` and `sound/` directories from
-`/home/fverne/Desktop/cotz_content_work/packs/infra_camera/addon_ready/cotz_camera_assets`
+`cotz_assets/packs/infra_camera/addon_ready/cotz_camera_assets`
 into the existing content addon, preserving their internal paths. Asset distribution is managed by
 that content addon; the camera plugin does not register client downloads. The original Workshop addon
 is not required. Restart after installing the assets and plugin.

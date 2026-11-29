@@ -176,7 +176,7 @@ NPCs hold Anomaly world models (`models/flaymi/anomaly/weapons/w_models/`), whic
 top up, origin under the grip. `cotz_human_base/weaponprops.lua` shows each loadout weapon as its closest Anomaly
 model and gives every gun the hand placement for its hold, fitted to the HK416 (two-handed) or the PM (pistols), without
 measuring each grip. The grip sits in the closed hand with the receiver or slide just above the index finger. The placements were fitted against the rig's
-idle_rpg and idle_revolver hand poses with the tools in `cotz_content_work/packs/bandit_anomaly_anims/tools/weapon_placement`.
+idle_rpg and idle_revolver hand poses with the tools in `cotz_assets/packs/bandit_anomaly_anims/tools/weapon_placement`.
 `pos` places the weapon model's origin and `ang` turns the model about it, so changing `ang` alone turns a weapon in
 place. Bone-merge is not used because the rig flags no bones for it. `tests/human_weaponprops_spec.lua` checks that
 every loadout weapon uses an Anomaly model. Give a new loadout weapon its closest Anomaly model and its hold's placement.

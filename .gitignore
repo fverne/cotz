@@ -3,6 +3,3 @@
 /outputs/
 __pycache__/
 *.pyc
-
-# Dev tools for content too big to put on github
-cotz_content/

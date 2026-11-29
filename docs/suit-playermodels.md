@@ -87,12 +87,12 @@ Sunrise finish (NBC skins 2-50 are the Sunrise skins in Sunrise order); SEVA use
 bare-handed Anoraks use the Novice rig. Servers and clients need the updated content build. Older builds
 use the available stock hands.
 
-`cotz_content_work/packs/sectorfour_playermodels/tools/bake_suit_hands.py` builds the skins from
+`cotz_assets/packs/sectorfour_playermodels/tools/bake_suit_hands.py` builds the skins from
 `source/cotz_sleeve_plan.json`, which lists the donor rig of every suit finish. `sleeve_bake.py` holds the
 image processing, including the reviewed list of patterned donor textures and the clean fabric samples;
 `sleeve_geometry.py` decompiles each donor rig to find the sleeve's UV area and texel density. The
 full-size THAP originals stay in the pack's `source/thap_full`, because the addon's copies are reduced.
-Run it from the pack directory with the content workspace's Python (numpy, Pillow and sourcepp installed),
+Run it from the pack directory with the asset repository's `.venv/bin/python` (numpy, Pillow and sourcepp),
 into an empty staging folder:
 
 ```sh
