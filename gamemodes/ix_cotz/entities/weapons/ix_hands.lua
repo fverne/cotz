@@ -59,6 +59,18 @@ SWEP.maxHoldStress = 4000 -- how much stress the held object can undergo before 
 ACT_VM_FISTS_DRAW = 2
 ACT_VM_FISTS_HOLSTER = 1
 
+-- Entities the pickup trace may reach into. They cannot be held themselves.
+local REACH_IN_CLASSES = {
+	["ix_container"] = true,
+	["ix_hideout_storage"] = true
+}
+
+local function isInsideBounds(container, entity)
+	local position = container:WorldToLocal(entity:WorldSpaceCenter())
+
+	return position:WithinAABox(container:OBBMins(), container:OBBMaxs())
+end
+
 function SWEP:Initialize()
 	self:SetHoldType(self.HoldType)
 
@@ -226,7 +238,32 @@ function SWEP:IsHoldingObject()
 		self.heldEntity.ixHeldOwner == self:GetOwner()
 end
 
-function SWEP:PickupObject(entity)
+-- Returns a trace to a holdable object lying inside the container(s) hit by the given trace.
+function SWEP:TraceInsideContainer(data, trace)
+	local filter = table.Copy(data.filter)
+	local containers = {}
+
+	while (IsValid(trace.Entity) and REACH_IN_CLASSES[trace.Entity:GetClass()]) do
+		containers[#containers + 1] = trace.Entity
+		filter[#filter + 1] = trace.Entity
+		trace = util.TraceLine({start = data.start, endpos = data.endpos, filter = filter})
+	end
+
+	local entity = trace.Entity
+
+	if (!IsValid(entity) or entity:IsPlayer() or entity:IsNPC() or !self:CanHoldObject(entity)) then
+		return
+	end
+
+	-- Only reach for objects within a container, never for ones behind it.
+	for _, container in ipairs(containers) do
+		if (isInsideBounds(container, entity)) then
+			return trace
+		end
+	end
+end
+
+function SWEP:PickupObject(entity, pickupTrace)
 	if (self:IsHoldingObject() or
 		!IsValid(entity) or
 		!IsValid(entity:GetPhysicsObject())) then
@@ -258,7 +295,7 @@ function SWEP:PickupObject(entity)
 
 	self.holdEntity:Spawn()
 
-	local trace = self:GetOwner():GetEyeTrace()
+	local trace = pickupTrace or self:GetOwner():GetEyeTrace()
 	local physicsObject = self.holdEntity:GetPhysicsObject()
 
 	if (IsValid(physicsObject)) then
@@ -480,6 +517,15 @@ function SWEP:SecondaryAttack()
 	end
 
 	if (SERVER and IsValid(entity)) then
+		if (REACH_IN_CLASSES[entity:GetClass()]) then
+			local insideTrace = self:TraceInsideContainer(data, trace)
+
+			if (insideTrace) then
+				trace = insideTrace
+				entity = insideTrace.Entity
+			end
+		end
+
 		if (entity:IsDoor()) then
 			if (hook.Run("CanPlayerKnock", self:GetOwner(), entity) == false) then
 				return
@@ -502,7 +548,7 @@ function SWEP:SecondaryAttack()
 			self:SetNextPrimaryFire(CurTime() + 1.5)
 		elseif (!entity:IsNPC() and self:CanHoldObject(entity)) then
 			self:GetOwner():SetLocalVar("bIsHoldingObject", true)
-			self:PickupObject(entity)
+			self:PickupObject(entity, trace)
 			self:PlayPickupSound(trace.SurfaceProps)
 			self:SetNextSecondaryFire(CurTime() + self.Secondary.Delay)
 		end
