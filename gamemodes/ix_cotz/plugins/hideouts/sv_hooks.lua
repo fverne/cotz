@@ -300,7 +300,11 @@ end
 
 function PLUGIN:PlayerLoadedCharacter(client, character)
 	local saved = character:GetData("hideoutReturn")
-	if saved then
+	if saved and saved[3] ~= game.GetMap() then
+		-- Cross-map travel keeps the exit point for the source map's save. It cannot be used here, and
+		-- keeping it would make the restore below reject the travel destination as a blocked return.
+		character:SetData("hideoutReturn", nil)
+	elseif saved then
 		local position = self:GetOutsidePosition(client, saved)
 		if position then
 			-- Spawn Saver reads this value on its deferred load callback.

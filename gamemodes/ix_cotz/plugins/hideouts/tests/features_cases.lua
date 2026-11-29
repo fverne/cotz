@@ -396,6 +396,17 @@ Test("cross-map artifact intent admits once after destination load and sets cool
 	assert(owner:GetPos() == position)
 end)
 
+Test("leaving a hideout for another map does not block the travel destination", function()
+	FeatureReset()
+	local owner = FeatureClient(1)
+	local character = owner:GetCharacter()
+	character:SetData("hideoutReturn", {Vector(10000, 0, 8), Angle(), "source_map"})
+	PLUGIN:PlayerLoadedCharacter(owner, character)
+	assert(not character:GetData("hideoutReturn"))
+	local destination = {Vector(500, 0, 8), Angle(), game.GetMap()}
+	assert(PLUGIN:GetCharacterRestorePosition(owner, character, destination) == nil)
+end)
+
 Test("cross-map arrival rejects revoked access and leaves the artifact unspent", function()
 	FeatureReset()
 	local owner, inventory = FeatureClient(1)
