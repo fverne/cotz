@@ -111,14 +111,8 @@ end
 for tier, difficulty in ipairs({"easy", "medium", "hard"}) do
 	check(ix.jobs.list["cotz/town/v2/spool/" .. difficulty .. "/triangulation"].fieldSettings.readingCount == tier + 2,
 		"triangulation scales from three to five readings")
-	local waves = ix.jobs.regional.DefenceWaves("rp_garbage_cotz", tier)
-	check(#waves == tier + 2, "research has three/four/five waves")
-	for _, wave in ipairs(waves) do
-		for _, class in ipairs(wave) do
-			check(ix.jobs.regionalCatalogue.packs.rp_garbage_cotz[ix.jobs.regional.Species(class)],
-				"defence uses only regionally present species")
-		end
-	end
+	local definition = ix.jobs.list["cotz/town/v2/beanstalk/" .. difficulty .. "/defence"]
+	check(definition.fieldSettings.waveCount == tier + 2, "Beanstalk's research has three/four/five waves")
 end
 local root = "gamemodes/ix_cotz/plugins/jobsystem/"
 PLUGIN = {}

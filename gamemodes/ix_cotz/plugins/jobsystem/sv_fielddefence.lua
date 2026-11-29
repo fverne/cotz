@@ -45,19 +45,54 @@ local function encounterCount()
 	return count
 end
 
+local function rollWaves(threatBudget, roster, cheapestWeight, waveCount)
+	local waves, waveWeights, selected = {}, {}, {}
+	for index = 1, waveCount do
+		waves[index], waveWeights[index] = {}, 0
+	end
+
+	local remainingWeight = threatBudget
+	while remainingWeight >= cheapestWeight do
+		local waveIndex = 1
+		for index = 2, waveCount do
+			if waveWeights[index] < waveWeights[waveIndex] then waveIndex = index end
+		end
+
+		local limit = remainingWeight
+		-- Keep enough budget to put an attacker in each later empty wave.
+		if waveWeights[waveIndex] == 0 then limit = limit - cheapestWeight * (waveCount - waveIndex) end
+		local affordable, unused = {}, {}
+		for _, mutant in ipairs(roster) do
+			if mutant.weight <= limit then
+				affordable[#affordable + 1] = mutant
+				if not selected[mutant.class] then unused[#unused + 1] = mutant end
+			end
+		end
+		local choices = #unused > 0 and unused or affordable
+		local mutant = choices[math.random(#choices)]
+		local wave = waves[waveIndex]
+		wave[#wave + 1] = mutant.class
+		waveWeights[waveIndex] = waveWeights[waveIndex] + mutant.weight
+		remainingWeight = remainingWeight - mutant.weight
+		selected[mutant.class] = true
+	end
+
+	return waves
+end
+
 function ix.jobs.field.AssignDefence(state, settings, tier, approaches)
+	local roster, cheapestWeight, waveCount, threatBudget = ix.jobs.field.GetDefenceRoster(settings, state.map, tier)
+	if not roster then return false end
 	local defence = {
-		spawnPoints = approaches, waves = {}, health = settings.samplerHealth, maxHealth = settings.samplerHealth,
-		guardedSeconds = 0, completedWaves = 0, attemptSeconds = 0,
+		spawnPoints = approaches, waves = rollWaves(threatBudget, roster, cheapestWeight, waveCount),
+		health = settings.samplerHealth, maxHealth = settings.samplerHealth,
+		guardedSeconds = 0, completedWaves = 0, attemptSeconds = 0, waveCheckpointSeconds = 0,
 	}
 	for _, name in ipairs({"defendDistance", "duration", "threatRadius", "threatDamage", "waveInterval",
 		"attemptTimeout", "retryDelay", "playerSafeDistance"}) do defence[name] = settings[name] end
-	for index, wave in ipairs(settings.waves[tier]) do
-		local classes = {}
-		for _ = 1, wave.count do classes[#classes + 1] = wave.classes[math.random(#wave.classes)] end
-		defence.waves[index] = classes
-	end
 	state.defence = defence
+
+	return true
 end
 
 function ix.jobs.field.StopDefence(character, job)
@@ -95,13 +130,22 @@ local function createEncounter(character, npc, job, sampler, component, anchor)
 	return encounter
 end
 
-local function failEncounter(client, character, npc, job, reason)
-	ix.jobs.field.Cleanup(character, job)
-	local state = job.fieldTask
+local function resetWaveProgress(defence)
+	-- Older saves know whether waves cleared but have no recording checkpoint for them.
+	defence.waveCheckpointSeconds = defence.waveCheckpointSeconds
+		or (defence.completedWaves > 0 and defence.guardedSeconds or 0)
+	defence.guardedSeconds = defence.waveCheckpointSeconds
+	defence.attemptSeconds, defence.nextWaveAt, defence.waveKills = 0, nil, nil
+end
+
+local function failEncounter(client, character, npc, job)
+	local state, defence = job.fieldTask, job.fieldTask.defence
 	state.stage = "deploy"
-	state.defence.retryAt = os.time() + state.defence.retryDelay
+	defence.retryAt = os.time() + defence.retryDelay
+	resetWaveProgress(defence)
+	ix.jobs.field.Cleanup(character, job)
 	ix.jobs.field.SaveJob(character, npc, job)
-	client:Notify(reason .. " Restart the sampler at the same site after the retry delay.")
+	client:Notify("Research interrupted. Restart the sampler at the same site after the retry delay. Cleared waves are saved.")
 end
 
 function ix.jobs.field.StartDefence(client, character, npc, job)
@@ -120,9 +164,6 @@ function ix.jobs.field.StartDefence(client, character, npc, job)
 		client:Notify("Research cannot start while the area is at its encounter or mutant limit. Try again shortly.")
 		return
 	end
-	defence.health, defence.completedWaves, defence.guardedSeconds = defence.maxHealth, 0, 0
-	defence.attemptSeconds, defence.nextWaveAt = 0, nil
-	defence.waveKills = nil
 	local sampler = ix.jobs.field.SpawnObject(character, npc, job)
 	if not IsValid(sampler) then return end
 	local component, anchor = samplerComponent(sampler)
@@ -131,10 +172,13 @@ function ix.jobs.field.StartDefence(client, character, npc, job)
 		client:Notify("Research cannot start here. The sampler has no connected mutant approach.")
 		return
 	end
+	resetWaveProgress(defence)
+	defence.health, defence.retryAt = defence.maxHealth, nil
+	sampler:SetHealth(defence.health)
 	state.stage = "defending"
 	createEncounter(character, npc, job, sampler, component, anchor)
 	ix.jobs.field.SaveJob(character, npc, job)
-	client:Notify("Research started. Stay near the sampler, clear the waves and keep mutants away from it.")
+	client:Notify("Sampler running. Stay nearby, clear the remaining waves and keep mutants away from it.")
 end
 
 local function findResearchSpawn(defence, encounter, recovering)
@@ -333,12 +377,15 @@ function ix.jobs.field.UpdateDefence(client, character, npc, job, keep)
 	encounter.lastTick = CurTime()
 	defence.guardedSeconds = math.min(defence.duration, defence.guardedSeconds + elapsed)
 	defence.attemptSeconds = defence.attemptSeconds + elapsed
-	if os.time() >= (defence.nextWaveAt or 0) and defence.completedWaves < #defence.waves then
+	if encounter.health > 0 and defence.attemptSeconds < defence.attemptTimeout
+		and os.time() >= (defence.nextWaveAt or 0) and defence.completedWaves < #defence.waves then
 		if updateWave(defence, encounter, elapsed) then
 			for _, slot in ipairs(encounter.slots) do
 				if slot.entity then attackers[slot.entity] = nil end
 			end
 			defence.completedWaves = defence.completedWaves + 1
+			defence.waveCheckpointSeconds = defence.guardedSeconds
+			defence.attemptSeconds = 0
 			defence.nextWaveAt = os.time() + defence.waveInterval
 			defence.waveKills = nil
 			encounter.wave = defence.completedWaves + 1
@@ -348,7 +395,7 @@ function ix.jobs.field.UpdateDefence(client, character, npc, job, keep)
 	end
 	defence.health = encounter.health
 	if defence.health <= 0 or defence.attemptSeconds >= defence.attemptTimeout then
-		failEncounter(client, character, npc, job, "The research attempt failed.")
+		failEncounter(client, character, npc, job)
 		keep[key] = nil
 		return
 	end

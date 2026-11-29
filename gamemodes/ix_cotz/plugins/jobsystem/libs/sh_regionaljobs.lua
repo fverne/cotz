@@ -103,23 +103,6 @@ function ix.jobs.regional.ReceiverMatches(character, receiver, job)
 	return ix.townNPCs:WantsCourierItem(receiver, definition.requiredItem, true)
 end
 
-function ix.jobs.regional.DefenceWaves(map, tier)
-	local encounters = ix.jobs.regionalCatalogue.encounters[map] or {}
-	if #encounters == 0 then return end
-	local encounter = encounters[math.random(#encounters)]
-	local multipliers = ({{1, 1, 1}, {1, 1, 1.25, 1.5}, {1, 1.25, 1.5, 1.75, 2}})[tier]
-	local waves = {}
-	for _, multiplier in ipairs(multipliers) do
-		local wave = {}
-		for _, entry in ipairs(encounter) do
-			for _ = 1, math.ceil(entry.count * multiplier) do wave[#wave + 1] = entry.class end
-		end
-		waves[#waves + 1] = wave
-	end
-
-	return waves
-end
-
 function ix.jobs.regional.SelectMap(definition)
 	if not definition.fieldMaps then return definition.fieldMap end
 	local available = {}

@@ -95,7 +95,7 @@ local function fieldJob(contact, tier)
 		definition.fieldCargoChoices = tier == 1 and {"job_recovery_tube", "job_recovery_module", "job_recovery_notes"}
 			or {"job_recovery_tools", "job_recovery_equipment", "job_recovery_armour"}
 	elseif kind == "defence" then
-		definition.regionalWaves = true
+		definition.fieldSettings = {waveCount = tier + 2}
 	elseif kind == "deadDrop" then
 		local maps = tier == 1 and {contact.map} or {"rp_marsh_cs", "rp_waystation", "rp_pripyat_remaster"}
 		for _, pickup in ipairs(tier == 3 and maps or {contact.map}) do

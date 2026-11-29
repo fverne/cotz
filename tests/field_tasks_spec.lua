@@ -736,6 +736,14 @@ local placementOffset = Vector(64, 0, 2)
 local researchComponent = 14
 local registered = {}
 ix.eventController = {
+	eventdefs = {
+		swampDogs = {difficulty = {"swamps_outside_easy"}, entities = {{"npc_mutant_dog", 2}}},
+		swampRodents = {difficulty = {"swamps_outside_hard"}, entities = {{"npc_mutant_rodent", 4}}},
+		swampSnork = {difficulty = {"swamps_building"}, entities = {{"npc_mutant_snork", 1}}},
+		phantom = {difficulty = {"swamps_outside_hard"}, entities = {{"npc_mutant_psydog_phantom", 1}}},
+		pripyatGiants = {difficulty = {"pripyat_outside_hard"}, entities = {{"npc_mutant_pseudogiant_slow", 1}}},
+		pripyatChimera = {difficulty = {"pripyat_outside_hard"}, entities = {{"npc_mutant_chimera", 1}}},
+	},
 	GetSpawnNodes = function()
 		if graphMissing then return end
 		local anchor = client:GetPos()
@@ -781,10 +789,72 @@ ix.plugin.list.eventcontroller.eventpoints[map] = {
 check(not ix.jobs.field.IsAvailable(ix.jobs.list.field_defence_easy), "indoor-only points hide defence offers")
 ix.plugin.list.eventcontroller.eventpoints[map] = defenceRows
 local originalDefenceSettings = copy(ix.jobs.field.settings.defence)
+do
+	local settings = originalDefenceSettings
+	check(settings.mutantWeights.npc_mutant_pseudogiant_slow
+		> settings.mutantWeights.npc_mutant_dog, "research threat costs reflect relative danger")
+	check(settings.threatBudgets.rp_marsh_cs == 600 and settings.threatBudgets.rp_garbage_cotz == 800
+		and settings.threatBudgets.rp_waystation == 1000 and settings.threatBudgets.rp_pripyat_remaster == 1200,
+		"each map has its own defence budget")
+	for waveCount = 2, 5 do
+		settings.waveCount = waveCount
+		for _ = 1, 20 do
+			local state = {map = map}
+			check(ix.jobs.field.AssignDefence(state, settings, 1, approaches), "roll a budgeted defence")
+			local totalWeight, classes = 0, {}
+			check(#state.defence.waves == waveCount, "the roster retains the configured wave count")
+			for _, wave in ipairs(state.defence.waves) do
+				check(#wave > 0, "every wave has at least one attacker")
+				for _, class in ipairs(wave) do
+					check(class == "npc_mutant_dog" or class == "npc_mutant_rodent",
+						"the roster requires a matching natural spawn point and excludes summon-only classes")
+					totalWeight = totalWeight + settings.mutantWeights[class]
+					classes[class] = true
+				end
+			end
+			check(totalWeight <= 600 and totalWeight + settings.mutantWeights.npc_mutant_rodent > 600,
+				"Swamps waves share a budget of 600 and spend it until no attacker fits")
+			local firstClass = next(classes)
+			check(firstClass and next(classes, firstClass), "the encounter uses multiple mutant classes")
+		end
+	end
+	settings.waveCount = nil
+
+	local destinationMap = "rp_pripyat_remaster"
+	local destinationRows = {
+		{Vector(1000, 0, 0), "District", "pripyat_outside_hard"},
+		{Vector(4000, 0, 0), "District", "pripyat_outside_hard"},
+	}
+	ix.plugin.list.firsttimesetup = {map_presets = {[destinationMap] = {
+		plugindata = {eventcontroller = destinationRows},
+	}}}
+	local definition = ix.jobs.list.field_defence_hard
+	definition.fieldSettings = {mutantWeights = {npc_mutant_pseudogiant_slow = 400, npc_mutant_chimera = 0,
+		npc_mutant_dog = 65}, waveCount = 3}
+	local destinationJob = {identifier = "field_defence_hard", rewardKey = "destination-defence"}
+	check(ix.jobs.field.IsAvailable(definition) and ix.jobs.field.Assign(character, "Contact", destinationJob),
+		"a remote assignment uses its destination's preset spawn tags and the configured costs")
+	check(destinationJob.fieldTask.map == destinationMap, "the research assignment saves its destination map")
+	check(#destinationJob.fieldTask.defence.waves == 3, "Pripyat can spend all 1200 points across three waves")
+	for _, wave in ipairs(destinationJob.fieldTask.defence.waves) do
+		check(#wave == 1 and wave[1] == "npc_mutant_pseudogiant_slow",
+			"the destination roster excludes disabled classes and mutants from the current map")
+	end
+	definition.fieldSettings.waveCount = 4
+	check(not ix.jobs.field.IsAvailable(definition), "a roster that cannot fill its waves hides the offer")
+	definition.fieldSettings.waveCount = 3
+	ix.plugin.list.eventcontroller.eventpoints[destinationMap] = {}
+	check(not ix.jobs.field.IsAvailable(definition), "saved spawn points take precedence over the preset roster")
+	ix.plugin.list.eventcontroller.eventpoints[destinationMap] = nil
+	ix.plugin.list.firsttimesetup = nil
+	definition.fieldSettings = nil
+
+	defenceRows[3] = {Vector(1000, 100, 0), "Building", "swamps_building"}
+	local roster = ix.jobs.field.GetDefenceRoster(settings, map, 1)
+	check(#roster == 3, "indoor natural spawns are eligible even though sampler sites must be outside")
+	defenceRows[3] = nil
+end
 ix.jobs.field.settings.defence.duration, ix.jobs.field.settings.defence.waveInterval = 4, 0
-ix.jobs.field.settings.defence.waves[1] = {
-	{classes = {"npc_mutant_dog"}, count = 2}, {classes = {"npc_mutant_pseudodog"}, count = 1},
-}
 local function livingAttackers()
 	local result = {}
 	for _, npc in ipairs(registered) do
@@ -802,7 +872,7 @@ local function killWave()
 	end
 end
 job = assign(character, "defence")
-job.fieldTask.defence.waves[1] = {"npc_mutant_fish", "npc_mutant_skeleton"}
+job.fieldTask.defence.waves = {{"npc_mutant_dog", "npc_mutant_skeleton"}, {"npc_mutant_pseudodog"}}
 character.jobs.Contact = copy(job)
 client.position = Vector(-4000, 0, 0)
 now = now + 2
@@ -1034,10 +1104,18 @@ check(character.money == moneyBefore + 100, "research pays once through ordinary
 
 ix.jobs.field.settings.defence.duration, ix.jobs.field.settings.defence.samplerHealth = 90, 1
 job = assign(character, "defence")
+job.fieldTask.defence.waves = {{"npc_mutant_boar"}, {"npc_mutant_dog", "npc_mutant_pseudodog"}}
+character.jobs.Contact = copy(job)
 client.position = ix.jobs.field.Unpack(job.fieldTask.point)
 now = now + 2
 ix.jobs.field.Action(client, "Contact", "start")
 entity = ix.jobs.field.GetObject(character, character.jobs.Contact)
+update(client, character)
+killWave()
+update(client, character)
+local waveCheckpoint = character.jobs.Contact.fieldTask.defence.guardedSeconds
+check(character.jobs.Contact.fieldTask.defence.attemptSeconds == 0 and waveCheckpoint > 0,
+	"clearing a wave saves recording progress and starts a new wave timer")
 update(client, character)
 local killedBeforeDisconnect = livingAttackers()[1]
 killedBeforeDisconnect:SetHealth(0)
@@ -1056,19 +1134,38 @@ check(character.jobs.Contact.fieldTask.defence.guardedSeconds == guardedBeforeDi
 	"unfinished recording cannot advance while the defender is disconnected")
 for _, npc in ipairs(livingAttackers()) do npc.position = entity:GetPos() end
 update(client, character)
+local failedDefence = character.jobs.Contact.fieldTask.defence
 check(character.jobs.Contact.fieldTask.stage == "deploy" and entity.invalid and #livingAttackers() == 0,
 	"sampler destruction fails the attempt and removes its attackers")
+check(failedDefence.completedWaves == 1 and failedDefence.guardedSeconds == waveCheckpoint
+	and failedDefence.guardedSeconds < guardedBeforeDisconnect and not failedDefence.waveKills,
+	"failure rolls back only recording and kills from the failed wave")
 check(character.money == moneyBefore + 100, "failed defence grants no payment")
+character.jobs = copy(character.jobs)
 now = now + 2
 ix.jobs.field.Action(client, "Contact", "start")
 check(character.jobs.Contact.fieldTask.stage == "deploy", "failed attempts enforce a persistent retry delay")
 now = now + ix.jobs.field.settings.defence.retryDelay
 ix.jobs.field.Action(client, "Contact", "start")
+local retriedDefence = character.jobs.Contact.fieldTask.defence
 check(character.jobs.Contact.fieldTask.stage == "defending"
 	and character.jobs.Contact.fieldTask.point[1] == job.fieldTask.point[1]
-	and not character.jobs.Contact.fieldTask.defence.waveKills, "explicit retry keeps the site and resets partial kills")
+	and retriedDefence.completedWaves == 1 and retriedDefence.guardedSeconds == waveCheckpoint
+	and retriedDefence.health == retriedDefence.maxHealth and not retriedDefence.waveKills,
+	"retry after a reload retains the checkpoint and restores sampler health")
 update(client, character)
-check(#livingAttackers() == 2, "a fresh attempt creates all attackers after clearing the old kill ledger")
+check(#livingAttackers() == 2 and livingAttackers()[1]:GetClass() == "npc_mutant_dog"
+	and livingAttackers()[2]:GetClass() == "npc_mutant_pseudodog", "retry respawns only the saved second wave")
+local timedDefence = character.jobs.Contact.fieldTask.defence
+timedDefence.attemptSeconds = timedDefence.attemptTimeout - 1
+update(client, character)
+check(character.jobs.Contact.fieldTask.stage == "deploy" and #livingAttackers() == 0
+	and character.jobs.Contact.fieldTask.defence.completedWaves == 1
+	and character.jobs.Contact.fieldTask.defence.guardedSeconds == waveCheckpoint,
+	"a wave timeout retains the same checkpoint as sampler destruction")
+now = now + timedDefence.retryDelay
+ix.jobs.field.Action(client, "Contact", "start")
+update(client, character)
 character.data.lastTaskAbandon = 0
 client:ixJobRemove("Contact")
 check(not character.jobs.Contact and #livingAttackers() == 0, "abandonment removes the entire defence encounter")

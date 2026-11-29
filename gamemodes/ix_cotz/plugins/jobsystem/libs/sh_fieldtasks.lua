@@ -15,6 +15,20 @@ function ix.jobs.field.Unpack(position)
 	return Vector(position[1], position[2], position[3])
 end
 
+local function getPointRows(source, map)
+	local plugin = ix.plugin.list[source.plugin]
+	local maps = plugin and plugin[source.key]
+	local rows = maps and maps[map]
+	-- Read preset coordinates without deploying setup or replacing saved map edits.
+	if rows == nil then
+		local setup = ix.plugin.list.firsttimesetup
+		local preset = setup and setup.map_presets and setup.map_presets[map]
+		rows = preset and preset.plugindata and preset.plugindata[source.plugin]
+	end
+
+	return rows or {}
+end
+
 function ix.jobs.field.CollectPoints(names, map, filter)
 	local points, visited, positions, pointNames = {}, {}, {}, {}
 	local function collect(name)
@@ -25,16 +39,7 @@ function ix.jobs.field.CollectPoints(names, map, filter)
 			for _, child in ipairs(ix.jobs.field.pools[name] or {}) do collect(child) end
 			return
 		end
-		local plugin = ix.plugin.list[source.plugin]
-		local maps = plugin and plugin[source.key]
-		local rows = maps and maps[map]
-		-- Read preset coordinates without deploying setup or replacing saved map edits.
-		if rows == nil then
-			local setup = ix.plugin.list.firsttimesetup
-			local preset = setup and setup.map_presets and setup.map_presets[map]
-			rows = preset and preset.plugindata and preset.plugindata[source.plugin]
-		end
-		for _, row in pairs(rows or {}) do
+		for _, row in pairs(getPointRows(source, map)) do
 			local point = row[1]
 			if filter and not filter(row, source) then point = nil end
 			if isvector(point) and type(row[2]) == "string" and row[2]:find("%S") then
@@ -49,6 +54,15 @@ function ix.jobs.field.CollectPoints(names, map, filter)
 	for _, name in ipairs(names) do collect(name) end
 
 	return points, pointNames
+end
+
+function ix.jobs.field.GetSettings(definition)
+	local defaults = ix.jobs.field.settings[definition.fieldType]
+	if not defaults then return end
+	local settings = table.Copy(defaults)
+	for key, value in pairs(definition.fieldSettings or {}) do settings[key] = value end
+
+	return settings
 end
 
 local COMPASS_DIRECTIONS = {"north", "northeast", "east", "southeast", "south", "southwest", "west", "northwest"}
@@ -145,6 +159,41 @@ function ix.jobs.field.SelectDefenceSite(settings, map, usable)
 	end
 end
 
+function ix.jobs.field.GetDefenceRoster(settings, map, tier)
+	local controller = ix.eventController
+	if not controller or not controller.eventdefs then return end
+	local waveCount = settings.waveCount or settings.waveCounts[tier]
+	if not waveCount or waveCount < 1 then return end
+	local threatBudget = settings.threatBudgets[map] or settings.defaultThreatBudget
+
+	local tags = {}
+	for _, row in pairs(getPointRows(ix.jobs.field.sources.event, map)) do
+		if isvector(row[1]) and row[3] ~= nil then tags[row[3]] = true end
+	end
+
+	local classes, roster, cheapestWeight = {}, {}, math.huge
+	for _, encounter in pairs(controller.eventdefs) do
+		local hasPoint
+		for _, tag in ipairs(encounter.difficulty or {}) do
+			if tags[tag] then hasPoint = true break end
+		end
+		if hasPoint then
+			for _, entry in ipairs(encounter.entities or {}) do
+				if entry[2] > 0 then classes[entry[1]] = true end
+			end
+		end
+	end
+	for class, weight in pairs(settings.mutantWeights) do
+		if classes[class] and weight > 0 and not settings.summonOnly[class] then
+			roster[#roster + 1] = {class = class, weight = weight}
+			cheapestWeight = math.min(cheapestWeight, weight)
+		end
+	end
+	if cheapestWeight * waveCount > threatBudget then return end
+
+	return roster, cheapestWeight, waveCount, threatBudget
+end
+
 function ix.jobs.field.IsAvailable(definition)
 	if definition.fieldMaps then return ix.jobs.regional.SelectMap(definition) ~= nil end
 	local settings = ix.jobs.field.settings[definition.fieldType]
@@ -160,8 +209,11 @@ function ix.jobs.field.IsAvailable(definition)
 		return ix.jobs.field.SelectRoute(settings, map, nil, definition.destinationMap) ~= nil
 	end
 	if definition.fieldType == "defence" then
-		return ix.eventController ~= nil and ix.eventController.CanSpawnMutant ~= nil
-			and ix.eventController.RegisterMutant ~= nil
+		if not ix.eventController or not ix.eventController.CanSpawnMutant
+			or not ix.eventController.RegisterMutant then return false end
+		settings = ix.jobs.field.GetSettings(definition)
+
+		return ix.jobs.field.GetDefenceRoster(settings, map, definition.tier) ~= nil
 			and ix.jobs.field.SelectDefenceSite(settings, map) ~= nil
 	end
 

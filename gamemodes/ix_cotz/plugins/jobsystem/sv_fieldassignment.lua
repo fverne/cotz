@@ -1,9 +1,8 @@
 function ix.jobs.field.Assign(character, npc, job)
 	local definition = ix.jobs.list[job.identifier]
 	if definition.fieldType == "courier" then return ix.jobs.regional.AssignCourier(character, npc, job) end
-	if not ix.jobs.field.settings[definition.fieldType] then return false end
-	local settings = table.Copy(ix.jobs.field.settings[definition.fieldType])
-	for key, value in pairs(definition.fieldSettings or {}) do settings[key] = value end
+	local settings = ix.jobs.field.GetSettings(definition)
+	if not settings then return false end
 	local cargo = definition.fieldCargo or settings.cargo
 	if definition.fieldCargoChoices then
 		cargo = definition.fieldCargoChoices[math.random(#definition.fieldCargoChoices)]
@@ -52,10 +51,7 @@ function ix.jobs.field.Assign(character, npc, job)
 	end
 	ix.jobs.field.EnsureRecoveryClue(job.fieldTask)
 	if definition.fieldType == "defence" then
-		ix.jobs.field.AssignDefence(job.fieldTask, settings, definition.tier, approaches)
-		if definition.regionalWaves then
-			job.fieldTask.defence.waves = ix.jobs.regional.DefenceWaves(map, definition.tier)
-		end
+		return ix.jobs.field.AssignDefence(job.fieldTask, settings, definition.tier, approaches)
 	end
 
 	return true

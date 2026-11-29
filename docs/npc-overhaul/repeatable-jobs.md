@@ -71,8 +71,8 @@ The Original's `retiredRegionalJob` also retains the superseded v2 specimen defi
 offering them. Existing assignment identities are not erased or silently transferred between characters
 or issuers. This compatibility data does not restore The Original's world placement.
 
-The shared jobsystem regional library handles eligibility, species identity, receiver matching and
-map-valid research waves. Its server module owns loan/courier insertion, regional kill progress,
+The shared jobsystem regional library handles eligibility, species identity and receiver matching.
+Its server module owns loan/courier insertion, regional kill progress,
 photography progress and cleanup. The town regional library compiles offers from concrete contact
 settings. New hooks follow the installed Helix dispatcher; no bundled framework files are changed.
 
@@ -129,9 +129,11 @@ Vesper/Intern's new repeatable sensors snapshot a 900-second recording duration 
 Accepted old recording parameters remain unchanged. Triangulation uses 3/4/5 readings and the
 existing 512-unit/15-degree separation requirements.
 
-Research defence saves its map, valid regional mutant composition and rolled waves. Multipliers are
-easy 1/1/1, medium 1/1/1.25/1.5, hard 1/1.25/1.5/1.75/2; counts round up. Existing population limits,
-sampler health, retry rules, recording requirement and result return remain.
+Research defence saves its map and a lineup drawn from that map's routine mutant spawns, spread
+across three, four or five waves by tier.
+All waves share the assigned map's mutant threat budget. Sampler destruction or a wave timeout preserves
+cleared waves and their recording checkpoint. The failed wave resumes with its saved lineup and a
+fresh sampler after the retry delay. See the [jobsystem guide](../../gamemodes/ix_cotz/plugins/jobsystem/README.md).
 
 Atlas starts with mutant photography and alternates to anomaly photography only after completion.
 Opening previews or abandoning work does not advance the saved sequence. One active job per issuer

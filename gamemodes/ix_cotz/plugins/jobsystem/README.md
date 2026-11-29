@@ -403,8 +403,8 @@ No new map spawn-point definitions or per-assignment staff setup are required.
   for 8 damage per mutant per second. Seeing a player or taking damage from one switches
   their attention to player combat and pauses their disruption. After losing player contact,
   they resume attacking the sampler. Its own attackers can also damage it directly;
-  unrelated players cannot. Easy jobs have two small waves; medium
-  and hard jobs have three waves with tougher configured compositions.
+  unrelated players cannot. All waves share the assigned map's mutant threat budget. A failed
+  wave can be retried after 30 seconds, with cleared waves saved.
 
 Open **Field work** on an accepted job in the PDA task list for directions, readings
 or deployment, research startup, and parcel delivery. Assignment markers last 30 seconds; Show
@@ -484,11 +484,20 @@ shared placement, `defence.playerSafeDistance` and hard population checks, retur
 `nil, reason`. Automated Supply-truck mutant defenses use that spawn helper. Research uses the same
 underlying placement service with its sampler-specific checks.
 
-Wave class lists and counts, health, recording duration, disruption, radius and retry
-parameters live in `field.settings.defence`. Wave compositions are rolled once on
-acceptance and saved. An unavailable population manager or missing approaches hides
-these offers. The default global limits are three simultaneous defence encounters and
-two task NPC spawn attempts per one-second update, across all defenders.
+Mutant threat costs, map budgets, generic wave counts, health, recording duration, disruption,
+radius and retry parameters live in `field.settings.defence`. The budget for the entire defence
+is 600 in Swamps, 800 in Garbage, 1,000 in Waystation and 1,200 in Pripyat. Unlisted maps use
+1,000 points if they have eligible mutants and approaches. Beanstalk's
+easy, medium and hard jobs use three, four and five waves respectively. Each roll prefers
+mutant classes it has yet to pick and adds attackers to the lightest wave while any fit the
+remaining budget. A class needs a positive weight and a routine encounter whose tag matches a
+spawn point on the assigned map. The roster uses saved event points, with first-time setup presets
+as a fallback for maps without saved data. Indoor and underground spawn tags count toward the
+roster. Psy-dog phantoms are summoned by psy-dogs. New assignments roll and save their waves on
+acceptance. Existing assignments retain their saved lineups. Offers require a population manager,
+valid approaches and enough budget to fill every wave from the eligible roster. The default global
+limits are three simultaneous defence encounters and two task NPC spawn attempts per one-second
+update, across all defenders.
 
 Task attackers check the installed event controller's `CanSpawnMutant(position, true)`
 and register immediately through `RegisterMutant`, so live and queued global/regional
@@ -517,13 +526,15 @@ disconnecting or restarting the server removes ephemeral attackers and pauses th
 Every attacker kill is saved immediately as a dense boolean list in `defence.waveKills` within the
 existing job state. On return, completed waves, individual kills in the current wave, recording time
 and sampler health are retained. Only surviving or unspawned slots are recreated, so leaving cannot
-respawn already harvested attackers. Kill tracking clears when the next wave begins or an explicit
-retry starts a fresh attempt. Older saves without this list treat the unfinished wave as uncredited;
+respawn already harvested attackers. Kill tracking clears when the next wave begins or the
+current wave fails. Older saves without this list treat the unfinished wave as uncredited;
 previously unsaved partial kills cannot be reconstructed. No save reset is required.
 Unrelated nearby players can help fight but cannot substitute for the assigned defender
-or collect the results. Destroying the sampler or exceeding the 300-second active-attempt
-limit fails the attempt. After a saved 30-second delay, explicitly restarting resets the
-attempt at the same site with the same saved wave composition. Failures pay nothing.
+or collect the results. Sampler destruction or a 300-second active timeout fails the current
+wave. Failure restores recording to the last cleared wave's checkpoint and preserves the cleared
+wave count. After a saved 30-second delay, restart the sampler at the same site with full health to
+replay the failed wave's saved lineup. Older assignments without a checkpoint use their saved
+recording time if they have a cleared wave. Failures pay nothing.
 Abandonment, reset and completion remove the encounter's remaining owned NPCs.
 Removing the population manager pauses active research. Unloading jobsystem removes
 its world objects and attackers and disables retained field-action callbacks; saved
