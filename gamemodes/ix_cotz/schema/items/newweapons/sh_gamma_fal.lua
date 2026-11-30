@@ -1,7 +1,7 @@
 ITEM.name = "GAMMA FN FAL"
 ITEM.description = "FN FAL, chambered for 7.62x51MM."
 ITEM.longdesc = "A long FAL receiver with a carrying handle and a box magazine ahead of the grip."
-ITEM.category = "GAMMA Weapons"
+ITEM.category = "GAMMA Weapons (Extra Ports)"
 
 ITEM.model = "models/cotz/gamma/fal/world.mdl"
 

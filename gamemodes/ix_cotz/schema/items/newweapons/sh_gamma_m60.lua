@@ -1,7 +1,7 @@
 ITEM.name = "GAMMA M60"
 ITEM.description = "M60, chambered for 7.62x51MM."
 ITEM.longdesc = "The broad feed cover and long receiver give the M60 much of its bulk."
-ITEM.category = "GAMMA Weapons"
+ITEM.category = "GAMMA Weapons (Extra Ports)"
 
 ITEM.model = "models/cotz/gamma/m60/world.mdl"
 

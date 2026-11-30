@@ -1,7 +1,7 @@
 ITEM.name = "GAMMA Mangun's TT-33"
 ITEM.description = "Mangun's TT-33, chambered for 7.62x25MM."
 ITEM.longdesc = "A flat, single-action Soviet pistol with a narrow slide."
-ITEM.category = "GAMMA Weapons"
+ITEM.category = "GAMMA Weapons (Extra Ports)"
 
 ITEM.model = "models/cotz/gamma/tt33_tt_upgr_kit/world.mdl"
 

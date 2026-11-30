@@ -1,7 +1,7 @@
 ITEM.name = "GAMMA HK417"
 ITEM.description = "HK417, chambered for 7.62x51MM."
 ITEM.longdesc = "The wider magazine well and heavier receiver distinguish the HK417 from the smaller HK416."
-ITEM.category = "GAMMA Weapons"
+ITEM.category = "GAMMA Weapons (Extra Ports)"
 
 ITEM.model = "models/cotz/gamma/hk417/world.mdl"
 

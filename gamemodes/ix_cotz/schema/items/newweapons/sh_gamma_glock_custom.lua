@@ -1,7 +1,7 @@
 ITEM.name = "GAMMA HS2000"
 ITEM.description = "HS2000, chambered for 9x19MM."
 ITEM.longdesc = "A polymer-framed service pistol with a squared slide and a deep magazine."
-ITEM.category = "GAMMA Weapons"
+ITEM.category = "GAMMA Weapons (Extra Ports)"
 
 ITEM.model = "models/cotz/gamma/glock_custom/world.mdl"
 

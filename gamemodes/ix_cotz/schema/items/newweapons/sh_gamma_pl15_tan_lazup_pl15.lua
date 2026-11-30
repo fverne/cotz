@@ -1,7 +1,7 @@
 ITEM.name = "GAMMA Lebedev PL-15 9x19 pistol (Laser)"
 ITEM.description = "Lebedev PL-15 9x19 pistol (Laser), chambered for 9x19MM."
 ITEM.longdesc = "A slim-framed modern Russian service pistol with a flat-sided slide."
-ITEM.category = "GAMMA Weapons"
+ITEM.category = "GAMMA Weapons (Extra Ports)"
 
 ITEM.model = "models/cotz/gamma/pl15_tan_lazup_pl15/world.mdl"
 

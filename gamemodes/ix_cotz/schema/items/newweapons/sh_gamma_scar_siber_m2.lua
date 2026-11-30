@@ -1,7 +1,7 @@
 ITEM.name = "GAMMA FN SCAR-H \"Expert Operator\""
 ITEM.description = "FN SCAR-H \"Expert Operator\", chambered for 7.62x51MM."
 ITEM.longdesc = "The thick upper receiver carries the rail, while the stock folds alongside the lower."
-ITEM.category = "GAMMA Weapons"
+ITEM.category = "GAMMA Weapons (Extra Ports)"
 
 ITEM.model = "models/cotz/gamma/scar_siber_m2/world.mdl"
 

@@ -1,7 +1,7 @@
 ITEM.name = "GAMMA AKMS (BAS)"
 ITEM.description = "AKMS (BAS), chambered for 7.62x39MM."
 ITEM.longdesc = "The AKMS tucks its steel stock underneath the receiver, leaving the sides clear."
-ITEM.category = "GAMMA Weapons"
+ITEM.category = "GAMMA Weapons (Extra Ports)"
 
 ITEM.model = "models/cotz/gamma/akms_bas/world.mdl"
 

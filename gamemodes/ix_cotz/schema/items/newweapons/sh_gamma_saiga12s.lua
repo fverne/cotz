@@ -1,7 +1,7 @@
 ITEM.name = "GAMMA Saiga-12"
 ITEM.description = "Saiga-12, chambered for 12 Gauge."
 ITEM.longdesc = "A box-fed shotgun that wears the outline of a Kalashnikov."
-ITEM.category = "GAMMA Weapons"
+ITEM.category = "GAMMA Weapons (Extra Ports)"
 
 ITEM.model = "models/cotz/gamma/saiga12s/world.mdl"
 

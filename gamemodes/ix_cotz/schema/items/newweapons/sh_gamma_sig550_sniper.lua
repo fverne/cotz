@@ -1,7 +1,7 @@
 ITEM.name = "GAMMA SIG SG 550 (SNIPER)"
 ITEM.description = "SIG SG 550 (SNIPER), chambered for 5.56x45MM."
 ITEM.longdesc = "The extended barrel and substantial stock distinguish this from the standard rifle."
-ITEM.category = "GAMMA Weapons"
+ITEM.category = "GAMMA Weapons (Extra Ports)"
 
 ITEM.model = "models/cotz/gamma/sig550_sniper/world.mdl"
 

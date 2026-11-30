@@ -1,7 +1,7 @@
 ITEM.name = "GAMMA VSS Vintorez"
 ITEM.description = "VSS Vintorez, chambered for 9x39MM."
 ITEM.longdesc = "The long round suppressor runs forward of the VSS handguard."
-ITEM.category = "GAMMA Weapons"
+ITEM.category = "GAMMA Weapons (Extra Ports)"
 
 ITEM.model = "models/cotz/gamma/vintorez/world.mdl"
 

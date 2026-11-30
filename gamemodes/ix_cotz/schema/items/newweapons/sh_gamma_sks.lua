@@ -1,7 +1,7 @@
 ITEM.name = "GAMMA SKS"
 ITEM.description = "SKS, chambered for 7.62x39MM."
 ITEM.longdesc = "A Simonov carbine with its long gas tube above a one-piece stock line."
-ITEM.category = "GAMMA Weapons"
+ITEM.category = "GAMMA Weapons (Extra Ports)"
 
 ITEM.model = "models/cotz/gamma/sks/world.mdl"
 

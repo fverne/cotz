@@ -1,7 +1,7 @@
 ITEM.name = "GAMMA Mk 14 EBR"
 ITEM.description = "Mk 14 EBR, chambered for 7.62x51MM."
 ITEM.longdesc = "A long, heavy battle rifle with a box magazine ahead of the trigger group."
-ITEM.category = "GAMMA Weapons"
+ITEM.category = "GAMMA Weapons (Extra Ports)"
 
 ITEM.model = "models/cotz/gamma/mk14/world.mdl"
 

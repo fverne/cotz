@@ -1,7 +1,7 @@
 ITEM.name = "GAMMA RAPTR (USAS-12)"
 ITEM.description = "RAPTR (USAS-12), chambered for 20x70MM."
 ITEM.longdesc = "A heavy automatic shotgun with a thick receiver and a large magazine."
-ITEM.category = "GAMMA Weapons"
+ITEM.category = "GAMMA Weapons (Extra Ports)"
 
 ITEM.model = "models/cotz/gamma/usas12/world.mdl"
 

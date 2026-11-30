@@ -1,7 +1,7 @@
 ITEM.name = "GAMMA Makarov PM Pistol 9x18"
 ITEM.description = "Makarov PM Pistol 9x18, chambered for 9x18MM."
 ITEM.longdesc = "A compact steel pistol with a small, rounded slide and a short grip."
-ITEM.category = "GAMMA Weapons"
+ITEM.category = "GAMMA Weapons (Extra Ports)"
 
 ITEM.model = "models/cotz/gamma/pm_custom_lazup_pl15/world.mdl"
 

@@ -1,7 +1,7 @@
 ITEM.name = "GAMMA AK-103"
 ITEM.description = "AK-103, chambered for 7.62x39MM."
 ITEM.longdesc = "The AK-103 brings the old curved steel-magazine profile to the modern polymer-stock AK family."
-ITEM.category = "GAMMA Weapons"
+ITEM.category = "GAMMA Weapons (Extra Ports)"
 
 ITEM.model = "models/cotz/gamma/ak103_camo/world.mdl"
 

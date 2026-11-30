@@ -1,7 +1,7 @@
 ITEM.name = "GAMMA AK-74M"
 ITEM.description = "AK-74M, chambered for 5.45x39MM."
 ITEM.longdesc = "A black polymer stock folds against the receiver, and the left side carries an optic mount."
-ITEM.category = "GAMMA Weapons"
+ITEM.category = "GAMMA Weapons (Extra Ports)"
 
 ITEM.model = "models/cotz/gamma/ak74m_n/world.mdl"
 

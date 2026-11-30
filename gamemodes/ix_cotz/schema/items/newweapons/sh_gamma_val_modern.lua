@@ -1,7 +1,7 @@
 ITEM.name = "GAMMA AS Val (Modern)"
 ITEM.description = "AS Val (Modern), chambered for 9x39MM."
 ITEM.longdesc = "The integral suppressor runs forward from a narrow receiver."
-ITEM.category = "GAMMA Weapons"
+ITEM.category = "GAMMA Weapons (Extra Ports)"
 
 ITEM.model = "models/cotz/gamma/val_modern/world.mdl"
 

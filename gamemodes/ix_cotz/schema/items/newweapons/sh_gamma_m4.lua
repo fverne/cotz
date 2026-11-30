@@ -1,7 +1,7 @@
 ITEM.name = "GAMMA M4"
 ITEM.description = "M4, chambered for 5.56x45MM."
 ITEM.longdesc = "A short carbine with a flat-topped receiver and a collapsible stock."
-ITEM.category = "GAMMA Weapons"
+ITEM.category = "GAMMA Weapons (Extra Ports)"
 
 ITEM.model = "models/cotz/gamma/m4/world.mdl"
 

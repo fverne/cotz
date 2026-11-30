@@ -1,7 +1,7 @@
 ITEM.name = "GAMMA RPK-74"
 ITEM.description = "RPK-74, chambered for 5.45x39MM."
 ITEM.longdesc = "A long barrel, bipod and large magazine give it more bulk than a standard rifle."
-ITEM.category = "GAMMA Weapons"
+ITEM.category = "GAMMA Weapons (Extra Ports)"
 
 ITEM.model = "models/cotz/gamma/rpk74/world.mdl"
 

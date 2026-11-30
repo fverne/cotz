@@ -1,7 +1,7 @@
 ITEM.name = "GAMMA AK 5C \"ISG\""
 ITEM.description = "AK 5C \"ISG\", chambered for 5.56x45MM."
 ITEM.longdesc = "The Swedish carbine pairs a folding stock with a long railed receiver."
-ITEM.category = "GAMMA Weapons"
+ITEM.category = "GAMMA Weapons (Extra Ports)"
 
 ITEM.model = "models/cotz/gamma/ak5c_isg/world.mdl"
 

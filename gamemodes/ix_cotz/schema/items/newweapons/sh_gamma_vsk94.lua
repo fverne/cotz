@@ -1,7 +1,7 @@
 ITEM.name = "GAMMA VSK-94"
 ITEM.description = "VSK-94, chambered for 9x39MM."
 ITEM.longdesc = "A skeleton stock and full-length suppressor extend the compact 9A-91-derived receiver at either end."
-ITEM.category = "GAMMA Weapons"
+ITEM.category = "GAMMA Weapons (Extra Ports)"
 
 ITEM.model = "models/cotz/gamma/vsk94/world.mdl"
 

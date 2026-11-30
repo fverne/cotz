@@ -1,7 +1,7 @@
 ITEM.name = "GAMMA OTs-03 SVU (Alternate)"
 ITEM.description = "OTs-03 SVU (Alternate), chambered for 7.62x54MMR."
 ITEM.longdesc = "A bullpup rifle that places its action and magazine behind the pistol grip."
-ITEM.category = "GAMMA Weapons"
+ITEM.category = "GAMMA Weapons (Extra Ports)"
 
 ITEM.model = "models/cotz/gamma/svu_alt/world.mdl"
 

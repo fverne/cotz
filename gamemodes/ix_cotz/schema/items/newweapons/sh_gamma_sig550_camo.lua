@@ -1,7 +1,7 @@
 ITEM.name = "GAMMA SIG SG 550 (Camo)"
 ITEM.description = "SIG SG 550 (Camo), chambered for 5.56x45MM."
 ITEM.longdesc = "The long handguard carries a folding bipod that tucks away close to the rifle."
-ITEM.category = "GAMMA Weapons"
+ITEM.category = "GAMMA Weapons (Extra Ports)"
 
 ITEM.model = "models/cotz/gamma/sig550_camo/world.mdl"
 

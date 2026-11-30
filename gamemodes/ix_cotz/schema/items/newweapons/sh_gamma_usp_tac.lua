@@ -1,7 +1,7 @@
 ITEM.name = "GAMMA HK USP Tactical .45 ACP"
 ITEM.description = "HK USP Tactical .45 ACP, chambered for 9x19MM."
 ITEM.longdesc = "A broad-slide HK pistol with an extended barrel on a polymer frame."
-ITEM.category = "GAMMA Weapons"
+ITEM.category = "GAMMA Weapons (Extra Ports)"
 
 ITEM.model = "models/cotz/gamma/usp_tac/world.mdl"
 

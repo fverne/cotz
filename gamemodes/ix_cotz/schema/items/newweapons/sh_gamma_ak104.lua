@@ -1,7 +1,7 @@
 ITEM.name = "GAMMA AK-104 \"Alpha\""
 ITEM.description = "AK-104 \"Alpha\", chambered for 7.62x39MM."
 ITEM.longdesc = "A short front end gives the AK-104 a noticeably different balance from the AK-103."
-ITEM.category = "GAMMA Weapons"
+ITEM.category = "GAMMA Weapons (Extra Ports)"
 
 ITEM.model = "models/cotz/gamma/ak104/world.mdl"
 

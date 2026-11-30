@@ -1,7 +1,7 @@
 ITEM.name = "GAMMA AK-74N"
 ITEM.description = "AK-74N, chambered for 5.45x39MM."
 ITEM.longdesc = "The triangular steel stock folds to the left, where its outline is easy to spot among polymer-stock AKs."
-ITEM.category = "GAMMA Weapons"
+ITEM.category = "GAMMA Weapons (Extra Ports)"
 
 ITEM.model = "models/cotz/gamma/aks74_new/world.mdl"
 

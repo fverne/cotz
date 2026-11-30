@@ -1,7 +1,7 @@
 ITEM.name = "GAMMA AK-74"
 ITEM.description = "AK-74, chambered for 5.45x39MM."
 ITEM.longdesc = "A modern or service-pattern take on the AK-74, with its long gas tube over the barrel."
-ITEM.category = "GAMMA Weapons"
+ITEM.category = "GAMMA Weapons (Extra Ports)"
 
 ITEM.model = "models/cotz/gamma/ak74_n/world.mdl"
 

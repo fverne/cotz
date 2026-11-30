@@ -1,7 +1,7 @@
 ITEM.name = "GAMMA PKP Pecheneg"
 ITEM.description = "PKP Pecheneg, chambered for 7.62x54MMR."
 ITEM.longdesc = "The long barrel jacket extends to the bipod near the muzzle."
-ITEM.category = "GAMMA Weapons"
+ITEM.category = "GAMMA Weapons (Extra Ports)"
 
 ITEM.model = "models/cotz/gamma/pkp/world.mdl"
 

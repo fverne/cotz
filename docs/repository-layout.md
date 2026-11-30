@@ -192,6 +192,14 @@ select `base_newammo`, `base_newbags`, and `base_newweapons`. Item files retain 
 base relationships. Entity and weapon framework paths likewise remain stable. New organizational
 folders inside `items/` cannot be assumed to load recursively.
 
+All generated GAMMA weapon items load from `newweapons/`. The **GAMMA Weapons** spawn-menu
+category follows the GAMMA 0.9.5 roster (`all_weapons_gamma-0.9.5_217.csv`). Weapons outside
+that roster appear under **GAMMA Weapons (Extra Ports)** in both Items and Weapons. Match the
+GAMMA source section recorded by the port, and keep the Helix item's category aligned with
+`lua/cotz_gamma/extra_ports.lua` in the `cotz_gamma_pm` addon. The 9A-91 retains its
+`gamma_wpn_9a91` item ID. Both `gamma_pm` and `gamma_pm_custom` use the roster's
+`wpn_pm_custom` source section.
+
 Each concrete item declares `ITEM.longdesc` beside its regular description. The regular description
 identifies the item; the long description adds background, sensory detail, or context without copying
 that identification. Keep item-specific prose in the definition, and preserve live readings, saved

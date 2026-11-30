@@ -1,7 +1,7 @@
 ITEM.name = "GAMMA Type 63"
 ITEM.description = "Type 63, chambered for 7.62x39MM."
 ITEM.longdesc = "The Type 63 resembles an SKS at a glance, but its detachable magazine breaks the stock's underside."
-ITEM.category = "GAMMA Weapons"
+ITEM.category = "GAMMA Weapons (Extra Ports)"
 
 ITEM.model = "models/cotz/gamma/type63/world.mdl"
 

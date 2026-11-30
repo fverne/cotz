@@ -1,7 +1,7 @@
 ITEM.name = "GAMMA RD Quickhatch 5.45 \"ISG\""
 ITEM.description = "RD Quickhatch 5.45 \"ISG\", chambered for 5.45x39MM."
 ITEM.longdesc = "A short AK build with replacement furniture around the compact receiver."
-ITEM.category = "GAMMA Weapons"
+ITEM.category = "GAMMA Weapons (Extra Ports)"
 
 ITEM.model = "models/cotz/gamma/ak74u_isg/world.mdl"
 

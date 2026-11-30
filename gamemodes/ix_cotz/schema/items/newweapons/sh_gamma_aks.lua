@@ -1,7 +1,7 @@
 ITEM.name = "GAMMA AKS-47"
 ITEM.description = "AKS-47, chambered for 7.62x39MM."
 ITEM.longdesc = "The folding steel stock is the distinguishing feature of this early-pattern AK."
-ITEM.category = "GAMMA Weapons"
+ITEM.category = "GAMMA Weapons (Extra Ports)"
 
 ITEM.model = "models/cotz/gamma/aks/world.mdl"
 

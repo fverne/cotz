@@ -1,7 +1,7 @@
 ITEM.name = "GAMMA Makarov PMM"
 ITEM.description = "Makarov PMM, chambered for 9x18MM."
 ITEM.longdesc = "The wider grip accommodates a larger magazine than the original PM."
-ITEM.category = "GAMMA Weapons"
+ITEM.category = "GAMMA Weapons (Extra Ports)"
 
 ITEM.model = "models/cotz/gamma/pmm_bas/world.mdl"
 

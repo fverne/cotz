@@ -1,7 +1,7 @@
 ITEM.name = "GAMMA AKM"
 ITEM.description = "AKM, chambered for 7.62x39MM."
 ITEM.longdesc = "The stamped AK receiver keeps the curved magazine of the 7.62mm rifles."
-ITEM.category = "GAMMA Weapons"
+ITEM.category = "GAMMA Weapons (Extra Ports)"
 
 ITEM.model = "models/cotz/gamma/akm_bas/world.mdl"
 

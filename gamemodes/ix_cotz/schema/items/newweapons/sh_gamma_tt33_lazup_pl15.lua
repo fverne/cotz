@@ -1,7 +1,7 @@
 ITEM.name = "GAMMA TT-33 (Laser)"
 ITEM.description = "TT-33 (Laser), chambered for 7.62x25MM."
 ITEM.longdesc = "A flat, single-action Soviet pistol with a narrow slide."
-ITEM.category = "GAMMA Weapons"
+ITEM.category = "GAMMA Weapons (Extra Ports)"
 
 ITEM.model = "models/cotz/gamma/tt33_lazup_pl15/world.mdl"
 

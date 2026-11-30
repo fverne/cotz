@@ -1,7 +1,7 @@
 ITEM.name = "GAMMA Beretta 92F (Modern)"
 ITEM.description = "Beretta 92F (Modern), chambered for 9x19MM."
 ITEM.longdesc = "The open-topped Beretta slide leaves most of the barrel exposed."
-ITEM.category = "GAMMA Weapons"
+ITEM.category = "GAMMA Weapons (Extra Ports)"
 
 ITEM.model = "models/cotz/gamma/beretta_modern/world.mdl"
 

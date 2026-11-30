@@ -1,7 +1,7 @@
 ITEM.name = "GAMMA G3A3"
 ITEM.description = "G3A3, chambered for 7.62x51MM."
 ITEM.longdesc = "A long, heavy battle rifle with a box magazine ahead of the trigger group."
-ITEM.category = "GAMMA Weapons"
+ITEM.category = "GAMMA Weapons (Extra Ports)"
 
 ITEM.model = "models/cotz/gamma/g3/world.mdl"
 

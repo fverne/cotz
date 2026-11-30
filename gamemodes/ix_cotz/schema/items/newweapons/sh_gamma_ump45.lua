@@ -1,7 +1,7 @@
 ITEM.name = "GAMMA UMP45"
 ITEM.description = "UMP45, chambered for .45 ACP."
 ITEM.longdesc = "The UMP is a blowback operated, magazine-fed submachine gun firing from a closed bolt.\nAs originally designed, the UMP is chambered for larger cartridges than other submachine guns like the MP5, to provide more stopping power against unarmored targets."
-ITEM.category = "GAMMA Weapons"
+ITEM.category = "GAMMA Weapons (Extra Ports)"
 
 ITEM.model = "models/cotz/gamma/ump45/world.mdl"
 

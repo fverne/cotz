@@ -1,7 +1,7 @@
 ITEM.name = "GAMMA AK-12 \"Monolith\""
 ITEM.description = "AK-12 \"Monolith\", chambered for 5.45x39MM."
 ITEM.longdesc = "A modern AK with a railed top cover and an adjustable stock."
-ITEM.category = "GAMMA Weapons"
+ITEM.category = "GAMMA Weapons (Extra Ports)"
 
 ITEM.model = "models/cotz/gamma/ak12_custom/world.mdl"
 

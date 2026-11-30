@@ -1,7 +1,7 @@
 ITEM.name = "GAMMA SIG SG 550 (SIG552)"
 ITEM.description = "SIG SG 550 (SIG552), chambered for 5.56x45MM."
 ITEM.longdesc = "A short SIG rifle with a folding stock and a compact handguard."
-ITEM.category = "GAMMA Weapons"
+ITEM.category = "GAMMA Weapons (Extra Ports)"
 
 ITEM.model = "models/cotz/gamma/sig552/world.mdl"
 

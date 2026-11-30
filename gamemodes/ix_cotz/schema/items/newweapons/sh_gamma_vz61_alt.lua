@@ -1,7 +1,7 @@
 ITEM.name = "GAMMA Skorpion vz.68 (Alternate)"
 ITEM.description = "Skorpion vz.68 (Alternate), chambered for 7.62x25MM."
 ITEM.longdesc = "A tiny machine pistol with a wire stock that folds over the top."
-ITEM.category = "GAMMA Weapons"
+ITEM.category = "GAMMA Weapons (Extra Ports)"
 
 ITEM.model = "models/cotz/gamma/vz61_alt/world.mdl"
 

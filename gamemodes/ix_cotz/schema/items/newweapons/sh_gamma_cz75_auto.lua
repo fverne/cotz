@@ -1,7 +1,7 @@
 ITEM.name = "GAMMA CZ-75 Automatic"
 ITEM.description = "CZ-75 Automatic, chambered for 9x19MM."
 ITEM.longdesc = "The extended front end and magazine distinguish this automatic CZ from the ordinary service pistol."
-ITEM.category = "GAMMA Weapons"
+ITEM.category = "GAMMA Weapons (Extra Ports)"
 
 ITEM.model = "models/cotz/gamma/cz75_auto/world.mdl"
 
