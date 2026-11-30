@@ -84,6 +84,16 @@ for file in lfs.dir(PREFIX .. "items/newweapons") do
 			assert(firearm.noBusiness and firearm.anomalyInventoryAttachments, file)
 			assert(firearm.price > 0 and firearm.unloadedweight > 0, file)
 			firearmCount = firearmCount + 1
+		elseif firearm.uniqueID == "gamma_pm" then
+			assert(firearm.category == "GAMMA Weapons" and firearm.weaponCategory == "secondary", file)
+			assert(firearm.noBusiness and firearm.anomalyInventoryAttachments, file)
+			assert(firearm.canAttach and #firearm.validAttachments == 1 and suppressor == "md_tundra9mm", file)
+		elseif firearm.uniqueID == "gamma_vityaz" then
+			assert(firearm.category == "GAMMA Weapons" and firearm.weaponCategory == "primary", file)
+			assert(firearm.canAttach and firearm.anomalyInventoryAttachments and #firearm.validAttachments == 3, file)
+			assert(table.HasValue(firearm.validAttachments, "md_eotech"), file)
+			assert(table.HasValue(firearm.validAttachments, "md_acog"), file)
+			assert(suppressor == "md_tundra9mm", file)
 		end
 
 		local muzzleCount = 0
@@ -248,6 +258,7 @@ for _, id in ipairs(PROFILES.sights) do
 end
 CustomizableWeaponry.sights.cw_anomaly_kobra = true
 CustomizableWeaponry.suppressors.cw_anomaly_sil_tgpa = true
+CustomizableWeaponry.suppressors.md_tundra9mm = true
 CustomizableWeaponry.findAttachment = function(_, id) return definitions[id] end
 
 local pu = "cw_anomaly_mosin"
@@ -287,7 +298,18 @@ local function configure(isClient)
 	}, {__index = SWEP})
 	mp5:ApplyCotzAttachmentProfile()
 	assert(table.HasValue(mp5.Attachments[1].atts, OPTIC))
+	local gammaSuppressor = "models/cotz/gamma/pm/silencer.mdl"
+	local gammaPM = setmetatable({
+		GetClass = function() return "cw_cotz_gamma_pm" end,
+		ViewModel = "models/cotz/gamma/pm/v_pm.mdl",
+		Attachments = {{atts = {"md_tundra9mm"}}},
+		AttachmentModelsVM = {md_tundra9mm = {model = gammaSuppressor, bone = "muzzle_mount"}},
+	}, {__index = SWEP})
+	gammaPM:ApplyCotzAttachmentProfile()
+	assert(#gammaPM.Attachments == 1 and table.concat(gammaPM.Attachments[1].atts) == "md_tundra9mm")
 	if isClient then
+		assert(gammaPM.AttachmentModelsVM.md_tundra9mm.model == gammaSuppressor)
+		assert(gammaPM.AttachmentModelsVM.md_tundra9mm.bone == "muzzle_mount")
 		assert(mp5.AttachmentModelsVM.md_rmr and mp5.md_rmrPos)
 		assert(firearm.AttachmentModelsVM[OPTIC] and firearm[OPTIC .. "Pos"], "shared optic must have a model and aim")
 		local mosin = setmetatable({

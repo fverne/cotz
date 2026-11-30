@@ -107,6 +107,12 @@ sight. The server replicates the installed attachment list so other players can 
 clients entering visibility can draw the current setup. Placement is approximate, especially on
 legacy model pairs with differently oriented muzzle points.
 
+An `AttachmentModelsVM` entry can name a separate `worldModel`. Compile it in the attachment
+frame that CW derives from the idle viewmodel and the world muzzle, including the configured scale.
+The GAMMA Vityaz uses this field to draw the original lower-poly world variants. The Vityaz ACOG
+also sets `lensMaterial` to the compiled rear lens's full material path, relative to `materials/`
+and without the extension. Other legacy CW scopes default to `cw2/attachments/lens/rt`.
+
 The `wpn_body` estimate is only as good as that bone's position in both models. Where the viewmodel's
 `wpn_body` is not at the same place of the gun (the AEK-971, AK-12 and AKS-74U estimated about 0.55 against a
 true 0.84 to 0.90), a weapon can name its own fit:

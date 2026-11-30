@@ -1013,6 +1013,18 @@ return {
 			md_reflex = {-11.996, -0.835, 0.008, 89.597, 178.769, -89.969, 0.63, 0.63, 0.63, -2.82, 0.007, 2.06},
 			md_rmr = {-17.901, -4.692, -0.227, -0.018, -1.017, 90, 0.637, 0.637, 0.637, -2.82, -2.469, 2.258},
 		},
+		cw_cotz_gamma_kiparis = {
+			bone = "muzzle_mount",
+		},
+		cw_cotz_gamma_pm = {
+			bone = "muzzle_mount",
+		},
+		cw_cotz_gamma_toz106 = {
+			bone = "pu_mount",
+		},
+		cw_cotz_gamma_vityaz = {
+			bone = "muzzle_mount",
+		},
 		cw_cz52 = {
 			bone = "wpn_body",
 		},

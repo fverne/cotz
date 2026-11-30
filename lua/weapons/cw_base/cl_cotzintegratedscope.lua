@@ -63,7 +63,7 @@ function SWEP:GetCotzLegacyAttachmentLens()
 
 	if data.cwLensEntity ~= data.ent then
 		data.cwLensEntity = data.ent
-		data.cwLensSlot = findLensSlot(data.ent, CW_LENS_PATH)
+		data.cwLensSlot = findLensSlot(data.ent, data.lensMaterial or CW_LENS_PATH)
 	end
 
 	local slot = data.cwLensSlot

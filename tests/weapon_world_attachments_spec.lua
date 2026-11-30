@@ -127,7 +127,7 @@ sampleViewmodelMounts(weapon)
 recordViewmodelMount(weapon, {_bone = 0})
 weapon.AttachmentModelsVM = {
 	optic = {model = "optic", _bone = 0, origPos = Vector(0, 0, 2), origAng = Angle()},
-	dovetail = {model = "dovetail", _bone = 0, origPos = Vector(), origAng = Angle()},
+	dovetail = {model = "dovetail", worldModel = "dovetail_world", _bone = 0, origPos = Vector(), origAng = Angle()},
 	md_rail = {model = "rail", _bone = 0, origPos = Vector(), origAng = Angle()},
 }
 local worldModel = {
@@ -183,7 +183,8 @@ weapon.WorldAttachmentBone, weapon.WorldAttachmentScale = nil, nil
 drawn = {}
 weapon:SetWorldAttachments("dovetail")
 weapon:DrawWorldAttachments(worldModel)
-assert(drawn.dovetail and not drawn.rail and not drawn.optic, "replace the visual and hide the unneeded adapter")
+assert(drawn.dovetail_world and not drawn.dovetail, "use the authored third-person optic when available")
+assert(not drawn.rail and not drawn.optic, "replacing the optic should hide the previous optic and adapter")
 
 drawn = {}
 weapon:SetWorldAttachments("")

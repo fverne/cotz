@@ -11,4 +11,6 @@ return {
 	["models/cw2/attachments/schmidt.mdl"] = Vector(3.42143, 0.36715, 6.78289),
 	["models/wystan/attachments/2cog.mdl"] = Vector(0.36575, -3.2889, 7.10015),
 	["models/cw2/attachments/l96_scope.mdl"] = Vector(-4.07048, 0.09362, -0.08563),
+	["models/cotz/gamma/vityaz/optic_eotech.mdl"] = Vector(),
+	["models/cotz/gamma/vityaz/optic_acog.mdl"] = Vector(),
 }

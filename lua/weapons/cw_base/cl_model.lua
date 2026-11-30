@@ -1815,7 +1815,7 @@ local function drawWorldAttachment(weapon, data, name, active, muzzle, scale)
 
 	local model = data.worldEnt
 	if not IsValid(model) then
-		model = ClientsideModel(data.model, RENDERGROUP_BOTH)
+		model = ClientsideModel(data.worldModel or data.model, RENDERGROUP_BOTH)
 		if not IsValid(model) then return end
 
 		model:SetNoDraw(true)

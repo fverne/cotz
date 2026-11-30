@@ -186,7 +186,6 @@ function PLUGIN:HUDPaint()
 
 	local ammoType
 	local ammoAmount
-	local AmmoImage
 	local ammoBox = ""
 	local ammoSubClass = ""
 
@@ -209,13 +208,13 @@ function PLUGIN:HUDPaint()
 					end
 
 					if ammoBox then
-						if ix.item.list[ammoBox] then
-							AmmoImage = ix.util.GetMaterial(ix.item.list[ammoBox].img)
-
-							surface.SetMaterial(AmmoImage)
+						local ammoItem = ix.item.list[ammoBox]
+						local ammoImage = ammoItem and ammoItem.img and ix.util.GetMaterial(ammoItem.img)
+						if ammoImage then
+							surface.SetMaterial(ammoImage)
 							surface.SetDrawColor(Color(255, 255, 255, 255))
 
-							if ix.item.list[ammoBox].width == 1 then
+							if ammoItem.width == 1 then
 								surface.DrawTexturedRect(ScrW()*0.89, ScrH()*0.87, ScrW()*0.0366, ScrH()*0.0652)
 							else
 								surface.DrawTexturedRect(ScrW()*0.87, ScrH()*0.87, ScrW()*0.073, ScrH()*0.0652)

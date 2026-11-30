@@ -41,3 +41,28 @@ for _, class in ipairs({"tfa_3dscoped_base", "tfa_3dbash_base"}) do
 		return scopeView.angles
 	end)
 end
+
+local lens = {}
+local scope = {cotzAimModel = {active = true}}
+local material = {GetTexture = function() return {GetName = function() return "plain_glass" end} end}
+assert(load(read("lua/weapons/cw_base/cl_cotzintegratedscope.lua"), nil, "t", {
+	SWEP = scope,
+	Material = function() return material end,
+	CreateMaterial = function() return lens end,
+	IsValid = function(entity) return entity ~= nil end,
+	ipairs = ipairs,
+}))()
+
+local function checkLensSlot(materialPath, expectedSlot)
+	local appliedSlot
+	scope.cotzAimModel.lensMaterial = materialPath
+	scope.cotzAimModel.ent = {
+		GetMaterials = function() return {"cw2/attachments/lens/rt", "models/cotz/gamma/vityaz/acog/lense_rt"} end,
+		GetSubMaterial = function(_, slot) assert(slot == expectedSlot) end,
+		SetSubMaterial = function(_, slot) appliedSlot = slot end,
+	}
+	assert(scope:GetCotzLegacyAttachmentLens() == lens and appliedSlot == expectedSlot)
+end
+
+checkLensSlot(nil, 0)
+checkLensSlot("models/cotz/gamma/vityaz/acog/lense_rt", 1)
