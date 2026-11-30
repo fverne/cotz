@@ -52,6 +52,13 @@ SVT-40 and SKS. The staged Anomaly weapons use shared CW hardware. Fixed optics 
 The tool never removes existing entries. It adds only sights, so suppressors stay limited to the
 calibre-specific ones each weapon already lists; other attachments are only repositioned.
 
+GAMMA ports use per-class sight lists under the `fixed` family. Their SWEPs set the model, mount
+and aim for each available sight from the matching GAMMA HUD variant. The `cotz_gamma_pm` asset
+addon supplies the models, materials and scope reticles. A supported attachment can use an existing
+inventory ID with a GAMMA model on that weapon. GAMMA-specific attachments use
+`md_gamma_*` CW IDs and `gamma_optic_*` Helix item IDs. The item model comes from a fitted
+GAMMA variant.
+
 ## Batch generation
 
 Run `cotz_attachment_batch all`, or name classes such as `cotz_attachment_batch cw_9a91 cw_gepardpdw`.
