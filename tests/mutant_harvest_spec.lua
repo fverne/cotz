@@ -80,7 +80,9 @@ end
 local menu = read("lua/autorun/snpcmutants.lua")
 for _, class in ipairs({
 	"npc_mutant_bloodsucker_swamp", "npc_mutant_mimic", "npc_mutant_poltergeist_fire",
-	"npc_mutant_poltergeist_electro", "npc_mutant_poltergeist_tele",
+	"npc_mutant_poltergeist_electro", "npc_mutant_poltergeist_tele", "npc_mutant_watchman",
+	"npc_mutant_lurker", "npc_mutant_nosalis", "npc_mutant_nosalis_female", "npc_mutant_nosalis_rhino",
+	"npc_mutant_darkone", "npc_mutant_demon", "npc_mutant_spiderbug", "npc_mutant_spiderbug_matriarch",
 }) do
 	check(menu:find(class, 1, true), class .. " is missing from the spawn menu")
 end

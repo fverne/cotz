@@ -18,6 +18,13 @@ function ENT:STALKERNPCWake()
 
 	self.cotzSleeping = nil
 	self:RemoveEFlags(EFL_NO_THINK_FUNCTION)
+	-- Time asleep does not count against the climb's duration or stall limits.
+	local climb = self.cotzClimbing
+	if climb then
+		local now = CurTime()
+		climb.started, climb.lastUpdate, climb.nextUpdate, climb.stallAt = now, now, now, now + 4
+		climb.idleUntil, climb.lostEnemyAt = nil, nil
+	end
 	self:SetNPCState(self.cotzPreviousState or NPC_STATE_IDLE)
 	self.cotzPreviousState = nil
 	clearSchedules(self)
@@ -49,12 +56,14 @@ function ENT:STALKERNPCUpdateSleep()
 	end
 	if (self.cotzAwakeUntil or 0) > CurTime() then return end
 	if self.cotzSleeping or self:IsEFlagSet(EFL_NO_THINK_FUNCTION) then return end
-	if not self.cotzFlying and not self:IsOnGround() then return end
+	-- Climbers and flyers sleep where they are and resume on waking.
+	if not self.cotzFlying and not self.cotzClimbing and not self:IsOnGround() then return end
 
 	self.cotzPreviousState = self:GetNPCState()
 	self.cotzSleeping = true
 	self.cotzUnreachableRecovery = nil
 	self.cotzNavigationRetreat = nil
+	self.cotzClimbApproach, self.cotzPounce = nil, nil
 	self.cotzNavigationRecovery, self.cotzNavigationMotion, self.cotzNavigationIntent = nil, nil, nil
 	self.cotzNavigationIntentGrounded = nil
 	ix.eventController:ClearCombatEnemy(self)

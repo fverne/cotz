@@ -169,6 +169,35 @@ end
 
 
 
+-- Reputation for the ported Metro mutants. Small spiderbugs give none.
+local METRO_REPUTATION = {
+	npc_mutant_watchman = 1.5,
+	npc_mutant_watchman_alpha = 2,
+	npc_mutant_watchman_red = 1.5,
+	npc_mutant_watchman_injured = 1,
+	npc_mutant_watchman_pup = 0.5,
+	npc_mutant_lurker = 1,
+	npc_mutant_nosalis = 1.5,
+	npc_mutant_nosalis_hunter = 2,
+	npc_mutant_nosalis_radioactive = 2,
+	npc_mutant_nosalis_deformed = 2.5,
+	npc_mutant_nosalis_novosib = 1.5,
+	npc_mutant_nosalis_female = 2,
+	npc_mutant_nosalis_rhino = 4,
+	npc_mutant_darkone = 3.5,
+	npc_mutant_darkone_guard = 3.5,
+	npc_mutant_darkone_king = 5,
+	npc_mutant_demon = 3.5,
+	npc_mutant_demon_devil = 4,
+	npc_mutant_demon_baby = 0.5,
+	npc_mutant_spiderbug = 1.5,
+	npc_mutant_spiderbug_female = 2,
+	npc_mutant_spiderbug_hatchling = 0.5,
+	npc_mutant_spiderbug_spitter = 2,
+	npc_mutant_spiderbug_electric = 2.5,
+	npc_mutant_spiderbug_matriarch = 3.5,
+}
+
 function PLUGIN:OnNPCKilled(entity, attacker, inflictor)
   local class = string.lower(entity:GetClass())
 	if attacker:IsPlayer() then
@@ -280,8 +309,12 @@ function PLUGIN:OnNPCKilled(entity, attacker, inflictor)
 	    attacker:addReputation(1.5)
 	  end
 
-	  if class == "npc_mutant_mimic" then
+	  if class == "npc_mutant_spider_huntsman" then
 	    attacker:addReputation(3)
+	  end
+
+	  if class == "npc_mutant_mimic" then
+	    attacker:addReputation(2)
 	  end
 
 	  if class == "npc_mutant_poltergeist_fire" then
@@ -294,6 +327,10 @@ function PLUGIN:OnNPCKilled(entity, attacker, inflictor)
 
 	  if class == "npc_mutant_poltergeist_tele" then
 	    attacker:addReputation(3)
+	  end
+
+	  if METRO_REPUTATION[class] then
+	    attacker:addReputation(METRO_REPUTATION[class])
 	  end
 	end
 end

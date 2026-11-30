@@ -2,6 +2,7 @@ util.AddNetworkString("STALKERNPCRagdoll")
 
 AddCSLuaFile( "cl_init.lua" )
 AddCSLuaFile( "shared.lua" )
+AddCSLuaFile("cl_procedural_legs.lua")
 
 
 include( "STALKERNPCBaseVars.lua" )
@@ -11,6 +12,7 @@ include("sv_summoning.lua")
 include("sv_navigation.lua")
 include("sv_abilities.lua")
 include("sv_flight.lua")
+include("sv_climb.lua")
 include( "schedules.lua" )
 include( "tasks.lua" )
 
@@ -131,6 +133,7 @@ function ENT:STALKERNPCInit(VEC,MTYPE,CAPS)
 
 	if self.Abilities then self:STALKERNPCInitAbilities() end
 	if self.MovementMode == "fly" then self:STALKERNPCInitFlight() end
+	if self.CanClimb then self:STALKERNPCInitClimb() end
 
 
 	if(self.SNPCClass=="C_ZOMBIE") then
@@ -271,7 +274,8 @@ end
 
 //Think
 function ENT:STALKERNPCAnimEnemyIsValid()
-	if(self.PlayingAnimation==true&&self.AttackIndex==1&&!self:IsMoving()) then
+	-- A climber's angles hold its surface frame; turning by yaw alone would stand it upright.
+	if(self.PlayingAnimation==true&&self.AttackIndex==1&&!self:IsMoving()&&!self.cotzClimbing) then
 		local TEMP_YAW = ((self:GetEnemy():GetPos()-self:GetPos()):Angle().Yaw)-self:GetAngles().Yaw
 		TEMP_YAW = math.NormalizeAngle(TEMP_YAW)
 		TEMP_YAW = math.Clamp(TEMP_YAW,-20,20)
@@ -999,7 +1003,10 @@ function ENT:Think()
 	if self.cotzSleeping then return end
 	if ix and ix.eventController then
 		ix.eventController:ValidateCombatEnemy(self)
-		ix.eventController:UpdateCombatSchedule(self)
+		-- Climbers pick their own way; a pursuit schedule would walk them out from under their surface.
+		if not self.cotzClimbing and not self.cotzClimbApproach then
+			ix.eventController:UpdateCombatSchedule(self)
+		end
 	end
 	if(GetConVar("ai_disabled"):GetInt()==0&&self.IsAlive==true) then
 
@@ -1018,11 +1025,12 @@ function ENT:Think()
 		end
 
 		self:STALKERNPCProcessMeleeAttacks()
+		if self.cotzPounce then self:STALKERNPCUpdatePounce() end
 
 		if(self:GetEnemy()&&IsValid(self:GetEnemy())&&self:GetEnemy()!=nil&&self:GetEnemy()!=NULL&&
 		(self:STALKERNPCIsEnemyNPC(self:GetEnemy())||self:STALKERNPCIsEnemyPlayer(self:GetEnemy()))
 		and self.cotzPlayerVisible ~= false) then
-			if self.cotzFlying or self:IsOnGround() then
+			if self.cotzFlying or self.cotzClimbing or self:IsOnGround() then
 				if self.PlayingAnimation == false and not self.cotzAbility then
 
 					if(self:GetEnemy():Visible(self)) then
@@ -1074,6 +1082,11 @@ function ENT:Think()
 		end
 
 		if self.cotzFlying then self:STALKERNPCUpdateFlight() end
+		if self.cotzClimbing then
+			self:STALKERNPCUpdateClimb()
+		elseif self.CanClimb then
+			self:STALKERNPCConsiderClimb()
+		end
 	end
 
 	self:NextThink(CurTime() + self:STALKERNPCGetThinkInterval())

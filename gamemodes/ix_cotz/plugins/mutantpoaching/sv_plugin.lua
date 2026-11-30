@@ -171,6 +171,38 @@ ix.poaching.MutantParts = {
 		["meattype"] = "meat_spider",
 		["parts"] = {{"part_spider", 20}, {"hide_spider", 8}},
 	},
+	["huntsmanspider"] = {
+		["meattype"] = "meat_spider",
+		["parts"] = {{"part_huntsmanspider", 20}, {"hide_huntsmanspider", 8}},
+	},
+	["watchman"] = {
+		["meattype"] = "meat_watchman",
+		["parts"] = {{"part_watchman", 25}, {"hide_watchman", 4}},
+	},
+	["lurker"] = {
+		["meattype"] = "meat_lurker",
+		["parts"] = {{"part_lurker", 30}, {"hide_lurker", 6}},
+	},
+	["nosalis"] = {
+		["meattype"] = "meat_nosalis",
+		["parts"] = {{"part_nosalis", 25}, {"hide_nosalis", 4}},
+	},
+	["nosalisrhino"] = {
+		["meattype"] = "meat_nosalis",
+		["parts"] = {{"part_nosalisrhino", 20}, {"hide_nosalisrhino", 6}},
+	},
+	["darkone"] = {
+		["meattype"] = "meat_darkone",
+		["parts"] = {{"part_darkone", 35}, {"hide_darkone", 3}},
+	},
+	["demon"] = {
+		["meattype"] = "meat_demon",
+		["parts"] = {{"part_demon", 35}, {"hide_demon", 3}},
+	},
+	["spiderbug"] = {
+		["meattype"] = "meat_spider",
+		["parts"] = {{"part_spiderbug", 20}, {"hide_spiderbug", 6}},
+	},
 
 }
 ix.poaching.KnifeTime = {

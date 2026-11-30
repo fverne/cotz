@@ -103,7 +103,7 @@ ix.jobs.killCredit = {
 		triggers = {"izlomKilled", "groupHumanoidKilled"},
 	},
 	{
-		classes = {"npc_mutant_spider"},
+		classes = {"npc_mutant_spider", "npc_mutant_spider_huntsman"},
 		triggers = {"spiderKilled", "groupPredatorKilled"},
 	},
 	{
@@ -137,5 +137,60 @@ ix.jobs.killCredit = {
 			"npc_mutant_poltergeist_tele",
 		},
 		triggers = {"poltergeistKilled", "groupPsyKilled"},
+	},
+	{
+		classes = {
+			"npc_mutant_watchman",
+			"npc_mutant_watchman_alpha",
+			"npc_mutant_watchman_red",
+			"npc_mutant_watchman_injured",
+			"npc_mutant_watchman_pup",
+		},
+		triggers = {"groupPredatorKilled"},
+	},
+	{
+		classes = {
+			"npc_mutant_lurker",
+		},
+		triggers = {"groupPredatorKilled"},
+	},
+	{
+		classes = {
+			"npc_mutant_nosalis",
+			"npc_mutant_nosalis_hunter",
+			"npc_mutant_nosalis_radioactive",
+			"npc_mutant_nosalis_deformed",
+			"npc_mutant_nosalis_novosib",
+			"npc_mutant_nosalis_female",
+			"npc_mutant_nosalis_rhino",
+		},
+		triggers = {"groupPredatorKilled"},
+	},
+	{
+		classes = {
+			"npc_mutant_darkone",
+			"npc_mutant_darkone_guard",
+			"npc_mutant_darkone_king",
+		},
+		triggers = {"groupPsyKilled", "groupHumanoidKilled"},
+	},
+	{
+		classes = {
+			"npc_mutant_demon",
+			"npc_mutant_demon_devil",
+			"npc_mutant_demon_baby",
+		},
+		triggers = {"groupPredatorKilled"},
+	},
+	{
+		classes = {
+			"npc_mutant_spiderbug",
+			"npc_mutant_spiderbug_female",
+			"npc_mutant_spiderbug_hatchling",
+			"npc_mutant_spiderbug_spitter",
+			"npc_mutant_spiderbug_electric",
+			"npc_mutant_spiderbug_matriarch",
+		},
+		triggers = {"groupPredatorKilled"},
 	},
 }

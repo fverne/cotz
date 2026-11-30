@@ -2,14 +2,16 @@
 
 `lua/entities/stalker_ai/` is the shared base for every `npc_mutant_*` entity. Concrete mutants keep
 their models, melee tables, sounds and tuning in their own `init.lua`. The base supplies combat, the
-COTZ population and sleep integration, navigation recovery, and two opt-in systems: declarative
-abilities and flight. `cotz_human_base` reuses only `sv_performance.lua`.
+COTZ population and sleep integration, navigation recovery, and opt-in systems: declarative
+abilities, flight, wall climbing and procedural legs. `cotz_human_base` reuses only `sv_performance.lua`.
 
 | File | Realm | Owns |
 | --- | --- | --- |
 | `init.lua` | server | Initialisation, Think, melee, damage, death. Includes the other server files. |
 | `sv_abilities.lua` | server | The `ENT.Abilities` runner and shared ability effects. |
 | `sv_flight.lua` | server | `ENT.MovementMode = "fly"` steering. |
+| `sv_climb.lua` | server | `ENT.CanClimb` wall and ceiling climbing. |
+| `cl_procedural_legs.lua` | client | `ENT.ProceduralLegs` foot planting and leg IK. |
 | `sv_navigation.lua`, `schedules.lua` | server | Ground navigation, stranded recovery, schedules. |
 | `sv_performance.lua` | server | Sleep, think intervals and enemy-search budgets. |
 | `cl_init.lua` | client | Drawing. Mutants draw once, in the translucent pass. |
@@ -75,6 +77,7 @@ Other fields:
 - A phase with `untilGrounded = true` waits for landing after its duration, and one with
   `untilAnimationDone = true` waits for the current animation to finish. Either wait is capped at
   `maxDuration` from the phase start (3 seconds by default).
+- `whileClimbing = true` lets the ability run on a wall or ceiling. Others are unavailable while climbing.
 - `onFinish = "Method"` receives `(state, cancelled)`. It also runs when death, removal or sleep abandon
   the ability, so release anything the ability holds, such as a frozen player, there.
 
@@ -90,6 +93,8 @@ Shared effects for ability methods:
   NPCs this mutant may attack, using one sphere query.
 - `self:STALKERNPCAbilityGroundSlam(radius, damage, damageType)` raises dust and damages every entity in
   range with linear falloff, like the original landing shockwaves.
+- `self:STALKERNPCStartPounce(enemy, damage, reach)` arms one slash for an airborne mutant: it hits if it
+  gets within reach of the enemy before landing. Climbing drops use it too.
 - `self:STALKERNPCAbilityDust()` plays the landing dust effect alone.
 - `self:STALKERNPCAbilityLeap(enemy, aimHeight, speedScale)` leaps with explicit ballistics, for mutants
   without navigation leap fields. Pair it with an `untilGrounded` phase.
@@ -119,6 +124,7 @@ These mutants use the system:
 | Skeleton | Damage-triggered fake death; draining grab. |
 | Izlom | Pull; grab and throw. |
 | Spider | Leap while healthy, web spit while wounded; damage-triggered burrow teleport. |
+| Huntsman spider | Bite (also while climbing), pounce, web snare. |
 
 Boar and flesh have no special attacks and need no abilities. The sprig's ambush pose is an idle state
 outside the runner. Continuous effects such as auras, self-ignition and the electric chimera's blast also
@@ -175,6 +181,94 @@ Flyers pursue a visible enemy, then COTZ's last observed player position, the en
 position, a combat approach point or objective, and otherwise wander. They stop moving during attack
 animations and abilities. They sleep in the air under the normal population manager. Melee requires the
 target's height to overlap the flyer's hull, so melee flyers descend to the target's center.
+
+## Climbing
+
+Set `ENT.CanClimb = true` to let a ground mutant use walls and ceilings. It works with any model: the server
+turns the entity so that its up is the surface normal. Everything is collision traces, so it needs neither a
+navmesh nor a nodegraph. Only the world and static props are climbable; brush entities, doors and physics
+props are not.
+
+On the ground the mutant decides at most twice a second, and searches use the event controller's search budget:
+
+| Situation | Response |
+| --- | --- |
+| Enemy more than 64 units above | Walks to a tall wall in a straight line, preferring one near the enemy, and climbs. |
+| Enemy more than 128 units below | Walks to a nearby edge and climbs down the face. |
+| Level enemy hidden or unreachable | Climbs a wall directly ahead if it is taller than `ClimbMinWallHeight`. |
+| Level enemy 350-1400 units away | Sometimes (`ClimbHuntChance`) takes to the ceiling above it. |
+| No enemy | Sometimes climbs a nearby wall, wanders or lurks on the ceiling, then comes down. |
+
+While climbing, the base skips engine schedules, ground navigation and combat pursuit schedules. It drops on
+an enemy from a ceiling or from high on a wall. It leaves the surface at a floor or a ledge, and falls if it
+loses the surface, stalls, ends up in solid geometry or climbs too long. It is then placed where its upright
+hull fits, or back where it started if nowhere nearby does. Sleeping climbers stay where they are and resume
+on waking. Death drops the corpse from the surface.
+
+| Field | Default | Meaning |
+| --- | --- | --- |
+| `ClimbSpeed`, `ClimbChaseSpeedScale` | 160, 1.4 | Surface speed, and its multiplier with an enemy. |
+| `ClimbSurfaceOffset` | 8 | Distance the origin floats off the surface. |
+| `ClimbBodyHeight`, `ClimbHullSize` | 28, 16 | Body centre above the origin, and half width of the collision cube while climbing. |
+| `ClimbFrontReach`, `ClimbBodyReach`, `ClimbBodyWidth` | 56, 44, 16 | Corner feelers, and clearance for the front of the body. |
+| `ClimbHoldDistance` | 56 | Body-to-enemy distance at which it stops closing in. |
+| `ClimbSearchRange`, `ClimbMinWallHeight` | 600, 100 | Wall search distance and minimum height. |
+| `ClimbMaxDuration` | 60 | Seconds before it heads down; it lets go 15 seconds later. |
+| `ClimbHuntChance`, `ClimbIdleChance`, `ClimbCeilingChance` | 0.4, 0.5, 0.8 | Behaviour rolls. Zero disables each. |
+| `ClimbIdleInterval`, `ClimbWanderSeconds`, `ClimbCeilingSeconds` | {8, 16}, {12, 25}, {20, 45} | Idle timing. |
+| `ClimbDropRadius`, `ClimbDropMaxHeight` | 140, 500 | Reach of a ceiling drop. |
+| `ClimbDropDamage` | 0 | Contact damage of a drop. |
+
+Size the offsets to the model. A subclass may override `STALKERNPCClimbDirection(state, enemy, now)` to change
+how it moves on a surface (return a world direction, or nil to hold still), and may use
+`STALKERNPCOnClimbStart(state)` and `STALKERNPCOnClimbEnd(state, reason)` for effects. A mutant with its own
+timed special attacks outside `ENT.Abilities` must not run them while `self.cotzClimbing` is set.
+
+## Procedural legs
+
+Set `ENT.ProceduralLegs` in the mutant's `shared.lua` to plant its feet and bend its legs with inverse
+kinematics instead of walk animations. The model's playing sequence must keep the legs still.
+
+```lua
+ENT.ProceduralLegs = {
+	-- One entry per leg, hip to tip. `branch` is an optional side bone that turns with the hip segment.
+	chains = {{bones = {"Hip_L", "Knee_L", "Foot_L"}, branch = "Spur_L"}},
+	fullSpeed = 230,                   -- speed with the quickest steps
+	reachOffset = Vector(46, 16, 30),  -- optional: front pair target while attacking
+	stepSounds = {"npc/antlion/foot1.wav"},
+}
+```
+
+`stepTrigger`, `stepHeight`, `stepSlow`, `stepFast`, `bob`, `breath`, `stepSoundLevel` and `stepVolume`
+tune the gait; see the defaults in `cl_procedural_legs.lua`. Legs alternate in two groups, assigned by side
+and front-to-back order. Set the networked float `cotzLegReachUntil` to make the front pair rear and the body
+lunge until that time, which stands in for an attack animation.
+
+Nothing runs while the mutant is not drawn. A standing mutant traces nothing, a walking one within 1500 units
+traces twice per step, farther ones skip traces, and beyond 3000 units the authored pose is drawn. A class with
+its own client `Initialize` or `Think` must call the base `STALKERNPCInitProceduralLegs` and
+`STALKERNPCThinkProceduralLegs`.
+
+## Huntsman spider
+
+`npc_mutant_spider_huntsman` is ported, without DrGBase, from the Workshop addon
+["accurate spider [drgbase]"](https://steamcommunity.com/sharedfiles/filedetails/?id=3835764145). It climbs,
+uses procedural legs, bites, pounces, drops from above and spits a web (`ent_huntsman_web`) that holds a
+player for four seconds. Each jump press shortens the hold by 0.4 seconds (`lua/autorun/cotz_websnare.lua`).
+The addon's grabs and kill moves, eating, babies, eggs, placed webs, player control, config tool, prop
+throwing and door opening are not ported.
+
+Its assets are in `cotz_mutantnpc`: `models/aranha/`, `materials/models/aranha/`, `materials/aranha/`,
+`sound/aranha/` and its spawn icon. The addon had no collision model, so `aranha.phy` is a single box over the
+body, built in the asset repository (`work/2026-11-30-accurate-spider-port`). The corpse is therefore rigid,
+and its legs can pass into the ground. The Workshop description states no reuse licence.
+
+It is only admin-spawnable, and its health, damage and harvest values are first-pass placeholders.
+
+## Metro mutants
+
+The 26 mutants ported from the Metro 2033 SNPC addons share `stalker_ai_metro` and are documented in
+[metro-mutants.md](metro-mutants.md).
 
 ## Poltergeists
 
@@ -301,5 +395,11 @@ in a multiplayer session:
    attack effect appears without missing textures, and looping effects stop with their entity. Flames, ball
    lightning and thrown objects damage players; borrowed props regain collision. Killed poltergeists fall as
    visible corpses that yield their element's harvest.
-8. Mutants with translucent effects draw correctly: the bloodsucker's cloak, the burer's shield and
+8. Huntsman spider: legs step on floors, walls and ceilings without stretching or vanishing; it climbs to a
+   player on a roof, climbs down to one below, lurks on ceilings and drops on a player underneath. Check
+   inside and outside corners, low ceilings and doorways: it must never stay stuck in geometry or float.
+   Bullets hit it on the ground and on surfaces. It pounces and bites; the web holds a player, jumping
+   frees them sooner, and dying clears it. Its corpse falls from a ceiling and yields the huntsman harvest.
+   Watch server frame time and client FPS with several spiders.
+9. Mutants with translucent effects draw correctly: the bloodsucker's cloak, the burer's shield and
    controller psy images. Compare client frame time near a mutant group with the previous version.

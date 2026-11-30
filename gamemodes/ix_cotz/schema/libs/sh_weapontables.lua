@@ -507,6 +507,62 @@ ix.armortables.attachments["hide_swampbloodsucker"] = {
 	slot = "exteriorSlots",
 }
 
+ix.armortables.attachments["hide_huntsmanspider"] = {
+	name = "Huntsman Hide",
+	weight = 0.900,
+	uID = "hide_huntsmanspider",
+	slot = "exteriorSlots",
+}
+
+ix.armortables.attachments["hide_watchman"] = {
+	name = "Watchman Hide",
+	weight = 1.800,
+	uID = "hide_watchman",
+	slot = "exteriorSlots",
+}
+
+ix.armortables.attachments["hide_lurker"] = {
+	name = "Lurker Hide",
+	weight = 0.700,
+	uID = "hide_lurker",
+	slot = "exteriorSlots",
+}
+
+ix.armortables.attachments["hide_nosalis"] = {
+	name = "Nosalis Hide",
+	weight = 1.700,
+	uID = "hide_nosalis",
+	slot = "exteriorSlots",
+}
+
+ix.armortables.attachments["hide_nosalisrhino"] = {
+	name = "Nosalis Rhino Hide",
+	weight = 5.200,
+	uID = "hide_nosalisrhino",
+	slot = "exteriorSlots",
+}
+
+ix.armortables.attachments["hide_darkone"] = {
+	name = "Dark One Hide",
+	weight = 0.900,
+	uID = "hide_darkone",
+	slot = "exteriorSlots",
+}
+
+ix.armortables.attachments["hide_demon"] = {
+	name = "Demon Wing Membrane",
+	weight = 1.600,
+	uID = "hide_demon",
+	slot = "exteriorSlots",
+}
+
+ix.armortables.attachments["hide_spiderbug"] = {
+	name = "Spiderbug Shell",
+	weight = 1.300,
+	uID = "hide_spiderbug",
+	slot = "exteriorSlots",
+}
+
 ix.armortables.attachments["hide_mimic"] = {
 	name = "Mimic Hide",
 	weight = 1.200,

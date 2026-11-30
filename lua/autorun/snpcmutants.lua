@@ -97,9 +97,37 @@ AddNPC("Vareshka", "npc_mutant_vareshka")
 local NEW_MUTANTS = {
 	npc_mutant_bloodsucker_swamp = "Bloodsucker (Swamp)",
 	npc_mutant_mimic = "Mimic",
+	npc_mutant_spider_huntsman = "Spider (Huntsman)",
 	npc_mutant_poltergeist_fire = "Poltergeist (Fire)",
 	npc_mutant_poltergeist_electro = "Poltergeist (Electric)",
 	npc_mutant_poltergeist_tele = "Poltergeist (Telekinetic)",
+	-- Ported from the Metro 2033 SNPC addons; see docs/metro-mutants.md.
+	npc_mutant_watchman = "Watchman",
+	npc_mutant_watchman_alpha = "Watchman (Alpha)",
+	npc_mutant_watchman_red = "Watchman (Red)",
+	npc_mutant_watchman_injured = "Watchman (Injured)",
+	npc_mutant_watchman_pup = "Watchman (Pup)",
+	npc_mutant_lurker = "Lurker",
+	npc_mutant_nosalis = "Nosalis",
+	npc_mutant_nosalis_hunter = "Nosalis (Hunter)",
+	npc_mutant_nosalis_radioactive = "Nosalis (Radioactive)",
+	npc_mutant_nosalis_deformed = "Nosalis (Deformed)",
+	npc_mutant_nosalis_novosib = "Nosalis (Novosibirsk)",
+	npc_mutant_nosalis_female = "Nosalis (Female)",
+	npc_mutant_nosalis_rhino = "Nosalis Rhino",
+	npc_mutant_darkone = "Dark One",
+	npc_mutant_darkone_guard = "Dark One (Guard)",
+	npc_mutant_darkone_king = "Dark One (King)",
+	npc_mutant_demon = "Demon",
+	npc_mutant_demon_devil = "Demon (Devil)",
+	npc_mutant_demon_baby = "Demon (Baby)",
+	npc_mutant_spiderbug = "Spiderbug",
+	npc_mutant_spiderbug_female = "Spiderbug (Female)",
+	npc_mutant_spiderbug_hatchling = "Spiderbug (Hatchling)",
+	npc_mutant_spiderbug_spitter = "Spiderbug (Spitter)",
+	npc_mutant_spiderbug_electric = "Spiderbug (Electric)",
+	npc_mutant_spiderbug_matriarch = "Spiderbug (Matriarch)",
+	npc_mutant_spiderbug_small = "Spiderbug (Small)",
 }
 for class, name in pairs(NEW_MUTANTS) do
 	AddNPC(name, class)
@@ -554,6 +582,18 @@ local function AddMutantSounds(name, level, folder, files)
 		AddSound(name .. index, CHAN_VOICE, 1, level, 98, 102, folder .. fileName .. ".ogg")
 	end
 end
+
+local function addHuntsmanSounds(kind, level, files)
+	for index, fileName in ipairs(files) do
+		AddSound("Stalker.Huntsman." .. kind .. index, CHAN_VOICE, 1, level, 94, 104, "aranha/" .. fileName .. ".wav")
+	end
+end
+
+addHuntsmanSounds("Idle", TEMP_IDLEDIST, {"idle1", "idle2", "idle3", "idle4"})
+addHuntsmanSounds("Chase", TEMP_ANGERDIST, {"growl1", "growl2", "hiss1", "hiss2"})
+addHuntsmanSounds("Melee", TEMP_ANGERDIST, {"attack1", "attack2", "attack3"})
+addHuntsmanSounds("Pain", TEMP_ANGERDIST, {"pain1", "pain2", "pain3"})
+addHuntsmanSounds("Die", TEMP_ANGERDIST, {"death"})
 
 AddMutantSounds("Stalker.Mimic.Idle", TEMP_IDLEDIST, "npc/mimic/", {"idle_1", "idle_2", "idle_3", "idle_4"})
 AddMutantSounds("Stalker.Mimic.Chase", TEMP_ANGERDIST, "npc/mimic/", {"attack_0", "attack_1", "attack_2"})

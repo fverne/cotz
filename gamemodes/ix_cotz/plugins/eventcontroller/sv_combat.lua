@@ -20,7 +20,15 @@ local PREY = {boar = true, flesh = true, tark = true, rodent = true, tushkano = 
 local SPECIES_ALIASES = {dog = "blinddog", psydog_phantom = "psydog", rodent = "tushkano",
 	chimera_electro = "electrochimera", classiczombie = "zombie", classiczombie_babka = "zombie",
 	classiczombie_radio = "zombie", classiczombie_volatile = "zombie", bloodsucker_swamp = "bloodsucker",
-	poltergeist_fire = "poltergeist", poltergeist_electro = "poltergeist", poltergeist_tele = "poltergeist"}
+	spider_huntsman = "spider",
+	poltergeist_fire = "poltergeist", poltergeist_electro = "poltergeist", poltergeist_tele = "poltergeist",
+	watchman_alpha = "watchman", watchman_red = "watchman", watchman_injured = "watchman",
+	watchman_pup = "watchman", nosalis_hunter = "nosalis", nosalis_radioactive = "nosalis",
+	nosalis_deformed = "nosalis", nosalis_novosib = "nosalis", nosalis_female = "nosalis",
+	nosalis_rhino = "nosalis", darkone_guard = "darkone", darkone_king = "darkone",
+	demon_devil = "demon", demon_baby = "demon", spiderbug_female = "spiderbug",
+	spiderbug_hatchling = "spiderbug", spiderbug_spitter = "spiderbug", spiderbug_electric = "spiderbug",
+	spiderbug_matriarch = "spiderbug", spiderbug_small = "spiderbug"}
 
 PLUGIN.combatActors = {}
 PLUGIN.combatPacks = {}

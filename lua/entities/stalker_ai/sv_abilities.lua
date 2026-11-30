@@ -7,6 +7,8 @@ local DUST_HEIGHT_MIN, DUST_HEIGHT_MAX = -100, 170
 local DUST_SCALE, DUST_RADIUS, DUST_MAGNITUDE = 200, 16, 8
 local MELEE_IN_RANGE = 2
 local MAX_LEAD_SECONDS = 3
+local POUNCE_SECONDS = 3
+local POUNCE_AIRTIME = 0.25
 
 local validatedDefinitions = setmetatable({}, {__mode = "k"})
 
@@ -100,6 +102,7 @@ end
 
 function ENT:STALKERNPCCanStartAbility(ability, enemy, distanceSqr, meleeRange, now)
 	if ability.triggerOnly or self.cotzAbilityReady[ability.name] > now then return false end
+	if self.cotzClimbing and not ability.whileClimbing then return false end
 	-- Navigation recovery starts leaps itself once it has checked the arc.
 	if ability.navigationLeap and self.cotzUnreachableRecovery then return false end
 	if ability.meleeRange == "outside" and meleeRange == MELEE_IN_RANGE then return false end
@@ -147,6 +150,8 @@ function ENT:STALKERNPCNavigationLeapAbility(shortJump)
 end
 
 function ENT:STALKERNPCStartAbility(ability, enemy)
+	-- Abilities assume an upright mutant on the ground unless they say otherwise.
+	if self.cotzClimbing and not ability.whileClimbing then return false end
 	if self.cotzAbility or self.PlayingAnimation then
 		if not ability.interrupts then return false end
 		if self.cotzAbility and self.cotzAbility.definition.uninterruptible then return false end
@@ -367,6 +372,39 @@ function ENT:STALKERNPCAbilityGroundSlam(radius, damage, damageType)
 			target:TakeDamageInfo(info)
 		end
 	end
+end
+
+-- Arms one contact hit for a mutant that is airborne: it lands on the target once, if it gets within reach
+-- before landing. Think updates it.
+function ENT:STALKERNPCStartPounce(target, damage, reach)
+	if not IsValid(target) then return end
+
+	self.cotzPounce = {target = target, damage = damage, reachSqr = reach ^ 2, started = CurTime()}
+end
+
+function ENT:STALKERNPCUpdatePounce()
+	local pounce = self.cotzPounce
+	local target = pounce.target
+	local age = CurTime() - pounce.started
+	if not IsValid(target) or target:Health() <= 0 or age > POUNCE_SECONDS then
+		self.cotzPounce = nil
+		return
+	end
+	if self:WorldSpaceCenter():DistToSqr(target:WorldSpaceCenter()) > pounce.reachSqr then
+		if age > POUNCE_AIRTIME and self:IsOnGround() then self.cotzPounce = nil end
+		return
+	end
+
+	self.cotzPounce = nil
+	if not self:STALKERNPCCanAttackThis(target) or not self:Visible(target) then return end
+
+	local info = DamageInfo()
+	info:SetDamage(pounce.damage)
+	info:SetDamageType(DMG_SLASH)
+	info:SetAttacker(self)
+	info:SetInflictor(self)
+	info:SetDamagePosition(target:WorldSpaceCenter())
+	target:TakeDamageInfo(info)
 end
 
 function ENT:STALKERNPCAbilityLeap(enemy, aimHeight, speedScale)
