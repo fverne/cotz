@@ -372,7 +372,7 @@ function SWEP:DrawHUD()
 
 			self:drawClumpSpread(x2, y2, self.ClumpSpread, self.CrossAlpha)
 
-			self.CrossAmount = LerpCW20(FT * 10, self.CrossAmount, (self.CurCone * 350) * (90 / (math.Clamp(GetConVar("fov_desired"):GetInt(), 75, 90) - self.CurFOVMod)))
+			self.CrossAmount = LerpCW20(FT * 10, self.CrossAmount, (self.CurCone * 350) * (90 / (math.max(GetConVar("fov_desired"):GetInt(), 75) - self.CurFOVMod)))
 			surface.SetDrawColor(0, 0, 0, self.CrossAlpha * 0.75) -- BLACK crosshair parts
 
 			if self.CrosshairParts.left then

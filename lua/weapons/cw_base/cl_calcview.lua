@@ -280,7 +280,7 @@ function SWEP:CalcView(ply, pos, ang, fov)
 		self.BreathFOVModifier = math.Approach(self.BreathFOVModifier, 0, FT * 10)
 	end
 
-	fov = math.Clamp(fov - self.CurFOVMod - self.BreathFOVModifier, 5, 90)
+	fov = math.max(fov - self.CurFOVMod - self.BreathFOVModifier, 5)
 
 	if self.Owner then
 		if self.ViewbobEnabled then
