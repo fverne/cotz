@@ -44,7 +44,8 @@ net.Receive("cotz/hideouts/manage", function()
 		local id, name = net.ReadString(), net.ReadString()
 		local squad, access = net.ReadBool(), net.ReadString()
 		local manage, canReset = net.ReadBool(), net.ReadBool()
-		local propLimit = net.ReadUInt(7)
+		local propCount, propLimit = net.ReadUInt(16), net.ReadUInt(7)
+		local looseKnown, looseCount, looseLimit = net.ReadBool(), net.ReadUInt(16), net.ReadUInt(8)
 		local leader, fundUpgrades = net.ReadBool(), net.ReadBool()
 		local guests = {}
 		for _ = 1, net.ReadUInt(16) do
@@ -52,7 +53,10 @@ net.Receive("cotz/hideouts/manage", function()
 		end
 		local migrationTarget = net.ReadString()
 		ix.cotzUI.Label(scroll, name, true)
-		ix.cotzUI.Label(scroll, "Prop capacity: " .. propLimit)
+		local loose = looseKnown and tostring(looseCount) or "?"
+		local looseTotal = looseLimit > 0 and " / " .. looseLimit or " (no limit)"
+		ix.cotzUI.Label(scroll, "Loose items in use: " .. loose .. looseTotal)
+		ix.cotzUI.Label(scroll, "Props in use: " .. propCount .. " / " .. propLimit)
 		if scope == "exit" then
 			button(scroll, "Leave hideout", function()
 				sendManagement(panel, id, 9)

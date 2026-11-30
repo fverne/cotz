@@ -49,6 +49,16 @@ function PLUGIN:OpenManagementMenu(client, id, scope)
 	self:ShowManagement(client, id, scope)
 end
 
+-- Returns live counts for a loaded room, otherwise saved ones. Loose items are nil if never saved.
+function PLUGIN:GetHideoutUsage(record)
+	local instance = self.instances[record.id]
+	if instance and instance.state == "active" then
+		return self:GetHideoutPropCount(instance), self:GetHideoutLooseCount(instance)
+	end
+
+	return #(record.furnishings or {}), record.looseItems
+end
+
 function PLUGIN:ShowManagement(client, id, scope)
 	scope = scope or "admin"
 	local records = {}
@@ -74,7 +84,13 @@ function PLUGIN:ShowManagement(client, id, scope)
 		net.WriteString(record.access or "squad")
 		net.WriteBool(self:CanManageHideout(client, record))
 		net.WriteBool(self.members[client] == record.id or self:FindHideoutEntrance(client, record) ~= nil)
+		local propCount, looseCount = self:GetHideoutUsage(record)
+		net.WriteUInt(propCount, 16)
 		net.WriteUInt(self:GetHideoutPropLimit(record), 7)
+		net.WriteBool(looseCount ~= nil)
+		net.WriteUInt(looseCount or 0, 16)
+		-- Zero means no limit; only personal rooms cap loose items.
+		net.WriteUInt(record.ownerType ~= "squad" and self:GetPersonalFloorLimit(record) or 0, 8)
 		net.WriteBool(self:GetSquadRank(client, record) == 2)
 		net.WriteBool(record.fundUpgrades == true)
 		local guests = {}

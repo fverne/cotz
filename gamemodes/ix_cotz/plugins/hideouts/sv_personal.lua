@@ -352,13 +352,8 @@ end
 function PLUGIN:ShouldQueuePersonalFloorItem(instance, ignoredItem)
 	local record = self:GetHideout(instance.id)
 	if not record or record.ownerType == "squad" then return false end
-	local count = 0
-	for id, entity in pairs(instance.items) do
-		if IsValid(entity) and not entity.cotzFloorQueuePending
-			and (not ignoredItem or id ~= ignoredItem:GetID()) then count = count + 1 end
-	end
 
-	return count >= self:GetPersonalFloorLimit(record)
+	return self:GetHideoutLooseCount(instance, ignoredItem) >= self:GetPersonalFloorLimit(record)
 end
 
 function PLUGIN:QueuePersonalFloorItem(instance, entity, callback)

@@ -41,7 +41,7 @@ LocalPlayer = function() return owner end
 player = {GetHumans = function() return {owner, invited, stranger} end}
 dofile("gamemodes/ix_cotz/plugins/hideouts/cl_management.lua")
 
-reads = {"entrance", 1, "1", "Home", false, "invite", true, false, 30, false, false,
+reads = {"entrance", 1, "1", "Home", false, "invite", true, false, 0, 30, true, 0, 4, false, false,
 	2, 2, "Invited", 4, "Character #4"}
 reads[#reads + 1] = ""
 callbacks["cotz/hideouts/manage"]()
@@ -53,7 +53,7 @@ assert(sent[1] == "1" and sent[2] == 7 and sent[3] == "4")
 buttons["Invite character"]()
 assert(#options == 2 and options[1][1] == "Invited" and options[2][1] == "Stranger")
 
-readIndex, reads = 0, {"entrance", 1, "1", "Home", false, "invite", true, false, 30, false, false, 0}
+readIndex, reads = 0, {"entrance", 1, "1", "Home", false, "invite", true, false, 0, 30, true, 0, 4, false, false, 0}
 reads[#reads + 1] = ""
 callbacks["cotz/hideouts/manage"]()
 buttons["Revoke invitation"]()
@@ -63,7 +63,7 @@ print("PASS: invitation menus show saved invitees, including offline characters,
 local confirmation
 ix.cotzUI.Query = function(message, title, label, callback) confirmation = callback end
 panel.nextRequest = nil
-readIndex, reads = 0, {"exit", 1, "1", "Home", false, "invite", true, true, 30, false, false, 0}
+readIndex, reads = 0, {"exit", 1, "1", "Home", false, "invite", true, true, 0, 30, true, 0, 4, false, false, 0}
 reads[#reads + 1] = ""
 callbacks["cotz/hideouts/manage"]()
 buttons["Reset hideout layout"]()
@@ -81,7 +81,7 @@ assert(sent[1] == "1" and sent[2] == 17)
 print("PASS: personal hideout deletion requires confirmation")
 
 dofile("gamemodes/ix_cotz/plugins/hideouts/cl_personal.lua")
-readIndex, reads = 0, {"entrance", 1, "1", "Home", false, "invite", true, false, 30, false, false, 0}
+readIndex, reads = 0, {"entrance", 1, "1", "Home", false, "invite", true, false, 0, 30, true, 0, 4, false, false, 0}
 reads[#reads + 1] = ""
 callbacks["cotz/hideouts/manage"]()
 assert(not buttons["Hideout improvements"] and not buttons["Upgrade prop capacity to 40 (5000 roubles)"])
@@ -96,7 +96,7 @@ print("PASS: door and container menus leave upgrades to the contact; the entranc
 
 panel.nextRequest = nil
 readIndex, reads = 0, {"squad", 1, "1", "Squad home", true, "squad", true, false,
-	30, true, false, 0}
+	0, 30, true, 0, 4, true, false, 0}
 reads[#reads + 1] = ""
 callbacks["cotz/hideouts/manage"]()
 buttons["Use squad vendor funds for hideout upgrades: off"]()
@@ -108,7 +108,7 @@ print("PASS: leader funding controls send the setting action")
 buttons, confirmation = {}, nil
 panel.nextRequest = nil
 readIndex, reads = 0, {"entrance", 1, "1", "Home", false, "invite", true, false,
-	30, false, false, 0, "new_room"}
+	0, 30, true, 0, 4, false, false, 0, "new_room"}
 callbacks["cotz/hideouts/manage"]()
 buttons["Migrate hideout to new_room"]()
 assert(confirmation and sent[2] ~= 18)
@@ -120,7 +120,7 @@ print("PASS: migration offers require confirmation and explain prop loss")
 for _, state in ipairs({{false, false, "new_room"}, {true, true, "new_room"}, {false, true, ""}}) do
 	buttons = {}
 	readIndex, reads = 0, {"entrance", 1, "1", "Home", state[1], "invite", state[2], false,
-		30, false, false, 0, state[3]}
+		0, 30, true, 0, 4, false, false, 0, state[3]}
 	callbacks["cotz/hideouts/manage"]()
 	assert(not buttons["Migrate hideout to new_room"])
 end

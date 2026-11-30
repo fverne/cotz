@@ -38,6 +38,20 @@ Test("personal room labels include their owner rather than the visiting characte
 	assert(PLUGIN:GetHideoutName(record) == record.name)
 end)
 
+Test("management usage reads loaded rooms and falls back to their last save", function()
+	local owner, inventory, instance, record = containerHome()
+	instance.props[NewEntity(nil, instance.origin)] = true
+	instance.items[1] = NewEntity(nil, instance.origin)
+	local props, loose = PLUGIN:GetHideoutUsage(record)
+	assert(props == 1 and loose == 1)
+	PLUGIN.instances[record.id] = nil
+	record.furnishings, record.looseItems = {{}, {}}, nil
+	props, loose = PLUGIN:GetHideoutUsage(record)
+	assert(props == 2 and loose == nil)
+	record.looseItems = 3
+	assert(select(2, PLUGIN:GetHideoutUsage(record)) == 3)
+end)
+
 Test("menu actions retain administrator-only chat counterparts", function()
 	for _, name in ipairs({"HideoutManage", "HideoutEntrancePlace", "HideoutAccess", "HideoutVendorReset",
 		"HideoutContainerPublic"}) do

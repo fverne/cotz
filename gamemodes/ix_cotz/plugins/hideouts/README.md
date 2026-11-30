@@ -504,6 +504,10 @@ Personal owners who have purchased furnishing access receive the same contextual
 building privileges. Personal containers keep their existing owner/private/invited-guest sharing rules.
 The personal room limit applies to new grants on this map and never removes rooms already owned.
 
+The management overview shows loose items and props in use against each room's limit. Squad rooms have no
+loose-item limit. Waiting items are not counted. Unloaded rooms show the counts from their last save;
+loose items show `?` for rooms that have not been saved since this count was added.
+
 ### Prop capacity upgrades
 
 Each personal or squad hideout starts with a **30-prop** furnishing capacity. Owners and squad

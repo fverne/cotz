@@ -111,6 +111,17 @@ function PLUGIN:GetHideoutPropCount(instance)
 	return count
 end
 
+-- Items being moved to the personal waiting list no longer take up floor capacity.
+function PLUGIN:GetHideoutLooseCount(instance, ignoredItem)
+	local count = 0
+	for id, entity in pairs(instance.items) do
+		if IsValid(entity) and not entity.cotzFloorQueuePending
+			and (not ignoredItem or id ~= ignoredItem:GetID()) then count = count + 1 end
+	end
+
+	return count
+end
+
 function PLUGIN:GetSaleCommission()
 	return math.Clamp(math.floor(tonumber(ix.config.Get("hideoutSaleCommission", 5)) or 5), 0, 100)
 end

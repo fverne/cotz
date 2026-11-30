@@ -601,6 +601,8 @@ function PLUGIN:SaveInstance(instance, callback)
 		end
 	end
 	record.furnishings = furnishings
+	-- Unloaded rooms have no item entities, so the management overview reads this count.
+	record.looseItems = self:GetHideoutLooseCount(instance)
 	for key, entity in pairs(instance.shell) do
 		record.shell[key] = IsValid(entity) and self:SerializeProp(entity, instance.origin) or false
 	end
