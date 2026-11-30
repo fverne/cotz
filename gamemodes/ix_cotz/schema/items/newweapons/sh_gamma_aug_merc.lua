@@ -1,0 +1,26 @@
+ITEM.name = "GAMMA Thales EF88"
+ITEM.description = "Thales EF88, chambered for 5.56x45MM."
+ITEM.longdesc = "The Australian bullpup keeps the AUG layout, with the magazine set behind the grip."
+ITEM.category = "GAMMA Weapons"
+
+ITEM.model = "models/cotz/gamma/aug_merc/world.mdl"
+
+ITEM.price = 28500
+ITEM.width = 5
+ITEM.height = 2
+ITEM.unloadedweight = 3.6
+ITEM.bulletweight = 0.012
+
+ITEM.class = "cw_cotz_gamma_aug_merc"
+ITEM.weaponCategory = "primary"
+ITEM.noBusiness = true
+ITEM.canRepair = true
+ITEM.canAttach = false
+ITEM.validAttachments = {}
+ITEM.anomalyInventoryAttachments = true
+
+ITEM.iconCam = {
+	pos = Vector(1.4233, -204.56345, 0.03766),
+	ang = Angle(0, 90, 0),
+	fov = 9.471,
+}

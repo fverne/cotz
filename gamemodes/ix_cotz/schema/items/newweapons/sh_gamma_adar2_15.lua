@@ -1,0 +1,26 @@
+ITEM.name = "GAMMA ADAR 2-15"
+ITEM.description = "ADAR 2-15, chambered for 5.56x45MM."
+ITEM.longdesc = "A civilian carbine built on the AR pattern, with a plain rifle-style stock."
+ITEM.category = "GAMMA Weapons"
+
+ITEM.model = "models/cotz/gamma/adar2_15/world.mdl"
+
+ITEM.price = 17000
+ITEM.width = 5
+ITEM.height = 2
+ITEM.unloadedweight = 3.6
+ITEM.bulletweight = 0.012
+
+ITEM.class = "cw_cotz_gamma_adar2_15"
+ITEM.weaponCategory = "primary"
+ITEM.noBusiness = true
+ITEM.canRepair = true
+ITEM.canAttach = false
+ITEM.validAttachments = {}
+ITEM.anomalyInventoryAttachments = true
+
+ITEM.iconCam = {
+	pos = Vector(5.8076, -205.51289, 0.62059),
+	ang = Angle(0, 90, 0),
+	fov = 11.027,
+}

@@ -1,0 +1,26 @@
+ITEM.name = "GAMMA Steyr AUG A3"
+ITEM.description = "Steyr AUG A3, chambered for 5.56x45MM."
+ITEM.longdesc = "The A3's upper rail replaces the familiar fixed optic of the earlier AUG."
+ITEM.category = "GAMMA Weapons"
+
+ITEM.model = "models/cotz/gamma/aug_a3/world.mdl"
+
+ITEM.price = 33000
+ITEM.width = 5
+ITEM.height = 2
+ITEM.unloadedweight = 3.6
+ITEM.bulletweight = 0.012
+
+ITEM.class = "cw_cotz_gamma_aug_a3"
+ITEM.weaponCategory = "primary"
+ITEM.noBusiness = true
+ITEM.canRepair = true
+ITEM.canAttach = false
+ITEM.validAttachments = {}
+ITEM.anomalyInventoryAttachments = true
+
+ITEM.iconCam = {
+	pos = Vector(1.47893, -204.70488, -0.05996),
+	ang = Angle(0, 90, 0),
+	fov = 8.045,
+}
