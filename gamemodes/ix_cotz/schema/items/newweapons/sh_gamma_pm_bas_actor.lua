@@ -1,6 +1,6 @@
 ITEM.name = "GAMMA Makarov PM \"Mythic\""
-ITEM.description = "Makarov PM \"Mythic\", chambered for 9x18MM."
-ITEM.longdesc = "A compact steel pistol with a small, rounded slide and a short grip."
+ITEM.description = "Makarov PM \"Mythic\", chambered for 9x18mm."
+ITEM.longdesc = "This Soviet legacy is one of the best compact self-defence handguns available. Small, highly reliable, easy to use and easy to maintain, the Pistol Makarova was selected because of its simplicity, easy manufacturing, accuracy and reasonable stopping power. Unfortunately though, it loses out to modern pistols in its class in terms of weight, magazine size and general performance. Some say this pistol was manufactured as a limited run of PMs. Others say its a handcrafted upgrade. Regardless of the truth, it is a fine weapon and comes with a pre-threaded barrel for easy suppressor installation."
 ITEM.category = "GAMMA Weapons (Extra Ports)"
 
 ITEM.model = "models/cotz/gamma/world/pm_bas_actor.mdl"

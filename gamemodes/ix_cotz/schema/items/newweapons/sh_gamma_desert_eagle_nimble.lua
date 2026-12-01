@@ -1,6 +1,6 @@
 ITEM.name = "GAMMA Desert Eagle “Steppe Eagle”"
 ITEM.description = "Desert Eagle “Steppe Eagle”, chambered for .357 Magnum."
-ITEM.longdesc = "The Steppe Eagle shares the broad slide and heavy frame of the Desert Eagle family."
+ITEM.longdesc = "This weapon was brought to the Zone by a stalker named Logan Williams. Disguised as a TIME photographer he managed to single-handedly enter the centre of Pripyat. His current whereabouts are unknown, but he is rumoured to work as an information broker specializing in all matters related to the Zone."
 ITEM.category = "GAMMA Weapons"
 
 ITEM.model = "models/cotz/gamma/world/desert_eagle_nimble.mdl"

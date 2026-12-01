@@ -1,6 +1,6 @@
 ITEM.name = "GAMMA Howa Type 20"
-ITEM.description = "Howa Type 20, chambered for 5.56x45MM."
-ITEM.longdesc = "A modern rifle with a long railed handguard and a straight, collapsible stock."
+ITEM.description = "Howa Type 20, chambered for 5.56x45mm."
+ITEM.longdesc = "A a gas operated, select-fire assault rifle appearing to be an amalgam of many modern weapons such as the FN SCAR-16, SIG 516 and HK 416, with hardly any original features to distinguish it. However, this is not necessarily a bad thing as typical requirements for a military weapon tend to include reliability, durability, ease of maintenance and combat effectiveness; all of which the Howa Type 20 effectively check."
 ITEM.category = "GAMMA Weapons"
 
 ITEM.model = "models/cotz/gamma/world/howa20.mdl"

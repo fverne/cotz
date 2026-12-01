@@ -1,5 +1,5 @@
 ITEM.name = "GAMMA G36K"
-ITEM.description = "G36K, chambered for 5.56x45MM."
+ITEM.description = "G36K, chambered for 5.56x45mm."
 ITEM.longdesc = "A polymer-bodied G36 with a folding stock and a raised top rail."
 ITEM.category = "GAMMA Weapons (Extra Ports)"
 

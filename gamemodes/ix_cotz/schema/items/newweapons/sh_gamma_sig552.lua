@@ -1,6 +1,6 @@
 ITEM.name = "GAMMA SIG SG 550 (SIG552)"
-ITEM.description = "SIG SG 550 (SIG552), chambered for 5.56x45MM."
-ITEM.longdesc = "A short SIG rifle with a folding stock and a compact handguard."
+ITEM.description = "SIG SG 550 (SIG552), chambered for 5.56x45mm."
+ITEM.longdesc = "A marksman variant of the popular SG 550 rifle, the 550-1 constitutes a perfect middle ground between a sniper and an assault rifle while retaining the strong points of both types of weaponry. Though it is somewhat lacking in stopping power and accuracy when compared to a dedicated sniper rifle, it retains the reliability and build quality of the SG 550."
 ITEM.category = "GAMMA Weapons (Extra Ports)"
 
 ITEM.model = "models/cotz/gamma/world/sig552.mdl"

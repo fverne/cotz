@@ -1,6 +1,6 @@
 ITEM.name = "GAMMA RAPTR (USAS-12)"
-ITEM.description = "RAPTR (USAS-12), chambered for 20x70MM."
-ITEM.longdesc = "A heavy automatic shotgun with a thick receiver and a large magazine."
+ITEM.description = "RAPTR (USAS-12), chambered for 20x70mm."
+ITEM.longdesc = "A gas-operated, selective fire, automatic shotgun designed to provide sustained firepower in close-combat scenarios. Although semi-automatic shotguns are common in military and law enforcement use, automatic shotguns are a niche market. Within that niche market, the USAS-12 is one of the most common and successful models available."
 ITEM.category = "GAMMA Weapons (Extra Ports)"
 
 ITEM.model = "models/cotz/gamma/world/usas12.mdl"

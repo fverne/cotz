@@ -1,6 +1,6 @@
 ITEM.name = "GAMMA SKS (B)"
-ITEM.description = "SKS (B), chambered for 7.62x39MM."
-ITEM.longdesc = "A Simonov carbine with its long gas tube above a one-piece stock line."
+ITEM.description = "SKS (B), chambered for 7.62x39mm."
+ITEM.longdesc = "A semi-automatic, gas-operated, self-loading carbine used primarily during the Cold War, the SKS still sees service today with second-line and reserve army units. As it lacked a fire select and was limited to 10 rounds, it was made obsolete by the AK-47."
 ITEM.category = "GAMMA Weapons"
 
 ITEM.model = "models/cotz/gamma/world/sks_b.mdl"

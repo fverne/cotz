@@ -1,6 +1,6 @@
 ITEM.name = "GAMMA AK-74"
-ITEM.description = "AK-74, chambered for 5.45x39MM."
-ITEM.longdesc = "A modern or service-pattern take on the AK-74, with its long gas tube over the barrel."
+ITEM.description = "AK-74, chambered for 5.45x39mm."
+ITEM.longdesc = "Developed in the early 1970s by Mikhail Kalashnikov to replace the AKM, the AK-74 is an adaptation of the 7.62x39mm AKM assault rifle and features several important design improvements including the use of the newer, high velocity 5.45x39mm round. Compared with the preceding AKM, it has better effective firing range, accuracy and reliability."
 ITEM.category = "GAMMA Weapons (Extra Ports)"
 
 ITEM.model = "models/cotz/gamma/world/ak74_n.mdl"

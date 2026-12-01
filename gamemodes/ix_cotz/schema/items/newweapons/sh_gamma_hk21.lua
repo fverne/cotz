@@ -1,5 +1,5 @@
 ITEM.name = "GAMMA HK21E"
-ITEM.description = "HK21E, chambered for 7.62x51MM."
+ITEM.description = "HK21E, chambered for 7.62x51mm."
 ITEM.longdesc = "A belt-fed heavy machine gun built on the long roller-delayed HK receiver."
 ITEM.category = "GAMMA Weapons"
 

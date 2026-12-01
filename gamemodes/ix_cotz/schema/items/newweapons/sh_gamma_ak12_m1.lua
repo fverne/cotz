@@ -1,6 +1,6 @@
 ITEM.name = "GAMMA AK-12"
-ITEM.description = "AK-12, chambered for 5.45x39MM."
-ITEM.longdesc = "A modern AK with a railed top cover and an adjustable stock."
+ITEM.description = "AK-12, chambered for 5.45x39mm."
+ITEM.longdesc = "The standard service assault rifle of the Russian army, designed to replace older AK-74M and AK-100 series rifles. This model is the pinnacle of AK system development, different from the previous generations by its elaborate ergonomics, all-day usability and increased accuracy and precision. Capable of a hyperburst fire mode."
 ITEM.category = "GAMMA Weapons"
 
 ITEM.model = "models/cotz/gamma/world/ak12_m1.mdl"

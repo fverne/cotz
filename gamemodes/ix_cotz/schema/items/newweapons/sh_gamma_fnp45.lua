@@ -1,6 +1,6 @@
 ITEM.name = "GAMMA FNP-45"
 ITEM.description = "FNP-45, chambered for .45 ACP."
-ITEM.longdesc = "The frame is polymer, but the broad slide and double-stack grip give the pistol considerable bulk."
+ITEM.longdesc = "A recoil-operated, polymer-framed pistol that provides good accuracy, outstanding reliability and versatility in a weapon that is comfortable to handle. Created as a homage to John Browning of the M1911 in .45 ACP, it offers an impressive amount of ambidextrous features, even when compared to modern pistols."
 ITEM.category = "GAMMA Weapons"
 
 ITEM.model = "models/cotz/gamma/world/fnp45.mdl"

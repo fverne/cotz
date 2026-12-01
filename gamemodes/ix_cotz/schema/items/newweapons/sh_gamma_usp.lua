@@ -1,6 +1,6 @@
 ITEM.name = "GAMMA HK MK23"
 ITEM.description = "HK MK23, chambered for .45 ACP."
-ITEM.longdesc = "A bulky .45 pistol with an extended barrel and a deep polymer grip."
+ITEM.longdesc = "Originally designed for the American market, the United States law enforcement and military provided much of the design criteria for the USP. Used by many police and special forces units worldwide, the Universal Self-Loading Pistol is known as an accurate and reliable handgun able to withstand extreme punishment and adverse conditions."
 ITEM.category = "GAMMA Weapons"
 
 ITEM.model = "models/cotz/gamma/world/usp.mdl"

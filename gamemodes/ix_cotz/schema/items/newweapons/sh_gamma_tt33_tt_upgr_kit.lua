@@ -1,6 +1,6 @@
 ITEM.name = "GAMMA Mangun's TT-33"
-ITEM.description = "Mangun's TT-33, chambered for 7.62x25MM."
-ITEM.longdesc = "A flat, single-action Soviet pistol with a narrow slide."
+ITEM.description = "Mangun's TT-33, chambered for 7.62x25mm."
+ITEM.longdesc = "A Soviet, semi-automatic pistol developed as a service pistol for the Soviet military to replace the Nagant M1895 revolver. During its lifetime, many communist or Soviet bloc countries made variations of the TT-33 pistol until it was eventually replaced by the Makarov PM in 1952."
 ITEM.category = "GAMMA Weapons (Extra Ports)"
 
 ITEM.model = "models/cotz/gamma/world/tt33_tt_upgr_kit.mdl"

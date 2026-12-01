@@ -1,6 +1,6 @@
 ITEM.name = "GAMMA AK-105"
 ITEM.description = "AK-105, chambered for 5.45x39mm."
-ITEM.longdesc = "The AK-105 sits between a full-length AK-74M and the stubby AKS-74U in size."
+ITEM.longdesc = "A carbine version of the AK-74M rifle, the AK-105, like the AK-104, features a shortened barrel and is ideal for close quarters combat. The rifle is designed with modern and composite materials to significantly reduce weight and improve accuracy."
 ITEM.category = "GAMMA Weapons"
 
 ITEM.model = "models/cotz/gamma/world/ak105.mdl"

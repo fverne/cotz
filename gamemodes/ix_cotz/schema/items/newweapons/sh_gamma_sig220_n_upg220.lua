@@ -1,6 +1,6 @@
 ITEM.name = "GAMMA SIG P220 \"XXX\" [Kit #1]"
 ITEM.description = "SIG P220 \"XXX\" [Kit #1], chambered for .45 ACP."
-ITEM.longdesc = "A SIG P220 rebuilt around the .45 ACP magazine with a slide cut and a mounted sight from a pistol kit."
+ITEM.longdesc = "Often considered the best out-of-the-box .45 caliber double-action pistol available, the P220 is known for accuracy that parallels that of competition handguns. An instant success, it has been adopted by the Swiss and Japanese SDF and many European police organizations. The \"XXX\" includes a threaded barrel, tritium iron sights, laser designator and 12-round magazine, among other various internal modifications."
 ITEM.category = "GAMMA Weapons"
 
 ITEM.model = "models/cotz/gamma/world/sig220_n_upg220.mdl"

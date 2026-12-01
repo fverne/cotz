@@ -1,6 +1,6 @@
 ITEM.name = "GAMMA TOZ-34 (Sawn-off)"
 ITEM.description = "TOZ-34 (Sawn-off), chambered for 12 Gauge."
-ITEM.longdesc = "Both barrels of the over-and-under TOZ-34 and its stock have been sawn short, leaving a pistol grip."
+ITEM.longdesc = "Intended for professional and amateur hunting, the TOZ-34 is an over/under double-barreled shotgun that acquired the state quality mark of the USSR. The barrels and stock have been manually shortened to make the weapon lighter and more compact. Though quick to wield, its range and accuracy suffers but it is a devastating close range weapon, nonetheless."
 ITEM.category = "GAMMA Weapons"
 
 ITEM.model = "models/cotz/gamma/world/toz34_obrez.mdl"

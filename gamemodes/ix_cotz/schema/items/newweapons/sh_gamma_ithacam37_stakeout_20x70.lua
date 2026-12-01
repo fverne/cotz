@@ -1,5 +1,5 @@
 ITEM.name = "GAMMA Ithaca M37 Stakeout [20x70]"
-ITEM.description = "Ithaca M37 Stakeout [20x70], chambered for 20x70MM."
+ITEM.description = "Ithaca M37 Stakeout [20x70], chambered for 20x70mm."
 ITEM.longdesc = "A cut-down Ithaca with a pistol grip, its tube shortened to fit a narrower 20-gauge shell."
 ITEM.category = "GAMMA Weapons"
 

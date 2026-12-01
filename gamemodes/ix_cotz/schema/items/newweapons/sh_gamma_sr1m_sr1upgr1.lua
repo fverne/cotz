@@ -1,6 +1,6 @@
 ITEM.name = "GAMMA Serdyukov SR1M Gyurza Custom"
-ITEM.description = "Serdyukov SR1M Gyurza Custom, chambered for 9x21MM."
-ITEM.longdesc = "A stout Russian pistol made around the 9x21mm cartridge."
+ITEM.description = "Serdyukov SR1M Gyurza Custom, chambered for 9x21mm."
+ITEM.longdesc = "A semi-automatic pistol designed as an analogue of the famous Italian Beretta for the Russian military. However, the constructors decided to make their upcoming creation more powerful and effective in close combat. The result surpassed their greatest expectations, as the newly arrived SR-1 Gyurza was immediately adopted by Federal Protective Services. Includes a threaded barrel and laser designator."
 ITEM.category = "GAMMA Weapons"
 
 ITEM.model = "models/cotz/gamma/world/sr1m_sr1upgr1.mdl"

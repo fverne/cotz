@@ -1,6 +1,6 @@
 ITEM.name = "GAMMA RPK"
-ITEM.description = "RPK, chambered for 7.62x39MM."
-ITEM.longdesc = "A long-barrelled AK support weapon with a heavy stock and a folding bipod."
+ITEM.description = "RPK, chambered for 7.62x39mm."
+ITEM.longdesc = "A light machine gun developed by Mikhail Kalashnikov as part of Soviet efforts to standardize the armory of the Red Army, the RPK replaced the RPD and is still in use as of present day. Featuring a similar design layout to the Kalashnikov series of rifles, it boasts modifications to increase its effective range and accuracy. It is also equipped with an improved barrel to improve sustained fire capability; a common issue with the RPD."
 ITEM.category = "GAMMA Weapons"
 
 ITEM.model = "models/cotz/gamma/world/rpk.mdl"

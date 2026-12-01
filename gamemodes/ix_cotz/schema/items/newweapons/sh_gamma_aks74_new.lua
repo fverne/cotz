@@ -1,6 +1,6 @@
 ITEM.name = "GAMMA AK-74N"
-ITEM.description = "AK-74N, chambered for 5.45x39MM."
-ITEM.longdesc = "The triangular steel stock folds to the left, where its outline is easy to spot among polymer-stock AKs."
+ITEM.description = "AK-74N, chambered for 5.45x39mm."
+ITEM.longdesc = "Developed in the early 1970s by Mikhail Kalashnikov to replace the AKM, the AK-74 is an adaptation of the 7.62x39mm AKM assault rifle and features several important design improvements including the use of the newer, high velocity 5.45x39mm round. Compared with the preceding AKM, it has better effective firing range, accuracy and reliability. All AKS-74 rifles came with a side-folding metal shoulder stock."
 ITEM.category = "GAMMA Weapons (Extra Ports)"
 
 ITEM.model = "models/cotz/gamma/world/aks74_new.mdl"

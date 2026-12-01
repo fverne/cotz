@@ -1,5 +1,5 @@
 ITEM.name = "GAMMA AMB-17"
-ITEM.description = "AMB-17, chambered for 9x39MM."
+ITEM.description = "AMB-17, chambered for 9x39mm."
 ITEM.longdesc = "A compact carbine built around the heavy subsonic 9x39mm cartridge."
 ITEM.category = "GAMMA Weapons"
 

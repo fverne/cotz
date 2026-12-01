@@ -1,6 +1,6 @@
 ITEM.name = "GAMMA Mosin Nagant"
-ITEM.description = "Mosin Nagant, chambered for 7.62x54MMR."
-ITEM.longdesc = "The Mosin Nagant is an old bolt action design with it's origins in the Russian Empire, 1891.\nIt was used extensively as the official service rifle for multiple states and remains in arsenals of guerillas and other formations that needs to utilize a reliable, powerful and cheap rifle.\nIt's especially popular with the hunters in the Zone as the large bullet takes a wild animal out in a single shot.\nVery devastating towards unarmored personnel and personnel in armor alike, with the right ammunition."
+ITEM.description = "Mosin Nagant, chambered for 7.62x54mmR."
+ITEM.longdesc = "The M1891 is bolt-action, internal magazine-fed military rifle used by the armed forces of the Russian Empire, the Soviet Union and various other states. It is one of the most mass-produced military bolt-action rifles in history, with over 37 million units produced since 1891. In spite of its age, it has been used in various conflicts around the world up to present day. Though the Mosin is unable to accommodate the increased barrel pressure of AP rounds, that didn't stop it from being extremely successful in World War II as a sniper rifle when equipped with a 4.0x PE or 3.5x PU scope."
 ITEM.category = "GAMMA Weapons"
 
 ITEM.model = "models/cotz/gamma/world/mosin.mdl"

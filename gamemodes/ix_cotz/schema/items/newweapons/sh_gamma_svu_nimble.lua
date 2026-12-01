@@ -1,6 +1,6 @@
 ITEM.name = "GAMMA OTs-03A SVU-A"
-ITEM.description = "OTs-03A SVU-A, chambered for 7.62x54MMR."
-ITEM.longdesc = "The SVU's bullpup stock houses the Dragunov's action behind the grip, and a sight rides on top."
+ITEM.description = "OTs-03A SVU-A, chambered for 7.62x54mmR."
+ITEM.longdesc = "A rare, compact, fully automatic version of the SVD sniper rifle created for use by the airborne infantry but later employed mainly by the Russian Ministry of Internal Affairs. The main difference between it and the SVD is its compact size and thus improved handling, thanks to a bullpup configuration and shortened barrel."
 ITEM.category = "GAMMA Weapons"
 
 ITEM.model = "models/cotz/gamma/world/svu_nimble.mdl"

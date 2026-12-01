@@ -1,6 +1,6 @@
 ITEM.name = "GAMMA Walther P99 Custom [Kit #1]"
-ITEM.description = "Walther P99 Custom [Kit #1], chambered for 9x19MM."
-ITEM.longdesc = "A P99 with an extended slide, a compensator and a mounted sight from a pistol upgrade kit."
+ITEM.description = "Walther P99 Custom [Kit #1], chambered for 9x19mm."
+ITEM.longdesc = "Legacy and innovation collide to create one of the most iconic and influential pistols in Walther's history.  High-performance and feature-rich, the P99 quickly became one of the most trusted pistols of Law Enforcement officers around the world."
 ITEM.category = "GAMMA Weapons"
 
 ITEM.model = "models/cotz/gamma/world/walther_mod9.mdl"

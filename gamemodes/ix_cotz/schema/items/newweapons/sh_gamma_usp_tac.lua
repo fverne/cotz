@@ -1,6 +1,6 @@
 ITEM.name = "GAMMA HK USP Tactical .45 ACP"
-ITEM.description = "HK USP Tactical .45 ACP, chambered for 9x19MM."
-ITEM.longdesc = "A broad-slide HK pistol with an extended barrel on a polymer frame."
+ITEM.description = "HK USP Tactical .45 ACP, chambered for 9x19mm."
+ITEM.longdesc = "A semi-automatic pistol designed as an improvement of the USP featuring a weighted barrel extension, polygonal rifling and an adjustable trigger that improves weapon accuracy and performance. Used by special forces and competitive shooters worldwide, the USP Match considered a top-of-the-line weapon able to compete with the elite. The custom features a threaded barrel and extended 22-round magazine."
 ITEM.category = "GAMMA Weapons (Extra Ports)"
 
 ITEM.model = "models/cotz/gamma/world/usp_tac.mdl"

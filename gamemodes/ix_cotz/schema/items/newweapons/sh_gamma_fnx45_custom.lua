@@ -1,6 +1,6 @@
 ITEM.name = "GAMMA FNX-45 [custom]"
 ITEM.description = "FNX-45 [custom], chambered for .45 ACP."
-ITEM.longdesc = "A polymer-framed FNX pistol with a red dot fitted into a cut in its slide."
+ITEM.longdesc = "Improving on the FNP-45, the FNX-45 is the latest in technological advancements in handgun engineering, offering .45 ACP performance and a host of unique features that no other handgun can match. The cold hammer-forged stainless steel barrel has a threaded muzzle for the integrated suppressor and the stainless steel slide comes with high-profile combat night sights for easier target acquisition."
 ITEM.category = "GAMMA Weapons"
 
 ITEM.model = "models/cotz/gamma/world/fnx45_custom.mdl"

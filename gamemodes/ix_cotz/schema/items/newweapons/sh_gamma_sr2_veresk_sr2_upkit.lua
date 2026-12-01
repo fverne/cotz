@@ -1,6 +1,6 @@
 ITEM.name = "GAMMA SR-2M Veresk \"Tactical\""
-ITEM.description = "SR-2M Veresk \"Tactical\", chambered for 9x21MM."
-ITEM.longdesc = "A Veresk with a railed top cover carrying a reflex sight over its folding stock."
+ITEM.description = "SR-2M Veresk \"Tactical\", chambered for 9x21mm."
+ITEM.longdesc = "A Russian submachine gun created as a compact weapon capable of engaging enemies wearing Russian class-II body armor and soft-skinned vehicles at distances up to 200 meters. The SR-2M is a modified version with a forward pistol grip under the handguard and a fully-foldable stock. This model has been extensively modified."
 ITEM.category = "GAMMA Weapons"
 
 ITEM.model = "models/cotz/gamma/world/sr2_veresk_sr2_upkit.mdl"

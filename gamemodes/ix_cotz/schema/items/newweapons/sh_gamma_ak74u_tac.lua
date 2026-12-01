@@ -1,6 +1,6 @@
 ITEM.name = "GAMMA AKS-74U \"Tactician\""
-ITEM.description = "AKS-74U \"Tactician\", chambered for 5.45x39MM."
-ITEM.longdesc = "A short AKS-74U rebuilt with railed furniture and an extended magazine."
+ITEM.description = "AKS-74U \"Tactician\", chambered for 5.45x39mm."
+ITEM.longdesc = "The AKS-74U bridges the tactical deployment gap between a submachine gun and an assault rifle and was intended as a compact but relatively powerful automatic alternative to the AKS-74. It is significantly lighter and more maneuverable in tight quarters while still boasting the reliability of a Kalashnikov. This model has been extensively modified, including but not limited to a vertical foregrip extended magazine and laser designator. It's performance is exceptional."
 ITEM.category = "GAMMA Weapons"
 
 ITEM.model = "models/cotz/gamma/world/ak74u_tac.mdl"

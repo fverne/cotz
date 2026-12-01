@@ -1,6 +1,6 @@
 ITEM.name = "GAMMA AK Alfa"
-ITEM.description = "AK Alfa, chambered for 7.62x39MM."
-ITEM.longdesc = "The stamped AK receiver keeps the curved magazine of the 7.62mm rifles."
+ITEM.description = "AK Alfa, chambered for 7.62x39mm."
+ITEM.longdesc = "Developed by a team of engineers and hand-picked Israel Defense Force snipers, the AK Alfa was built on the foundation of the AK and redesigned with the sole purpose of providing outstanding performance on the battlefield in an attempt to improve the ergonomics of the AK rifle while maintaining its reliability and ease of maintenance."
 ITEM.category = "GAMMA Weapons"
 
 ITEM.model = "models/cotz/gamma/world/akm_alfa.mdl"

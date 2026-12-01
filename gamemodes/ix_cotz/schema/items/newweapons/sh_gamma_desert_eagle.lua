@@ -1,6 +1,6 @@
 ITEM.name = "GAMMA Desert Eagle"
 ITEM.description = "Desert Eagle, chambered for .357 Magnum."
-ITEM.longdesc = "The triangular barrel and deep grip give the Desert Eagle its unmistakable bulk."
+ITEM.longdesc = "The IMI Desert Eagle is a semi-automatic handgun notable for chambering the largest centrefire cartridge of any magazine fed, self-loading pistol and also being the heaviest and blockiest gun of its type. You can use it to bludgeon your enemies to death because of its blockiness and weight. Rumour is that there's a stalker with a crowbar wandering around the Zone with a rechambered version of this gun."
 ITEM.category = "GAMMA Weapons"
 
 ITEM.model = "models/cotz/gamma/world/desert_eagle.mdl"

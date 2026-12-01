@@ -1,6 +1,6 @@
 ITEM.name = "GAMMA M60"
-ITEM.description = "M60, chambered for 7.62x51MM."
-ITEM.longdesc = "The broad feed cover and long receiver give the M60 much of its bulk."
+ITEM.description = "M60, chambered for 7.62x51mm."
+ITEM.longdesc = "From a family of American general-purpose machine guns firing from a disintegrating belt of M13 links, the M60 has served with every branch of the U.S. military and its manufacture and continued upgrade for military and commercial purchase continues into the 21st century. Although replaced or supplemented in most roles by other designs, most notably the M240 machine gun, it remains a tried-and-true ammunition-eating, suppressive fire, anti-personnel weapon."
 ITEM.category = "GAMMA Weapons (Extra Ports)"
 
 ITEM.model = "models/cotz/gamma/world/m60.mdl"

@@ -1,6 +1,6 @@
 ITEM.name = "GAMMA Glock 19"
-ITEM.description = "Glock 19, chambered for 9x19MM."
-ITEM.longdesc = "A square-slide Glock with a polymer frame and no external hammer."
+ITEM.description = "Glock 19, chambered for 9x19mm."
+ITEM.longdesc = "Reliability, durability and simplicity have made the Glock 19 one of the most widely used sidearms in law enforcement. Due to its reduced dimensions when compared to the Glock 17, it is ideal for use as a backup weapon or for concealed carry purposes."
 ITEM.category = "GAMMA Weapons"
 
 ITEM.model = "models/cotz/gamma/world/glock.mdl"

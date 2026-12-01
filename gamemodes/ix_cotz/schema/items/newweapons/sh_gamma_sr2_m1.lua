@@ -1,5 +1,5 @@
 ITEM.name = "GAMMA SR-2M Veresk"
-ITEM.description = "SR-2M Veresk, chambered for 9x21MM."
+ITEM.description = "SR-2M Veresk, chambered for 9x21mm."
 ITEM.longdesc = "The SR-2 'Veresk' is a Russian submachine gun designed to fire the 9x21mm Gyurza pistol cartridge. This weapon and its round were created as a compact weapon capable of engaging enemies wearing Russian class-II body armor (able to stop ordinary pistol bullets, such as 9x19mm Parabellum and 7.62x25mm Tokarev), and soft-skinned vehicles, at distances up to 200 metres."
 ITEM.category = "GAMMA Weapons"
 

@@ -1,6 +1,6 @@
 ITEM.name = "GAMMA OC-14 Groza"
-ITEM.description = "OC-14 Groza, chambered for 9x39MM."
-ITEM.longdesc = "Moving the action and magazine behind the grip gives the Groza its compact outline."
+ITEM.description = "OC-14 Groza, chambered for 9x39mm."
+ITEM.longdesc = "The Groza \"Thunder\" modular assault rifle was intended for various special forces in the Russian Army and Internal Affairs Ministry as a dedicated urban warfare weapon. It features a bullpup design with a 40mm grenade launcher located in place of the removable foregrip."
 ITEM.category = "GAMMA Weapons"
 
 ITEM.model = "models/cotz/gamma/world/groza.mdl"

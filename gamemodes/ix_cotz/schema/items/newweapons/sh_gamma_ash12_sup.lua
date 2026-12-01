@@ -1,6 +1,6 @@
 ITEM.name = "GAMMA ShAK-12 (Suppressed)"
 ITEM.description = "ShAK-12 (Suppressed), chambered for 12.7x55mm."
-ITEM.longdesc = "The broad magazine sits behind the grip, leaving room for a substantial barrel in a compact frame."
+ITEM.longdesc = "A dedicated CQB/Urban Operations rifle, developed by request of the Russian FSB for special units that operate in urban environments against heavily armed and organized targets that need to be killed in one shot. Therefore, the ShAK-12 is designed with extreme short-range stopping power in mind."
 ITEM.category = "GAMMA Weapons"
 
 ITEM.model = "models/cotz/gamma/world/ash12_sup.mdl"

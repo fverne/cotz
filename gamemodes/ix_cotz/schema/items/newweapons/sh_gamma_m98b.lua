@@ -1,6 +1,6 @@
 ITEM.name = "GAMMA Barrett M98B"
 ITEM.description = "Barrett M98B, chambered for .300 Win Mag."
-ITEM.longdesc = "The Barrett M98b builds a long bolt-action rifle around a substantial metal chassis. Its stock, barrel and optical mounting space favour a deliberate firing position. The heavy assembly takes up considerable room in a travelling load, well before a sight and ammunition are added."
+ITEM.longdesc = "Barrett wanted to create a tactical firearm chambered for .338 Lapua Magnum but rather than modifying a hunting rifle, they created an original design for the M98B. Sporting a simple design, it is easy for users to disassemble and clean, and thanks to its durability, versatility, and accuracy, is popular among those who demand optimum performance with unmatched reliability."
 ITEM.category = "GAMMA Weapons"
 
 ITEM.model = "models/cotz/gamma/world/m98b.mdl"

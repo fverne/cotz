@@ -1,6 +1,6 @@
 ITEM.name = "GAMMA UMP45 (Custom)"
 ITEM.description = "UMP45 (Custom), chambered for .45 ACP."
-ITEM.longdesc = "The UMP is a blowback operated, magazine-fed submachine gun firing from a closed bolt.\nAs originally designed, the UMP is chambered for larger cartridges than other submachine guns like the MP5, to provide more stopping power against unarmored targets."
+ITEM.longdesc = "Developed as a more powerful, lighter and cheaper successor to the MP5, the UMP45 provides greater stopping power but also produces more recoil. To mitigate this issue, the UMP's cyclic rate of fire was lowered significantly. Though created to replace the MP5, both submachine guns still see production to this day with the UMP being used in more than 20 countries, worldwide."
 ITEM.category = "GAMMA Weapons"
 
 ITEM.model = "models/cotz/gamma/world/ump45_custom.mdl"

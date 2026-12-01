@@ -1,6 +1,6 @@
 ITEM.name = "GAMMA Lebedev PL-15 \"Bearcat\" [Kit #2]"
-ITEM.description = "Lebedev PL-15 \"Bearcat\" [Kit #2], chambered for 9x19MM."
-ITEM.longdesc = "A Lebedev PL-15 with an extended slide and a red dot on a mount ahead of the rear sight."
+ITEM.description = "Lebedev PL-15 \"Bearcat\" [Kit #2], chambered for 9x19mm."
+ITEM.longdesc = "A Russian recoil-operated, locked-breech, semi-automatic pistol, using a modified Browning cam-lock system adapted from the Browning Hi-Power pistol. Built for police and military use, the PL-15's key focus was on ergonomics and safety."
 ITEM.category = "GAMMA Weapons"
 
 ITEM.model = "models/cotz/gamma/world/pl15_tan_pl15_scolaz.mdl"

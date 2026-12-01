@@ -1,6 +1,6 @@
 ITEM.name = "GAMMA M4A1"
-ITEM.description = "M4A1, chambered for 5.56x45MM."
-ITEM.longdesc = "A short carbine with a flat-topped receiver and a collapsible stock."
+ITEM.description = "M4A1, chambered for 5.56x45mm."
+ITEM.longdesc = "Based on the AR-15, the LR-300 is an excellent weapon system suitable for military use in close quarters battle. Its folding skeletal stock makes it ideal for aggressive and rapid building entries that require a compact yet powerful selective fire weapon. Ergonomic and lightweight, it is highly accurate but is sensitive to dirt and therefore, not ideal for tough field conditions. The ML variant has a Picatinny rail for accessory attachment."
 ITEM.category = "GAMMA Weapons (Extra Ports)"
 
 ITEM.model = "models/cotz/gamma/world/lr300.mdl"

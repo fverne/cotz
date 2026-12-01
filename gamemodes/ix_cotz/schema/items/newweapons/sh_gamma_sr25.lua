@@ -1,6 +1,6 @@
 ITEM.name = "GAMMA SR-25"
-ITEM.description = "SR-25, chambered for 7.62x51MM."
-ITEM.longdesc = "The long receiver and wide magazine well distinguish the SR-25 from smaller AR-pattern rifles."
+ITEM.description = "SR-25, chambered for 7.62x51mm."
+ITEM.longdesc = "An AR-15 rifle scaled up to shoot larger cartridges, 60% of the SR-25's parts are interchangeable with AR-15 components. Selling well among civilian shooters who needed an accurate semi-automatic rifle for hunting or target shooting, this rifle also found use within the United State Military. The SR-25 provides military-robust construction and efficient performance, whether engaging close or long-range targets."
 ITEM.category = "GAMMA Weapons"
 
 ITEM.model = "models/cotz/gamma/world/sr25.mdl"

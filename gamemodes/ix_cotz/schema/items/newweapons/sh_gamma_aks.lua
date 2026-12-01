@@ -1,6 +1,6 @@
 ITEM.name = "GAMMA AKS-47"
-ITEM.description = "AKS-47, chambered for 7.62x39MM."
-ITEM.longdesc = "The folding steel stock is the distinguishing feature of this early-pattern AK."
+ITEM.description = "AKS-47, chambered for 7.62x39mm."
+ITEM.longdesc = "The Avtomat Kalashnikova, is a gas-operated assault rifle developed by Russian small-arms designer Mikhail Kalashnikov. After more than seven decades since its creation, the AK-47 and its variants remain one of the most popular and widely used firearms in the world due to their reliability under harsh conditions, low production cost, and ease of use. All AKS-47 rifles featured a downward-folding metal stock."
 ITEM.category = "GAMMA Weapons (Extra Ports)"
 
 ITEM.model = "models/cotz/gamma/world/aks.mdl"

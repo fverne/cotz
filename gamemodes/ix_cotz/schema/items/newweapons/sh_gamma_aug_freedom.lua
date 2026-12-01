@@ -1,6 +1,6 @@
 ITEM.name = "GAMMA Steyr AUG A3 9mm"
-ITEM.description = "Steyr AUG A3 9mm, chambered for 9x19MM."
-ITEM.longdesc = "The bullpup AUG body takes a thin 9mm magazine through an adapter where the rifle magazine would sit."
+ITEM.description = "Steyr AUG A3 9mm, chambered for 9x19mm."
+ITEM.longdesc = "Chambered in 9x19mm Parabellum. Also known as the Steyr AUG Para. It comes with a different unique barrel, bolt and magazine, although a TMP magazine can fit with it. This weapon was made for, as the name would tell, Paratroopers. It is a reliable sub-machinegun, in bullpup format, which is why it's popular amongst Freedomers."
 ITEM.category = "GAMMA Weapons"
 
 ITEM.model = "models/cotz/gamma/world/aug_freedom.mdl"

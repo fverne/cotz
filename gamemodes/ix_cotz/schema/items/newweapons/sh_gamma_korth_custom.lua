@@ -1,6 +1,6 @@
 ITEM.name = "GAMMA Kimber Rapide .45 ACP"
-ITEM.description = "Kimber Rapide .45 ACP, chambered for .45 ACP."
-ITEM.longdesc = "A single-action .45 pistol with a slim grip and an exposed hammer."
+ITEM.description = "Kimber Rapide, chambered for .45 ACP."
+ITEM.longdesc = "A custom pistol made by the legendary, high-end firearms manufacturer, Korth. For some gun aficionados, nothing more needs to be said. Korth weapons are perhaps best known for having price tags that most people would find easier to associate with German cars than German guns, though the entry point is far more accessible. Simply put, Korth guns are legendary."
 ITEM.category = "GAMMA Weapons"
 
 ITEM.model = "models/cotz/gamma/world/korth_custom.mdl"

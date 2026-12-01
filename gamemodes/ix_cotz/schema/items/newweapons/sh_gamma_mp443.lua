@@ -1,5 +1,5 @@
 ITEM.name = "GAMMA MP-443 Grach"
-ITEM.description = "MP-443 Grach, chambered for 9x19MM."
+ITEM.description = "MP-443 Grach, chambered for 9x19mm."
 ITEM.longdesc = "The Grach foregoes a round hammer spur in favor of a flat, square profile at the back of the slide."
 ITEM.category = "GAMMA Weapons"
 

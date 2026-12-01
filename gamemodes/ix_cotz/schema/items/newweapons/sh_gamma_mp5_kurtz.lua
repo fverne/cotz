@@ -1,5 +1,5 @@
 ITEM.name = "GAMMA MP5K"
-ITEM.description = "MP5K, chambered for 9x19MM."
+ITEM.description = "MP5K, chambered for 9x19mm."
 ITEM.longdesc = "A shorter version of the German MP5 submachinegun, mostly identical to the original. It lacks the stock and thus suffers from higher recoil.\nHowever, the gun is very compact and can be easily hidden under most jackets, making it a formidable backup solution.\nThe shorter design means that the bolt is lighter, leading to a higher rate of fire."
 ITEM.category = "GAMMA Weapons"
 

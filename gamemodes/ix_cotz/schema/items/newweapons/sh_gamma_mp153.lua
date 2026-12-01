@@ -1,6 +1,6 @@
 ITEM.name = "GAMMA MP-153"
 ITEM.description = "MP-153, chambered for 12 Gauge."
-ITEM.longdesc = "Originally made for the civilian market, its gas-operated action has found a new audience beyond the perimeter. Usually used for shooting skeet, or hunting small or medium game, however in the zone it becomes an excellent tool for survival.\n\nAmmo: 12 Gauge\nMagazine Capacity: 7"
+ITEM.longdesc = "The first semi-automatic shotgun designed and manufactured by the Izhevsk Mechanical Plant, the MP-153 is one of the most popular semi-automatic shotguns of Russian origin and is widely used for various game hunting. Developed alongside the pump action MP-133 shotgun, it shares many of its parts and is known for its reliability and solid, heavy construction."
 ITEM.category = "GAMMA Weapons"
 
 ITEM.model = "models/cotz/gamma/world/mp153.mdl"

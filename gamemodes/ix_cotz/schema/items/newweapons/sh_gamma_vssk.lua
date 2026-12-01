@@ -1,6 +1,6 @@
 ITEM.name = "GAMMA VSSK Vykhlop"
 ITEM.description = "VSSK Vykhlop, chambered for 12.7x55mm."
-ITEM.longdesc = "A bulky suppressed bullpup rifle with a bolt action and a short box magazine."
+ITEM.longdesc = "A integrally suppressed Russian bullpup, straight-pull bolt-action sniper rifle chambered for subsonic rounds. Intended for special stealth operations, typical targets for the VKS are combatants in heavy body armor or located behind cover."
 ITEM.category = "GAMMA Weapons"
 
 ITEM.model = "models/cotz/gamma/world/vssk.mdl"

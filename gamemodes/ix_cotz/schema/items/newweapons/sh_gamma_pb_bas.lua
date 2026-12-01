@@ -1,6 +1,6 @@
 ITEM.name = "GAMMA PB (BAS)"
-ITEM.description = "PB (BAS), chambered for 9x18MM."
-ITEM.longdesc = "The PB's round suppressor housing gives it a much longer front end than a Makarov."
+ITEM.description = "PB (BAS), chambered for 9x18mm."
+ITEM.longdesc = "The PB (Pistolet Besshumnyj or Silent Pistol) was developed in 1967 for Spetsnaz units of the Soviet Army and KGB operatives. The pistol is based on a modified Makarov PM and features a unique integrated two-part suppressor that reduces bullet velocity to below subsonic levels."
 ITEM.category = "GAMMA Weapons (Extra Ports)"
 
 ITEM.model = "models/cotz/gamma/world/pb_bas.mdl"

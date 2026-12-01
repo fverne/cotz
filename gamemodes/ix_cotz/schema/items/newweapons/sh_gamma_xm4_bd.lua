@@ -1,5 +1,5 @@
 ITEM.name = "GAMMA CAR-15 \"Blood Diamond\""
-ITEM.description = "CAR-15 \"Blood Diamond\", chambered for 5.56x45MM."
+ITEM.description = "CAR-15 \"Blood Diamond\", chambered for 5.56x45mm."
 ITEM.longdesc = "A short CAR-15 carbine with a reflex sight fixed on its flat-top upper."
 ITEM.category = "GAMMA Weapons"
 

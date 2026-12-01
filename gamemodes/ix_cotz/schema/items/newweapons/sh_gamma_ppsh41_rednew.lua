@@ -1,6 +1,6 @@
 ITEM.name = "GAMMA PPSh-41 (REDNEW)"
-ITEM.description = "PPSh-41 (REDNEW), chambered for 7.62x25MM."
-ITEM.longdesc = "The PPSh is a Soviet submachinegun that gained a fearful reputation in World War II as a fast and effective weapon. \nIt's substantial weight coupled with a gas compensator grants it low recoil in bursts and automatic fire. It fires from the open bolt. \nThese have been a popular choice with rookies compared to western, newer submachineguns because of the price and ammunition accessibility."
+ITEM.description = "PPSh-41 (REDNEW), chambered for 7.62x25mm."
+ITEM.longdesc = "A selective-fire, open bolt, blowback submachine gun known for it's high rate of fire, the PPSh saw extensive combat use during World War II, becoming one of the most common infantry weapons of the Soviet Armed Forces with about six million manufactured, making it the most-produced submachine gun of the war. A PPSh with a drum magazine has become one of the symbols of the Soviet soldier on the Eastern Front of WWII Europe."
 ITEM.category = "GAMMA Weapons (Extra Ports)"
 
 ITEM.model = "models/cotz/gamma/world/ppsh41_rednew.mdl"

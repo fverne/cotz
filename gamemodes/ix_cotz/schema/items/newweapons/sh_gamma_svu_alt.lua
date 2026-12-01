@@ -1,6 +1,6 @@
 ITEM.name = "GAMMA OTs-03 SVU (Alternate)"
-ITEM.description = "OTs-03 SVU (Alternate), chambered for 7.62x54MMR."
-ITEM.longdesc = "A bullpup rifle that places its action and magazine behind the pistol grip."
+ITEM.description = "OTs-03 SVU (Alternate), chambered for 7.62x54mmR."
+ITEM.longdesc = "A rare, compact version of the SVD sniper rifle created for use by the airborne infantry but later employed mainly by the Russian Ministry of Internal Affairs. The main difference between it and the SVD is its compact size and thus improved handling, thanks to a bullpup configuration and shortened barrel."
 ITEM.category = "GAMMA Weapons (Extra Ports)"
 
 ITEM.model = "models/cotz/gamma/world/svu_alt.mdl"

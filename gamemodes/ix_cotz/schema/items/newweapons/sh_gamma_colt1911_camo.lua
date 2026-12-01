@@ -1,6 +1,6 @@
 ITEM.name = "GAMMA L.A.R. Grizzly Win Mag .357"
-ITEM.description = "L.A.R. Grizzly Win Mag .357, chambered for .357 Magnum."
-ITEM.longdesc = "A big, long-slide pistol built on 1911 lines for magnum rounds."
+ITEM.description = "L.A.R. Grizzly Win Mag, chambered for .357 Magnum."
+ITEM.longdesc = "Designed by John Browning, the M1911 is an extremely reliable and robust pistol that remained the standard-issue side arm of the US military from 1911 to 1985. To this day, it remains very popular for military, police and civilian use around the world."
 ITEM.category = "GAMMA Weapons"
 
 ITEM.model = "models/cotz/gamma/world/colt1911_camo.mdl"

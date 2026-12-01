@@ -1,6 +1,6 @@
 ITEM.name = "GAMMA RPK-74"
-ITEM.description = "RPK-74, chambered for 5.45x39MM."
-ITEM.longdesc = "A long barrel, bipod and large magazine give it more bulk than a standard rifle."
+ITEM.description = "RPK-74, chambered for 5.45x39mm."
+ITEM.longdesc = "A light machine gun developed by Mikhail Kalashnikov as part of Soviet efforts to standardize the armory of the Red Army, the RPK replaced the RPD and is still in use as of present day. The RPK-74 features a large amount of improvements, including but not limited to an improved barrel, a new gas block for improved muzzle velocity and a bipod."
 ITEM.category = "GAMMA Weapons (Extra Ports)"
 
 ITEM.model = "models/cotz/gamma/world/rpk74.mdl"

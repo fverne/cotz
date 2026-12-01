@@ -1,6 +1,6 @@
 ITEM.name = "GAMMA KS-23 Shortie"
-ITEM.description = "KS-23 Shortie, chambered for 23x75MM."
-ITEM.longdesc = "The bore of this pump gun was cut from anti-aircraft barrel stock, so each shell is wider than a thumb."
+ITEM.description = "KS-23 Shortie, chambered for 23x75mm."
+ITEM.longdesc = "At its core, the KS-23 is a manually-actuated, pump-action \"shotgun\" that fires unique 23mm shells. Though, while displaying an appearance more akin to a shotgun, the Russians designated the KS-23 as a \"Special Carbine\" due to its large-caliber rifled 700mm barrel when compared to the standard smoothbore barrels of conventional shotguns. The Shortie features a slimmed down 510mm barrel."
 ITEM.category = "GAMMA Weapons"
 
 ITEM.model = "models/cotz/gamma/world/ks23_23_up.mdl"

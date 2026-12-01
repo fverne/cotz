@@ -1,6 +1,6 @@
 ITEM.name = "GAMMA AKM"
-ITEM.description = "AKM, chambered for 7.62x39MM."
-ITEM.longdesc = "The stamped AK receiver keeps the curved magazine of the 7.62mm rifles."
+ITEM.description = "AKM, chambered for 7.62x39mm."
+ITEM.longdesc = "An improved version of the AK-47 rifle featuring detailed improvements and enhancements that optimized the rifle for mass production. Among these changes, the AKM's weight was reduced, the accuracy during automatic fire was increased and several reliability issues were addressed."
 ITEM.category = "GAMMA Weapons (Extra Ports)"
 
 ITEM.model = "models/cotz/gamma/world/akm_bas.mdl"

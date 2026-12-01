@@ -1,6 +1,6 @@
 ITEM.name = "GAMMA RPK-16 LMG"
-ITEM.description = "RPK-16 LMG, chambered for 5.45x39MM."
-ITEM.longdesc = "A long barrel, bipod and large magazine give it more bulk than a standard rifle."
+ITEM.description = "RPK-16 LMG, chambered for 5.45x39mm."
+ITEM.longdesc = "Designed as a private venture by Kalashnikov Concern and intended for use by the Russian Army and special forces, the RPK-16 is based on the AK-12 assault rifle and is the proposed replacement for the venerable RPK-74. Capable of a hyperburst fire mode."
 ITEM.category = "GAMMA Weapons"
 
 ITEM.model = "models/cotz/gamma/world/rpk74_16.mdl"

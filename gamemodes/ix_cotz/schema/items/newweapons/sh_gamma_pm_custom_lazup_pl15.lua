@@ -1,6 +1,6 @@
 ITEM.name = "GAMMA Makarov PM Pistol 9x18"
-ITEM.description = "Makarov PM Pistol 9x18, chambered for 9x18MM."
-ITEM.longdesc = "A compact steel pistol with a small, rounded slide and a short grip."
+ITEM.description = "Makarov PM Pistol 9x18, chambered for 9x18mm."
+ITEM.longdesc = "This Soviet legacy is one of the best compact self-defence handguns available. Small, highly reliable, easy to use and easy to maintain, the Pistol Makarova was selected because of its simplicity, easy manufacturing, accuracy and reasonable stopping power. Unfortunately though, it loses out to modern pistols in its class in terms of weight, magazine size and general performance."
 ITEM.category = "GAMMA Weapons (Extra Ports)"
 
 ITEM.model = "models/cotz/gamma/world/pm_custom_lazup_pl15.mdl"

@@ -1,6 +1,6 @@
 ITEM.name = "GAMMA SA-58 OSW"
-ITEM.description = "SA-58 OSW, chambered for 7.62x51MM."
-ITEM.longdesc = "A cut-down FAL-pattern carbine with a very short barrel and a folding stock."
+ITEM.description = "SA-58 OSW, chambered for 7.62x51mm."
+ITEM.longdesc = "A assault-carbine variant of the paratrooper model FAL able to use any metric-measurement FAL magazines. Notable changes are the side-folding polymer stock and shorter barrel. While civilians are limited to semi-automatic, military and law enforcement variants are equipped with a full-auto option."
 ITEM.category = "GAMMA Weapons"
 
 ITEM.model = "models/cotz/gamma/world/fal_sa58_osw.mdl"

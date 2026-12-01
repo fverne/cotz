@@ -1,6 +1,6 @@
 ITEM.name = "GAMMA FN SCAR-H"
-ITEM.description = "FN SCAR-H, chambered for 7.62x51MM."
-ITEM.longdesc = "The thick upper receiver carries the rail, while the stock folds alongside the lower."
+ITEM.description = "FN SCAR-H, chambered for 7.62x51mm."
+ITEM.longdesc = "In early 2004, USSOCOM issued a design request for a family of assault rifles using two different calibers while keeping the parts and ergonomics nearly-identical; hence the Special Operations Forces Combat Assault Rifle \"SCAR\" was born into service. Firing the long-range, hard-hitting 7.62x51mm NATO cartridge, the selective-fire FN SCAR-H's innovative gas-operated, short-stroke piston system reduces fouling for greater reliability."
 ITEM.category = "GAMMA Weapons (Extra Ports)"
 
 ITEM.model = "models/cotz/gamma/world/scar_new.mdl"

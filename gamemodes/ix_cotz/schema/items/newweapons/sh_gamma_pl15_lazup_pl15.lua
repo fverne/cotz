@@ -1,6 +1,6 @@
 ITEM.name = "GAMMA Lebedev PL-15 (Laser)"
-ITEM.description = "Lebedev PL-15 (Laser), chambered for 9x19MM."
-ITEM.longdesc = "A slim-framed modern Russian service pistol with a flat-sided slide."
+ITEM.description = "Lebedev PL-15 (Laser), chambered for 9x19mm."
+ITEM.longdesc = "A Russian recoil-operated, locked-breech, semi-automatic pistol, using a modified Browning cam-lock system adapted from the Browning Hi-Power pistol. Built for police and military use, the PL-15's key focus was on ergonomics and safety."
 ITEM.category = "GAMMA Weapons (Extra Ports)"
 
 ITEM.model = "models/cotz/gamma/world/pl15_lazup_pl15.mdl"

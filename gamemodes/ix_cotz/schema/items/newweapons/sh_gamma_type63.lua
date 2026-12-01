@@ -1,6 +1,6 @@
 ITEM.name = "GAMMA Type 63"
-ITEM.description = "Type 63, chambered for 7.62x39MM."
-ITEM.longdesc = "The Type 63 resembles an SKS at a glance, but its detachable magazine breaks the stock's underside."
+ITEM.description = "Type 63, chambered for 7.62x39mm."
+ITEM.longdesc = "A fully-automatic, rotating bolt assault rifle bearing a striking resemblance to the Soviet-made SKS. The Type 63 was intended to replace the Type 56 semi-automatic carbine in Chinese service when military infantry needed a compromise between firepower and long range accuracy."
 ITEM.category = "GAMMA Weapons (Extra Ports)"
 
 ITEM.model = "models/cotz/gamma/world/type63.mdl"

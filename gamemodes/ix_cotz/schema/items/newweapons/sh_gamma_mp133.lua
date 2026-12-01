@@ -1,6 +1,6 @@
 ITEM.name = "GAMMA MP-133"
 ITEM.description = "MP-133, chambered for 12 Gauge."
-ITEM.longdesc = "The ribbed fore-end moves the action by hand, unlike the outwardly similar MP-153."
+ITEM.longdesc = "An evolution of the earlier IZh-81 pump action shotgun, the MP-133 was intended for civilian and security markets as a reliable and practical hunting and self-defence weapon."
 ITEM.category = "GAMMA Weapons"
 
 ITEM.model = "models/cotz/gamma/world/mp133.mdl"

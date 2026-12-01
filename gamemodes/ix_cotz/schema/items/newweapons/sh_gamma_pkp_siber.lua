@@ -1,6 +1,6 @@
 ITEM.name = "GAMMA PKP Pecheneg (SIBER)"
-ITEM.description = "PKP Pecheneg (SIBER), chambered for 7.62x54MMR."
-ITEM.longdesc = "The long barrel jacket extends to the bipod near the muzzle."
+ITEM.description = "PKP Pecheneg (SIBER), chambered for 7.62x54mmR."
+ITEM.longdesc = "A modernized PKM machine gun chambered for the 7.62x54mm round, said to be more accurate than all its predecessors due to a heavier, non-removable forced air cooling barrel with radial cooling ribs and a unique handle which eliminates the haze effect from hot gases. Currently in use by Russian Army Spetsnaz and, though it was developed mainly for infantry use, is often fitted to light vehicles."
 ITEM.category = "GAMMA Weapons"
 
 ITEM.model = "models/cotz/gamma/world/pkp_siber.mdl"

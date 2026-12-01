@@ -1,6 +1,6 @@
 ITEM.name = "GAMMA AS Val"
-ITEM.description = "AS Val, chambered for 9x39MM."
-ITEM.longdesc = "The integral suppressor runs forward from a narrow receiver."
+ITEM.description = "AS Val, chambered for 9x39mm."
+ITEM.longdesc = "Engineered for Soviet special operations units, the AS Val is a gas operated, integrally suppressed weapon that was set to supersede the AK-47 and AKM rifles. It is easily disassembled and concealed, lightweight and comfortable to fire with the suppressor reducing bullet velocity to below subsonic levels. Today, the AS VAL sees widespread use among Russian special forces."
 ITEM.category = "GAMMA Weapons"
 
 ITEM.model = "models/cotz/gamma/world/val.mdl"

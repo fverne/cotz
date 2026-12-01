@@ -1,6 +1,6 @@
 ITEM.name = "GAMMA Ruger SR-556"
-ITEM.description = "Ruger SR-556, chambered for 5.56x45MM."
-ITEM.longdesc = "The Ruger SR-556 drives its AR bolt with a gas piston, and a reflex sight sits on its flat-top rail."
+ITEM.description = "Ruger SR-556, chambered for 5.56x45mm."
+ITEM.longdesc = "A semi-automatic, piston-driven, gas-operated AR-15 style rifle. Lightweight and ergonomic, Ruger wanted to minimize the sharp impulse of the piston striking the bolt carrier typically found in short-stroke ARs, and instead used a two-stage design in which the piston delivers two smaller impulses to the operating rod instead. This design choice allows the weapon to be easier to handle and more accurate during sustained fire. Capable of a hyperburst fire mode."
 ITEM.category = "GAMMA Weapons"
 
 ITEM.model = "models/cotz/gamma/world/m4_ru556.mdl"

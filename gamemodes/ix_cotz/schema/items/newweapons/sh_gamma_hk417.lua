@@ -1,6 +1,6 @@
 ITEM.name = "GAMMA HK417"
-ITEM.description = "HK417, chambered for 7.62x51MM."
-ITEM.longdesc = "The wider magazine well and heavier receiver distinguish the HK417 from the smaller HK416."
+ITEM.description = "HK417, chambered for 7.62x51mm."
+ITEM.longdesc = "A reliable, gas-operated, selective-fire rifle with a rotating bolt, intended for use in roles where the greater penetrative power, stopping power and range of the 7.62x51mm cartridge are required. It has been adopted for service by a number of armed forces, special forces and police organizations."
 ITEM.category = "GAMMA Weapons (Extra Ports)"
 
 ITEM.model = "models/cotz/gamma/world/hk417.mdl"

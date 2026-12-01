@@ -1,6 +1,6 @@
 ITEM.name = "GAMMA Fort-17 (GSH18)"
-ITEM.description = "Fort-17 (GSH18), chambered for 9x18MM."
-ITEM.longdesc = "A Ukrainian service pistol with a compact steel slide and a roomy grip."
+ITEM.description = "Fort-17 (GSH18), chambered for 9x18mm."
+ITEM.longdesc = "In the early 2000s, the Russian military sought a new light, effective and easily concealable sidearm to replace the Makarov. Designed by Gryazev and Shipunow, the outcome was the Gsh-18; a recoil-operated, striker-fired, locked breech pistol and, at the time of production, the lightest pistol in the world. It was immediately adopted by all branches of the Russian military."
 ITEM.category = "GAMMA Weapons (Extra Ports)"
 
 ITEM.model = "models/cotz/gamma/world/gsh18.mdl"

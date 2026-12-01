@@ -1,6 +1,6 @@
 ITEM.name = "GAMMA MP-412 Rex"
 ITEM.description = "MP-412 Rex, chambered for .357 Magnum."
-ITEM.longdesc = "A break-top revolver whose steel cylinder swings forward to eject all six cases at once."
+ITEM.longdesc = "A Russian .357 double-action revolver most notable for its unique break-action chamber and automatic ejector. Though it was designed for export (REvolver for eXport), it never was put into full production due to lack of a market and restrictive gun import laws in the United States."
 ITEM.category = "GAMMA Weapons"
 
 ITEM.model = "models/cotz/gamma/world/mp412.mdl"

@@ -1,6 +1,6 @@
 ITEM.name = "GAMMA Walther P99 (P99)"
-ITEM.description = "Walther P99 (P99), chambered for 9x19MM."
-ITEM.longdesc = "A striker-fired Walther with a polymer frame and a contoured grip."
+ITEM.description = "Walther P99 (P99), chambered for 9x19mm."
+ITEM.longdesc = "Legacy and innovation collide to create one of the most iconic and influential pistols in Walther's history.  High-performance and feature-rich, the P99 quickly became one of the most trusted pistols of Law Enforcement officers around the world."
 ITEM.category = "GAMMA Weapons"
 
 ITEM.model = "models/cotz/gamma/world/walther_p99.mdl"

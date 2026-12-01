@@ -1,6 +1,6 @@
 ITEM.name = "GAMMA VSS Vintorez (N1)"
-ITEM.description = "VSS Vintorez (N1), chambered for 9x39MM."
-ITEM.longdesc = "The long round suppressor runs forward of the VSS handguard."
+ITEM.description = "VSS Vintorez (N1), chambered for 9x39mm."
+ITEM.longdesc = "Intended for various Spetsnaz troops of the Soviet Army, KGB and MVD, the VSS is quite popular among its users for its stealthy capabilities, integral suppressor and the great lethality of the heavy 9x39mm round."
 ITEM.category = "GAMMA Weapons"
 
 ITEM.model = "models/cotz/gamma/world/vintorez_n1.mdl"

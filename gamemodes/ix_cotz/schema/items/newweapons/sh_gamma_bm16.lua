@@ -1,6 +1,6 @@
 ITEM.name = "GAMMA TOZ-66 (Sawn-off)"
 ITEM.description = "TOZ-66 (Sawn-off), chambered for 12 Gauge."
-ITEM.longdesc = "This sawn-off double barrelled shotgun is a must-have in many rookies eyes.\nIt dispatches mutants and unarmored stalkers with ease, and is cheap to keep supplied with ammo."
+ITEM.longdesc = "A break-action, double barrel shotgun intended for amateur hunting and general civilian use. The barrels and stock have been manually shortened to make the weapon lighter and more compact. Though quick to wield, its range and accuracy suffers but it is a devastating close range weapon, nonetheless."
 ITEM.category = "GAMMA Weapons"
 
 ITEM.model = "models/cotz/gamma/world/bm16.mdl"

@@ -1,6 +1,6 @@
 ITEM.name = "GAMMA PP-19-01 Vityaz [Kit]"
-ITEM.description = "PP-19-01 Vityaz [Kit], chambered for 9x19MM."
-ITEM.longdesc = "A Vityaz rebuilt from an upgrade kit, its AK-pattern receiver fed from a long 9mm magazine."
+ITEM.description = "PP-19-01 Vityaz [Kit], chambered for 9x19mm."
+ITEM.longdesc = "A 9x19mm Parabellum submachine gun developed from the PP-19 Bizon. Based on the AK-74 and even sharing most of its parts, it is considered to be the \"MP5 of the Russian Federation\"."
 ITEM.category = "GAMMA Weapons"
 
 ITEM.model = "models/cotz/gamma/world/vityaz_vitup.mdl"

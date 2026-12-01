@@ -1,6 +1,6 @@
 ITEM.name = "GAMMA G3A3"
-ITEM.description = "G3A3, chambered for 7.62x51MM."
-ITEM.longdesc = "A long, heavy battle rifle with a box magazine ahead of the trigger group."
+ITEM.description = "G3A3, chambered for 7.62x51mm."
+ITEM.longdesc = "In the world of battle rifles, the Heckler and Koch G3 is an important part of firearms history, known for being incredibly durable, reliable and decently accurate. The A3 varient features a retractable stock."
 ITEM.category = "GAMMA Weapons (Extra Ports)"
 
 ITEM.model = "models/cotz/gamma/world/g3.mdl"

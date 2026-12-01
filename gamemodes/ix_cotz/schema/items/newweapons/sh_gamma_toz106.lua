@@ -1,6 +1,6 @@
 ITEM.name = "GAMMA TOZ-106"
 ITEM.description = "A compact bolt-action shotgun chambered for 20x70mm shells."
-ITEM.longdesc = "The TOZ-106 has a wire stock that folds under its wooden fore-end. Its short magazine holds two shells."
+ITEM.longdesc = "Widely known by its vernacular name, the Death of the Chairman for its compact size, the TOZ-106 is a bolt-action, single-barreled 20 gauge shotgun with a sliding breech bolt."
 ITEM.category = "GAMMA Weapons"
 
 ITEM.model = "models/cotz/gamma/world/toz106.mdl"

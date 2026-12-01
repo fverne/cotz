@@ -1,6 +1,6 @@
 ITEM.name = "GAMMA Upgraded OTs-02 Kiparis"
-ITEM.description = "Upgraded OTs-02 Kiparis, chambered for 9x18MM."
-ITEM.longdesc = "A Kiparis rebuilt from a workshop kit, keeping the folding stock over its short blowback action."
+ITEM.description = "Upgraded OTs-02 Kiparis, chambered for 9x18mm."
+ITEM.longdesc = "Based on the Czechoslovak Skorpion vz.61, the OTs-02 is a blowback operated submachine gun used by the Russian Internal Affairs Ministry as a special purpose police weapon. Powered by free bolt recoil with shots fired from a closed bolt, the weapon's accuracy is surprisingly good, even under fully automatic fire. To further increase weapon stability, a folding stock is included that folds up on top of the receiver."
 ITEM.category = "GAMMA Weapons"
 
 ITEM.model = "models/cotz/gamma/world/kiparis_ots2_upgr_kit.mdl"
