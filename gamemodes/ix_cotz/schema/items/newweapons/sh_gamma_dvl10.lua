@@ -3,7 +3,7 @@ ITEM.description = "DVL-10 M2 Urbana, chambered for 7.62x51MM."
 ITEM.longdesc = "A Russian precision rifle with a chassis stock and a bolt action."
 ITEM.category = "GAMMA Weapons"
 
-ITEM.model = "models/cotz/gamma/dvl10/world.mdl"
+ITEM.model = "models/cotz/gamma/world/dvl10.mdl"
 
 ITEM.price = 38500
 ITEM.width = 6

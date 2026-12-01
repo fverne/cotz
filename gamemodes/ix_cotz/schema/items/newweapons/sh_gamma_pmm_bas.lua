@@ -3,7 +3,7 @@ ITEM.description = "Makarov PMM, chambered for 9x18MM."
 ITEM.longdesc = "The wider grip accommodates a larger magazine than the original PM."
 ITEM.category = "GAMMA Weapons (Extra Ports)"
 
-ITEM.model = "models/cotz/gamma/pmm_bas/world.mdl"
+ITEM.model = "models/cotz/gamma/world/pmm_bas.mdl"
 
 ITEM.price = 1100
 ITEM.width = 2

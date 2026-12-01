@@ -191,7 +191,7 @@ PLUGIN:EntityTakeDamage(client, radiation)
 suitsPlugin:EntityTakeDamage(client, radiation)
 check(helmet.data.durability == 99, "Radiation wear is independent of hook order")
 PLUGIN = {}
-loadMethod("gamemodes/ix_cotz/plugins/psyhealth.lua", "function PLUGIN:EntityTakeDamage(", _G)
+loadMethod("gamemodes/ix_cotz/plugins/psyhealth/sh_plugin.lua", "function PLUGIN:EntityTakeDamage(", _G)
 client.DamagePsyHealth = function() end
 client.GetPsyHealth = function() return 100 end
 helmet.data.durability = 100
@@ -309,7 +309,7 @@ end
 for _, entry in ipairs({
 	{suitsPath, DMG_BULLET},
 	{"gamemodes/ix_cotz/plugins/radiation/sh_plugin.lua", DMG_RADIATION},
-	{"gamemodes/ix_cotz/plugins/psyhealth.lua", DMG_SONIC},
+	{"gamemodes/ix_cotz/plugins/psyhealth/sh_plugin.lua", DMG_SONIC},
 }) do
 	PLUGIN = {}
 	loadMethod(entry[1], "function PLUGIN:EntityTakeDamage(", _G)

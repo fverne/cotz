@@ -3,7 +3,7 @@ ITEM.description = "M249 SAW, chambered for 5.56x45MM."
 ITEM.longdesc = "The feed cover opens above the belt path, with a folding bipod stowed under the barrel."
 ITEM.category = "GAMMA Weapons"
 
-ITEM.model = "models/cotz/gamma/m249/world.mdl"
+ITEM.model = "models/cotz/gamma/world/m249.mdl"
 
 ITEM.price = 55000
 ITEM.width = 6

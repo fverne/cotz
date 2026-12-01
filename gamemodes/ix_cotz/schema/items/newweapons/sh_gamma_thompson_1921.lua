@@ -3,7 +3,7 @@ ITEM.description = "Thompson Model 1921, chambered for .45 ACP."
 ITEM.longdesc = "A heavy steel Thompson with a wooden stock and a straight sighting line."
 ITEM.category = "GAMMA Weapons"
 
-ITEM.model = "models/cotz/gamma/thompson_1921/world.mdl"
+ITEM.model = "models/cotz/gamma/world/thompson_1921.mdl"
 
 ITEM.price = 18000
 ITEM.width = 4

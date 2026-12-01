@@ -3,7 +3,7 @@ ITEM.description = "RD 5.45 Custom \"ISG\", chambered for 5.45x39MM."
 ITEM.longdesc = "A modern or service-pattern take on the AK-74, with its long gas tube over the barrel."
 ITEM.category = "GAMMA Weapons"
 
-ITEM.model = "models/cotz/gamma/ak74_isg/world.mdl"
+ITEM.model = "models/cotz/gamma/world/ak74_isg.mdl"
 
 ITEM.price = 15000
 ITEM.width = 5

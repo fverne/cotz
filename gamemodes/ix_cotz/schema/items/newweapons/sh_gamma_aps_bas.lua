@@ -3,7 +3,7 @@ ITEM.description = "APS Stechkin (BAS), chambered for 9x18MM."
 ITEM.longdesc = "When the Stetchkin automatic pistol was phased out of Soviet army service, a few hundred mysteriously made their way into the Zone.\nIt's low weight, fully automatic capacity and concealability makes it an useful alternative to a submachinegun.\nAutomatic fire makes recoil control an issue."
 ITEM.category = "GAMMA Weapons (Extra Ports)"
 
-ITEM.model = "models/cotz/gamma/aps_bas/world.mdl"
+ITEM.model = "models/cotz/gamma/world/aps_bas.mdl"
 
 ITEM.price = 7500
 ITEM.width = 2

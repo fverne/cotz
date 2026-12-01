@@ -3,7 +3,7 @@ ITEM.description = "SIG SG 550 (Camo), chambered for 5.56x45MM."
 ITEM.longdesc = "The long handguard carries a folding bipod that tucks away close to the rifle."
 ITEM.category = "GAMMA Weapons (Extra Ports)"
 
-ITEM.model = "models/cotz/gamma/sig550_camo/world.mdl"
+ITEM.model = "models/cotz/gamma/world/sig550_camo.mdl"
 
 ITEM.price = 27000
 ITEM.width = 5

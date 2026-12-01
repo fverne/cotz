@@ -3,7 +3,7 @@ ITEM.description = "AK-101 \"Swamp Thing\", chambered for 5.56x45MM."
 ITEM.longdesc = "An AK-101 finished in a mottled green pattern and fitted with an extended magazine."
 ITEM.category = "GAMMA Weapons"
 
-ITEM.model = "models/cotz/gamma/ak105_swamp/world.mdl"
+ITEM.model = "models/cotz/gamma/world/ak105_swamp.mdl"
 
 ITEM.price = 17000
 ITEM.width = 5

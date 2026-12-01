@@ -3,7 +3,7 @@ ITEM.description = "Beretta M9A3, chambered for 9x19MM."
 ITEM.longdesc = "The open-topped Beretta slide leaves most of the barrel exposed."
 ITEM.category = "GAMMA Weapons"
 
-ITEM.model = "models/cotz/gamma/beretta/world.mdl"
+ITEM.model = "models/cotz/gamma/world/beretta.mdl"
 
 ITEM.price = 3000
 ITEM.width = 2

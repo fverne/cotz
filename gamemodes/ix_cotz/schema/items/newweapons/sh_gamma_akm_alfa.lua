@@ -3,7 +3,7 @@ ITEM.description = "AK Alfa, chambered for 7.62x39MM."
 ITEM.longdesc = "The stamped AK receiver keeps the curved magazine of the 7.62mm rifles."
 ITEM.category = "GAMMA Weapons"
 
-ITEM.model = "models/cotz/gamma/akm_alfa/world.mdl"
+ITEM.model = "models/cotz/gamma/world/akm_alfa.mdl"
 
 ITEM.price = 19250
 ITEM.width = 5

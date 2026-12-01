@@ -3,7 +3,7 @@ ITEM.description = "OC-14 Groza, chambered for 9x39MM."
 ITEM.longdesc = "Moving the action and magazine behind the grip gives the Groza its compact outline."
 ITEM.category = "GAMMA Weapons"
 
-ITEM.model = "models/cotz/gamma/groza/world.mdl"
+ITEM.model = "models/cotz/gamma/world/groza.mdl"
 
 ITEM.price = 38000
 ITEM.width = 4

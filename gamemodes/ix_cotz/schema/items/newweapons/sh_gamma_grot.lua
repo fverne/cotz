@@ -3,7 +3,7 @@ ITEM.description = "MSBS Grot C16A2, chambered for 5.56x45MM."
 ITEM.longdesc = "A Polish modular rifle with a polymer lower receiver and a long railed handguard."
 ITEM.category = "GAMMA Weapons"
 
-ITEM.model = "models/cotz/gamma/grot/world.mdl"
+ITEM.model = "models/cotz/gamma/world/grot.mdl"
 
 ITEM.price = 29000
 ITEM.width = 5

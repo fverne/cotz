@@ -3,7 +3,7 @@ ITEM.description = "AEK-971, chambered for 5.45x39MM."
 ITEM.longdesc = "The AEK-971 is an experimental assault rifle released around the same time as the AN-94 'Abakan'.\nThe AN-94 was chosen over it, but it was still put into limited production.\nIt has a built-in recoil compensator, meaning its recoil is felt much less by the user.\nIt's a rare specimen since it was only given out to a few select groups of the military."
 ITEM.category = "GAMMA Weapons"
 
-ITEM.model = "models/cotz/gamma/aek/world.mdl"
+ITEM.model = "models/cotz/gamma/world/aek.mdl"
 
 ITEM.price = 24200
 ITEM.width = 5

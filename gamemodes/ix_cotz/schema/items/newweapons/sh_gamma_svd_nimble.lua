@@ -3,7 +3,7 @@ ITEM.description = "SVD (Nimble), chambered for 7.62x54MMR."
 ITEM.longdesc = "The Lynx keeps the Dragunov's slender receiver and skeleton stock under its custom sight assembly."
 ITEM.category = "GAMMA Weapons (Extra Ports)"
 
-ITEM.model = "models/cotz/gamma/svd_nimble/world.mdl"
+ITEM.model = "models/cotz/gamma/world/svd_nimble.mdl"
 
 ITEM.price = 49200
 ITEM.width = 6

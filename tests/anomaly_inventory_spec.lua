@@ -298,10 +298,10 @@ local function configure(isClient)
 	}, {__index = SWEP})
 	mp5:ApplyCotzAttachmentProfile()
 	assert(table.HasValue(mp5.Attachments[1].atts, OPTIC))
-	local gammaSuppressor = "models/cotz/gamma/pm/silencer.mdl"
+	local gammaSuppressor = "models/cotz/gamma/silencer/pm.mdl"
 	local gammaPM = setmetatable({
 		GetClass = function() return "cw_cotz_gamma_pm" end,
-		ViewModel = "models/cotz/gamma/pm/v_pm.mdl",
+		ViewModel = "models/cotz/gamma/view/pm.mdl",
 		Attachments = {{atts = {"md_tundra9mm"}}},
 		AttachmentModelsVM = {md_tundra9mm = {model = gammaSuppressor, bone = "muzzle_mount"}},
 	}, {__index = SWEP})

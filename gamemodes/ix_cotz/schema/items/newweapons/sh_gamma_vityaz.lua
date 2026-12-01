@@ -3,7 +3,7 @@ ITEM.description = "A folding-stock submachine gun chambered for 9x19mm."
 ITEM.longdesc = "The Vityaz keeps the familiar AK controls and pairs them with a straight, detachable box magazine."
 ITEM.category = "GAMMA Weapons"
 
-ITEM.model = "models/cotz/gamma/vityaz/world.mdl"
+ITEM.model = "models/cotz/gamma/world/vityaz.mdl"
 
 ITEM.price = 17500
 ITEM.width = 3

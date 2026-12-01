@@ -3,7 +3,7 @@ ITEM.description = "Desert Tech MDR 7.62x51 (Suppressed), chambered for 7.62x51M
 ITEM.longdesc = "The black MDR keeps its magazine behind the grip and ejects forward, away from the shooter's face."
 ITEM.category = "GAMMA Weapons"
 
-ITEM.model = "models/cotz/gamma/dtmdr_black_sup/world.mdl"
+ITEM.model = "models/cotz/gamma/world/dtmdr_black_sup.mdl"
 
 ITEM.price = 40000
 ITEM.width = 6

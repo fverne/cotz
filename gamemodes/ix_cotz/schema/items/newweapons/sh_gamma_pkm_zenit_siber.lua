@@ -3,7 +3,7 @@ ITEM.description = "PKM \"Zenit\", chambered for 7.62x54MMR."
 ITEM.longdesc = "A PKM fitted with modern railed furniture around the long receiver."
 ITEM.category = "GAMMA Weapons"
 
-ITEM.model = "models/cotz/gamma/pkm_zenit_siber/world.mdl"
+ITEM.model = "models/cotz/gamma/world/pkm_zenit_siber.mdl"
 
 ITEM.price = 50000
 ITEM.width = 6

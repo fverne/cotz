@@ -3,7 +3,7 @@ ITEM.description = "AK-103, chambered for 7.62x39MM."
 ITEM.longdesc = "The AK-103 brings the old curved steel-magazine profile to the modern polymer-stock AK family."
 ITEM.category = "GAMMA Weapons (Extra Ports)"
 
-ITEM.model = "models/cotz/gamma/ak103_camo/world.mdl"
+ITEM.model = "models/cotz/gamma/world/ak103_camo.mdl"
 
 ITEM.price = 21000
 ITEM.width = 5

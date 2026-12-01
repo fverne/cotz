@@ -3,7 +3,7 @@ ITEM.description = "AK-74M \"Venom\", chambered for 5.45x39MM."
 ITEM.longdesc = "A black polymer stock folds against the receiver, and the left side carries an optic mount."
 ITEM.category = "GAMMA Weapons"
 
-ITEM.model = "models/cotz/gamma/ak74m_beard/world.mdl"
+ITEM.model = "models/cotz/gamma/world/ak74m_beard.mdl"
 
 ITEM.price = 18500
 ITEM.width = 5

@@ -3,7 +3,7 @@ ITEM.description = "L.A.R. Grizzly Win Mag .357, chambered for .357 Magnum."
 ITEM.longdesc = "A big, long-slide pistol built on 1911 lines for magnum rounds."
 ITEM.category = "GAMMA Weapons"
 
-ITEM.model = "models/cotz/gamma/colt1911_camo/world.mdl"
+ITEM.model = "models/cotz/gamma/world/colt1911_camo.mdl"
 
 ITEM.price = 14000
 ITEM.width = 2

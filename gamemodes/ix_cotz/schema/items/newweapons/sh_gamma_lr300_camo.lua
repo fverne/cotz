@@ -3,7 +3,7 @@ ITEM.description = "M4A1 (Camo), chambered for 5.56x45MM."
 ITEM.longdesc = "A short carbine with a flat-topped receiver and a collapsible stock."
 ITEM.category = "GAMMA Weapons (Extra Ports)"
 
-ITEM.model = "models/cotz/gamma/lr300_camo/world.mdl"
+ITEM.model = "models/cotz/gamma/world/lr300_camo.mdl"
 
 ITEM.price = 23100
 ITEM.width = 5

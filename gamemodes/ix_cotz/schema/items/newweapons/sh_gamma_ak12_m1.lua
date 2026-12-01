@@ -3,7 +3,7 @@ ITEM.description = "AK-12, chambered for 5.45x39MM."
 ITEM.longdesc = "A modern AK with a railed top cover and an adjustable stock."
 ITEM.category = "GAMMA Weapons"
 
-ITEM.model = "models/cotz/gamma/ak12_m1/world.mdl"
+ITEM.model = "models/cotz/gamma/world/ak12_m1.mdl"
 
 ITEM.price = 29600
 ITEM.width = 5

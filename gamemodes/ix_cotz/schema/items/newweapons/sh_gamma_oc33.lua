@@ -3,7 +3,7 @@ ITEM.description = "OTs-33 \"Pernach\", chambered for 9x18MM."
 ITEM.longdesc = "The Pernach has an extended grip and a shoulder-stock fitting at the heel."
 ITEM.category = "GAMMA Weapons"
 
-ITEM.model = "models/cotz/gamma/oc33/world.mdl"
+ITEM.model = "models/cotz/gamma/world/oc33.mdl"
 
 ITEM.price = 8500
 ITEM.width = 2

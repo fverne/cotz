@@ -3,7 +3,7 @@ ITEM.description = "SR-25, chambered for 7.62x51MM."
 ITEM.longdesc = "The long receiver and wide magazine well distinguish the SR-25 from smaller AR-pattern rifles."
 ITEM.category = "GAMMA Weapons"
 
-ITEM.model = "models/cotz/gamma/sr25/world.mdl"
+ITEM.model = "models/cotz/gamma/world/sr25.mdl"
 
 ITEM.price = 42000
 ITEM.width = 6

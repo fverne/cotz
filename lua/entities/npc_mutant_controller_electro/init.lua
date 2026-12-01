@@ -7,7 +7,7 @@ include("STALKERNPCBaseVars.lua")
 ENT.PainSoundEnabled = true
 ENT.PainSound.name = "Stalker.Controller.Pain"
 ENT.PainSound.min = 1
-ENT.PainSound.max = 6
+ENT.PainSound.max = 4
 
 ENT.DieSoundEnabled = true
 ENT.DieSound.name = "Stalker.Controller.Die"
@@ -87,7 +87,7 @@ function ENT:Initialize()
 	TEMP_MeleeTable.radius[2] = 60
 	TEMP_MeleeTable.time[2] = 1.2
 	TEMP_MeleeTable.bone[2] = "bip01_l_hand"
-	self:STALKERNPCSetMeleeParams(1,"S_Melee2",2, TEMP_MeleeTable,TEMP_MeleeHitTable,TEMP_MeleeMissTable)
+	self:STALKERNPCSetMeleeParams(1,"stand_attack_1",2, TEMP_MeleeTable,TEMP_MeleeHitTable,TEMP_MeleeMissTable)
 
 	
 	self:SetHealth(self.hp + math.random(-self.hpvar, self.hpvar))

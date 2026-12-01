@@ -3,7 +3,7 @@ ITEM.description = "MP5A3, chambered for 9x19MM."
 ITEM.longdesc = "The MP5 is an iconic German submachinegun developed in the 1960s, known for it's reliability and effectiveness.\nThe MP5 differentiates from other submachineguns because it fires from a closed bolt.\nIt uses the same operating mechanism as the G3 rifle which has made it one of the most accurate submachineguns in the world."
 ITEM.category = "GAMMA Weapons"
 
-ITEM.model = "models/cotz/gamma/mp5/world.mdl"
+ITEM.model = "models/cotz/gamma/world/mp5.mdl"
 
 ITEM.price = 12750
 ITEM.width = 3

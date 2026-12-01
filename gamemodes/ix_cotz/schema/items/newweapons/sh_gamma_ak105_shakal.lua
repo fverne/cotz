@@ -3,7 +3,7 @@ ITEM.description = "AK-105 \"Shakal\", chambered for 5.45x39MM."
 ITEM.longdesc = "A mid-length AK carbine fitted out with a customised set of furniture."
 ITEM.category = "GAMMA Weapons"
 
-ITEM.model = "models/cotz/gamma/ak105_shakal/world.mdl"
+ITEM.model = "models/cotz/gamma/world/ak105_shakal.mdl"
 
 ITEM.price = 14500
 ITEM.width = 4

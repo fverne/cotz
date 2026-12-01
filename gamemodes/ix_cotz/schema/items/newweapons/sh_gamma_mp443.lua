@@ -3,7 +3,7 @@ ITEM.description = "MP-443 Grach, chambered for 9x19MM."
 ITEM.longdesc = "The Grach foregoes a round hammer spur in favor of a flat, square profile at the back of the slide."
 ITEM.category = "GAMMA Weapons"
 
-ITEM.model = "models/cotz/gamma/mp443/world.mdl"
+ITEM.model = "models/cotz/gamma/world/mp443.mdl"
 
 ITEM.price = 3400
 ITEM.width = 2

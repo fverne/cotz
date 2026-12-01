@@ -3,7 +3,7 @@ ITEM.description = "PPSh-41, chambered for 7.62x25MM."
 ITEM.longdesc = "The PPSh is a Soviet submachinegun that gained a fearful reputation in World War II as a fast and effective weapon. \nIt's substantial weight coupled with a gas compensator grants it low recoil in bursts and automatic fire. It fires from the open bolt. \nThese have been a popular choice with rookies compared to western, newer submachineguns because of the price and ammunition accessibility."
 ITEM.category = "GAMMA Weapons"
 
-ITEM.model = "models/cotz/gamma/ppsh41/world.mdl"
+ITEM.model = "models/cotz/gamma/world/ppsh41.mdl"
 
 ITEM.price = 4200
 ITEM.width = 3

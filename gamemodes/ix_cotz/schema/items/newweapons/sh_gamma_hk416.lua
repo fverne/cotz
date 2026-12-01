@@ -3,7 +3,7 @@ ITEM.description = "HK416, chambered for 5.56x45MM."
 ITEM.longdesc = "A modern rifle with a long railed handguard and a straight, collapsible stock."
 ITEM.category = "GAMMA Weapons (Extra Ports)"
 
-ITEM.model = "models/cotz/gamma/hk416/world.mdl"
+ITEM.model = "models/cotz/gamma/world/hk416.mdl"
 
 ITEM.price = 29000
 ITEM.width = 5

@@ -3,7 +3,7 @@ ITEM.description = "M16A4, chambered for 5.56x45MM."
 ITEM.longdesc = "As a weapon solely issued to the US Marines, the M16A4's origins and quantities in the Zone are unclear.\nThe first model was designed in the 60's and has been constantly modified and upgraded since.\nThe rifle's size and weight favour deliberate use over hurried movement through confined spaces."
 ITEM.category = "GAMMA Weapons (Extra Ports)"
 
-ITEM.model = "models/cotz/gamma/m16/world.mdl"
+ITEM.model = "models/cotz/gamma/world/m16.mdl"
 
 ITEM.price = 22500
 ITEM.width = 5

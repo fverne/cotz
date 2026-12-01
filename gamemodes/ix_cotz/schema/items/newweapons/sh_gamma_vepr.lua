@@ -3,7 +3,7 @@ ITEM.description = "Saiga-12 \"Nerd\", chambered for 12 Gauge."
 ITEM.longdesc = "A reinforced receiver and a box magazine give this shotgun a heavy rifle outline."
 ITEM.category = "GAMMA Weapons (Extra Ports)"
 
-ITEM.model = "models/cotz/gamma/vepr/world.mdl"
+ITEM.model = "models/cotz/gamma/world/vepr.mdl"
 
 ITEM.price = 23500
 ITEM.width = 5

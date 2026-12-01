@@ -3,7 +3,7 @@ ITEM.description = "A compact, steel-framed Makarov pistol chambered for 9x18mm.
 ITEM.longdesc = "Low sights sit close to the PM's short slide. An eight-round magazine fits inside the narrow grip."
 ITEM.category = "GAMMA Weapons"
 
-ITEM.model = "models/cotz/gamma/pm/w_pm.mdl"
+ITEM.model = "models/cotz/gamma/world/pm.mdl"
 
 ITEM.price = 900
 ITEM.width = 2

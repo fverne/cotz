@@ -3,7 +3,7 @@ ITEM.description = "SIG P226R (SIG226), chambered for 9x19MM."
 ITEM.longdesc = "A full-sized double-stack service pistol with a decocking lever."
 ITEM.category = "GAMMA Weapons"
 
-ITEM.model = "models/cotz/gamma/sig226/world.mdl"
+ITEM.model = "models/cotz/gamma/world/sig226.mdl"
 
 ITEM.price = 1200
 ITEM.width = 2

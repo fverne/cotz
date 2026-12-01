@@ -3,7 +3,7 @@ ITEM.description = "AMB-17, chambered for 9x39MM."
 ITEM.longdesc = "A compact carbine built around the heavy subsonic 9x39mm cartridge."
 ITEM.category = "GAMMA Weapons"
 
-ITEM.model = "models/cotz/gamma/amb17/world.mdl"
+ITEM.model = "models/cotz/gamma/world/amb17.mdl"
 
 ITEM.price = 39500
 ITEM.width = 5

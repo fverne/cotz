@@ -3,7 +3,7 @@ ITEM.description = "SA-58 OSW, chambered for 7.62x51MM."
 ITEM.longdesc = "A cut-down FAL-pattern carbine with a very short barrel and a folding stock."
 ITEM.category = "GAMMA Weapons"
 
-ITEM.model = "models/cotz/gamma/fal_sa58_osw/world.mdl"
+ITEM.model = "models/cotz/gamma/world/fal_sa58_osw.mdl"
 
 ITEM.price = 36000
 ITEM.width = 6

@@ -3,7 +3,7 @@ ITEM.description = "FN FNC, chambered for 5.56x45MM."
 ITEM.longdesc = "The FNC has a long handguard and a folding stock that leaves its controls accessible."
 ITEM.category = "GAMMA Weapons (Extra Ports)"
 
-ITEM.model = "models/cotz/gamma/fnc/world.mdl"
+ITEM.model = "models/cotz/gamma/world/fnc.mdl"
 
 ITEM.price = 22500
 ITEM.width = 5

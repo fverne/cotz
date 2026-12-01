@@ -3,7 +3,7 @@ ITEM.description = "SVD, chambered for 7.62x54MMR."
 ITEM.longdesc = "A long, slender marksman's rifle with a short box magazine."
 ITEM.category = "GAMMA Weapons (Extra Ports)"
 
-ITEM.model = "models/cotz/gamma/svd/world.mdl"
+ITEM.model = "models/cotz/gamma/world/svd.mdl"
 
 ITEM.price = 44000
 ITEM.width = 6

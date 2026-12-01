@@ -3,7 +3,7 @@ ITEM.description = "FNP-45, chambered for .45 ACP."
 ITEM.longdesc = "The frame is polymer, but the broad slide and double-stack grip give the pistol considerable bulk."
 ITEM.category = "GAMMA Weapons"
 
-ITEM.model = "models/cotz/gamma/fnp45/world.mdl"
+ITEM.model = "models/cotz/gamma/world/fnp45.mdl"
 
 ITEM.price = 7600
 ITEM.width = 2

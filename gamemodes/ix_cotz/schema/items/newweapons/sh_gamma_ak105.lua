@@ -3,7 +3,7 @@ ITEM.description = "AK-105, chambered for 5.45x39mm."
 ITEM.longdesc = "The AK-105 sits between a full-length AK-74M and the stubby AKS-74U in size."
 ITEM.category = "GAMMA Weapons"
 
-ITEM.model = "models/cotz/gamma/ak105/world.mdl"
+ITEM.model = "models/cotz/gamma/world/ak105.mdl"
 
 ITEM.price = 14500
 ITEM.width = 4

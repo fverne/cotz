@@ -3,7 +3,7 @@ ITEM.description = "VSSK Vykhlop, chambered for 12.7x55mm."
 ITEM.longdesc = "A bulky suppressed bullpup rifle with a bolt action and a short box magazine."
 ITEM.category = "GAMMA Weapons"
 
-ITEM.model = "models/cotz/gamma/vssk/world.mdl"
+ITEM.model = "models/cotz/gamma/world/vssk.mdl"
 
 ITEM.price = 95000
 ITEM.width = 7

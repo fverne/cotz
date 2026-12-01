@@ -3,7 +3,7 @@ ITEM.description = "OTs-14 Groza \"Storm\", chambered for 5.45x39MM."
 ITEM.longdesc = "Moving the magazine behind the grip keeps this Groza short."
 ITEM.category = "GAMMA Weapons"
 
-ITEM.model = "models/cotz/gamma/groza_nimble/world.mdl"
+ITEM.model = "models/cotz/gamma/world/groza_nimble.mdl"
 
 ITEM.price = 24000
 ITEM.width = 4

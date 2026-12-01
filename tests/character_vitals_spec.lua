@@ -23,6 +23,7 @@ ix = {
 	config = {Add = function() end},
 	char = {RegisterVar = function() end},
 	command = {Add = function() end},
+	util = {Include = function() end},
 	type = {string = 1, number = 2},
 }
 
@@ -36,7 +37,7 @@ local function loadPlugin(path)
 end
 
 local survival = loadPlugin("gamemodes/ix_cotz/plugins/survival_system.lua")
-local psy = loadPlugin("gamemodes/ix_cotz/plugins/psyhealth.lua")
+local psy = loadPlugin("gamemodes/ix_cotz/plugins/psyhealth/sh_plugin.lua")
 local stamina = loadPlugin("gamemodes/ix_cotz/plugins/stm/sh_plugin.lua")
 local plugins = {survival, psy, stamina}
 

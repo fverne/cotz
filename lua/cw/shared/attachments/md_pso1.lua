@@ -19,6 +19,9 @@ if CLIENT then
 	local sight = surface.GetTextureID("cw2/reticles/scope_pso")
 	local sightIllum = surface.GetTextureID("cw2/reticles/scope_pso_illum")
 	local reticleTip = -3.5 / 1024
+	-- CW's own PSO-1 lens maps the render target a quarter turn round. Weapons whose lens UVs face the
+	-- camera upright (the GAMMA ports) set SWEP.PSO1ReticleRoll = 0.
+	local DEFAULT_RETICLE_ROLL = 90
 	att.zoomTextures = {
 		{tex = sight, offset = {0, 0}, center = {0, reticleTip}},
 		{tex = sightIllum, offset = {0, 0}, center = {0, reticleTip}},
@@ -91,12 +94,16 @@ if CLIENT then
 				surface.SetDrawColor(255, 255, 255, 255)
 				surface.SetTexture(sight)
 				local reticleSize = size * 0.8
-				local reticleX = size * 0.5 - reticleTip * reticleSize
-				surface.DrawTexturedRectRotated(reticleX, size * 0.5, reticleSize, reticleSize, 90)
+				local roll = self.PSO1ReticleRoll or DEFAULT_RETICLE_ROLL
+				-- Centre the chevron tip, which sits above the texture centre, after the rotation.
+				local tipShift = reticleTip * reticleSize
+				local reticleX = size * 0.5 - tipShift * math.sin(math.rad(roll))
+				local reticleY = size * 0.5 - tipShift * math.cos(math.rad(roll))
+				surface.DrawTexturedRectRotated(reticleX, reticleY, reticleSize, reticleSize, roll)
 				
 				surface.SetDrawColor(255, 255, 255, 255)
 				surface.SetTexture(sightIllum)
-				surface.DrawTexturedRectRotated(reticleX, size * 0.5, reticleSize, reticleSize, 90)
+				surface.DrawTexturedRectRotated(reticleX, reticleY, reticleSize, reticleSize, roll)
 				
 				surface.SetDrawColor(150 * light[1], 150 * light[2], 150 * light[3], 255 * alpha)
 				surface.SetTexture(lens)

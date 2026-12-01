@@ -3,7 +3,7 @@ ITEM.description = "Serdyukov SR1M Gyurza Custom, chambered for 9x21MM."
 ITEM.longdesc = "A stout Russian pistol made around the 9x21mm cartridge."
 ITEM.category = "GAMMA Weapons"
 
-ITEM.model = "models/cotz/gamma/sr1m_sr1upgr1/world.mdl"
+ITEM.model = "models/cotz/gamma/world/sr1m_sr1upgr1.mdl"
 
 ITEM.price = 3400
 ITEM.width = 2

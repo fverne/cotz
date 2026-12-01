@@ -3,7 +3,7 @@ ITEM.description = "HK USP Tactical .45 ACP (45), chambered for .45 ACP."
 ITEM.longdesc = "A broad-slide HK pistol with an extended barrel on a polymer frame."
 ITEM.category = "GAMMA Weapons"
 
-ITEM.model = "models/cotz/gamma/usp_tac_45/world.mdl"
+ITEM.model = "models/cotz/gamma/world/usp_tac_45.mdl"
 
 ITEM.price = 7400
 ITEM.width = 2

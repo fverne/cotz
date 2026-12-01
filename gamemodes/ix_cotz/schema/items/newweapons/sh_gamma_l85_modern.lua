@@ -3,7 +3,7 @@ ITEM.description = "L85A2 (Modern), chambered for 5.56x45MM."
 ITEM.longdesc = "The standard rifle for the British armed forces. This rifle was designed to be fitted with various attachments."
 ITEM.category = "GAMMA Weapons (Extra Ports)"
 
-ITEM.model = "models/cotz/gamma/l85_modern/world.mdl"
+ITEM.model = "models/cotz/gamma/world/l85_modern.mdl"
 
 ITEM.price = 24600
 ITEM.width = 4

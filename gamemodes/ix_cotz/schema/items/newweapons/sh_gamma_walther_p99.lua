@@ -3,7 +3,7 @@ ITEM.description = "Walther P99 (P99), chambered for 9x19MM."
 ITEM.longdesc = "A striker-fired Walther with a polymer frame and a contoured grip."
 ITEM.category = "GAMMA Weapons"
 
-ITEM.model = "models/cotz/gamma/walther_p99/world.mdl"
+ITEM.model = "models/cotz/gamma/world/walther_p99.mdl"
 
 ITEM.price = 4250
 ITEM.width = 2

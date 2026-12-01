@@ -3,7 +3,7 @@ ITEM.description = "MP5SD6, chambered for 9x19MM."
 ITEM.longdesc = "The shroud blends into the integral suppressor, giving the SD6 its broad, round fore-end."
 ITEM.category = "GAMMA Weapons"
 
-ITEM.model = "models/cotz/gamma/mp5sd/world.mdl"
+ITEM.model = "models/cotz/gamma/world/mp5sd.mdl"
 
 ITEM.price = 15000
 ITEM.width = 3

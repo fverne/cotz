@@ -3,7 +3,7 @@ ITEM.description = "Glock 19, chambered for 9x19MM."
 ITEM.longdesc = "A square-slide Glock with a polymer frame and no external hammer."
 ITEM.category = "GAMMA Weapons"
 
-ITEM.model = "models/cotz/gamma/glock/world.mdl"
+ITEM.model = "models/cotz/gamma/world/glock.mdl"
 
 ITEM.price = 4800
 ITEM.width = 2

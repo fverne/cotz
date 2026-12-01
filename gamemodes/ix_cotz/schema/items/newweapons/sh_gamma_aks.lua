@@ -3,7 +3,7 @@ ITEM.description = "AKS-47, chambered for 7.62x39MM."
 ITEM.longdesc = "The folding steel stock is the distinguishing feature of this early-pattern AK."
 ITEM.category = "GAMMA Weapons (Extra Ports)"
 
-ITEM.model = "models/cotz/gamma/aks/world.mdl"
+ITEM.model = "models/cotz/gamma/world/aks.mdl"
 
 ITEM.price = 18000
 ITEM.width = 5

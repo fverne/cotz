@@ -3,7 +3,7 @@ ITEM.description = "Fort-17 (SNAG), chambered for 9x18MM."
 ITEM.longdesc = "A Ukrainian service pistol with a compact steel slide and a roomy grip."
 ITEM.category = "GAMMA Weapons (Extra Ports)"
 
-ITEM.model = "models/cotz/gamma/fort_snag/world.mdl"
+ITEM.model = "models/cotz/gamma/world/fort_snag.mdl"
 
 ITEM.price = 1500
 ITEM.width = 2

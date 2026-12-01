@@ -148,7 +148,7 @@ def main():
         ROOT / "ix_cotz/plugins/spawnsaver.lua",
         ROOT / "ix_cotz/plugins/personalstorage/sh_plugin.lua",
         ROOT / "ix_cotz/plugins/passiveregeneration.lua",
-        ROOT / "ix_cotz/plugins/psyhealth.lua",
+        ROOT / "ix_cotz/plugins/psyhealth/sh_plugin.lua",
         ROOT / "ix_cotz/plugins/radiation/sh_plugin.lua",
         ROOT / "ix_cotz/plugins/suits/sh_plugin.lua",
         ROOT / "ix_cotz/plugins/dialogue/dialogue/sh_owlnpc.lua",

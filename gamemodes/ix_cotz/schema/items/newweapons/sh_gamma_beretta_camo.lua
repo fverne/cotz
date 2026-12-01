@@ -3,7 +3,7 @@ ITEM.description = "Beretta Px4 Storm, chambered for 9x19MM."
 ITEM.longdesc = "A polymer-framed Beretta with a rounded slide."
 ITEM.category = "GAMMA Weapons"
 
-ITEM.model = "models/cotz/gamma/beretta_camo/world.mdl"
+ITEM.model = "models/cotz/gamma/world/beretta_camo.mdl"
 
 ITEM.price = 3000
 ITEM.width = 2

@@ -3,7 +3,7 @@ ITEM.description = "RAPTR (USAS-12), chambered for 20x70MM."
 ITEM.longdesc = "A heavy automatic shotgun with a thick receiver and a large magazine."
 ITEM.category = "GAMMA Weapons (Extra Ports)"
 
-ITEM.model = "models/cotz/gamma/usas12/world.mdl"
+ITEM.model = "models/cotz/gamma/world/usas12.mdl"
 
 ITEM.price = 28400
 ITEM.width = 5

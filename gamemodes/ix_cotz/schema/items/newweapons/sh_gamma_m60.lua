@@ -3,7 +3,7 @@ ITEM.description = "M60, chambered for 7.62x51MM."
 ITEM.longdesc = "The broad feed cover and long receiver give the M60 much of its bulk."
 ITEM.category = "GAMMA Weapons (Extra Ports)"
 
-ITEM.model = "models/cotz/gamma/m60/world.mdl"
+ITEM.model = "models/cotz/gamma/world/m60.mdl"
 
 ITEM.price = 55500
 ITEM.width = 6

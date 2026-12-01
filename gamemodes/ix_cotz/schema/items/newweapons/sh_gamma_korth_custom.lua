@@ -3,7 +3,7 @@ ITEM.description = "Kimber Rapide .45 ACP, chambered for .45 ACP."
 ITEM.longdesc = "A single-action .45 pistol with a slim grip and an exposed hammer."
 ITEM.category = "GAMMA Weapons"
 
-ITEM.model = "models/cotz/gamma/korth_custom/world.mdl"
+ITEM.model = "models/cotz/gamma/world/korth_custom.mdl"
 
 ITEM.price = 6600
 ITEM.width = 2

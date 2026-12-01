@@ -166,6 +166,7 @@ AddSound("Stalker.Controller.Die2",CHAN_VOICE,1,TEMP_ANGERDIST,98,102,"GSC/S.T.A
 AddSound("Stalker.Controller.Pain1",CHAN_VOICE,1,TEMP_ANGERDIST,98,102,"GSC/S.T.A.L.K.E.R/Monsters/controller/controller_hit_0.wav")
 AddSound("Stalker.Controller.Pain2",CHAN_VOICE,1,TEMP_ANGERDIST,98,102,"GSC/S.T.A.L.K.E.R/Monsters/controller/controller_hit_1.wav")
 AddSound("Stalker.Controller.Pain3",CHAN_VOICE,1,TEMP_ANGERDIST,98,102,"GSC/S.T.A.L.K.E.R/Monsters/controller/controller_hit_2.wav")
+AddSound("Stalker.Controller.Pain4",CHAN_VOICE,1,TEMP_ANGERDIST,98,102,"npc/controller2/controller_hit_0.ogg")
 
 AddSound("Stalker.Controller.SpecialAttack1",CHAN_VOICE,1,TEMP_ANGERDIST,98,102,"GSC/S.T.A.L.K.E.R/Monsters/controller/controller_attack_hit.wav")
 
@@ -350,6 +351,10 @@ AddSound("Stalker.Snork.Idle1",CHAN_VOICE,1,TEMP_IDLEDIST,98,102,"hgn/stalker/cr
 AddSound("Stalker.Snork.Idle2",CHAN_VOICE,1,TEMP_IDLEDIST,98,102,"hgn/stalker/creature/snork/snork_idle_2.wav")
 AddSound("Stalker.Snork.Idle3",CHAN_VOICE,1,TEMP_IDLEDIST,98,102,"hgn/stalker/creature/snork/snork_idle_3.wav")
 ----HIT
+AddSound("Stalker.Snork.Melee1",CHAN_VOICE,1,TEMP_ANGERDIST,98,102,"hgn/stalker/creature/snork/snork_attack_0.wav")
+AddSound("Stalker.Snork.Melee2",CHAN_VOICE,1,TEMP_ANGERDIST,98,102,"hgn/stalker/creature/snork/snork_attack_1.wav")
+AddSound("Stalker.Snork.Melee3",CHAN_VOICE,1,TEMP_ANGERDIST,98,102,"hgn/stalker/creature/snork/snork_attack_2.wav")
+
 AddSound("Stalker.Snork.Hit1",CHAN_VOICE,1,TEMP_ANGERDIST,98,102,"hgn/stalker/creature/snork/snork_attack_1.wav")
 AddSound("Stalker.Snork.Hit2",CHAN_VOICE,1,TEMP_ANGERDIST,98,102,"hgn/stalker/creature/snork/snork_attack_2.wav")
 ----MISS
@@ -513,6 +518,10 @@ AddSound("Stalker.Flesh.Chase1",CHAN_VOICE,1,TEMP_ANGERDIST,98,102,"hgn/stalker/
 AddSound("Stalker.Flesh.Chase2",CHAN_VOICE,1,TEMP_ANGERDIST,98,102,"hgn/stalker/creature/flesh/flesh_aggressive_2.wav")
 AddSound("Stalker.Flesh.Chase3",CHAN_VOICE,1,TEMP_ANGERDIST,98,102,"hgn/stalker/creature/flesh/flesh_aggressive_3.wav")
 ----HIT
+AddSound("Stalker.Flesh.Melee1",CHAN_VOICE,1,TEMP_ANGERDIST,98,102,"hgn/stalker/creature/flesh/flesh_attack_1.wav")
+AddSound("Stalker.Flesh.Melee2",CHAN_VOICE,1,TEMP_ANGERDIST,98,102,"hgn/stalker/creature/flesh/flesh_attack_2.wav")
+AddSound("Stalker.Flesh.Melee3",CHAN_VOICE,1,TEMP_ANGERDIST,98,102,"hgn/stalker/creature/flesh/flesh_attack_3.wav")
+
 AddSound("Stalker.Flesh.Hit1",CHAN_VOICE,1,TEMP_ANGERDIST,98,102,"hgn/stalker/creature/flesh/flesh_attack_1.wav")
 AddSound("Stalker.Flesh.Hit2",CHAN_VOICE,1,TEMP_ANGERDIST,98,102,"hgn/stalker/creature/flesh/flesh_attack_2.wav")
 AddSound("Stalker.Flesh.Hit3",CHAN_VOICE,1,TEMP_ANGERDIST,98,102,"hgn/stalker/creature/flesh/flesh_attack_3.wav")
@@ -662,7 +671,9 @@ AddSound("Stalker.Rodent.Idle2",CHAN_VOICE,1,TEMP_IDLEDIST,98,102,"npc/tushkan/t
 AddSound("Stalker.Rodent.Idle3",CHAN_VOICE,1,TEMP_IDLEDIST,98,102,"npc/tushkan/tushkano_idle_2.ogg")
 AddSound("Stalker.Rodent.Idle4",CHAN_VOICE,1,TEMP_IDLEDIST,98,102,"npc/tushkan/tushkano_idle_3.ogg")
 ----HIT
+AddSound("Stalker.Rodent.Melee1",CHAN_VOICE,1,TEMP_ANGERDIST,98,102,"npc/tushkan/tushkano_attack_0.ogg")
 AddSound("Stalker.Rodent.Melee2",CHAN_VOICE,1,TEMP_ANGERDIST,98,102,"npc/tushkan/tushkano_attack_1.ogg")
+AddSound("Stalker.Rodent.Melee3",CHAN_VOICE,1,TEMP_ANGERDIST,98,102,"npc/tushkan/tushkano_attack_1.ogg")
 AddSound("Stalker.Rodent.Melee4",CHAN_VOICE,1,TEMP_ANGERDIST,98,102,"npc/tushkan/tushkano_attack_0.ogg")
 ----Chase
 AddSound("Stalker.Rodent.Chase1",CHAN_VOICE,1,TEMP_ANGERDIST,98,102,"npc/tushkan/tushkano_aggressive_0.ogg")

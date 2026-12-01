@@ -3,7 +3,7 @@ ITEM.description = "AS Val (Modern), chambered for 9x39MM."
 ITEM.longdesc = "The integral suppressor runs forward from a narrow receiver."
 ITEM.category = "GAMMA Weapons (Extra Ports)"
 
-ITEM.model = "models/cotz/gamma/val_modern/world.mdl"
+ITEM.model = "models/cotz/gamma/world/val_modern.mdl"
 
 ITEM.price = 39500
 ITEM.width = 5

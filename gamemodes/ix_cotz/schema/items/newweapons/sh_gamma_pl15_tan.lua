@@ -3,7 +3,7 @@ ITEM.description = "Lebedev PL-15 9x19 pistol, chambered for 9x19MM."
 ITEM.longdesc = "A slim-framed modern Russian service pistol with a flat-sided slide."
 ITEM.category = "GAMMA Weapons"
 
-ITEM.model = "models/cotz/gamma/pl15_tan/world.mdl"
+ITEM.model = "models/cotz/gamma/world/pl15_tan.mdl"
 
 ITEM.price = 3400
 ITEM.width = 2

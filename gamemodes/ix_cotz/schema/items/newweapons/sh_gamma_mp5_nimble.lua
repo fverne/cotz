@@ -3,7 +3,7 @@ ITEM.description = "MP5A3 \"Frasier\", chambered for .45 ACP."
 ITEM.longdesc = "The Frasier keeps the compact MP5 profile around a larger-calibre magazine."
 ITEM.category = "GAMMA Weapons"
 
-ITEM.model = "models/cotz/gamma/mp5_nimble/world.mdl"
+ITEM.model = "models/cotz/gamma/world/mp5_nimble.mdl"
 
 ITEM.price = 16200
 ITEM.width = 3

@@ -3,7 +3,7 @@ ITEM.description = "Brugger & Thomet MP9, chambered for 9x19MM."
 ITEM.longdesc = "The Machine Pistol 9 is a Swiss-made submachinegun from the early 2000s, it is light and compact.\nIt features a drop, trigger and ambidextrious safety switch alongside a rapid automatic action."
 ITEM.category = "GAMMA Weapons"
 
-ITEM.model = "models/cotz/gamma/mp9/world.mdl"
+ITEM.model = "models/cotz/gamma/world/mp9.mdl"
 
 ITEM.price = 11100
 ITEM.width = 2

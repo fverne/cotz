@@ -3,7 +3,7 @@ ITEM.description = "ShAK-12, chambered for 12.7x55mm."
 ITEM.longdesc = "The broad magazine sits behind the grip, leaving room for a substantial barrel in a compact frame."
 ITEM.category = "GAMMA Weapons"
 
-ITEM.model = "models/cotz/gamma/ash12/world.mdl"
+ITEM.model = "models/cotz/gamma/world/ash12.mdl"
 
 ITEM.price = 48000
 ITEM.width = 5

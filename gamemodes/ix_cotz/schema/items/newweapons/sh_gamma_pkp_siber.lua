@@ -3,7 +3,7 @@ ITEM.description = "PKP Pecheneg (SIBER), chambered for 7.62x54MMR."
 ITEM.longdesc = "The long barrel jacket extends to the bipod near the muzzle."
 ITEM.category = "GAMMA Weapons"
 
-ITEM.model = "models/cotz/gamma/pkp_siber/world.mdl"
+ITEM.model = "models/cotz/gamma/world/pkp_siber.mdl"
 
 ITEM.price = 61500
 ITEM.width = 6

@@ -3,7 +3,7 @@ ITEM.description = "Desert Eagle, chambered for .357 Magnum."
 ITEM.longdesc = "The triangular barrel and deep grip give the Desert Eagle its unmistakable bulk."
 ITEM.category = "GAMMA Weapons"
 
-ITEM.model = "models/cotz/gamma/desert_eagle/world.mdl"
+ITEM.model = "models/cotz/gamma/world/desert_eagle.mdl"
 
 ITEM.price = 14000
 ITEM.width = 2

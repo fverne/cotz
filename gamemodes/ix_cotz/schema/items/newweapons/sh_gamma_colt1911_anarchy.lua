@@ -3,7 +3,7 @@ ITEM.description = "Colt M1911A1 .45 ACP (ANARCHY), chambered for .45 ACP."
 ITEM.longdesc = "A single-action .45 pistol with a slim grip and an exposed hammer."
 ITEM.category = "GAMMA Weapons (Extra Ports)"
 
-ITEM.model = "models/cotz/gamma/colt1911_anarchy/world.mdl"
+ITEM.model = "models/cotz/gamma/world/colt1911_anarchy.mdl"
 
 ITEM.price = 6600
 ITEM.width = 2

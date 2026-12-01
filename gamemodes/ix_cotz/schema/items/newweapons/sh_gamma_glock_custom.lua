@@ -3,7 +3,7 @@ ITEM.description = "HS2000, chambered for 9x19MM."
 ITEM.longdesc = "A polymer-framed service pistol with a squared slide and a deep magazine."
 ITEM.category = "GAMMA Weapons (Extra Ports)"
 
-ITEM.model = "models/cotz/gamma/glock_custom/world.mdl"
+ITEM.model = "models/cotz/gamma/world/glock_custom.mdl"
 
 ITEM.price = 1200
 ITEM.width = 2

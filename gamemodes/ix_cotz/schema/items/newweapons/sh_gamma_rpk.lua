@@ -3,7 +3,7 @@ ITEM.description = "RPK, chambered for 7.62x39MM."
 ITEM.longdesc = "A long-barrelled AK support weapon with a heavy stock and a folding bipod."
 ITEM.category = "GAMMA Weapons"
 
-ITEM.model = "models/cotz/gamma/rpk/world.mdl"
+ITEM.model = "models/cotz/gamma/world/rpk.mdl"
 
 ITEM.price = 35000
 ITEM.width = 6

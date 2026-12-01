@@ -3,7 +3,7 @@ ITEM.description = "MP7, chambered for 5.7x28MM."
 ITEM.longdesc = "The magazine fits inside the grip, leaving a short nose beneath the upper rail."
 ITEM.category = "GAMMA Weapons"
 
-ITEM.model = "models/cotz/gamma/mp7/world.mdl"
+ITEM.model = "models/cotz/gamma/world/mp7.mdl"
 
 ITEM.price = 14500
 ITEM.width = 2

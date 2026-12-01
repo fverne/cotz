@@ -3,7 +3,7 @@ ITEM.description = "Fort-17, chambered for 9x18MM."
 ITEM.longdesc = "A Ukrainian service pistol with a compact steel slide and a roomy grip."
 ITEM.category = "GAMMA Weapons"
 
-ITEM.model = "models/cotz/gamma/fort/world.mdl"
+ITEM.model = "models/cotz/gamma/world/fort.mdl"
 
 ITEM.price = 1500
 ITEM.width = 2

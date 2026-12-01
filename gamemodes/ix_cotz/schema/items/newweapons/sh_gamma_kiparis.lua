@@ -3,7 +3,7 @@ ITEM.description = "A compact submachine gun chambered for 9x18mm."
 ITEM.longdesc = "A stamped receiver houses the Kiparis's simple blowback action. The folding stock keeps the gun compact in a sling."
 ITEM.category = "GAMMA Weapons"
 
-ITEM.model = "models/cotz/gamma/kiparis/world.mdl"
+ITEM.model = "models/cotz/gamma/world/kiparis.mdl"
 
 ITEM.price = 6300
 ITEM.width = 3

@@ -3,7 +3,7 @@ ITEM.description = "M4, chambered for 5.56x45MM."
 ITEM.longdesc = "A short carbine with a flat-topped receiver and a collapsible stock."
 ITEM.category = "GAMMA Weapons (Extra Ports)"
 
-ITEM.model = "models/cotz/gamma/m4/world.mdl"
+ITEM.model = "models/cotz/gamma/world/m4.mdl"
 
 ITEM.price = 31500
 ITEM.width = 5

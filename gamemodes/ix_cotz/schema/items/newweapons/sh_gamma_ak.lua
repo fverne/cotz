@@ -3,7 +3,7 @@ ITEM.description = "AK-47, chambered for 7.62x39MM."
 ITEM.longdesc = "The thick receiver and solid wooden furniture make this early AK noticeably heavier than an AKM."
 ITEM.category = "GAMMA Weapons (Extra Ports)"
 
-ITEM.model = "models/cotz/gamma/ak/world.mdl"
+ITEM.model = "models/cotz/gamma/world/ak.mdl"
 
 ITEM.price = 17000
 ITEM.width = 5

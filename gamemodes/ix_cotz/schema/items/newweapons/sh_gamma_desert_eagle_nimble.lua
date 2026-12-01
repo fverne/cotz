@@ -3,7 +3,7 @@ ITEM.description = "Desert Eagle “Steppe Eagle”, chambered for .357 Magnum."
 ITEM.longdesc = "The Steppe Eagle shares the broad slide and heavy frame of the Desert Eagle family."
 ITEM.category = "GAMMA Weapons"
 
-ITEM.model = "models/cotz/gamma/desert_eagle_nimble/world.mdl"
+ITEM.model = "models/cotz/gamma/world/desert_eagle_nimble.mdl"
 
 ITEM.price = 15000
 ITEM.width = 2

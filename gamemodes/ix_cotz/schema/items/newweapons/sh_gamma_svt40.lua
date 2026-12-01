@@ -3,7 +3,7 @@ ITEM.description = "SVT-40, chambered for 7.62x54MMR."
 ITEM.longdesc = "A long wartime rifle with a detachable magazine and a slotted handguard."
 ITEM.category = "GAMMA Weapons"
 
-ITEM.model = "models/cotz/gamma/svt40/world.mdl"
+ITEM.model = "models/cotz/gamma/world/svt40.mdl"
 
 ITEM.price = 33000
 ITEM.width = 6

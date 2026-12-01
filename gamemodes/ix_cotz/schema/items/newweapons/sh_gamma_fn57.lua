@@ -3,7 +3,7 @@ ITEM.description = "FN Five-seveN, chambered for 5.7x28MM."
 ITEM.longdesc = "The Five-seveN and its iconic cartridge, the FN 5.7x28mm, was designed to replace the aging 9x19mm cartridge.\nThe cartridge sports excellent penetration power and impressively tight groupings.\nAcquiring the FiveseveN in the Zone is fairly tough and will cost you dearly, as will supplying the pistol with ammunition."
 ITEM.category = "GAMMA Weapons"
 
-ITEM.model = "models/cotz/gamma/fn57/world.mdl"
+ITEM.model = "models/cotz/gamma/world/fn57.mdl"
 
 ITEM.price = 17500
 ITEM.width = 2

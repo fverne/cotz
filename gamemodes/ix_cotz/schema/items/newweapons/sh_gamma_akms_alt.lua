@@ -3,7 +3,7 @@ ITEM.description = "AKMS, chambered for 7.62x39MM."
 ITEM.longdesc = "The AKMS tucks its steel stock underneath the receiver, leaving the sides clear."
 ITEM.category = "GAMMA Weapons"
 
-ITEM.model = "models/cotz/gamma/akms_alt/world.mdl"
+ITEM.model = "models/cotz/gamma/world/akms_alt.mdl"
 
 ITEM.price = 20500
 ITEM.width = 5

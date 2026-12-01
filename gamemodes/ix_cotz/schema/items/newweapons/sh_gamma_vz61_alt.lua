@@ -3,7 +3,7 @@ ITEM.description = "Skorpion vz.68 (Alternate), chambered for 7.62x25MM."
 ITEM.longdesc = "A tiny machine pistol with a wire stock that folds over the top."
 ITEM.category = "GAMMA Weapons (Extra Ports)"
 
-ITEM.model = "models/cotz/gamma/vz61_alt/world.mdl"
+ITEM.model = "models/cotz/gamma/world/vz61_alt.mdl"
 
 ITEM.price = 6200
 ITEM.width = 3

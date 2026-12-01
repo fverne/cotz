@@ -3,7 +3,7 @@ ITEM.description = "AK 5C, chambered for 5.56x45MM."
 ITEM.longdesc = "The Swedish carbine pairs a folding stock with a long railed receiver."
 ITEM.category = "GAMMA Weapons"
 
-ITEM.model = "models/cotz/gamma/ak5c_bas/world.mdl"
+ITEM.model = "models/cotz/gamma/world/ak5c_bas.mdl"
 
 ITEM.price = 17000
 ITEM.width = 5

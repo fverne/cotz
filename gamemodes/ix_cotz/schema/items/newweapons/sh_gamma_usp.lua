@@ -3,7 +3,7 @@ ITEM.description = "HK MK23, chambered for .45 ACP."
 ITEM.longdesc = "A bulky .45 pistol with an extended barrel and a deep polymer grip."
 ITEM.category = "GAMMA Weapons"
 
-ITEM.model = "models/cotz/gamma/usp/world.mdl"
+ITEM.model = "models/cotz/gamma/world/usp.mdl"
 
 ITEM.price = 7400
 ITEM.width = 2

@@ -3,7 +3,7 @@ ITEM.description = "HK21E, chambered for 7.62x51MM."
 ITEM.longdesc = "A belt-fed heavy machine gun built on the long roller-delayed HK receiver."
 ITEM.category = "GAMMA Weapons"
 
-ITEM.model = "models/cotz/gamma/hk21/world.mdl"
+ITEM.model = "models/cotz/gamma/world/hk21.mdl"
 
 ITEM.price = 55000
 ITEM.width = 6

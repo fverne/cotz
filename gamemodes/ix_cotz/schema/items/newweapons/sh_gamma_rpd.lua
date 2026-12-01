@@ -3,7 +3,7 @@ ITEM.description = "RPD, chambered for 7.62x39MM."
 ITEM.longdesc = "The round case hangs under the receiver and holds a folded belt."
 ITEM.category = "GAMMA Weapons"
 
-ITEM.model = "models/cotz/gamma/rpd/world.mdl"
+ITEM.model = "models/cotz/gamma/world/rpd.mdl"
 
 ITEM.price = 37000
 ITEM.width = 6

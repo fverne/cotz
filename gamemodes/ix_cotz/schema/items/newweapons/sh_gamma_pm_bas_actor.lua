@@ -3,7 +3,7 @@ ITEM.description = "Makarov PM \"Mythic\", chambered for 9x18MM."
 ITEM.longdesc = "A compact steel pistol with a small, rounded slide and a short grip."
 ITEM.category = "GAMMA Weapons (Extra Ports)"
 
-ITEM.model = "models/cotz/gamma/pm_bas_actor/world.mdl"
+ITEM.model = "models/cotz/gamma/world/pm_bas_actor.mdl"
 
 ITEM.price = 900
 ITEM.width = 2

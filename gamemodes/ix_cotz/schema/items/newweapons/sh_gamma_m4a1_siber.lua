@@ -3,7 +3,7 @@ ITEM.description = "M4A1 (M4A1 SIBER), chambered for 5.56x45MM."
 ITEM.longdesc = "A short carbine with a flat-topped receiver and a collapsible stock."
 ITEM.category = "GAMMA Weapons"
 
-ITEM.model = "models/cotz/gamma/m4a1_siber/world.mdl"
+ITEM.model = "models/cotz/gamma/world/m4a1_siber.mdl"
 
 ITEM.price = 23100
 ITEM.width = 5

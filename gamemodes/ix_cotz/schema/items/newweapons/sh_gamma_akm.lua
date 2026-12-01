@@ -3,7 +3,7 @@ ITEM.description = "A soviet-designed assault rifle chambered for 7.62x39mm."
 ITEM.longdesc = "Despite being replaced in the late 1970s by the AK-74 the AKM is still in service in some Russian Army reserve and second-line units and several east European countries.\nIt is fairly easy to come by in the Zone and is favoured by many experienced stalkers because of the punch it packs.\n\nAmmo: 7.62x39mm\nMagazine Capacity: 30"
 ITEM.category = "GAMMA Weapons (Extra Ports)"
 
-ITEM.model = "models/cotz/gamma/akm/world.mdl"
+ITEM.model = "models/cotz/gamma/world/akm.mdl"
 
 ITEM.price = 19250
 ITEM.width = 5

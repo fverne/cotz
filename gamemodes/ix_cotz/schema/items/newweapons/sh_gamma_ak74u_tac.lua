@@ -3,7 +3,7 @@ ITEM.description = "AKS-74U \"Tactician\", chambered for 5.45x39MM."
 ITEM.longdesc = "A short AKS-74U rebuilt with railed furniture and an extended magazine."
 ITEM.category = "GAMMA Weapons"
 
-ITEM.model = "models/cotz/gamma/ak74u_tac/world.mdl"
+ITEM.model = "models/cotz/gamma/world/ak74u_tac.mdl"
 
 ITEM.price = 12750
 ITEM.width = 4

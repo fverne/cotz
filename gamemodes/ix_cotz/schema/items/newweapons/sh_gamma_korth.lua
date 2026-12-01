@@ -3,7 +3,7 @@ ITEM.description = "Korth Custom 4, chambered for .45 ACP."
 ITEM.longdesc = "A single-action .45 pistol with a slim grip and an exposed hammer."
 ITEM.category = "GAMMA Weapons (Extra Ports)"
 
-ITEM.model = "models/cotz/gamma/korth/world.mdl"
+ITEM.model = "models/cotz/gamma/world/korth.mdl"
 
 ITEM.price = 6600
 ITEM.width = 2

@@ -3,7 +3,7 @@ ITEM.description = "AR-15 HERA, chambered for 5.56x45MM."
 ITEM.longdesc = "An AR-pattern rifle with a slotted handguard and a large-capacity magazine."
 ITEM.category = "GAMMA Weapons (Extra Ports)"
 
-ITEM.model = "models/cotz/gamma/ar15_freedom/world.mdl"
+ITEM.model = "models/cotz/gamma/world/ar15_freedom.mdl"
 
 ITEM.price = 17000
 ITEM.width = 5

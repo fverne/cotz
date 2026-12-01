@@ -3,7 +3,7 @@ ITEM.description = "Galil ACE-52, chambered for 7.62x51MM."
 ITEM.longdesc = "A railed upper cover and a folding stock frame this heavier-calibre Galil."
 ITEM.category = "GAMMA Weapons (Extra Ports)"
 
-ITEM.model = "models/cotz/gamma/ace21/world.mdl"
+ITEM.model = "models/cotz/gamma/world/ace21.mdl"
 
 ITEM.price = 24500
 ITEM.width = 5

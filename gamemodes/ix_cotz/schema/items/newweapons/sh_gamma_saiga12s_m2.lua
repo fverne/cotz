@@ -3,7 +3,7 @@ ITEM.description = "Saiga-12 \"Merc\", chambered for 12 Gauge."
 ITEM.longdesc = "A box-fed shotgun that wears the outline of a Kalashnikov."
 ITEM.category = "GAMMA Weapons"
 
-ITEM.model = "models/cotz/gamma/saiga12s_m2/world.mdl"
+ITEM.model = "models/cotz/gamma/world/saiga12s_m2.mdl"
 
 ITEM.price = 20600
 ITEM.width = 5

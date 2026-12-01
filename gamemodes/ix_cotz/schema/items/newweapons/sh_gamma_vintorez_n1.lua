@@ -3,7 +3,7 @@ ITEM.description = "VSS Vintorez (N1), chambered for 9x39MM."
 ITEM.longdesc = "The long round suppressor runs forward of the VSS handguard."
 ITEM.category = "GAMMA Weapons"
 
-ITEM.model = "models/cotz/gamma/vintorez_n1/world.mdl"
+ITEM.model = "models/cotz/gamma/world/vintorez_n1.mdl"
 
 ITEM.price = 45000
 ITEM.width = 5

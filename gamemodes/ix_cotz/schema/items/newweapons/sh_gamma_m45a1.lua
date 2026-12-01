@@ -3,7 +3,7 @@ ITEM.description = "Colt M45A1 .45 ACP, chambered for .45 ACP."
 ITEM.longdesc = "A single-action .45 pistol with a slim grip and an exposed hammer."
 ITEM.category = "GAMMA Weapons"
 
-ITEM.model = "models/cotz/gamma/m45a1/world.mdl"
+ITEM.model = "models/cotz/gamma/world/m45a1.mdl"
 
 ITEM.price = 6600
 ITEM.width = 2

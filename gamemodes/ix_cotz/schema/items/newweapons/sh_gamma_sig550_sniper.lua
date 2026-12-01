@@ -3,7 +3,7 @@ ITEM.description = "SIG SG 550 (SNIPER), chambered for 5.56x45MM."
 ITEM.longdesc = "The extended barrel and substantial stock distinguish this from the standard rifle."
 ITEM.category = "GAMMA Weapons (Extra Ports)"
 
-ITEM.model = "models/cotz/gamma/sig550_sniper/world.mdl"
+ITEM.model = "models/cotz/gamma/world/sig550_sniper.mdl"
 
 ITEM.price = 34000
 ITEM.width = 6

@@ -3,7 +3,7 @@ ITEM.description = "Makarov PM Custom, chambered for 9x18MM."
 ITEM.longdesc = "A compact steel pistol with a small, rounded slide and a short grip."
 ITEM.category = "GAMMA Weapons (Extra Ports)"
 
-ITEM.model = "models/cotz/gamma/pm_bas_custom/world.mdl"
+ITEM.model = "models/cotz/gamma/world/pm_bas_custom.mdl"
 
 ITEM.price = 900
 ITEM.width = 2

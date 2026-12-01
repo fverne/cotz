@@ -3,7 +3,7 @@ ITEM.description = "DVL-10 M1 Saboteur, chambered for .338 Lapua."
 ITEM.longdesc = "A Russian precision rifle with a chassis stock and a bolt action."
 ITEM.category = "GAMMA Weapons"
 
-ITEM.model = "models/cotz/gamma/dvl10_m1/world.mdl"
+ITEM.model = "models/cotz/gamma/world/dvl10_m1.mdl"
 
 ITEM.price = 38500
 ITEM.width = 6

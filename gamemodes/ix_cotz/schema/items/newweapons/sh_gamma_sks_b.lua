@@ -3,7 +3,7 @@ ITEM.description = "SKS (B), chambered for 7.62x39MM."
 ITEM.longdesc = "A Simonov carbine with its long gas tube above a one-piece stock line."
 ITEM.category = "GAMMA Weapons"
 
-ITEM.model = "models/cotz/gamma/sks_b/world.mdl"
+ITEM.model = "models/cotz/gamma/world/sks_b.mdl"
 
 ITEM.price = 13500
 ITEM.width = 5

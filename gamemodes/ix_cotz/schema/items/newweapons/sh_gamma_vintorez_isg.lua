@@ -3,7 +3,7 @@ ITEM.description = "RD-939, chambered for 9x39MM."
 ITEM.longdesc = "A rebuilt VSS-pattern rifle with modern furniture and a detachable magazine."
 ITEM.category = "GAMMA Weapons"
 
-ITEM.model = "models/cotz/gamma/vintorez_isg/world.mdl"
+ITEM.model = "models/cotz/gamma/world/vintorez_isg.mdl"
 
 ITEM.price = 45000
 ITEM.width = 5

@@ -3,7 +3,7 @@ ITEM.description = "CAR-15, chambered for 5.56x45MM."
 ITEM.longdesc = "An early short AR-pattern carbine with a slim barrel and a fixed carrying handle."
 ITEM.category = "GAMMA Weapons"
 
-ITEM.model = "models/cotz/gamma/xm4/world.mdl"
+ITEM.model = "models/cotz/gamma/world/xm4.mdl"
 
 ITEM.price = 31500
 ITEM.width = 5

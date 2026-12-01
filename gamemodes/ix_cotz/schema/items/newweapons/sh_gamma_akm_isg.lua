@@ -3,7 +3,7 @@ ITEM.description = "RD 706 \"ISG\", chambered for 7.62x39MM."
 ITEM.longdesc = "A rebuilt Kalashnikov with modern furniture around its stamped receiver."
 ITEM.category = "GAMMA Weapons"
 
-ITEM.model = "models/cotz/gamma/akm_isg/world.mdl"
+ITEM.model = "models/cotz/gamma/world/akm_isg.mdl"
 
 ITEM.price = 19250
 ITEM.width = 5

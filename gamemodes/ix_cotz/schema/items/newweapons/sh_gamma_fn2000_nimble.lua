@@ -3,7 +3,7 @@ ITEM.description = "FN F2000 \"Competitor\", chambered for 5.56x45MM."
 ITEM.longdesc = "The rounded bullpup receiver houses a forward ejection chute."
 ITEM.category = "GAMMA Weapons"
 
-ITEM.model = "models/cotz/gamma/fn2000_nimble/world.mdl"
+ITEM.model = "models/cotz/gamma/world/fn2000_nimble.mdl"
 
 ITEM.price = 33000
 ITEM.width = 4

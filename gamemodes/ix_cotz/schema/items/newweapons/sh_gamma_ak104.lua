@@ -3,7 +3,7 @@ ITEM.description = "AK-104 \"Alpha\", chambered for 7.62x39MM."
 ITEM.longdesc = "A short front end gives the AK-104 a noticeably different balance from the AK-103."
 ITEM.category = "GAMMA Weapons (Extra Ports)"
 
-ITEM.model = "models/cotz/gamma/ak104/world.mdl"
+ITEM.model = "models/cotz/gamma/world/ak104.mdl"
 
 ITEM.price = 20500
 ITEM.width = 4

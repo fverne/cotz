@@ -3,7 +3,7 @@ ITEM.description = "PB, chambered for 9x18MM."
 ITEM.longdesc = "The PB's round suppressor housing gives it a much longer front end than a Makarov."
 ITEM.category = "GAMMA Weapons"
 
-ITEM.model = "models/cotz/gamma/pb/world.mdl"
+ITEM.model = "models/cotz/gamma/world/pb.mdl"
 
 ITEM.price = 1500
 ITEM.width = 2

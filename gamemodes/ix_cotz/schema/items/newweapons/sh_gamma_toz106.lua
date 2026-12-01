@@ -3,7 +3,7 @@ ITEM.description = "A compact bolt-action shotgun chambered for 20x70mm shells."
 ITEM.longdesc = "The TOZ-106 has a wire stock that folds under its wooden fore-end. Its short magazine holds two shells."
 ITEM.category = "GAMMA Weapons"
 
-ITEM.model = "models/cotz/gamma/toz106/w_toz106.mdl"
+ITEM.model = "models/cotz/gamma/world/toz106.mdl"
 
 ITEM.price = 4000
 ITEM.width = 4

@@ -2,6 +2,9 @@ PLUGIN.name = "PsyHealth System"
 PLUGIN.author = "gumlefar"
 PLUGIN.description = "A PsyHealth system akin to the STALKER games."
 
+ix.util.Include("cl_hallucinationdefs.lua")
+ix.util.Include("cl_hallucinations.lua")
+
 ix.config.Add("PsyHealthRecoverTime", 30, "How many seconds it takes to restore 1 percent PsyHealth.", nil, {
 	data = { min = 30, max = 3600 },
 	category = "Player",

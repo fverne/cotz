@@ -3,7 +3,7 @@ ITEM.description = "SIG P220, chambered for .45 ACP."
 ITEM.longdesc = "The P220's single-stack grip stays slender below its full-sized slide."
 ITEM.category = "GAMMA Weapons"
 
-ITEM.model = "models/cotz/gamma/sig220/world.mdl"
+ITEM.model = "models/cotz/gamma/world/sig220.mdl"
 
 ITEM.price = 6900
 ITEM.width = 2

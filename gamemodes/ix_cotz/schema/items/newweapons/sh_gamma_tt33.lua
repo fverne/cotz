@@ -3,7 +3,7 @@ ITEM.description = "TT-33, chambered for 7.62x25MM."
 ITEM.longdesc = "A flat, single-action Soviet pistol with a narrow slide."
 ITEM.category = "GAMMA Weapons"
 
-ITEM.model = "models/cotz/gamma/tt33/world.mdl"
+ITEM.model = "models/cotz/gamma/world/tt33.mdl"
 
 ITEM.price = 800
 ITEM.width = 2

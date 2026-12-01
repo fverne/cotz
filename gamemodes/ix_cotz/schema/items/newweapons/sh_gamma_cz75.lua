@@ -3,7 +3,7 @@ ITEM.description = "CZ-75, chambered for 9x19MM."
 ITEM.longdesc = "The slide runs inside the frame rails, giving the CZ its narrow upper profile."
 ITEM.category = "GAMMA Weapons (Extra Ports)"
 
-ITEM.model = "models/cotz/gamma/cz75/world.mdl"
+ITEM.model = "models/cotz/gamma/world/cz75.mdl"
 
 ITEM.price = 3600
 ITEM.width = 2

@@ -3,7 +3,7 @@ ITEM.description = "RAPTR, chambered for 20x70MM."
 ITEM.longdesc = "A heavy automatic shotgun with a thick receiver and a large magazine."
 ITEM.category = "GAMMA Weapons"
 
-ITEM.model = "models/cotz/gamma/raptr/world.mdl"
+ITEM.model = "models/cotz/gamma/world/raptr.mdl"
 
 ITEM.price = 28400
 ITEM.width = 5
