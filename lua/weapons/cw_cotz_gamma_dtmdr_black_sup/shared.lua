@@ -3,7 +3,7 @@ AddCSLuaFile("cotz_gamma/magazine.lua")
 
 include("cotz_gamma/magazine.lua")(SWEP, {
 	slug = "dtmdr_black_sup",
-	name = "GAMMA Desert Tech MDR 7.62x51 (Suppressed)",
+	name = "Desert Tech MDR 7.62x51 (Suppressed)",
 	author = table.concat({
 		"23- THAP Rework - IENCE",
 		"461- GAMMA Immaculate Munitions Pack GIMP - andtheherois",

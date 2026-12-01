@@ -1,4 +1,4 @@
-ITEM.name = "GAMMA KS-23 Shortie"
+ITEM.name = "KS-23 Shortie"
 ITEM.description = "KS-23 Shortie, chambered for 23x75mm."
 ITEM.longdesc = "At its core, the KS-23 is a manually-actuated, pump-action \"shotgun\" that fires unique 23mm shells. Though, while displaying an appearance more akin to a shotgun, the Russians designated the KS-23 as a \"Special Carbine\" due to its large-caliber rifled 700mm barrel when compared to the standard smoothbore barrels of conventional shotguns. The Shortie features a slimmed down 510mm barrel."
 ITEM.category = "GAMMA Weapons"

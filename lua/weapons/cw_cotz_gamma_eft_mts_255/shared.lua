@@ -3,7 +3,7 @@ AddCSLuaFile("cotz_gamma/magazine.lua")
 
 include("cotz_gamma/magazine.lua")(SWEP, {
 	slug = "eft_mts_255",
-	name = "GAMMA MTS-255",
+	name = "MTS-255",
 	author = table.concat({
 		"23- THAP Rework - IENCE",
 		"461- GAMMA Immaculate Munitions Pack GIMP - andtheherois",

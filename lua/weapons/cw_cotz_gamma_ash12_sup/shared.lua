@@ -3,7 +3,7 @@ AddCSLuaFile("cotz_gamma/magazine.lua")
 
 include("cotz_gamma/magazine.lua")(SWEP, {
 	slug = "ash12_sup",
-	name = "GAMMA ShAK-12 (Suppressed)",
+	name = "ShAK-12 (Suppressed)",
 	author = table.concat({
 		"23- THAP Rework - IENCE",
 		"461- GAMMA Immaculate Munitions Pack GIMP - andtheherois",

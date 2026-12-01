@@ -3,7 +3,7 @@ AddCSLuaFile("cotz_gamma/magazine.lua")
 
 include("cotz_gamma/magazine.lua")(SWEP, {
 	slug = "oc33",
-	name = "GAMMA OTs-33 \"Pernach\"",
+	name = "OTs-33 \"Pernach\"",
 	author = table.concat({
 		"23- THAP Rework - IENCE",
 		"359- Pretty Pistols Reanimated - FIREBREATH",

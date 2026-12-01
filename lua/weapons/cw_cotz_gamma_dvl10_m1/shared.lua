@@ -3,7 +3,7 @@ AddCSLuaFile("cotz_gamma/magazine.lua")
 
 include("cotz_gamma/magazine.lua")(SWEP, {
 	slug = "dvl10_m1",
-	name = "GAMMA DVL-10 M1 Saboteur",
+	name = "DVL-10 M1 Saboteur",
 	author = table.concat({
 		"23- THAP Rework - IENCE",
 		"410- 3DSS for GAMMA - Redotix99 & Andtheherois & party50",

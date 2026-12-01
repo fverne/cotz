@@ -1,4 +1,4 @@
-ITEM.name = "GAMMA SKS Molot"
+ITEM.name = "SKS Molot"
 ITEM.description = "SKS Molot, chambered for 7.62x39mm."
 ITEM.longdesc = "A semi-automatic, gas-operated, self-loading carbine used primarily during the Cold War, the SKS still sees service today with second-line and reserve army units. As it lacked a fire select and was limited to 10 rounds, it was made obsolete by the AK-47. This model has been modified to use 7.62x39mm."
 ITEM.category = "GAMMA Weapons"

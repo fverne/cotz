@@ -3,7 +3,7 @@ AddCSLuaFile("cotz_gamma/magazine.lua")
 
 include("cotz_gamma/magazine.lua")(SWEP, {
 	slug = "eft_rsh12_lazup_pl15",
-	name = "GAMMA RSh-12 Shorty 12.7x55mm (Laser)",
+	name = "RSh-12 Shorty 12.7x55mm (Laser)",
 	author = table.concat({
 		"23- THAP Rework - IENCE",
 		"410- 3DSS for GAMMA - Redotix99 & Andtheherois & party50",

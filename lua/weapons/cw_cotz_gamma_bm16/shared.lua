@@ -3,7 +3,7 @@ AddCSLuaFile("cotz_gamma/magazine.lua")
 
 include("cotz_gamma/magazine.lua")(SWEP, {
 	slug = "bm16",
-	name = "GAMMA TOZ-66 (Sawn-off)",
+	name = "TOZ-66 (Sawn-off)",
 	author = table.concat({
 		"23- THAP Rework - IENCE",
 		"G.A.M.M.A. Weapon Pack",

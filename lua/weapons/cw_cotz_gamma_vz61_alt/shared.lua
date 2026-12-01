@@ -3,7 +3,7 @@ AddCSLuaFile("cotz_gamma/magazine.lua")
 
 include("cotz_gamma/magazine.lua")(SWEP, {
 	slug = "vz61_alt",
-	name = "GAMMA Skorpion vz.68 (Alternate)",
+	name = "Skorpion vz.68 (Alternate)",
 	author = table.concat({
 		"23- THAP Rework - IENCE",
 		"461- GAMMA Immaculate Munitions Pack GIMP - andtheherois",

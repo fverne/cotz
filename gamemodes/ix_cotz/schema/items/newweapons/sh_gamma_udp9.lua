@@ -1,4 +1,4 @@
-ITEM.name = "GAMMA UDP-9 Carbine"
+ITEM.name = "UDP-9 Carbine"
 ITEM.description = "UDP-9 Carbine, chambered for 9x19mm."
 ITEM.longdesc = "A straight-pull charging handle and an AR-style lower turn this carbine into a pistol-calibre rifle."
 ITEM.category = "GAMMA Weapons"

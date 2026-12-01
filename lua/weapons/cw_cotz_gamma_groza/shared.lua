@@ -3,7 +3,7 @@ AddCSLuaFile("cotz_gamma/magazine.lua")
 
 include("cotz_gamma/magazine.lua")(SWEP, {
 	slug = "groza",
-	name = "GAMMA OC-14 Groza",
+	name = "OC-14 Groza",
 	author = table.concat({
 		"23- THAP Rework - IENCE",
 		"312- Gunslinger Guns for Anomaly - Teivazcz & Gunslinger Team",

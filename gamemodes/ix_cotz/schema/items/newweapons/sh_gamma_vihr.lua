@@ -1,4 +1,4 @@
-ITEM.name = "GAMMA SR-3M Vikhr"
+ITEM.name = "SR-3M Vikhr"
 ITEM.description = "SR-3M Vikhr, chambered for 9x39mm."
 ITEM.longdesc = "A very short 9x39mm rifle with a folding stock and no built-in suppressor."
 ITEM.category = "GAMMA Weapons"

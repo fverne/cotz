@@ -3,7 +3,7 @@ AddCSLuaFile("cotz_gamma/magazine.lua")
 
 include("cotz_gamma/magazine.lua")(SWEP, {
 	slug = "pl15_pl15_scolaz",
-	name = "GAMMA Lebedev PL-15 \"Bearcat\" [Kit #1]",
+	name = "Lebedev PL-15 \"Bearcat\" [Kit #1]",
 	author = table.concat({
 		"23- THAP Rework - IENCE",
 		"359- Pretty Pistols Reanimated - FIREBREATH",

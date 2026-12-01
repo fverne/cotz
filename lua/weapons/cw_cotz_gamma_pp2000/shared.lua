@@ -3,7 +3,7 @@ AddCSLuaFile("cotz_gamma/magazine.lua")
 
 include("cotz_gamma/magazine.lua")(SWEP, {
 	slug = "pp2000",
-	name = "GAMMA PP-2000",
+	name = "PP-2000",
 	author = table.concat({
 		"23- THAP Rework - IENCE",
 		"410- 3DSS for GAMMA - Redotix99 & Andtheherois & party50",

@@ -3,7 +3,7 @@ AddCSLuaFile("cotz_gamma/magazine.lua")
 
 include("cotz_gamma/magazine.lua")(SWEP, {
 	slug = "g36ka4_rwap",
-	name = "GAMMA G36K (G36KA4)",
+	name = "G36K (G36KA4)",
 	author = table.concat({
 		"23- THAP Rework - IENCE",
 		"461- GAMMA Immaculate Munitions Pack GIMP - andtheherois",

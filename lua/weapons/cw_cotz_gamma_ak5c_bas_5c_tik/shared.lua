@@ -3,7 +3,7 @@ AddCSLuaFile("cotz_gamma/magazine.lua")
 
 include("cotz_gamma/magazine.lua")(SWEP, {
 	slug = "ak5c_bas_5c_tik",
-	name = "GAMMA AK 5C \"ISG Special\"",
+	name = "AK 5C \"ISG Special\"",
 	author = table.concat({
 		"23- THAP Rework - IENCE",
 		"410- 3DSS for GAMMA - Redotix99 & Andtheherois & party50",

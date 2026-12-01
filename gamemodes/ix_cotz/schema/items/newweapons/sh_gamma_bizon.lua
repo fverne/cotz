@@ -1,4 +1,4 @@
-ITEM.name = "GAMMA PP-19 Bizon"
+ITEM.name = "PP-19 Bizon"
 ITEM.description = "PP-19 Bizon, chambered for 9x18mm."
 ITEM.longdesc = "Developed at the request of the Russian Ministry of Internal Affairs for counter-terrorist and law enforcement units that needed a lightweight weapon capable of fast and accurate fire at close ranges. The Bizon is most notable for it's distinctive under-barrel helical magazine."
 ITEM.category = "GAMMA Weapons"

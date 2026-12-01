@@ -1,4 +1,4 @@
-ITEM.name = "GAMMA MTS-255"
+ITEM.name = "MTS-255"
 ITEM.description = "MTS-255, chambered for 20x70mm."
 ITEM.longdesc = "Shells sit in a five-round revolving cylinder behind the barrel, rotated by a hammer the shooter cocks."
 ITEM.category = "GAMMA Weapons"

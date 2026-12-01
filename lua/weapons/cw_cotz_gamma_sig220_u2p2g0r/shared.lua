@@ -3,7 +3,7 @@ AddCSLuaFile("cotz_gamma/magazine.lua")
 
 include("cotz_gamma/magazine.lua")(SWEP, {
 	slug = "sig220_u2p2g0r",
-	name = "GAMMA SIG P220 \"Stalker\" [Kit #2]",
+	name = "SIG P220 \"Stalker\" [Kit #2]",
 	author = table.concat({
 		"23- THAP Rework - IENCE",
 		"410- 3DSS for GAMMA - Redotix99 & Andtheherois & party50",

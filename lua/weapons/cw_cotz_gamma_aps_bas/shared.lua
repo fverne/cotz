@@ -3,7 +3,7 @@ AddCSLuaFile("cotz_gamma/magazine.lua")
 
 include("cotz_gamma/magazine.lua")(SWEP, {
 	slug = "aps_bas",
-	name = "GAMMA APS Stechkin (BAS)",
+	name = "APS Stechkin (BAS)",
 	author = table.concat({
 		"23- THAP Rework - IENCE",
 		"G.A.M.M.A. Weapon Pack",

@@ -3,7 +3,7 @@ AddCSLuaFile("cotz_gamma/magazine.lua")
 
 include("cotz_gamma/magazine.lua")(SWEP, {
 	slug = "tt33_modern_tt_upgr_kit",
-	name = "GAMMA Mangun's TT-33 (Modern)",
+	name = "Mangun's TT-33 (Modern)",
 	author = table.concat({
 		"23- THAP Rework - IENCE",
 		"410- 3DSS for GAMMA - Redotix99 & Andtheherois & party50",

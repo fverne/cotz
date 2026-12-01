@@ -1,4 +1,4 @@
-ITEM.name = "GAMMA KS-12"
+ITEM.name = "KS-12"
 ITEM.description = "KS-12, chambered for 12 Gauge."
 ITEM.longdesc = "A semi-automatic shotgun made in the U.S.A. but based on Russia's popular line of Saiga hunting shotguns. The long stroke gas system of the legendary AK-47 is carried over to the KS-12 and provides reliable operation under extreme environmental conditions. This model includes a trigger mechanism which allows for two-round bursts."
 ITEM.category = "GAMMA Weapons"

@@ -3,7 +3,7 @@ AddCSLuaFile("cotz_gamma/magazine.lua")
 
 include("cotz_gamma/magazine.lua")(SWEP, {
 	slug = "glock_custom",
-	name = "GAMMA HS2000",
+	name = "HS2000",
 	author = table.concat({
 		"23- THAP Rework - IENCE",
 		"359- Pretty Pistols Reanimated - FIREBREATH",

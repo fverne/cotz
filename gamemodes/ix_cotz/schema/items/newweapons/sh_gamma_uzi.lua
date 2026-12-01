@@ -1,4 +1,4 @@
-ITEM.name = "GAMMA IMI Uzi"
+ITEM.name = "IMI Uzi"
 ITEM.description = "IMI Uzi, chambered for 9x19mm."
 ITEM.longdesc = "A boxy open-bolt design that feeds its magazine through the pistol grip."
 ITEM.category = "GAMMA Weapons (Extra Ports)"

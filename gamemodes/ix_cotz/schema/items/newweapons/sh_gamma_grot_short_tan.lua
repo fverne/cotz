@@ -1,4 +1,4 @@
-ITEM.name = "GAMMA MSBS Grot C10A2 (TAN)"
+ITEM.name = "MSBS Grot C10A2 (TAN)"
 ITEM.description = "MSBS Grot C10A2 (TAN), chambered for 5.56x45mm."
 ITEM.longdesc = "The short Grot keeps the full receiver of the Polish rifle ahead of a compact handguard."
 ITEM.category = "GAMMA Weapons"

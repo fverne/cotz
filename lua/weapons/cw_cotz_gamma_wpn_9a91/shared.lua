@@ -3,7 +3,7 @@ AddCSLuaFile("cotz_gamma/magazine.lua")
 
 include("cotz_gamma/magazine.lua")(SWEP, {
 	slug = "wpn_9a91",
-	name = "GAMMA 9A-91",
+	name = "9A-91",
 	author = table.concat({
 		"23- THAP Rework - IENCE",
 		"321- 9a91 Reanimation - SeDzhiMol",

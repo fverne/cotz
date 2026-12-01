@@ -3,7 +3,7 @@ AddCSLuaFile("cotz_gamma/magazine.lua")
 
 include("cotz_gamma/magazine.lua")(SWEP, {
 	slug = "k98",
-	name = "GAMMA Karabiner 98k",
+	name = "Karabiner 98k",
 	author = table.concat({
 		"23- THAP Rework - IENCE",
 		"278- Kar 98 Remodel and Reanimation - JadeyMoyaison",

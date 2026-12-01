@@ -1,4 +1,4 @@
-ITEM.name = "GAMMA Brugger & Thomet MP9"
+ITEM.name = "Brugger & Thomet MP9"
 ITEM.description = "Brugger & Thomet MP9, chambered for 9x19mm."
 ITEM.longdesc = "The Machine Pistol 9 is a Swiss-made submachinegun from the early 2000s, it is light and compact.\nIt features a drop, trigger and ambidextrious safety switch alongside a rapid automatic action."
 ITEM.category = "GAMMA Weapons"

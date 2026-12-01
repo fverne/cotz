@@ -3,7 +3,7 @@ AddCSLuaFile("cotz_gamma/magazine.lua")
 
 include("cotz_gamma/magazine.lua")(SWEP, {
 	slug = "grot_short",
-	name = "GAMMA MSBS Grot C10A2",
+	name = "MSBS Grot C10A2",
 	author = table.concat({
 		"23- THAP Rework - IENCE",
 		"490- MSBS Grot - Bert",

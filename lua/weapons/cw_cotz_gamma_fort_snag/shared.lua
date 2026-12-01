@@ -3,7 +3,7 @@ AddCSLuaFile("cotz_gamma/magazine.lua")
 
 include("cotz_gamma/magazine.lua")(SWEP, {
 	slug = "fort_snag",
-	name = "GAMMA Fort-17 (SNAG)",
+	name = "Fort-17 (SNAG)",
 	author = table.concat({
 		"23- THAP Rework - IENCE",
 		"359- Pretty Pistols Reanimated - FIREBREATH",

@@ -3,7 +3,7 @@ AddCSLuaFile("cotz_gamma/smg.lua")
 
 include("cotz_gamma/smg.lua")(SWEP, {
 	slug = "kiparis",
-	name = "GAMMA Kiparis",
+	name = "Kiparis",
 	author = table.concat({
 		"3DSS for GAMMA (Redotix99, Andtheherois, party50)",
 		"GAMMA Reload Timing Fix (aegis27)",

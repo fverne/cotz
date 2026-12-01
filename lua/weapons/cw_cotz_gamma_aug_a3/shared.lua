@@ -3,7 +3,7 @@ AddCSLuaFile("cotz_gamma/magazine.lua")
 
 include("cotz_gamma/magazine.lua")(SWEP, {
 	slug = "aug_a3",
-	name = "GAMMA Steyr AUG A3",
+	name = "Steyr AUG A3",
 	author = table.concat({
 		"23- THAP Rework - IENCE",
 		"Anomaly base archives",

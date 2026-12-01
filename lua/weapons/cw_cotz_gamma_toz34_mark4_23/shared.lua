@@ -3,7 +3,7 @@ AddCSLuaFile("cotz_gamma/magazine.lua")
 
 include("cotz_gamma/magazine.lua")(SWEP, {
 	slug = "toz34_mark4_23",
-	name = "GAMMA TOZ-34 \"Chimera Hunter\"",
+	name = "TOZ-34 \"Chimera Hunter\"",
 	author = table.concat({
 		"23- THAP Rework - IENCE",
 		"410- 3DSS for GAMMA - Redotix99 & Andtheherois & party50",

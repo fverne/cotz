@@ -1,4 +1,4 @@
-ITEM.name = "GAMMA FN FNC"
+ITEM.name = "FN FNC"
 ITEM.description = "FN FNC, chambered for 5.56x45mm."
 ITEM.longdesc = "A selective fire, gas-operated assault rifle developed as a less expensive alternative to the M16. Using mostly pressed steel and plastic components, the FN FNC is surprisingly light and controllable and when comparing its cost to similar imports, the true value of the rifle becomes even more apparent."
 ITEM.category = "GAMMA Weapons (Extra Ports)"

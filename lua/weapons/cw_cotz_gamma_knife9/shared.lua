@@ -3,7 +3,7 @@ AddCSLuaFile("cotz_gamma/melee.lua")
 
 include("cotz_gamma/melee.lua")(SWEP, {
 	slug = "knife9",
-	name = "GAMMA Gerber Tomahawk",
+	name = "Gerber Tomahawk",
 	author = table.concat({
 		"23- THAP Rework - IENCE",
 		"Yet Another Knife Reanimation - lizzardman",

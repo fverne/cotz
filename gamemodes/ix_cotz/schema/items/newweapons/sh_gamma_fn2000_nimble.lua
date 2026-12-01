@@ -1,4 +1,4 @@
-ITEM.name = "GAMMA FN F2000 \"Competitor\""
+ITEM.name = "FN F2000 \"Competitor\""
 ITEM.description = "FN F2000 \"Competitor\", chambered for 5.56x45mm."
 ITEM.longdesc = "The rounded bullpup receiver houses a forward ejection chute."
 ITEM.category = "GAMMA Weapons"

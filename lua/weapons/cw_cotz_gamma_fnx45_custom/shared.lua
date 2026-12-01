@@ -3,7 +3,7 @@ AddCSLuaFile("cotz_gamma/magazine.lua")
 
 include("cotz_gamma/magazine.lua")(SWEP, {
 	slug = "fnx45_custom",
-	name = "GAMMA FNX-45 [custom]",
+	name = "FNX-45 [custom]",
 	author = table.concat({
 		"23- THAP Rework - IENCE",
 		"359- Pretty Pistols Reanimated - FIREBREATH",

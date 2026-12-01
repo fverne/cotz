@@ -1,4 +1,4 @@
-ITEM.name = "GAMMA AK-105 \"Shakal\""
+ITEM.name = "AK-105 \"Shakal\""
 ITEM.description = "AK-105 \"Shakal\", chambered for 5.45x39mm."
 ITEM.longdesc = "A carbine version of the AK-74M rifle, the AK-105, like the AK-104, features a shortened barrel and is ideal for close quarters combat. The rifle is designed with modern and composite materials to significantly reduce weight and improve accuracy. This model has been extensively modified."
 ITEM.category = "GAMMA Weapons"

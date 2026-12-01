@@ -3,7 +3,7 @@ AddCSLuaFile("cotz_gamma/magazine.lua")
 
 include("cotz_gamma/magazine.lua")(SWEP, {
 	slug = "kiparis_ots2_upgr_kit",
-	name = "GAMMA Upgraded OTs-02 Kiparis",
+	name = "Upgraded OTs-02 Kiparis",
 	author = table.concat({
 		"23- THAP Rework - IENCE",
 		"410- 3DSS for GAMMA - Redotix99 & Andtheherois & party50",

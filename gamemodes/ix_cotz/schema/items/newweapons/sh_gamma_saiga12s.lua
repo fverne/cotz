@@ -1,4 +1,4 @@
-ITEM.name = "GAMMA Saiga-12"
+ITEM.name = "Saiga-12"
 ITEM.description = "Saiga-12, chambered for 12 Gauge."
 ITEM.longdesc = "A 12-gauge combat shotgun recognizable by its Kalashnikov design, intended for engaging targets at short range or in confined spaces. Known for its effectiveness and lethality, it has replaced the Armsel Protecta for Russian riot control and infantry combat."
 ITEM.category = "GAMMA Weapons (Extra Ports)"

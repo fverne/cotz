@@ -1,4 +1,4 @@
-ITEM.name = "GAMMA Mk 14 EBR"
+ITEM.name = "Mk 14 EBR"
 ITEM.description = "Mk 14 EBR, chambered for 7.62x51mm."
 ITEM.longdesc = "The Mk 14 Enhanced Battle Rifle is an American military selective-fire battle rifle and a designated marksman rifle originally built for USSOCOM. Known for it's incredible long range accuracy, modularity and controllable recoil, the EBR is a favorite among many."
 ITEM.category = "GAMMA Weapons (Extra Ports)"

@@ -1,4 +1,4 @@
-ITEM.name = "GAMMA VSS Vintorez (Nimble)"
+ITEM.name = "VSS Vintorez (Nimble)"
 ITEM.description = "VSS Vintorez (Nimble), chambered for 9x39mm."
 ITEM.longdesc = "Intended for various Spetsnaz troops of the Soviet Army, KGB and MVD, the VSS is quite popular among its users for its stealthy capabilities, integral suppressor and the great lethality of the heavy 9x39mm round. The \"Tide\" has been extensively modified and fitted with a 1PN93 scope."
 ITEM.category = "GAMMA Weapons (Extra Ports)"

@@ -3,7 +3,7 @@ AddCSLuaFile("cotz_gamma/magazine.lua")
 
 include("cotz_gamma/magazine.lua")(SWEP, {
 	slug = "mac10",
-	name = "GAMMA Ingram MAC-18",
+	name = "Ingram MAC-18",
 	author = table.concat({
 		"23- THAP Rework - IENCE",
 		"487- MAC10 Quality Control - SoulCrystal",

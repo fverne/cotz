@@ -3,7 +3,7 @@ AddCSLuaFile("cotz_gamma/magazine.lua")
 
 include("cotz_gamma/magazine.lua")(SWEP, {
 	slug = "ar15_freedom",
-	name = "GAMMA AR-15 HERA",
+	name = "AR-15 HERA",
 	author = table.concat({
 		"23- THAP Rework - IENCE",
 		"G.A.M.M.A. Weapon Pack",

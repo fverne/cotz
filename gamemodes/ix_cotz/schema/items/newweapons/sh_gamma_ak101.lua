@@ -1,4 +1,4 @@
-ITEM.name = "GAMMA AK-101"
+ITEM.name = "AK-101"
 ITEM.description = "AK-101, chambered for 5.56x45mm."
 ITEM.longdesc = "An assault rifle of the Kalashnikov series marketed at those looking for a weapon that combines the logistical compatibility and familiarity of the 5.56x45mm NATO round with the reliability of a Kalashnikov. The design of this rifle is similar to the AK-74 and is designed with modern and composite materials, including plastics that reduce weight and improve accuracy."
 ITEM.category = "GAMMA Weapons"

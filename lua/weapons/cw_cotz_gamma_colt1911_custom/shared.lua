@@ -3,7 +3,7 @@ AddCSLuaFile("cotz_gamma/magazine.lua")
 
 include("cotz_gamma/magazine.lua")(SWEP, {
 	slug = "colt1911_custom",
-	name = "GAMMA Colt 1911 Nightsword Custom (NSC)",
+	name = "Colt 1911 Nightsword Custom (NSC)",
 	author = table.concat({
 		"23- THAP Rework - IENCE",
 		"410- 3DSS for GAMMA - Redotix99 & Andtheherois & party50",

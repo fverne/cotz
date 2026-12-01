@@ -1,4 +1,4 @@
-ITEM.name = "GAMMA L.A.R. Grizzly Win Mag .357"
+ITEM.name = "L.A.R. Grizzly Win Mag .357"
 ITEM.description = "L.A.R. Grizzly Win Mag, chambered for .357 Magnum."
 ITEM.longdesc = "Designed by John Browning, the M1911 is an extremely reliable and robust pistol that remained the standard-issue side arm of the US military from 1911 to 1985. To this day, it remains very popular for military, police and civilian use around the world."
 ITEM.category = "GAMMA Weapons"

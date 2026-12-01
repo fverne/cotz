@@ -1,4 +1,4 @@
-ITEM.name = "GAMMA G36C \"Merc\""
+ITEM.name = "G36C \"Merc\""
 ITEM.description = "G36C \"Merc\", chambered for 5.56x45mm."
 ITEM.longdesc = "A polymer-bodied G36 with a folding stock and a raised top rail."
 ITEM.category = "GAMMA Weapons"

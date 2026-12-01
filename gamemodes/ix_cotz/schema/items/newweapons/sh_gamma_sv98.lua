@@ -1,4 +1,4 @@
-ITEM.name = "GAMMA SV98"
+ITEM.name = "SV98"
 ITEM.description = "SV98, chambered for 7.62x54mmR."
 ITEM.longdesc = "The SV-98 is a Russian-made sniper rifle that was based on a civillian sport shooting rifle by Izhmash.\nAccording to the manufacturer, the rifle can be used to engage targets up to 1000 meters. But that requires match ammunition, which is hard to find in the Zone.\nEven without a sight or suppressor, the rifle is a substantial load."
 ITEM.category = "GAMMA Weapons"

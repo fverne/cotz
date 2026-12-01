@@ -3,7 +3,7 @@ AddCSLuaFile("cotz_gamma/magazine.lua")
 
 include("cotz_gamma/magazine.lua")(SWEP, {
 	slug = "scar_siber_m2",
-	name = "GAMMA FN SCAR-H \"Expert Operator\"",
+	name = "FN SCAR-H \"Expert Operator\"",
 	author = table.concat({
 		"23- THAP Rework - IENCE",
 		"G.A.M.M.A. Weapon Pack",

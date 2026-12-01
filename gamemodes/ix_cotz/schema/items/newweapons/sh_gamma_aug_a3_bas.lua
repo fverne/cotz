@@ -1,4 +1,4 @@
-ITEM.name = "GAMMA Steyr AUG A3 (BAS)"
+ITEM.name = "Steyr AUG A3 (BAS)"
 ITEM.description = "Steyr AUG A3 (BAS), chambered for 5.56x45mm."
 ITEM.longdesc = "The AUG (Armee-Universal-Gewehr) is the standard small arm of many Armed Forces and Special Units all over the world since 1977. It is famous for its modular concept 'Bullpup' design making it a short, well-balanced rifle with high accuracy and reliability. The A3 variant is fitted with four Picatinny slats."
 ITEM.category = "GAMMA Weapons (Extra Ports)"

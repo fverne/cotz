@@ -1,4 +1,4 @@
-ITEM.name = "GAMMA PP-19-01 Vityaz"
+ITEM.name = "PP-19-01 Vityaz"
 ITEM.description = "A folding-stock submachine gun chambered for 9x19mm."
 ITEM.longdesc = "A 9x19mm Parabellum submachine gun developed from the PP-19 Bizon. Based on the AK-74 and even sharing most of its parts, it is considered to be the \"MP5 of the Russian Federation\"."
 ITEM.category = "GAMMA Weapons"

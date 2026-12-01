@@ -1,4 +1,4 @@
-ITEM.name = "GAMMA AK-104 \"Alpha\""
+ITEM.name = "AK-104 \"Alpha\""
 ITEM.description = "AK-104 \"Alpha\", chambered for 7.62x39mm."
 ITEM.longdesc = "A compact version of the AK-103 rifle featuring a shortened barrel. The rifle is designed with modern and composite materials to significantly reduce weight and improve accuracy."
 ITEM.category = "GAMMA Weapons (Extra Ports)"

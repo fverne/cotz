@@ -1,4 +1,4 @@
-ITEM.name = "GAMMA Winchester Model 1873"
+ITEM.name = "Winchester Model 1873"
 ITEM.description = "Winchester Model 1873, chambered for .357 Magnum."
 ITEM.longdesc = "The lever closes a toggle-link action whose tube magazine is loaded through a gate in the receiver."
 ITEM.category = "GAMMA Weapons"

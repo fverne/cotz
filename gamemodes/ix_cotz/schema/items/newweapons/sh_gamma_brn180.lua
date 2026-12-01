@@ -1,4 +1,4 @@
-ITEM.name = "GAMMA BRN-180"
+ITEM.name = "BRN-180"
 ITEM.description = "BRN-180, chambered for 7.62x39mm."
 ITEM.longdesc = "A piston-driven upper keeps the rifle's buffer tube free, so the stock folds without blocking the action."
 ITEM.category = "GAMMA Weapons"

@@ -1,4 +1,4 @@
-ITEM.name = "GAMMA FN P90"
+ITEM.name = "FN P90"
 ITEM.description = "FN P90, chambered for 5.7x28mm."
 ITEM.longdesc = "Developed in the late 1980s as a personal defence weapon, the P90 is an unconventional submachine gun with a futuristic appearance, featuring a compact bullpup design with an integrated reflex sight, a unique top-mounted magazine and fully ambidextrous controls. Utilizing the SS90 round, the weapon was developed specifically to achieve high penetration against armored targets while keeping recoil low."
 ITEM.category = "GAMMA Weapons"

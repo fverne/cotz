@@ -3,7 +3,7 @@ AddCSLuaFile("cotz_gamma/magazine.lua")
 
 include("cotz_gamma/magazine.lua")(SWEP, {
 	slug = "thompson_m1a1",
-	name = "GAMMA Thompson M1A1",
+	name = "Thompson M1A1",
 	author = table.concat({
 		"23- THAP Rework - IENCE",
 		"277- Tommy Gun - Firebreath",

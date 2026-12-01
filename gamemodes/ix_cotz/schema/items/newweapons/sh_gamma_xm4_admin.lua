@@ -1,4 +1,4 @@
-ITEM.name = "GAMMA CAR-15 \"Administrator\""
+ITEM.name = "CAR-15 \"Administrator\""
 ITEM.description = "CAR-15 \"Administrator\", chambered for 5.56x45mm."
 ITEM.longdesc = "A CAR-15 with a scope mounted on its flat-top upper and a small reflex sight beside it."
 ITEM.category = "GAMMA Weapons"

@@ -1,4 +1,4 @@
-ITEM.name = "GAMMA MP5A3"
+ITEM.name = "MP5A3"
 ITEM.description = "MP5A3, chambered for 9x19mm."
 ITEM.longdesc = "One of the most famous and widespread firearms of its class, the MP5's compactness, accuracy and reliability have made it a favorite of numerous military, law enforcement, intelligence and security organizations the world over. The A3 variant is fitted with a retractable metal stock further increasing the weapon's CQB capabilities."
 ITEM.category = "GAMMA Weapons"

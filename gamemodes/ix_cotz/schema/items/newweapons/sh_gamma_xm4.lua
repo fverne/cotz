@@ -1,4 +1,4 @@
-ITEM.name = "GAMMA CAR-15"
+ITEM.name = "CAR-15"
 ITEM.description = "CAR-15, chambered for 5.56x45mm."
 ITEM.longdesc = "An early short AR-pattern carbine with a slim barrel and a fixed carrying handle."
 ITEM.category = "GAMMA Weapons"

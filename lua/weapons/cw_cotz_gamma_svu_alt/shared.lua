@@ -3,7 +3,7 @@ AddCSLuaFile("cotz_gamma/magazine.lua")
 
 include("cotz_gamma/magazine.lua")(SWEP, {
 	slug = "svu_alt",
-	name = "GAMMA OTs-03 SVU (Alternate)",
+	name = "OTs-03 SVU (Alternate)",
 	author = table.concat({
 		"23- THAP Rework - IENCE",
 		"315- SVU Reanimation & Remodel - BarryBogs",

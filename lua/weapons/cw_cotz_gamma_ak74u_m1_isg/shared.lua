@@ -3,7 +3,7 @@ AddCSLuaFile("cotz_gamma/magazine.lua")
 
 include("cotz_gamma/magazine.lua")(SWEP, {
 	slug = "ak74u_m1_isg",
-	name = "GAMMA RD Quickhatch 7.62 \"ISG\"",
+	name = "RD Quickhatch 7.62 \"ISG\"",
 	author = table.concat({
 		"23- THAP Rework - IENCE",
 		"410- 3DSS for GAMMA - Redotix99 & Andtheherois & party50",

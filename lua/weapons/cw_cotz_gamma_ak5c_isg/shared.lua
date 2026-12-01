@@ -3,7 +3,7 @@ AddCSLuaFile("cotz_gamma/magazine.lua")
 
 include("cotz_gamma/magazine.lua")(SWEP, {
 	slug = "ak5c_isg",
-	name = "GAMMA AK 5C \"ISG\"",
+	name = "AK 5C \"ISG\"",
 	author = table.concat({
 		"23- THAP Rework - IENCE",
 		"339- XM4 Rifle - KeatonB_08",

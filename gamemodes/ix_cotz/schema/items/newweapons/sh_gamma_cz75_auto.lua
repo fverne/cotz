@@ -1,4 +1,4 @@
-ITEM.name = "GAMMA CZ-75 Automatic"
+ITEM.name = "CZ-75 Automatic"
 ITEM.description = "CZ-75 Automatic, chambered for 9x19mm."
 ITEM.longdesc = "Developed by the Koucky brothers, this semi-automatic pistol was intended for the export market. The CZ-75 accumulated the best features from many preceding designs with the resulting pistol being aesthetically attractive, comfortable, accurate and reliable in operation."
 ITEM.category = "GAMMA Weapons (Extra Ports)"

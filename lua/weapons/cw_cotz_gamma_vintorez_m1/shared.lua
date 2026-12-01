@@ -3,7 +3,7 @@ AddCSLuaFile("cotz_gamma/magazine.lua")
 
 include("cotz_gamma/magazine.lua")(SWEP, {
 	slug = "vintorez_m1",
-	name = "GAMMA VSS Vintorez \"Savant\"",
+	name = "VSS Vintorez \"Savant\"",
 	author = table.concat({
 		"23- THAP Rework - IENCE",
 		"G.A.M.M.A. Weapon Pack",

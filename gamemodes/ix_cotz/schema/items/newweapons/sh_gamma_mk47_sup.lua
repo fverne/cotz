@@ -1,4 +1,4 @@
-ITEM.name = "GAMMA CMMG Mk47 Mutant (Suppressed)"
+ITEM.name = "CMMG Mk47 Mutant (Suppressed)"
 ITEM.description = "CMMG Mk47 Mutant (Suppressed), chambered for 7.62x39mm."
 ITEM.longdesc = "An AR-style rifle built to take curved AK magazines."
 ITEM.category = "GAMMA Weapons"

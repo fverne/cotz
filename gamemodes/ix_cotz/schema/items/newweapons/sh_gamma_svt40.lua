@@ -1,4 +1,4 @@
-ITEM.name = "GAMMA SVT-40"
+ITEM.name = "SVT-40"
 ITEM.description = "SVT-40, chambered for 7.62x54mmR."
 ITEM.longdesc = "A semi-automatic rifle that saw widespread service during and after World War II. Originally intended to be the Soviet Army's new service rifle, its production was disrupted by the German invasion in 1941, resulting in a change back to the Mosin-Nagant for the duration of World War II. After the war, the Soviet Union adopted new rifles, such as the SKS and AK-47."
 ITEM.category = "GAMMA Weapons"

@@ -3,7 +3,7 @@ AddCSLuaFile("cotz_gamma/melee.lua")
 
 include("cotz_gamma/melee.lua")(SWEP, {
 	slug = "axe3",
-	name = "GAMMA Sledgehammer",
+	name = "Sledgehammer",
 	author = table.concat({
 		"23- THAP Rework - IENCE",
 		"Anomaly base archives",

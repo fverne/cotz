@@ -1,4 +1,4 @@
-ITEM.name = "GAMMA M1014"
+ITEM.name = "M1014"
 ITEM.description = "M1014, chambered for 12 Gauge."
 ITEM.longdesc = "An inertia-driven semi-automatic with a collapsible stock and ghost-ring sights along the rail."
 ITEM.category = "GAMMA Weapons"

@@ -1,4 +1,4 @@
-ITEM.name = "GAMMA Ithaca M37 Trenchgun"
+ITEM.name = "Ithaca M37 Trenchgun"
 ITEM.description = "Ithaca M37 Trenchgun, chambered for 12 Gauge."
 ITEM.longdesc = "The trench version of the Ithaca pump, which ejects its empty hulls downward through the receiver floor."
 ITEM.category = "GAMMA Weapons"

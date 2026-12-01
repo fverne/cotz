@@ -1,4 +1,4 @@
-ITEM.name = "GAMMA G36c Spec. Op"
+ITEM.name = "G36c Spec. Op"
 ITEM.description = "G36c Spec. Op, chambered for 5.56x45mm."
 ITEM.longdesc = "A short G36C with the rifle's integrated carry-handle optic and a reflex sight above it."
 ITEM.category = "GAMMA Weapons"

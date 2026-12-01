@@ -1,4 +1,4 @@
-ITEM.name = "GAMMA AKMS"
+ITEM.name = "AKMS"
 ITEM.description = "AKMS, chambered for 7.62x39mm."
 ITEM.longdesc = "An improved version of the AK-47 rifle featuring detailed improvements and enhancements that optimized the rifle for mass production. Among these changes, the AKM's weight was reduced, the accuracy during automatic fire was increased and several reliability issues were addressed.  All AKMS rifles came equipped with an under-folding metal shoulder stock in place of the fixed wooden stock."
 ITEM.category = "GAMMA Weapons"

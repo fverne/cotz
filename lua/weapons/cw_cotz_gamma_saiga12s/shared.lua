@@ -3,7 +3,7 @@ AddCSLuaFile("cotz_gamma/magazine.lua")
 
 include("cotz_gamma/magazine.lua")(SWEP, {
 	slug = "saiga12s",
-	name = "GAMMA Saiga-12",
+	name = "Saiga-12",
 	author = table.concat({
 		"23- THAP Rework - IENCE",
 		"85- Saiga 12K replacer patches - Strogglet15",

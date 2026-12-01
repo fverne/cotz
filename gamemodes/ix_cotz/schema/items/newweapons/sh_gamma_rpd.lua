@@ -1,4 +1,4 @@
-ITEM.name = "GAMMA RPD"
+ITEM.name = "RPD"
 ITEM.description = "RPD, chambered for 7.62x39mm."
 ITEM.longdesc = "A light machine gun developed in the Soviet Union by Vasily Degtyaryov, created as a replacement for the DPM light machine gun. The new open bolt, gas operated, striker fired RPD was, at the time, 10 pounds lighter than any other weapon of its kind in service and used a cartridge that produced significantly less recoil under automatic fire."
 ITEM.category = "GAMMA Weapons"

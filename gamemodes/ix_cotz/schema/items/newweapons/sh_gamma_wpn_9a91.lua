@@ -1,4 +1,4 @@
-ITEM.name = "GAMMA 9A-91"
+ITEM.name = "9A-91"
 ITEM.description = "9A-91, chambered for 9x39mm."
 ITEM.longdesc = "A compact rifle with a stamped receiver and an over-folding stock."
 ITEM.category = "GAMMA Weapons"

@@ -1,4 +1,4 @@
-ITEM.name = "GAMMA AK-103"
+ITEM.name = "AK-103"
 ITEM.description = "AK-103, chambered for 7.62x39mm."
 ITEM.longdesc = "The AK-103 is an AK-100 derivative of the AK-74M chambered for the 7.62x39mm round. The rifle is designed with modern and composite materials to significantly reduce weight and improve accuracy."
 ITEM.category = "GAMMA Weapons"

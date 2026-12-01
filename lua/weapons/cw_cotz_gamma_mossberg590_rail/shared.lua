@@ -3,7 +3,7 @@ AddCSLuaFile("cotz_gamma/magazine.lua")
 
 include("cotz_gamma/magazine.lua")(SWEP, {
 	slug = "mossberg590_rail",
-	name = "GAMMA Mossberg 590A1 [rail]",
+	name = "Mossberg 590A1 [rail]",
 	author = table.concat({
 		"23- THAP Rework - IENCE",
 		"423- Mossberg 590 Reanimation - SoulCrystal",

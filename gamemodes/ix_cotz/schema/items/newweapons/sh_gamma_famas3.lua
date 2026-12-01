@@ -1,4 +1,4 @@
-ITEM.name = "GAMMA FAMAS F1"
+ITEM.name = "FAMAS F1"
 ITEM.description = "FAMAS F1, chambered for 5.56x45mm."
 ITEM.longdesc = "The FAMAS is the French army's service rifle, one of the more well-known bullpup designs. It has a large carrying handle with scope attachment slots.\nThis one is the older F1 variant, denoted by the straight magazine and a lack of an extended handguard. It's a very fast rifle at 1000 RPM and has thus found it's use in close quarters faction combat."
 ITEM.category = "GAMMA Weapons (Extra Ports)"

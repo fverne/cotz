@@ -1,4 +1,4 @@
-ITEM.name = "GAMMA L85A2"
+ITEM.name = "L85A2"
 ITEM.description = "L85A2, chambered for 5.56x45mm."
 ITEM.longdesc = "Once the standard weapon for the British armed forces, now replaced by the L85A2 and A3 respectively, the L85A1 shares the same general performance as its younger brothers but suffered numerous reliability-related issues."
 ITEM.category = "GAMMA Weapons (Extra Ports)"

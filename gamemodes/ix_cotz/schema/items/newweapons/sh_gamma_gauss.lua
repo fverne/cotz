@@ -1,4 +1,4 @@
-ITEM.name = "GAMMA Gauss Rifle"
+ITEM.name = "Gauss Rifle"
 ITEM.description = "Gauss Rifle, chambered for Gauss Battery."
 ITEM.longdesc = "A highly experimental, extremely accurate, artefact-powered weapon made by an unknown party in the Zone. Instead of gunpowder, the gauss rifle utilizes electromagnetic forces to launch projectiles at incredible speeds similar to a railgun. Proportionate to its tremendous firepower, the recoil is surprisingly controllable. Among other weapons of its class, its accuracy and firepower is unmatched."
 ITEM.category = "GAMMA Weapons"

@@ -3,7 +3,7 @@ AddCSLuaFile("cotz_gamma/magazine.lua")
 
 include("cotz_gamma/magazine.lua")(SWEP, {
 	slug = "ithacam37_trench",
-	name = "GAMMA Ithaca M37 Trenchgun",
+	name = "Ithaca M37 Trenchgun",
 	author = table.concat({
 		"23- THAP Rework - IENCE",
 		"292- Ithaca M37 Shotgun - Blackgrowl",

@@ -3,7 +3,7 @@ AddCSLuaFile("cotz_gamma/magazine.lua")
 
 include("cotz_gamma/magazine.lua")(SWEP, {
 	slug = "uzi",
-	name = "GAMMA IMI Uzi",
+	name = "IMI Uzi",
 	author = table.concat({
 		"23- THAP Rework - IENCE",
 		"491- Uzi Family - SoulCrystal",

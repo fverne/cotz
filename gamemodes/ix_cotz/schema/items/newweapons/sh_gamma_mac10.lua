@@ -1,4 +1,4 @@
-ITEM.name = "GAMMA Ingram MAC-18"
+ITEM.name = "Ingram MAC-18"
 ITEM.description = "Ingram MAC-18, chambered for .45 ACP."
 ITEM.longdesc = "A boxy stamped receiver with the magazine in the grip and a telescoping wire stock along its side."
 ITEM.category = "GAMMA Weapons"

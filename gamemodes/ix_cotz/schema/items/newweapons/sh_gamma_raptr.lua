@@ -1,4 +1,4 @@
-ITEM.name = "GAMMA RAPTR"
+ITEM.name = "RAPTR"
 ITEM.description = "RAPTR, chambered for 20x70mm."
 ITEM.longdesc = "An automatic mag-fed shotgun born in and tailored to the specific needs of the Zone. Its high rate of fire, large magazine and unparalleled ergonomics have granted it the nickname \"Bloodsucker Killer\". It is considered as one of the finest 12x70mm weapons available in the Zone."
 ITEM.category = "GAMMA Weapons"

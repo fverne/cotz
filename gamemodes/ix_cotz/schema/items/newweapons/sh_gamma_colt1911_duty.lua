@@ -1,4 +1,4 @@
-ITEM.name = "GAMMA Colt M1911A1 .45 ACP (Duty)"
+ITEM.name = "Colt M1911A1 .45 ACP (Duty)"
 ITEM.description = "Colt M1911A1 (Duty), chambered for .45 ACP."
 ITEM.longdesc = "Designed by John Browning, the M1911 is an extremely reliable and robust pistol that remained the standard-issue side arm of the US military from 1911 to 1985. To this day, it remains very popular for military, police and civilian use around the world. The \"Aries\" has been modified with a feather-trigger for faster firing, lightweight parts for easier concealed carry and a tritium ironsight."
 ITEM.category = "GAMMA Weapons (Extra Ports)"

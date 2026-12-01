@@ -3,7 +3,7 @@ AddCSLuaFile("cotz_gamma/magazine.lua")
 
 include("cotz_gamma/magazine.lua")(SWEP, {
 	slug = "colt1911_anarchy",
-	name = "GAMMA Colt M1911A1 .45 ACP (ANARCHY)",
+	name = "Colt M1911A1 .45 ACP (ANARCHY)",
 	author = table.concat({
 		"23- THAP Rework - IENCE",
 		"410- 3DSS for GAMMA - Redotix99 & Andtheherois & party50",

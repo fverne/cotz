@@ -1,4 +1,4 @@
-ITEM.name = "GAMMA Thompson Model 1921"
+ITEM.name = "Thompson Model 1921"
 ITEM.description = "Thompson Model 1921, chambered for .45 ACP."
 ITEM.longdesc = "A heavy steel Thompson with a wooden stock and a straight sighting line."
 ITEM.category = "GAMMA Weapons"

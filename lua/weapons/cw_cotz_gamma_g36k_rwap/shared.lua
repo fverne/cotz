@@ -3,7 +3,7 @@ AddCSLuaFile("cotz_gamma/magazine.lua")
 
 include("cotz_gamma/magazine.lua")(SWEP, {
 	slug = "g36k_rwap",
-	name = "GAMMA G36K",
+	name = "G36K",
 	author = table.concat({
 		"23- THAP Rework - IENCE",
 		"Retrogue's Additional Weapons",

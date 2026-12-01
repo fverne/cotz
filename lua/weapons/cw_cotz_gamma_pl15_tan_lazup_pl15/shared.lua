@@ -3,7 +3,7 @@ AddCSLuaFile("cotz_gamma/magazine.lua")
 
 include("cotz_gamma/magazine.lua")(SWEP, {
 	slug = "pl15_tan_lazup_pl15",
-	name = "GAMMA Lebedev PL-15 9x19 pistol (Laser)",
+	name = "Lebedev PL-15 9x19 pistol (Laser)",
 	author = table.concat({
 		"23- THAP Rework - IENCE",
 		"410- 3DSS for GAMMA - Redotix99 & Andtheherois & party50",

@@ -1,4 +1,4 @@
-ITEM.name = "GAMMA Walther P99 Custom [Kit #2]"
+ITEM.name = "Walther P99 Custom [Kit #2]"
 ITEM.description = "Walther P99 Custom [Kit #2], chambered for 9x19mm."
 ITEM.longdesc = "Legacy and innovation collide to create one of the most iconic and influential pistols in Walther's history.  High-performance and feature-rich, the P99 quickly became one of the most trusted pistols of Law Enforcement officers around the world. Includes a threaded barrel, tritium sights and laser designator."
 ITEM.category = "GAMMA Weapons"

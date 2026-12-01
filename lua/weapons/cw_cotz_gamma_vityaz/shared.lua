@@ -3,7 +3,7 @@ AddCSLuaFile("cotz_gamma/smg.lua")
 
 include("cotz_gamma/smg.lua")(SWEP, {
 	slug = "vityaz",
-	name = "GAMMA PP-19-01 Vityaz",
+	name = "PP-19-01 Vityaz",
 	author = table.concat({
 		"Vityaz Replacer Remake (Blackgrowl)",
 		"3DSS for GAMMA (Redotix99, Andtheherois, party50)",

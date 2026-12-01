@@ -1,4 +1,4 @@
-ITEM.name = "GAMMA Glock 17 \"Bruder\""
+ITEM.name = "Glock 17 \"Bruder\""
 ITEM.description = "Glock 17 \"Bruder\", chambered for 9x19mm."
 ITEM.longdesc = "A classic polymer-framed, short recoil-operated pistol trusted by law enforcement officers and military personnel around the globe because of its unsurpassed reliability, optimal magazine capacity and low weight. The Glock 17 is easy to operate and maintain and is a versatile weapon that can be used for self-defense, target shooting, or combat situations. The \"Bruder\" has been equipped with an integrated base for sight installation, a tactical rubber grip and a threaded barrel among various intermal modifications."
 ITEM.category = "GAMMA Weapons"
