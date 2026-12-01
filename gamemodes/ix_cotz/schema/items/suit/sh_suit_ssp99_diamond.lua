@@ -32,11 +32,11 @@ ITEM.impactRes = 0.30
 ITEM.flatImpactRes = 5
 ITEM.ar = 0.686
 ITEM.far = 5
-ITEM.thermalRes = 0.686
+ITEM.thermalRes = 0.707
 ITEM.flatThermalRes = 5
-ITEM.electricalRes = 0.686
+ITEM.electricalRes = 0.687
 ITEM.flatElectricalRes = 5
-ITEM.chemicalRes = 0.686
+ITEM.chemicalRes = 0.664
 ITEM.flatChemicalRes = 5
 
 ITEM.pr = 0.49

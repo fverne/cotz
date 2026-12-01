@@ -29,18 +29,18 @@ ITEM.br = 0.213
 ITEM.fbr = 1
 ITEM.sr = 0.291
 ITEM.fsr = 2
-ITEM.impactRes = 0.228
+ITEM.impactRes = 0.346
 ITEM.flatImpactRes = 2
-ITEM.ar = 0.578
+ITEM.ar = 0.585
 ITEM.far = 2
-ITEM.thermalRes = 0.578
+ITEM.thermalRes = 0.601
 ITEM.flatThermalRes = 2
-ITEM.electricalRes = 0.578
+ITEM.electricalRes = 0.581
 ITEM.flatElectricalRes = 2
-ITEM.chemicalRes = 0.578
+ITEM.chemicalRes = 0.574
 ITEM.flatChemicalRes = 2
 
-ITEM.pr = 0.861
+ITEM.pr = 0.884
 ITEM.fpr = 0
 
 ITEM.radProt = 0.98
