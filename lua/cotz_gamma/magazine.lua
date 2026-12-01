@@ -1,6 +1,8 @@
 AddCSLuaFile("cotz_gamma/extra_ports.lua")
+AddCSLuaFile("cotz_gamma/actions.lua")
 
 local EXTRA_PORTS = include("cotz_gamma/extra_ports.lua")
+local applyAction = include("cotz_gamma/actions.lua")
 
 local ANIMATIONS = {
 	idle = "idle",
@@ -164,5 +166,10 @@ return function(weapon, config)
 				viewModel:SetPlaybackRate(aim and 0 or 1)
 			end
 		end
+	end
+
+	-- Tube, break-action, revolver, launcher and integrated-optic ports (gamma-remaining-guns).
+	if config.action then
+		applyAction(weapon, config)
 	end
 end

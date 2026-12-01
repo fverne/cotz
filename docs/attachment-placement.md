@@ -53,8 +53,8 @@ The tool never removes existing entries. It adds only sights, so suppressors sta
 calibre-specific ones each weapon already lists; other attachments are only repositioned.
 
 GAMMA ports use per-class sight lists under the `fixed` family. Their SWEPs set the model, mount
-and aim for each available sight from the matching GAMMA HUD variant. The `cotz_gamma_pm` asset
-addon supplies the models, materials and scope reticles. A supported attachment can use an existing
+and aim for each available sight from the matching GAMMA HUD variant. The `cotz_gamma_models` and
+`cotz_gamma_matsounds` addons supply the models, materials and scope reticles. A supported attachment can use an existing
 inventory ID with a GAMMA model on that weapon. GAMMA-specific attachments use
 `md_gamma_*` CW IDs and `gamma_optic_*` Helix item IDs. The item model comes from a fitted
 GAMMA variant.

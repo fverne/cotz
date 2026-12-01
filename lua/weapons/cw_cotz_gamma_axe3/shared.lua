@@ -1,0 +1,39 @@
+AddCSLuaFile()
+AddCSLuaFile("cotz_gamma/melee.lua")
+
+include("cotz_gamma/melee.lua")(SWEP, {
+	slug = "axe3",
+	name = "GAMMA Sledgehammer",
+	author = table.concat({
+		"23- THAP Rework - IENCE",
+		"Anomaly base archives",
+		"281- Axes Remodel and Reanimation - BarryBogs",
+		"Oleh's Weapons Sounds Tweaks and Fixes",
+		"326- Miserable Axe and Sledgehammer Retexture - Reconboi",
+	}, ", "),
+	tuning = {
+		Slot = 0,
+		SlotPos = 0,
+		SpeedDec = 0,
+		HoldType = "melee2",
+		NormalHoldType = "melee2",
+		RunHoldType = "melee2",
+	},
+	fov = 73.5,
+	holdPos = Vector(-1.80352, 0.02834, -2.4964),
+	holdAng = Angle(-10, 0, 180),
+	cues = {"draw", "fire", "holster", "stab"},
+	deploy = 1.36667,
+	holster = 0.4,
+	animations = {
+		draw = "draw",
+		fire = "fire",
+		holster = "holster",
+		idle = "idle",
+		stab = "stab",
+	},
+	attacks = {
+		primary = {Damage = 120, Delay = 0.3, Length = 91, duration = 1.3},
+		secondary = {Damage = 170, Delay = 0.45, Length = 110, duration = 1.667},
+	},
+})
