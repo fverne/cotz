@@ -12,7 +12,7 @@ include("cotz_gamma/magazine.lua")(SWEP, {
 		"438- Sights and Optics Retexture - Meowie",
 	}, ", "),
 	tuning = {
-		Slot = 1,
+		Slot = 2,
 		SlotPos = 73,
 		HoldType = "pistol",
 		NormalHoldType = "pistol",

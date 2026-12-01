@@ -13,7 +13,7 @@ include("cotz_gamma/magazine.lua")(SWEP, {
 		"461- GAMMA Immaculate Munitions Pack GIMP - andtheherois",
 	}, ", "),
 	tuning = {
-		Slot = 1,
+		Slot = 2,
 		SlotPos = 73,
 		HoldType = "pistol",
 		NormalHoldType = "pistol",

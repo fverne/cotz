@@ -87,6 +87,9 @@ Sunrise finish (NBC skins 2-50 are the Sunrise skins in Sunrise order); SEVA use
 bare-handed Anoraks use the Novice rig. Servers and clients need the updated content build. Older builds
 use the available stock hands.
 
+As of 2026-12-01 the sleeve bake tool and its plan below were not found on disk or in the asset repository's
+history. The compiled `cotz_playermodels` content is unaffected.
+
 `cotz_assets/packs/sectorfour_playermodels/tools/bake_suit_hands.py` builds the skins from
 `source/cotz_sleeve_plan.json`, which lists the donor rig of every suit finish. `sleeve_bake.py` holds the
 image processing, including the reviewed list of patterned donor textures and the clean fabric samples;
@@ -101,6 +104,25 @@ python tools/bake_suit_hands.py <cotz_playermodels> source/cotz_sleeve_plan.json
 
 The base **Lift Hood** action toggles the bodygroup named in `ITEM.hoodBodygroup`. Its state is not
 saved; respawns lower the hood.
+
+### GAMMA gun hands
+
+The ported GAMMA viewmodels animate GAMMA's own hand rig, so they cannot use the arms above. Each suit finish
+instead wears the stock GAMMA hands whose sleeves are closest in colour and pattern. Nothing is recoloured.
+`schema/libs/sv_gammahands.lua` holds the table. Bare Anoraks only use bare-handed rigs, the Mail Jackets
+(same playermodel) use gloved ones, and the exoskeleton's `Exoskeleton` bodygroup picks light or heavy frames.
+The sweater and other playermodels keep the guns' default sweater arms.
+
+Hand rigs with the same mesh share one model, with each texture set as a skin (46 models, 102 rigs). The server
+sends the model in the player's `cotz/gamma/hands` network string and the skin in the `cotz/gamma/hands-skin`
+network int, from `PlayerSetHandsModel` and `RefreshHands`. `lua/weapons/cw_cotz_gamma_pm/cl_hands.lua` swaps
+the model onto the hands entity while a GAMMA gun is drawn and restores the suit arms afterwards. It sets the
+GAMMA skin only for the draw itself, so the entity otherwise keeps the suit skin the server sent. A client
+without the model sees the sweater arms. The models ship in `cotz_gamma_models` and their materials in
+`cotz_gamma_matsounds`.
+
+The table is generated, so do not edit it by hand. In `cotz_assets`, the task
+`work/2026-12-01-gamma-suit-sleeve-match` matches, converts and audits the rigs; its `TASK.md` has the commands.
 
 ## Saved data
 

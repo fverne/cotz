@@ -1,10 +1,11 @@
-local HANDS_MODEL = "models/cotz/gamma/hands/pm_no_outfit.mdl"
+local DEFAULT_HANDS_MODEL = "models/cotz/gamma/hands/pm_no_outfit.mdl"
 local GAMMA_WEAPONS = {
 	cw_cotz_gamma_kiparis = true,
 	cw_cotz_gamma_pm = true,
 	cw_cotz_gamma_toz106 = true,
 	cw_cotz_gamma_vityaz = true,
 }
+local installedModels = {}
 
 -- Viewmodels animate GAMMA's hand rig; the COTZ arms use different bone frames and distort when bonemerged.
 -- Batch-generated SWEPs opt in through CotzGammaHands instead of being listed here.
@@ -12,31 +13,65 @@ local function usesGammaHands(weapon)
 	return IsValid(weapon) and (weapon.CotzGammaHands or GAMMA_WEAPONS[weapon:GetClass()])
 end
 
-hook.Add("PreDrawPlayerHands", "cotz/gamma-pm/hands", function(hands, _, _, weapon)
-	local model = hands:GetModel()
-	if usesGammaHands(weapon) then
-		if model == HANDS_MODEL then return end
+local function isInstalled(model)
+	if installedModels[model] == nil then
+		installedModels[model] = file.Exists(model, "GAME")
+	end
 
-		local groups = {}
-		for group = 0, hands:GetNumBodyGroups() - 1 do
-			groups[group] = hands:GetBodygroup(group)
+	return installedModels[model]
+end
+
+-- The server names the hands that match the player's suit. Without a schema or with older GAMMA content,
+-- the guns keep the sweater arms.
+local function getGammaHands(client)
+	local model = client:GetNWString("cotz/gamma/hands", "")
+	if model == "" or not isInstalled(model) then return DEFAULT_HANDS_MODEL, 0 end
+
+	return model, client:GetNWInt("cotz/gamma/hands-skin", 0)
+end
+
+local function setHandsModel(hands, model)
+	hands:SetModel(model)
+	hands:InvalidateBoneCache()
+end
+
+-- The GAMMA skin is only set while the hands draw. Outside that the entity keeps the skin the server sent, so
+-- a repaint made while a GAMMA gun is held is never overwritten by a remembered value.
+local function restoreSuitSkin(hands)
+	if hands.cotzSuitSkin == nil then return end
+
+	hands:SetSkin(hands.cotzSuitSkin)
+	hands.cotzSuitSkin = nil
+end
+
+-- The GAMMA rigs have a single body, so the engine draws it for any bodygroup value the suit hands use.
+hook.Add("PreDrawPlayerHands", "cotz/gamma-pm/hands", function(hands, _, client, weapon)
+	restoreSuitSkin(hands)
+
+	local model = hands:GetModel()
+	local swap = hands.cotzGammaSwap
+	-- A different model means the server has set new hands since the last swap.
+	local isSwapped = swap ~= nil and swap.applied == model
+
+	if usesGammaHands(weapon) then
+		local target, skin = getGammaHands(client)
+		if model ~= target then
+			hands.cotzGammaSwap = {original = isSwapped and swap.original or model, applied = target}
+			setHandsModel(hands, target)
 		end
-		hands.cotzGammaPMOriginal = {model = model, skin = hands:GetSkin(), groups = groups}
-		hands:SetModel(HANDS_MODEL)
-		hands:SetSkin(0)
-		hands:SetBodyGroups("0")
-		hands:InvalidateBoneCache()
+
+		hands.cotzSuitSkin = hands:GetSkin()
+		hands:SetSkin(skin)
+
 		return
 	end
 
-	local original = hands.cotzGammaPMOriginal
-	hands.cotzGammaPMOriginal = nil
-	if not original or model ~= HANDS_MODEL then return end
+	hands.cotzGammaSwap = nil
+	if not isSwapped then return end
 
-	hands:SetModel(original.model)
-	hands:SetSkin(original.skin)
-	for group, value in pairs(original.groups) do
-		hands:SetBodygroup(group, value)
-	end
-	hands:InvalidateBoneCache()
+	setHandsModel(hands, swap.original)
+end)
+
+hook.Add("PostDrawPlayerHands", "cotz/gamma-pm/suit-skin", function(hands)
+	restoreSuitSkin(hands)
 end)

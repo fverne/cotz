@@ -129,7 +129,6 @@ function ENT:Initialize()
 
 	self:SetHealth(self.hp + math.random(-self.hpvar, self.hpvar))
 	self:SetMaxHealth(self:Health())
-	self:SetRenderMode(RENDERMODE_TRANSALPHA)
 end
 
 function ENT:STALKERNPCThinkEnemyValid()

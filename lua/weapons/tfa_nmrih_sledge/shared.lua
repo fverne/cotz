@@ -1,53 +1,61 @@
-SWEP.Base = "tfa_nmrimelee_base"
+-- No More Room in Hell melee weapon, moved from TFA's NMRiH melee base. Items still use its class name.
+AddCSLuaFile()
+
+SWEP.Base = "cw_cotz_nmrih_melee_base"
+SWEP.PrintName = "Sledgehammer"
 SWEP.Category = "TFA NMRIH - CotZ"
 SWEP.Spawnable = true
 SWEP.AdminSpawnable = true
 
-SWEP.PrintName = "Sledgehammer"
-
-SWEP.ViewModel			= "models/weapons/tfa_nmrih/v_me_sledge.mdl" --Viewmodel path
+SWEP.ViewModel = "models/weapons/tfa_nmrih/v_me_sledge.mdl"
+SWEP.WorldModel = "models/weapons/tfa_nmrih/w_me_sledge.mdl"
 SWEP.ViewModelFOV = 50
-
 SWEP.Slot = 3
-
-SWEP.WorldModel			= "models/weapons/tfa_nmrih/w_me_sledge.mdl" --Viewmodel path
 SWEP.HoldType = "melee2"
-SWEP.DefaultHoldType = "melee2"
-SWEP.Offset = { --Procedural world model animation, defaulted for CS:S purposes.
-        Pos = {
-        Up = -2,
-        Right = 0.75,
-        Forward = 4.0,
-        },
-        Ang = {
-        Up = -1,
-        Right = 8,
-        Forward = 185
-        },
-		Scale = 1.0
+SWEP.NormalHoldType = "melee2"
+SWEP.RunHoldType = "melee2"
+SWEP.SpeedDec = 35.25
+
+SWEP.ChargeWindow = 0.3
+SWEP.PrimaryAttackDamage = {117, 143}
+SWEP.PrimaryAttackDamageType = DMG_CLUB
+SWEP.PrimaryAttackRange = 85
+SWEP.PrimaryAttackImpactTime = 0.475
+SWEP.PrimaryAttackDelay = 1.5
+SWEP.SecondaryAttackDamage = {315, 385}
+SWEP.SecondaryAttackDamageType = DMG_CLUB
+SWEP.SecondaryAttackRange = 90
+SWEP.SecondaryAttackImpactTime = 0.4
+SWEP.SecondaryAttackDelay = 1.5
+
+SWEP.Animations = {
+	draw = "Draw",
+	holster = "Holster",
+	idle = "Idle",
+	slash_primary = "Attack_Quick",
+	slash_secondary = "Attack_Charge_End",
+	charge_begin = "Attack_Charge_Begin",
+	charge_loop = "Attack_Charge_Idle",
 }
 
-SWEP.MoveSpeed = 0.85
-SWEP.IronSightsMoveSpeed  = SWEP.MoveSpeed
+SWEP.Sounds = {
+	Draw = {{time = 0, sound = "Weapon_Sledge.Draw"}},
+	Attack_Quick = {{time = 0.3, sound = "Weapon_Melee.FireaxeLight"}},
+	Attack_Charge_End = {{time = 0.1, sound = "Weapon_Melee.FireaxeHeavy"}},
+}
+SWEP.PrimaryAttackHitSounds = {"Weapon_Melee_Blunt.Impact_Light"}
+SWEP.SecondaryAttackHitSounds = {"Weapon_Melee_Blunt.Impact_Heavy"}
 
-SWEP.InspectPos = Vector(5.3, 1.7, -3.131)
-SWEP.InspectAng = Vector(17.086, 3.938, 14.836)
-SWEP.Primary.Ammo = "Pistol"
-SWEP.Primary.Blunt = true
-SWEP.Primary.Damage = 130
-SWEP.Primary.Reach = 85
-SWEP.Primary.RPM = 40
-SWEP.Primary.SoundDelay = 0.3
-SWEP.Primary.Delay = 0.475
-SWEP.Primary.Window = 0.3
-
-SWEP.Secondary.Blunt = true
-SWEP.Secondary.RPM = 40 -- Delay = 60/RPM, this is only AFTER you release your heavy attack
-SWEP.Secondary.Damage = 350
-SWEP.Secondary.Reach = 90
-SWEP.Secondary.SoundDelay = 0.1
-SWEP.Secondary.Delay = 0.4
-
-SWEP.Secondary.BashDamage = 75
-SWEP.Secondary.BashDelay = 0.3
-SWEP.Secondary.BashLength = 70
+if CLIENT then
+	SWEP.WM = SWEP.WorldModel
+	SWEP.Offset = {
+		Pos = {Forward = 4, Right = 0.75, Up = -2},
+		Ang = {Up = -1, Right = 8, Forward = 185},
+		Scale = 1,
+	}
+	SWEP.ViewModelBoneMods = {
+		["ValveBiped.Bip01_R_Finger1"] = {pos = Vector(0, 0.254, 0.09), angle = Angle(15.968, -11.193, 1.437)},
+		["ValveBiped.Bip01_R_Finger0"] = {pos = Vector(0, 0, 0), angle = Angle(3.552, 4.526, 0)},
+		["Thumb04"] = {pos = Vector(0, 0, 0), angle = Angle(6, 0, 0)},
+	}
+end

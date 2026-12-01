@@ -37,6 +37,7 @@ util = {AddNetworkString = function() end, TableToJSON = serialize, CRC = functi
 ix = {pac = {}, plugin = {}, util = {GetMaterial = function() end}}
 dofile("gamemodes/ix_cotz/schema/libs/sh_suitappearance.lua")
 dofile("gamemodes/ix_cotz/schema/libs/sv_suitappearance.lua")
+dofile("gamemodes/ix_cotz/schema/libs/sv_gammahands.lua")
 local paintAllowed = true
 ix.townNPCs = {HasService = function(_, _, name, npc)
 	return paintAllowed and name == "painting" and npc == "'Technut'"
@@ -100,6 +101,8 @@ local function fixture(id)
 	function client:GetCharacter() return self.character end
 	function client:Alive() return self.alive end
 	function client:GetPos() return position end
+	function client:SetNWString() end
+	function client:SetNWInt() end
 	function client:GetNetVar() return self.blackScreen end
 	function client:AddPart(_, instance) self.parts = self.parts + 1 self.partItem = instance end
 	local vendor = {valid = true, dialogueid = "technpc", access = true, name = "'Technut'"}

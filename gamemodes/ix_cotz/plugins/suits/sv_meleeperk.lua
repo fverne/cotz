@@ -1,6 +1,6 @@
 local PLUGIN = PLUGIN
 
-local MELEE_BASE = "tfa_nmrimelee_base"
+local MELEE_BASE = "cw_cotz_melee_base"
 
 local function meleeWeapon(attacker, dmginfo)
 	if not (dmginfo:IsDamageType(DMG_SLASH) or dmginfo:IsDamageType(DMG_CLUB)) then return end

@@ -147,7 +147,6 @@ function ENT:Initialize()
 	
 	self:SetMaxHealth(self:Health())
 	
-	self:SetRenderMode(RENDERMODE_TRANSALPHA)
 
 	self.TEMP_PunchDamage2 = DamageInfo()
 							

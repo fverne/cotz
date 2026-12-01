@@ -1,5 +1,8 @@
 include('shared.lua')
 
+-- Deliberately faded, so it stays translucent.
+ENT.RenderGroup = RENDERGROUP_TRANSLUCENT
+
 function ENT:Initialize()
 	self.RealModel = "models/monsters/psydog.mdl"
 end

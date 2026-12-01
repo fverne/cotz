@@ -169,7 +169,6 @@ function ENT:Initialize()
 	
 	self:SetModelScale(1.5)
 	
-	self:SetRenderMode(RENDERMODE_TRANSALPHA)
 end
 
 function ENT:STALKERNPCThinkEnemyValid()

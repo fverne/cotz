@@ -41,7 +41,17 @@ function ix.suitAppearance.GetHandsModel(client)
 	return BARE_HANDS
 end
 
+-- GAMMA viewmodels animate their own hand rig. cl_hands.lua draws this model and skin while one is held; an
+-- empty model selects its default sweater arms. Sent even when the other weapons' hands do not change.
+function ix.suitAppearance.NetworkGammaHands(client)
+	local model, skin = ix.suitAppearance.GetGammaHands(client)
+	client:SetNWString("cotz/gamma/hands", model or "")
+	client:SetNWInt("cotz/gamma/hands-skin", skin or 0)
+end
+
 function ix.suitAppearance.RefreshHands(client)
+	ix.suitAppearance.NetworkGammaHands(client)
+
 	local model, skin = ix.suitAppearance.GetHandsModel(client)
 	if not model then return end
 

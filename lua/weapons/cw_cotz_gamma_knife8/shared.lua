@@ -13,7 +13,7 @@ include("cotz_gamma/melee.lua")(SWEP, {
 		"G.A.M.M.A. Large Files",
 	}, ", "),
 	tuning = {
-		Slot = 0,
+		Slot = 1,
 		SlotPos = 0,
 		SpeedDec = 0,
 		HoldType = "knife",
@@ -33,6 +33,7 @@ include("cotz_gamma/melee.lua")(SWEP, {
 		idle = "idle",
 		stab = "stab",
 	},
+	charge = {window = 0.3, hold = 0.3},
 	attacks = {
 		primary = {Damage = 65, Delay = 0.3, Length = 59, duration = 0.433},
 		secondary = {Damage = 117, Delay = 0.45, Length = 59, duration = 1.4},

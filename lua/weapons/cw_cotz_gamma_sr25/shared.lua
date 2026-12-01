@@ -13,7 +13,7 @@ include("cotz_gamma/magazine.lua")(SWEP, {
 		"410- 3DSS for GAMMA - Redotix99 & Andtheherois & party50",
 	}, ", "),
 	tuning = {
-		Slot = 2,
+		Slot = 3,
 		SlotPos = 73,
 		HoldType = "ar2",
 		NormalHoldType = "ar2",

@@ -16,7 +16,7 @@ include("cotz_gamma/magazine.lua")(SWEP, {
 		"Norfair's Saiga12 Textures Improvements",
 	}, ", "),
 	tuning = {
-		Slot = 2,
+		Slot = 3,
 		SlotPos = 73,
 		HoldType = "ar2",
 		NormalHoldType = "ar2",

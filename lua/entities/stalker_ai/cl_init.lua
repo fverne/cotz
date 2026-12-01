@@ -1,12 +1,23 @@
 include( "shared.lua" )
 include("cl_procedural_legs.lua")
 
--- Mutants use translucent render modes and client material effects. RENDERGROUP_BOTH drew each one
--- twice per frame (Draw in the opaque pass, then DrawTranslucent); the translucent pass alone is enough.
-ENT.RenderGroup = RENDERGROUP_TRANSLUCENT
+-- Mutants render opaque: translucent entities get no bullet or melee decals. Only mutants with see-through
+-- effects override this, with RENDERGROUP_BOTH so the solid body stays in the opaque pass.
+ENT.RenderGroup = RENDERGROUP_OPAQUE
+
+local CLOAK_MATERIAL = "models/shadertest/predator"
 
 function ENT:Draw()
 	self:DrawModel()
+end
+
+-- The cloak refracts the frame behind it, so a cloaked body has to wait for the translucent pass.
+function ENT:STALKERNPCDrawUncloaked()
+	if self:GetMaterial() ~= CLOAK_MATERIAL then self:DrawModel() end
+end
+
+function ENT:STALKERNPCDrawCloaked()
+	if self:GetMaterial() == CLOAK_MATERIAL then self:DrawModel() end
 end
 
 function ENT:DrawTranslucent()

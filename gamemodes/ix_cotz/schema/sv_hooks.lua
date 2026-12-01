@@ -9,6 +9,8 @@ function Schema:InventoryItemAdded(oldInventory, inventory, item)
 end
 
 function Schema:PlayerSetHandsModel(client, hands)
+	ix.suitAppearance.NetworkGammaHands(client)
+
 	local model, skin = ix.suitAppearance.GetHandsModel(client)
 	if not model then return end
 

@@ -32,7 +32,9 @@ Color = function(r, g, b) return {r = r, g = g, b = b} end
 local anomalyMounted = true
 local thapMounted = false
 local bakedMounted = false
+local gammaMounted = true
 util = {IsValidModel = function(path)
+	if path:find("/cotz/gamma/hands/", 1, true) then return gammaMounted end
 	if path:find("/cotz/sleeves/", 1, true) then return bakedMounted end
 	if path:find("/mods/thap/", 1, true) then return thapMounted end
 
@@ -43,6 +45,10 @@ dofile("gamemodes/ix_cotz/schema/libs/sh_suitappearance.lua")
 dofile("gamemodes/ix_cotz/schema/libs/sv_suitappearance.lua")
 dofile("gamemodes/ix_cotz/schema/libs/sv_suithands.lua")
 dofile("gamemodes/ix_cotz/schema/libs/sv_bakedhands.lua")
+dofile("gamemodes/ix_cotz/schema/libs/sv_gammahands.lua")
+
+Schema = {}
+loadChunk("gamemodes/ix_cotz/schema/sv_hooks.lua", "function Schema:PlayerSetHandsModel", "return true\nend")
 
 local function newItem(definition, data)
 	local item = setmetatable({data = data or {}, writes = {}}, {__index = definition})
@@ -195,6 +201,63 @@ for id, definition in pairs(definitions) do
 	end
 end
 
+-- GAMMA guns draw stock GAMMA hands chosen by suit, finish, gloves and exoskeleton frame.
+local GAMMA_PATH = "models/cotz/gamma/hands/"
+local BARE_RIGS = set({
+	"bandit_novice", "bandit_novice_alt", "cs_novice", "duty_novice", "freedom_novice", "loner_novice",
+	"loner_novice_camo", "redline_novice",
+})
+local function wearer(model, skin, groups)
+	local names = {gloves = 0, Exoskeleton = 1}
+
+	return {
+		GetModel = function() return model end,
+		GetSkin = function() return skin end,
+		FindBodygroupByName = function(_, name) return groups[name] and names[name] or -1 end,
+		GetBodygroup = function(_, index) return index == 0 and groups.gloves or groups.Exoskeleton end,
+	}
+end
+-- Rigs that share a mesh are skins of one model; the generated file says which each is.
+local rigNames = {}
+local generated = read("gamemodes/ix_cotz/schema/libs/sv_gammahands.lua")
+for rig, model, skin in generated:gmatch('\n\t([%w_]+) = {"([%w_]+)", (%d+)},') do
+	local key = model .. ":" .. skin
+	rigNames[key] = rigNames[key] or {}
+	table.insert(rigNames[key], rig)
+end
+local function gammaRig(model, skin, groups)
+	local path, handsSkin = ix.suitAppearance.GetGammaHands(wearer(model, skin, groups))
+	if not path then return end
+
+	local name = path:match("^" .. GAMMA_PATH .. "([%w_]+)%.mdl$")
+	local rigs = assert(rigNames[name .. ":" .. handsSkin], "unknown GAMMA hands " .. path)
+
+	return rigs[1], rigs
+end
+for id, definition in pairs(definitions) do
+	local gloves = id:match("^suit_anorak") and 0 or 1
+	local frame = definition.bodyGroups and definition.bodyGroups.Exoskeleton
+	for _, option in ipairs(definition.skincustom) do
+		local rig, rigs = gammaRig(definition.newModel, option.skingroup, {gloves = gloves, Exoskeleton = frame})
+		check(rig, id .. " has GAMMA hands for finish " .. option.skingroup)
+		if definition.newModel:find("male_anorak", 1, true) then
+			for _, name in ipairs(rigs) do
+				check((BARE_RIGS[name] == true) == (gloves == 0), id .. " keeps its bare or gloved GAMMA hands")
+			end
+		end
+	end
+end
+local exoModel = "models/cotz/sectorfour/male_exoskeleton.mdl"
+check(gammaRig(exoModel, 0, {gloves = 1, Exoskeleton = 0}):find("exo$")
+	and gammaRig(exoModel, 0, {gloves = 1, Exoskeleton = 1}):find("exolight"),
+	"the exoskeleton frame selects heavy or light GAMMA hands")
+check(not gammaRig(ix.suitAppearance.SWEATER_MODEL, 0, {gloves = 0}),
+	"the sweater keeps the GAMMA guns' default arms")
+check(not gammaRig("models/player/kleiner.mdl", 0, {}), "other playermodels keep the default arms")
+gammaMounted = false
+check(not gammaRig(exoModel, 0, {gloves = 1, Exoskeleton = 0}), "missing GAMMA content selects no model")
+gammaMounted = true
+
 -- Character creation.
 FACTION = {}
 dofile("gamemodes/ix_cotz/schema/factions/sh_loners.lua")
@@ -245,11 +308,23 @@ local function newPlayer(character, groupNames)
 	function player:GetModel() return self.character:GetModel() end
 	function player:GetSkin() return self.skin end
 	function player:GetHands() return self.hands end
+	function player:SetNWString(key, value)
+		assert(key == "cotz/gamma/hands")
+		self.gammaHands = value
+	end
+	function player:SetNWInt(key, value)
+		assert(key == "cotz/gamma/hands-skin")
+		self.gammaSkin = value
+	end
 	function player:SetupHands()
-		local model, skin = ix.suitAppearance.GetHandsModel(self)
-		self.hands = {valid = true, GetModel = function() return model end, skin = skin or 0}
-		function self.hands:GetSkin() return self.skin end
-		function self.hands:SetSkin(value) self.skin = value end
+		local hands = {valid = true, skin = 0}
+		function hands:GetModel() return self.model end
+		function hands:SetModel(model) self.model = model end
+		function hands:GetSkin() return self.skin end
+		function hands:SetSkin(value) self.skin = value end
+		function hands:SetBodyGroups() end
+		self.hands = hands
+		Schema:PlayerSetHandsModel(self, hands)
 	end
 	function player:RecalculateResistances() self.resistancesUpdated = true end
 	function player:ReevaluateOverlay() self.overlayUpdated = true end
@@ -287,6 +362,19 @@ check(worn.data.setSkin == 29 and worn.data.setSkinModel == nbc.newModel and pla
 	and player.groups[0] == 1, "the paint action saves and applies the finish with the helmet on")
 check(player:GetHands():GetModel() == "models/flaymi/hands/wpn_hand_freedom_wind.mdl",
 	"changing a suit finish refreshes the sleeves to the matching Sunrise finish's arms")
+local function expectedGammaHands()
+	return ix.suitAppearance.GetGammaHands(player)
+end
+local expectedPath, expectedSkin = expectedGammaHands()
+check(player.gammaHands == expectedPath and player.gammaSkin == expectedSkin
+	and player.gammaHands:find(GAMMA_PATH, 1, true), "changing a suit finish networks its GAMMA hands and skin")
+local painted = player.gammaHands .. player.gammaSkin
+player:SetSkin(30)
+ix.suitAppearance.RefreshHands(player)
+expectedPath, expectedSkin = expectedGammaHands()
+check(player.gammaHands == expectedPath and player.gammaSkin == expectedSkin
+	and player.gammaHands .. player.gammaSkin ~= painted, "GAMMA hands follow a repaint")
+player:SetSkin(29)
 thapMounted = true
 ix.suitAppearance.RefreshHands(player)
 check(player:GetHands():GetModel() == "models/flaymi/stalker/mods/thap/arms/wpn_hand_freedom_wind.mdl",
@@ -387,6 +475,7 @@ check(starterCharacter.model == sweater and starterPlayer.skin == 0 and starterP
 	and not starter.data.equip, "removing the starter suit restores the plain sweater")
 check(starterPlayer:GetHands():GetModel() == "models/flaymi/hands/wpn_hand_no_outfit.mdl",
 	"the sweater uses the CotZ sweater arms")
+check(starterPlayer.gammaHands == "", "removing the suit clears the GAMMA hands")
 
 -- Baked coats change their model skin without replacing the hands entity.
 bakedMounted = true

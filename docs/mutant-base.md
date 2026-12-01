@@ -14,7 +14,7 @@ abilities, flight, wall climbing and procedural legs. `cotz_human_base` reuses o
 | `cl_procedural_legs.lua` | client | `ENT.ProceduralLegs` foot planting and leg IK. |
 | `sv_navigation.lua`, `schedules.lua` | server | Ground navigation, stranded recovery, schedules. |
 | `sv_performance.lua` | server | Sleep, think intervals and enemy-search budgets. |
-| `cl_init.lua` | client | Drawing. Mutants draw once, in the translucent pass. |
+| `cl_init.lua` | client | Drawing. Mutants render opaque so they take bullet and melee decals. Only see-through effects use the translucent pass (`RENDERGROUP_BOTH`, solid body in `Draw`). Don't set `RENDERMODE_TRANSALPHA` on a new mutant. |
 
 ## Abilities
 

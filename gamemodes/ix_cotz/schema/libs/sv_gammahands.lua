@@ -1,0 +1,318 @@
+-- Generated from cotz_assets reports/gamma_suit_sleeves/mapping.json by generate_lua.py (task
+-- 2026-12-01-gamma-suit-sleeve-match). Each suit skin wears the stock GAMMA hands with the closest sleeves.
+-- A table lists its default rig, then {first skin, last skin, rig} exceptions. Rigs that share a mesh are skins of
+-- one model: RIG_MODELS gives each rig's {model, skin}. The models ship in the GAMMA addons.
+local HANDS_PATH = "models/cotz/gamma/hands/"
+local SUIT_HANDS = {
+	male_anorak = {
+		"bandit_novice", {0, 1, "loner_novice"}, {2, 2, "bandit_novice_alt"}, {3, 4, "redline_novice"},
+		{5, 5, "loner_novice_camo"}, {7, 7, "loner_novice"}, {8, 8, "loner_novice_camo"},
+		{9, 9, "freedom_novice"}, {10, 11, "cs_novice"}, {12, 12, "loner_novice_camo"},
+		{13, 13, "freedom_novice"}, {14, 14, "loner_novice"}, {15, 16, "loner_novice_camo"},
+		{17, 17, "cs_novice"}, {18, 18, "loner_novice_camo"}, {20, 20, "redline_novice"},
+		{21, 23, "loner_novice_camo"}, {24, 24, "bandit_novice_alt"}, {25, 25, "redline_novice"},
+		{26, 26, "loner_novice"}, {27, 27, "loner_novice_camo"}, {28, 28, "redline_novice"},
+		{29, 29, "freedom_novice"}, {30, 30, "bandit_novice_alt"}, {31, 31, "loner_novice_camo"},
+		{33, 33, "bandit_novice_alt"}, {36, 36, "bandit_novice_alt"}, {37, 37, "redline_novice"},
+		{39, 39, "bandit_novice_alt"}, {41, 41, "bandit_novice_alt"}, {43, 43, "redline_novice"},
+		{45, 45, "loner_novice_camo"}, {47, 47, "cs_novice"}, {48, 48, "bandit_novice_alt"},
+		{49, 49, "redline_novice"}, {51, 51, "freedom_novice"}, {52, 52, "cs_novice"},
+		{53, 53, "freedom_novice"}, {54, 54, "cs_novice"}, {58, 58, "freedom_novice"},
+		{59, 59, "redline_novice"}, {60, 60, "loner_novice_camo"},
+	},
+	male_anorak_gloved = {
+		"freedom_guard", {0, 0, "military_berill"}, {2, 2, "spec_ops"}, {3, 3, "duty_skat9"},
+		{4, 4, "bandit_skat9"}, {5, 5, "military_berill"}, {6, 6, "loner_sunrise"}, {7, 7, "sin_armored"},
+		{8, 8, "military_metro"}, {9, 9, "freedom_guardian"}, {10, 10, "duty_ps5m_razved"},
+		{11, 11, "merc_wolven"}, {12, 12, "military_berill"}, {13, 13, "freedom_wind"},
+		{14, 14, "sin_armored_camo"}, {15, 15, "sin_armored"}, {17, 17, "merc_fighter"},
+		{18, 18, "military_metro"}, {19, 19, "merc_isg"}, {20, 20, "bandit_skat9"},
+		{21, 21, "sin_armored_camo"}, {22, 22, "monolith_skat9"}, {23, 23, "duty_ps5m_razved"},
+		{25, 25, "bandit_skat9"}, {26, 26, "military_berill"}, {27, 27, "sin_armored_camo"},
+		{28, 28, "duty_skat9"}, {29, 29, "military_berill"}, {31, 31, "monolith_skat9"},
+		{32, 32, "bandit_ps5"}, {34, 34, "monolith_proto"}, {35, 36, "cs2"}, {37, 37, "duty_proto_heavy"},
+		{38, 38, "merc_scout"}, {39, 39, "bandit_ps5"}, {40, 40, "bandit_sun"}, {41, 41, "sin_ps5_veles"},
+		{42, 43, "cs2"}, {44, 44, "bandit_ps5"}, {45, 45, "sin_armored_camo"}, {46, 46, "cs2"},
+		{47, 47, "monolith_skat9"}, {48, 48, "cs2"}, {49, 49, "sin_ps5_veles"}, {50, 50, "duty_metro"},
+		{52, 52, "duty_ps5m_razved"}, {53, 53, "freedom_wind"}, {54, 54, "merc_fighter"},
+		{55, 55, "merc_isg"}, {56, 56, "cs2"}, {57, 57, "merc_isg"}, {58, 58, "freedom_guardian"},
+		{60, 60, "military_metro"},
+	},
+	male_berill1 = {"freedom_wind", {2, 2, "duty_ps5m_razved"}, {3, 3, "merc_rg"}},
+	male_berill5m = {
+		"freedom_wind", {0, 0, "sin_armored_camo"}, {1, 1, "merc_isg"}, {2, 2, "military_berill"},
+		{3, 3, "cs2"}, {4, 4, "isg_proto"}, {8, 8, "cs2"}, {9, 9, "monolith_metro"},
+		{10, 10, "military_berill"}, {11, 12, "military_metro"},
+	},
+	male_cs1 = {
+		"monolith_skat9", {0, 0, "monolith_proto"}, {1, 1, "bandit_merc"}, {2, 2, "monolith_metro"},
+		{3, 3, "loner_sunrise_tigerstripe"}, {5, 5, "monolith_proto"}, {8, 8, "cs_skat9"}, {9, 10, "cs2"},
+		{11, 11, "loner_sunrise_autumn"},
+	},
+	male_cs1a = {
+		"military_berill", {1, 1, "freedom_metro"}, {2, 2, "loner_sunrise_tigerstripe"},
+		{3, 3, "monolith_skat9"}, {4, 4, "merc_combat_scientific"}, {5, 5, "freedom_wind"},
+	},
+	male_cs1b = {
+		"monolith_metro", {1, 1, "monolith_skat9"}, {3, 3, "monolith_skat9"}, {4, 4, "monolith_suit"},
+	},
+	male_cs2 = {
+		"freedom_wind", {1, 1, "freedom_proto"}, {2, 2, "loner_metro"}, {3, 4, "monolith_skat9"},
+		{6, 6, "cs_skat9"},
+	},
+	male_cs4 = {"cs3b", {0, 0, "isg_proto"}, {1, 1, "bandit_ps5"}, {4, 4, "freedom_metro"}},
+	male_exoskeleton = {
+		"military_exo_nosorog", {0, 0, "bandit_exo"}, {3, 3, "military_exo"}, {5, 5, "merc_exo"},
+		{7, 7, "isg_exo"}, {9, 10, "isg_exo"}, {11, 11, "cs_exo"}, {12, 12, "merc_exo"}, {13, 13, "dolg_exo"},
+		{15, 16, "dolg_exo"}, {17, 18, "monolith_exo"}, {19, 20, "bandit_exo"}, {22, 22, "bandit_exo"},
+		{23, 23, "cs_exo"}, {24, 25, "monolith_exo_nosorog"}, {26, 26, "cs_exo"},
+		{27, 28, "monolith_exo_nosorog"}, {29, 29, "bandit_exo"}, {30, 30, "monolith_exo_nosorog"},
+		{31, 31, "bandit_exo"}, {32, 32, "monolith_exo"}, {33, 34, "monolith_exo_nosorog"},
+		{35, 35, "merc_exo_nosorog"}, {36, 36, "sin_exo"},
+	},
+	male_exoskeleton_light = {
+		"merc_exolight_urban", {0, 0, "duty_exolight_wood"}, {1, 3, "military_exolight"}, {4, 4, "exolight"},
+		{6, 6, "merc_exolight_wood"}, {7, 7, "merc_exolight_grass"}, {8, 8, "military_exolight"},
+		{9, 9, "merc_exolight_wood"}, {10, 10, "merc_exolight_grass"}, {11, 11, "cs_exolight"},
+		{12, 12, "merc_exolight"}, {13, 13, "duty_exolight_alt"}, {14, 14, "duty_exolight_urban"},
+		{15, 16, "duty_exolight_alt"}, {17, 17, "cs_exolight"}, {19, 20, "exolight_wood"},
+		{22, 22, "exolight_wood"}, {23, 23, "merc_exolight_wood"}, {26, 26, "merc_exolight_wood"},
+		{28, 28, "monolith_exolight"}, {29, 29, "exolight_wood"}, {30, 30, "duty_exolight_alt"},
+		{31, 31, "duty_exolight_wood"}, {33, 33, "merc_exolight_wood"}, {34, 34, "monolith_exolight"},
+		{35, 35, "exolight"}, {36, 36, "bandit_exolight"},
+	},
+	male_hawk = {
+		"military_berill", {0, 0, "freedom_proto"}, {2, 2, "freedom_proto"}, {4, 5, "duty_psz9d"},
+		{8, 9, "cs_skat9"}, {10, 10, "merc_military"}, {11, 11, "cs_skat9"}, {12, 12, "monolith_metro"},
+		{13, 13, "loner_sunrise_salamander"}, {14, 15, "merc_wolven"}, {16, 16, "monolith_metro"},
+		{17, 17, "military_skat9"}, {18, 18, "monolith_skat9"}, {19, 20, "merc_wolven"},
+		{21, 21, "freedom_guardian"}, {22, 22, "military_metro"}, {23, 23, "freedom_guard"},
+		{24, 24, "cs_skat9"}, {26, 26, "military_skat9"}, {27, 27, "isg_proto"}, {28, 28, "freedom_guard"},
+		{29, 29, "freedom_metro"}, {30, 30, "freedom_guardian"}, {31, 31, "duty_ps5m_razved"},
+		{32, 32, "monolith_suit"}, {33, 33, "freedom_guard"}, {34, 34, "freedom_metro"},
+		{35, 35, "freedom_guard"}, {36, 36, "monolith_metro"}, {37, 37, "loner_sunrise"},
+		{38, 38, "isg_proto"},
+	},
+	male_nbc_lone = {
+		"military_berill", {1, 1, "duty_pantsir"}, {4, 4, "duty_psz9d"}, {5, 5, "freedom_wind"},
+		{6, 6, "freedom_guardian"}, {7, 7, "freedom_proto"}, {8, 8, "freedom_wind"}, {9, 9, "duty_psz9d"},
+		{10, 10, "freedom_guardian"}, {11, 11, "duty_psz9d"}, {13, 13, "freedom_metro"},
+		{14, 14, "monolith_skat9"}, {15, 15, "freedom_wind"}, {17, 17, "cs3a"}, {18, 18, "freedom_guardian"},
+		{19, 19, "freedom_wind"}, {20, 20, "freedom_guardian"}, {21, 21, "military_metro"},
+		{22, 22, "bandit_merc"}, {24, 24, "merc_combat_scientific"}, {25, 25, "duty_ps5m_razved"},
+		{26, 26, "monolith_skat9"}, {27, 27, "loner_sunrise_autumn"}, {28, 28, "duty_metro"},
+		{29, 29, "freedom_guard"}, {31, 31, "duty_pantsir"}, {32, 32, "duty_ps5m_razved"},
+		{33, 33, "loner_sunrise_tigerstripe"}, {34, 34, "freedom_guard"}, {35, 35, "duty_skat9"},
+		{36, 36, "merc_metro"}, {37, 37, "merc_sunset"}, {38, 38, "isg_proto"}, {39, 39, "duty_metro"},
+		{40, 40, "monolith_skat9"}, {41, 42, "freedom_wind"}, {43, 43, "loner_sunrise"},
+		{44, 44, "freedom_wind"}, {45, 45, "monolith_skat9"}, {46, 46, "merc_combat_scientific"},
+		{47, 47, "cs3a"}, {48, 48, "monolith_skat9"}, {49, 49, "monolith_suit"},
+	},
+	male_outfit_expedition = {
+		"duty_skat9", {0, 0, "loner_sunrise"}, {2, 2, "freedom_proto"}, {3, 3, "duty_ps5m"},
+		{4, 4, "military_berill"}, {5, 5, "bandit_military"}, {6, 6, "duty_ps5m"}, {7, 7, "duty_psz9d"},
+		{8, 8, "monolith_skat9"}, {9, 9, "sin_ps5_veles"},
+	},
+	male_psz9 = {
+		"bandit_military", {0, 1, "military_berill"}, {2, 2, "freedom_guard"}, {3, 3, "sin_armored_camo"},
+		{5, 5, "merc_suit"}, {6, 6, "military_berill"}, {7, 7, "merc_sunset"}, {8, 9, "isg_proto"},
+		{10, 10, "duty_psz9d"}, {11, 11, "loner_metro"}, {12, 12, "military_metro"}, {13, 14, "cs_skat9"},
+		{15, 18, "freedom_wind"}, {19, 19, "isg_proto"}, {20, 20, "freedom_guard"}, {21, 21, "freedom_wind"},
+		{23, 23, "monolith_skat9"}, {24, 24, "freedom_metro"}, {25, 25, "military_berill"},
+		{26, 26, "monolith_skat9"}, {27, 29, "merc_rg"}, {31, 31, "military_berill"},
+		{35, 35, "freedom_guard"}, {36, 36, "cs2"}, {37, 39, "monolith_skat9"}, {40, 40, "isg_proto"},
+		{41, 41, "cs2"}, {42, 42, "loner_sunrise_salamander"}, {43, 43, "duty_skat9"},
+		{44, 44, "military_metro"}, {45, 45, "freedom_wind"}, {47, 47, "freedom_metro"},
+		{48, 49, "duty_ps5m_razved"}, {50, 50, "monolith_skat9"}, {51, 51, "monolith_proto"},
+		{53, 53, "merc_isg"}, {54, 54, "loner_metro"}, {56, 56, "loner_sunrise_salamander"},
+		{57, 57, "freedom_wind"}, {58, 58, "monolith_metro"}, {59, 59, "monolith_skat9"},
+		{60, 60, "monolith_metro"}, {61, 61, "duty_ps5m_razved"}, {62, 62, "sin_armored_camo"},
+		{63, 63, "duty_ps5m_razved"},
+	},
+	male_seva = {
+		"cs_seva_good", {0, 0, "monolith_nbc_suit"}, {2, 2, "freedom_seva"}, {3, 3, "duty_wood_seva"},
+		{7, 7, "monolith_nbc_suit"}, {10, 10, "isg_seva"}, {12, 12, "renegade_seva"},
+		{13, 14, "merc_armored_seva"}, {15, 15, "freedom_nbc_suit"}, {16, 18, "duty_wood_seva"},
+		{19, 19, "loner_nbc_suit"}, {20, 22, "freedom_seva"}, {23, 23, "monolith_nbc_suit"},
+		{24, 24, "freedom_seva"}, {25, 26, "monolith_nbc_suit"}, {31, 31, "monolith_light_seva"},
+		{35, 35, "freedom_seva"}, {36, 36, "duty_nbc_suit"}, {37, 39, "monolith_nbc_suit"},
+		{43, 43, "duty_nbc_suit"}, {44, 44, "loner_nbc_suit"}, {45, 45, "duty_wood_seva"},
+		{46, 46, "freedom_seva"}, {47, 47, "duty_wood_seva"}, {48, 50, "monolith_nbc_suit"},
+		{54, 54, "monolith_seva"}, {57, 57, "duty_wood_seva"}, {59, 59, "monolith_nbc_suit"},
+		{60, 60, "monolith_light_seva"}, {61, 61, "monolith_nbc_suit"}, {62, 62, "renegade_seva"},
+		{63, 63, "monolith_nbc_suit"},
+	},
+	male_ssp99 = {
+		"ecologist_ssp99m", {0, 0, "ecologist_white"}, {1, 1, "ecologist_ssp99"}, {2, 2, "ecologist_yello"},
+		{3, 3, "ecologist_red"}, {4, 4, "ecologist_blue"}, {7, 7, "ecologist_yello"},
+		{9, 9, "ecologist_guard"}, {10, 10, "ecologist_red"}, {12, 12, "ecologist_yello"},
+		{13, 13, "ecologist_ssp99"},
+	},
+	male_stingray9 = {
+		"duty_ps5m_razved", {0, 0, "bandit_military"}, {1, 1, "loner_metro"}, {2, 3, "duty_psz9d"},
+		{4, 4, "loner_sunrise_salamander"}, {5, 5, "bandit_military"}, {7, 7, "loner_sunrise_salamander"},
+		{8, 8, "cs2"}, {9, 9, "monolith_suit"}, {10, 11, "cs2"}, {12, 12, "freedom_guardian"},
+		{13, 13, "freedom_guard"}, {14, 15, "military_berill"}, {16, 16, "military_metro"},
+		{17, 17, "monolith_skat9"}, {18, 18, "merc_isg"}, {21, 21, "bandit_military"},
+		{22, 22, "monolith_metro"}, {23, 23, "cs3a"}, {24, 25, "military_berill"}, {26, 26, "merc_isg"},
+		{28, 28, "monolith_skat9"}, {29, 29, "monolith_suit"}, {30, 30, "freedom_guard"},
+	},
+	male_sunrise = {
+		"military_berill", {2, 2, "duty_psz9d"}, {3, 3, "freedom_wind"}, {4, 4, "freedom_guardian"},
+		{5, 5, "freedom_proto"}, {6, 6, "freedom_wind"}, {7, 7, "duty_psz9d"}, {8, 8, "freedom_guardian"},
+		{9, 9, "duty_psz9d"}, {11, 11, "freedom_metro"}, {12, 12, "monolith_skat9"},
+		{13, 13, "sin_armored_camo"}, {15, 15, "merc_combat_scientific"}, {16, 16, "freedom_guardian"},
+		{17, 17, "freedom_wind"}, {18, 18, "freedom_guardian"}, {19, 19, "military_metro"},
+		{20, 20, "bandit_merc"}, {22, 22, "merc_combat_scientific"}, {23, 23, "duty_ps5m_razved"},
+		{24, 24, "monolith_skat9"}, {25, 25, "loner_sunrise_autumn"}, {26, 26, "duty_metro"},
+		{27, 27, "freedom_guard"}, {29, 29, "duty_pantsir"}, {30, 30, "duty_ps5m_razved"},
+		{31, 31, "loner_sunrise_tigerstripe"}, {32, 32, "loner_sunrise_autumn"}, {33, 33, "duty_skat9"},
+		{34, 34, "cs3b"}, {35, 35, "merc_sunset"}, {36, 36, "isg_proto"}, {37, 37, "duty_metro"},
+		{38, 38, "monolith_skat9"}, {39, 40, "freedom_wind"}, {41, 41, "loner_sunrise"},
+		{42, 42, "freedom_wind"}, {43, 43, "monolith_skat9"}, {44, 44, "merc_combat_scientific"},
+		{45, 45, "cs3a"}, {46, 46, "monolith_skat9"}, {47, 47, "monolith_suit"},
+	},
+	male_trenchcoat = {
+		"brown_trench", {1, 1, "bandit_trench"}, {2, 2, "green_trench"}, {4, 4, "green_trench"},
+		{7, 7, "bandit_trench"}, {8, 8, "mono_trench"},
+	},
+}
+
+local RIG_MODELS = {
+	bandit_exo = {"bandit_exo", 0},
+	bandit_exolight = {"bandit_exolight", 0},
+	bandit_merc = {"bandit_merc", 0},
+	bandit_military = {"bandit_military", 0},
+	bandit_novice = {"bandit_novice", 0},
+	bandit_novice_alt = {"bandit_novice_alt", 0},
+	bandit_ps5 = {"bandit_ps5", 0},
+	bandit_skat9 = {"bandit_skat9", 0},
+	bandit_sun = {"bandit_sun", 0},
+	bandit_trench = {"bandit_trench", 0},
+	brown_trench = {"bandit_trench", 1},
+	cs2 = {"cs2", 0},
+	cs3a = {"cs3a", 0},
+	cs3b = {"cs3b", 0},
+	cs_exo = {"bandit_exo", 1},
+	cs_exolight = {"bandit_exolight", 1},
+	cs_novice = {"cs_novice", 0},
+	cs_seva_good = {"cs_seva_good", 0},
+	cs_skat9 = {"bandit_skat9", 1},
+	dolg_exo = {"bandit_exo", 2},
+	duty_exolight_alt = {"bandit_exolight", 2},
+	duty_exolight_urban = {"bandit_exolight", 3},
+	duty_exolight_wood = {"bandit_exolight", 4},
+	duty_metro = {"duty_metro", 0},
+	duty_nbc_suit = {"duty_nbc_suit", 0},
+	duty_pantsir = {"cs3b", 1},
+	duty_proto_heavy = {"duty_proto_heavy", 0},
+	duty_ps5m = {"bandit_ps5", 1},
+	duty_ps5m_razved = {"duty_ps5m_razved", 0},
+	duty_psz9d = {"duty_psz9d", 0},
+	duty_skat9 = {"bandit_skat9", 2},
+	duty_wood_seva = {"duty_wood_seva", 0},
+	ecologist_blue = {"ecologist_blue", 0},
+	ecologist_guard = {"ecologist_guard", 0},
+	ecologist_red = {"ecologist_blue", 1},
+	ecologist_ssp99 = {"ecologist_blue", 2},
+	ecologist_ssp99m = {"ecologist_blue", 3},
+	ecologist_white = {"ecologist_blue", 4},
+	ecologist_yello = {"ecologist_blue", 5},
+	exolight = {"bandit_exolight", 5},
+	exolight_wood = {"bandit_exolight", 6},
+	freedom_guard = {"cs3a", 1},
+	freedom_guardian = {"freedom_guardian", 0},
+	freedom_metro = {"duty_metro", 1},
+	freedom_nbc_suit = {"duty_nbc_suit", 1},
+	freedom_novice = {"cs_novice", 1},
+	freedom_proto = {"freedom_proto", 0},
+	freedom_seva = {"cs_seva_good", 1},
+	freedom_wind = {"ecologist_guard", 1},
+	green_trench = {"green_trench", 0},
+	isg_exo = {"isg_exo", 0},
+	isg_proto = {"isg_proto", 0},
+	isg_seva = {"cs_seva_good", 2},
+	loner_metro = {"duty_metro", 2},
+	loner_nbc_suit = {"duty_nbc_suit", 2},
+	loner_novice = {"cs_novice", 2},
+	loner_novice_camo = {"loner_novice_camo", 0},
+	loner_sunrise = {"loner_sunrise", 0},
+	loner_sunrise_autumn = {"loner_sunrise", 1},
+	loner_sunrise_salamander = {"loner_sunrise", 2},
+	loner_sunrise_tigerstripe = {"loner_sunrise", 3},
+	merc_armored_seva = {"duty_wood_seva", 1},
+	merc_combat_scientific = {"merc_combat_scientific", 0},
+	merc_exo = {"bandit_exo", 3},
+	merc_exo_nosorog = {"merc_exo_nosorog", 0},
+	merc_exolight = {"bandit_exolight", 7},
+	merc_exolight_grass = {"bandit_exolight", 8},
+	merc_exolight_urban = {"bandit_exolight", 9},
+	merc_exolight_wood = {"bandit_exolight", 10},
+	merc_fighter = {"merc_fighter", 0},
+	merc_isg = {"merc_isg", 0},
+	merc_metro = {"duty_metro", 3},
+	merc_military = {"merc_military", 0},
+	merc_rg = {"merc_rg", 0},
+	merc_scout = {"merc_scout", 0},
+	merc_suit = {"merc_suit", 0},
+	merc_sunset = {"freedom_guardian", 1},
+	merc_wolven = {"cs3a", 2},
+	military_berill = {"cs3a", 3},
+	military_exo = {"bandit_exo", 4},
+	military_exo_nosorog = {"merc_exo_nosorog", 1},
+	military_exolight = {"bandit_exolight", 11},
+	military_metro = {"duty_metro", 4},
+	military_skat9 = {"bandit_skat9", 3},
+	mono_trench = {"mono_trench", 0},
+	monolith_exo = {"bandit_exo", 5},
+	monolith_exo_nosorog = {"merc_exo_nosorog", 2},
+	monolith_exolight = {"bandit_exolight", 12},
+	monolith_light_seva = {"monolith_light_seva", 0},
+	monolith_metro = {"duty_metro", 5},
+	monolith_nbc_suit = {"duty_nbc_suit", 3},
+	monolith_proto = {"freedom_proto", 1},
+	monolith_seva = {"cs_seva_good", 3},
+	monolith_skat9 = {"monolith_skat9", 0},
+	monolith_suit = {"monolith_suit", 0},
+	redline_novice = {"redline_novice", 0},
+	renegade_seva = {"duty_wood_seva", 2},
+	sin_armored = {"merc_fighter", 1},
+	sin_armored_camo = {"sin_armored_camo", 0},
+	sin_exo = {"isg_exo", 1},
+	sin_ps5_veles = {"sin_ps5_veles", 0},
+	spec_ops = {"spec_ops", 0},
+}
+
+local function getRig(choices, skin)
+	for index = 2, #choices do
+		local range = choices[index]
+		if skin >= range[1] and skin <= range[2] then return range[3] end
+	end
+
+	return choices[1]
+end
+
+local function getSuitKey(client)
+	local name = client:GetModel():match("/([^/]+)%.mdl$")
+	if name == "male_anorak" then
+		local gloves = client:FindBodygroupByName("gloves")
+		if gloves >= 0 and client:GetBodygroup(gloves) == 1 then return "male_anorak_gloved" end
+	elseif name == "male_exoskeleton" then
+		local frame = client:FindBodygroupByName("Exoskeleton")
+		if frame >= 0 and client:GetBodygroup(frame) == 1 then return "male_exoskeleton_light" end
+	end
+
+	return name
+end
+
+-- Returns nothing for the sweater and other models, which keep the GAMMA guns' default sweater arms.
+function ix.suitAppearance.GetGammaHands(client)
+	if not ix.suitAppearance.IsSectorFourModel(client:GetModel()) then return end
+
+	local choices = SUIT_HANDS[getSuitKey(client)]
+	if not choices then return end
+
+	local rig = RIG_MODELS[getRig(choices, client:GetSkin())]
+	local path = HANDS_PATH .. rig[1] .. ".mdl"
+	if util.IsValidModel(path) then return path, rig[2] end
+end

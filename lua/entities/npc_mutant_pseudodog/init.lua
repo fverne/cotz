@@ -111,7 +111,6 @@ function ENT:Initialize()
 	
 	self:SetMaxHealth(self:Health())
 	
-	self:SetRenderMode(RENDERMODE_TRANSALPHA)
 
 	for j, i in pairs (ents.FindInSphere(self:GetPos(), 256 )) do
 		if i:GetClass() == "npc_mutant_dog" then

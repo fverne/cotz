@@ -231,13 +231,13 @@ electrical and chemical. Psychic, radiation and flat values are left out.
 
 ### Looted: melee
 
-- Applies while the Looted suit is worn, to weapons based on `tfa_nmrimelee_base`. Fists are not included.
+- Applies while the Looted suit is worn, to weapons based on `cw_cotz_melee_base`. Fists are not included.
 - Damage is multiplied by 1 + the average of the **base suit's** six definition values.
 - The bonus is a fixed value in the Looted item file. Wear, attachments, upgrades, headgear and the Looted
   suit's own boosts and penalties do not change it.
 - A swing that hits a player or NPC gets its stamina back. Misses cost stamina as normal, and the existing
   minimum of 20 stamina to swing still applies.
-- Needs changes to the melee base's swing functions. Both of their hit paths (bullet and hull trace) need covering.
+- The melee base records each swing's stamina; its single hull-trace hit path hands the refund to the perk.
 
 ## SSP-99 gem variants
 

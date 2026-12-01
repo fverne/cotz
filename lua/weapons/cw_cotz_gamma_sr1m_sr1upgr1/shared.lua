@@ -14,7 +14,7 @@ include("cotz_gamma/magazine.lua")(SWEP, {
 		"G.A.M.M.A. Large Files",
 	}, ", "),
 	tuning = {
-		Slot = 1,
+		Slot = 2,
 		SlotPos = 73,
 		HoldType = "pistol",
 		NormalHoldType = "pistol",

@@ -1,4 +1,5 @@
-﻿AddCSLuaFile( "shared.lua" )
+﻿AddCSLuaFile("cl_init.lua")
+AddCSLuaFile( "shared.lua" )
 include('shared.lua')
 include("STALKERNPCBaseVars.lua")
 
@@ -173,7 +174,6 @@ function ENT:Initialize()
 
 	self.NextAbilityTime = CurTime()+1
 
-	self:SetRenderMode(RENDERMODE_TRANSALPHA)
 	self:SetCloaked(false)
 end
 

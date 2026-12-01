@@ -14,7 +14,7 @@ include("cotz_gamma/magazine.lua")(SWEP, {
 		"312- Gunslinger Guns for Anomaly - Teivazcz & Gunslinger Team",
 	}, ", "),
 	tuning = {
-		Slot = 2,
+		Slot = 3,
 		SlotPos = 73,
 		HoldType = "smg",
 		NormalHoldType = "smg",

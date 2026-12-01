@@ -13,7 +13,7 @@ include("cotz_gamma/magazine.lua")(SWEP, {
 		"422- Desert Eagle Re-animated - TheShinyHaxorus",
 	}, ", "),
 	tuning = {
-		Slot = 1,
+		Slot = 2,
 		SlotPos = 73,
 		HoldType = "pistol",
 		NormalHoldType = "pistol",

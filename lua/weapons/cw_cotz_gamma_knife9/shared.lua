@@ -33,6 +33,7 @@ include("cotz_gamma/melee.lua")(SWEP, {
 		idle = "idle",
 		stab = "stab",
 	},
+	charge = {window = 0.3, hold = 0.3},
 	attacks = {
 		primary = {Damage = 90, Delay = 0.3, Length = 59, duration = 0.433},
 		secondary = {Damage = 137, Delay = 0.45, Length = 59, duration = 1.4},

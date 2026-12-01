@@ -157,7 +157,6 @@ function ENT:Initialize()
 	
 	self:SetMaxHealth(self:Health())
 	
-	self:SetRenderMode(RENDERMODE_TRANSALPHA)
 end
 
 function ENT:STALKERNPCThinkEnemyValid()

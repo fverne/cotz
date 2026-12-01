@@ -152,7 +152,7 @@ Equip action. An owned Anarchist suit gains its new slot after being taken off a
 the saved limit.
 
 **Looted melee.** A definition's `meleeDamageBonus` (the average of the base suit's bullet, rupture, impact
-and three anomaly values) raises damage from `tfa_nmrimelee_base` weapons against players and NPCs, and returns
+and three anomaly values) raises damage from `cw_cotz_melee_base` weapons against players and NPCs, and returns
 the stamina of a swing that hits. Wear and attachments do not change it. Misses cost stamina, the 20 stamina
 minimum to swing still applies, and fists are excluded. It does not apply where this plugin skips damage
 handling (PVP disabled or arena fights between players).

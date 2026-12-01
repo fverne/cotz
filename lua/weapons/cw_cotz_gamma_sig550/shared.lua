@@ -12,7 +12,7 @@ include("cotz_gamma/magazine.lua")(SWEP, {
 		"Oleh's Weapons Sounds Tweaks and Fixes",
 	}, ", "),
 	tuning = {
-		Slot = 2,
+		Slot = 3,
 		SlotPos = 73,
 		HoldType = "ar2",
 		NormalHoldType = "ar2",

@@ -18,7 +18,7 @@ include("cotz_gamma/magazine.lua")(SWEP, {
 		"409- Mark Switch - party50 & meowie",
 	}, ", "),
 	tuning = {
-		Slot = 2,
+		Slot = 3,
 		SlotPos = 73,
 		HoldType = "ar2",
 		NormalHoldType = "ar2",

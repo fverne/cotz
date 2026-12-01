@@ -13,7 +13,7 @@ include("cotz_gamma/magazine.lua")(SWEP, {
 		"G.A.M.M.A. Large Files",
 	}, ", "),
 	tuning = {
-		Slot = 2,
+		Slot = 3,
 		SlotPos = 73,
 		HoldType = "ar2",
 		NormalHoldType = "ar2",

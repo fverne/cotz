@@ -12,36 +12,38 @@ function ENT:Initialize()
 	self:ChooseRandPoses()
 end
 
-function ENT:Draw()
-	local TEMP_RealPos = self:GetPos()
-	local TEMP_RealAng = self:GetAngles()
-	local TEMP_RandVec = Vector(0,0,0)
-	
-	if( ix and LocalPlayer():GetCharacter() and LocalPlayer():Alive() and LocalPlayer():GetPsyHealth() < 75 and !LocalPlayer():GetNWBool("ix_psysuppressed")) then
-		if(!istable(self.RandPoses)) then
-			self:ChooseRandPoses()
-		end
-		
-		TEMP_RandVec = (VectorRand()*math.random(5,10))
-		
-		for P=1, #self.RandPoses do
-			render.SetBlend(((100-LocalPlayer():GetPsyHealth())/100)*2.2)
-			self:SetPos(TEMP_RealPos+self.RandPoses[P]+(VectorRand()*math.random(5,10)))
-			self:SetAngles(TEMP_RealAng)
-			self:SetupBones()
-			self:DrawModel()
-		end
-		
-	else
-	    self.RandPoses = nil
-	end
-	
-	render.SetBlend(1)
-	self:SetPos(TEMP_RealPos+TEMP_RandVec)
-	self:SetAngles(TEMP_RealAng)
+-- The solid body stays in the opaque pass for decals; the blended copies draw in the translucent pass.
+ENT.RenderGroup = RENDERGROUP_BOTH
+
+function ENT:SeesIllusions()
+	return ix and LocalPlayer():GetCharacter() and LocalPlayer():Alive() and LocalPlayer():GetPsyHealth() < 75
+		and not LocalPlayer():GetNWBool("ix_psysuppressed")
+end
+
+function ENT:DrawAt(position, angles)
+	local realPosition = self:GetPos()
+	self:SetPos(position)
+	self:SetAngles(angles)
 	self:SetupBones()
 	self:DrawModel()
-	
-	
-	self:SetPos(TEMP_RealPos)
+	self:SetPos(realPosition)
+end
+
+function ENT:Draw()
+	local jitter = self:SeesIllusions() and VectorRand() * math.random(5, 10) or vector_origin
+	self:DrawAt(self:GetPos() + jitter, self:GetAngles())
+end
+
+function ENT:DrawTranslucent()
+	if not self:SeesIllusions() then
+		self.RandPoses = nil
+		return
+	end
+	if not istable(self.RandPoses) then self:ChooseRandPoses() end
+
+	render.SetBlend(((100 - LocalPlayer():GetPsyHealth()) / 100) * 2.2)
+	for P = 1, #self.RandPoses do
+		self:DrawAt(self:GetPos() + self.RandPoses[P] + VectorRand() * math.random(5, 10), self:GetAngles())
+	end
+	render.SetBlend(1)
 end

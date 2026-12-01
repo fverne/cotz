@@ -12,7 +12,7 @@ include("cotz_gamma/melee.lua")(SWEP, {
 		"Oleh's Weapons Sounds Tweaks and Fixes",
 	}, ", "),
 	tuning = {
-		Slot = 0,
+		Slot = 1,
 		SlotPos = 0,
 		SpeedDec = 0,
 		HoldType = "knife",
@@ -32,6 +32,7 @@ include("cotz_gamma/melee.lua")(SWEP, {
 		idle = "idle",
 		stab = "stab",
 	},
+	charge = {window = 0.3, hold = 0.3},
 	attacks = {
 		primary = {Damage = 48, Delay = 0.3, Length = 59, duration = 0.433},
 		secondary = {Damage = 87, Delay = 0.45, Length = 59, duration = 1.333},

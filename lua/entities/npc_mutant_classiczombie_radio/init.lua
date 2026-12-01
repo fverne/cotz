@@ -142,7 +142,6 @@ function ENT:Initialize()
 
 	self.CanFakeDeath = math.random(0,100) > 50 --50/50 if the zombie can fakedeath
 	
-	self:SetRenderMode(RENDERMODE_TRANSALPHA)
 end
 
 function ENT:STALKERNPCThinkEnemyValid()

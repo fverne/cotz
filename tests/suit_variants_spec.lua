@@ -172,7 +172,7 @@ end
 -- Looted melee perk.
 DMG_SLASH, DMG_CLUB, DMG_BULLET = 4, 128, 2
 IsValid = function(value) return value ~= nil end
-weapons = {IsBasedOn = function(class, parent) return parent == "tfa_nmrimelee_base" and class == "machete" end}
+weapons = {IsBasedOn = function(class, parent) return parent == "cw_cotz_melee_base" and class == "machete" end}
 PLUGIN = {}
 dofile("gamemodes/ix_cotz/plugins/suits/sv_meleeperk.lua")
 local perk = PLUGIN
@@ -226,8 +226,9 @@ suit = {}
 local plain = hit(blade, DMG_SLASH)
 perk:ApplyMeleePerk(mutant, plain)
 check(plain.damage == 100, "suits without the perk are untouched")
-local _, tracked = read("lua/weapons/tfa_nmrimelee_base/shared.lua"):gsub("self%.cotzSwingStamina = staminaUse", "")
-check(tracked == 2, "both swing functions record the stamina they spend")
+local meleeBase = read("lua/weapons/cw_cotz_melee_base/shared.lua")
+check(meleeBase:find("self.cotzSwingStamina = staminaUse", 1, true), "swings record the stamina they spend")
+check(select(2, meleeBase:gsub("self%.cotzSwingStamina = nil", "")) >= 2, "unclaimed refunds are dropped")
 
 -- Merged coats keep their colour until repainted.
 ix.suitAppearance = {}

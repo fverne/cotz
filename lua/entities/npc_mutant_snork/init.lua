@@ -167,7 +167,6 @@ function ENT:Initialize()
 
 	self.NextAbilityTime = CurTime()+1
 	
-	self:SetRenderMode(RENDERMODE_TRANSALPHA)
 end
 
 function ENT:STALKERNPCThinkEnemyValid()

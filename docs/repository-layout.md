@@ -202,9 +202,22 @@ GAMMA source section recorded by the port, and keep the Helix item's category al
 `wpn_pm_custom` source section.
 
 New GAMMA ports use `lua/cotz_gamma/actions.lua` for weapon-specific reload states and integrated
-sights, and `lua/cotz_gamma/melee.lua` for melee attacks. Models ship in `cotz_gamma_models`. Materials
-and sounds ship in `cotz_gamma_matsounds`. The new ammunition types are available as spawnable items
-with provisional prices and stack sizes.
+sights, and `lua/cotz_gamma/melee.lua` to configure melee weapons on `cw_cotz_melee_base`. Models ship
+in `cotz_gamma_models`. Materials and sounds ship in `cotz_gamma_matsounds`. The new ammunition types are
+available as spawnable items with provisional prices and stack sizes.
+
+All melee SWEPs (the NMRiH `tfa_nmrih_*` ports, `cw_anomaly_knife*`/`cw_anomaly_axe*` and the GAMMA
+knives and axes) use `lua/weapons/cw_cotz_melee_base`, which extends Spy's "CW 2.0 - Melee" base
+(`cw_melee_base`, Workshop 707343339, installed unmodified). Their class names are unchanged, so items,
+poaching times and PAC events still match. Primary fire is the only attack input: a tap releases the quick
+`PrimaryAttack*` swing, and holding past `ChargeWindow` winds up the `SecondaryAttack*` swing, released
+with the button. Models with `charge_begin`/`charge_loop` sequences play them while held; the others hold
+`slash_secondary` at `ChargeHoldTime`. `PrimaryAttackImpactTime`/`SecondaryAttackImpactTime` count from the
+start of the swing animation and `*AttackDelay` is the recovery from release. Swings need 20 stamina,
+spend `punchStamina` and record it for the Looted suit perk. Damage also follows the base's backstab and
+movement-speed bonuses and the `sv_tfa_nmrih_melee_multiplier` convar. `cw_cotz_nmrih_melee_base` keeps the
+NMRiH ports' TFA-format `Offset` world-model placement and `ViewModelBoneMods`; their `SpeedDec` reproduces
+TFA's `MoveSpeed` at the default 235 run speed.
 
 Each concrete item declares `ITEM.longdesc` beside its regular description. The regular description
 identifies the item; the long description adds background, sensory detail, or context without copying
@@ -234,6 +247,8 @@ The workbook's existing-item comparator tab is reference data, not part of this 
 - `archive/plugins/`: the former `!unused plugins/` tree (90 files).
 - `archive/effects/`: the former `lua/effects_backup/` tree (6 files).
 - `archive/items/`: former `old/` and `oldv2/` subfolders under kits, suits, and artifacts (89 files).
+- `archive/weapons/`: the superseded melee bases `tfa_nmrih_base`, `tfa_nmrimelee_base` and
+  `cw_anomaly_melee_base`, replaced by `cw_cotz_melee_base`.
 
 Those nested item versions were already outside Helix's item discovery depth. They remain inactive.
 Do not restore archived code by copying the entire archive into a live item or plugin directory;

@@ -12,7 +12,7 @@ include("cotz_gamma/magazine.lua")(SWEP, {
 		"92- Vityaz Replacer Remake - Blackgrowl",
 	}, ", "),
 	tuning = {
-		Slot = 2,
+		Slot = 3,
 		SlotPos = 73,
 		HoldType = "ar2",
 		NormalHoldType = "ar2",

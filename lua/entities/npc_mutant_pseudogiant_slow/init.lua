@@ -126,7 +126,6 @@ function ENT:Initialize()
 	
 	self:SetMaxHealth(self:Health())
 	
-	self:SetRenderMode(RENDERMODE_TRANSALPHA)
 
 	--To make sure our bone lookups are correct
 

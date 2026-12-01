@@ -26,7 +26,7 @@ SWEP.ViewModelFlip = false
 
 SWEP.UseHands = true
 
-SWEP.Slot = 1
+SWEP.Slot = 2
 
 SWEP.SlotPos = 73
 
