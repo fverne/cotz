@@ -3,7 +3,7 @@
 -- attack and vaporizes.
 local PLUGIN = PLUGIN
 
-local PSY_THRESHOLD = 50
+local PSY_THRESHOLD = 60
 
 -- Seconds between spawns, from just under the threshold down to zero PsyHealth.
 local INTERVAL_MILD = 45
@@ -14,8 +14,8 @@ local RETRY_DELAY = 3
 
 -- Most hallucinations at once: the first entry whose PsyHealth floor is met.
 local LIMITS = {
-	{psy = 25, count = 1},
-	{psy = 10, count = 2},
+	{psy = 40, count = 1},
+	{psy = 20, count = 2},
 	{psy = -math.huge, count = 3},
 }
 

@@ -11,9 +11,9 @@ other players cannot see them.
 
 | PsyHealth | Most at once |
 | --- | --- |
-| 25 to below 50 | 1 |
-| 10 to below 25 | 2 |
-| Below 10 | 3 |
+| 40 to below 60 | 1 |
+| 20 to below 40 | 2 |
+| Below 20 | 3 |
 
 The first arrives 4-10 seconds after dropping below 50. The gap between spawns shrinks from about 45 seconds
 near 50 to about 12 near zero (±25%). They spawn 300-800 units away, outside the centre of the view, with a
