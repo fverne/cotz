@@ -26,19 +26,18 @@ function PLUGIN:EntityTakeDamage(target, dmginfo)
 	if target:IsPlayer() and not target:GetCharacter() then return end
 	--disable pvp
 	local attacker = dmginfo:GetAttacker()
-	if ix.config.Get("disablePVP", true) then
-		if target:IsPlayer() and attacker:IsPlayer() and (target ~= attacker) then
-			hook.Run("CotzArtifactAbsorbDamage", target, dmginfo)
-
-			return
-		end
-	end
-
 	if target:IsPlayer() and attacker:IsPlayer() and (target ~= attacker) then
 		if attacker:GetLocalVar("inArena", false) and target:GetLocalVar("inArena", false) then
 			hook.Run("CotzArtifactAbsorbDamage", target, dmginfo)
 
 			return
+		end
+
+		-- ScalePlayerDamage only blocks traced hits; melee such as knives arrives here directly.
+		if ix.config.Get("disablePVP", true) then
+			dmginfo:SetDamage(0)
+
+			return true
 		end
 	end
 
