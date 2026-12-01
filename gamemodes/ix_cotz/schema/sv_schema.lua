@@ -10,6 +10,8 @@ ix.db.type.cotzMediumText = "MEDIUMTEXT"
 resource.AddWorkshop( '2290932721' ) -- cotz_general
 resource.AddWorkshop( '2290941798' ) -- cotz_wepmats
 resource.AddWorkshop( '2290960561' ) -- cotz_wepmats2
+resource.AddWorkshop( '3848962795' ) -- cotz_dev_models
+resource.AddWorkshop( '3848962559' ) -- cotz_dev_matsounds
 resource.AddWorkshop( '2290872628' ) -- cotz_playermodels
 resource.AddWorkshop( '2290889386' ) -- cotz_items
 resource.AddWorkshop( '2290895919' ) -- cotz_ui
