@@ -2,6 +2,13 @@
 
 Passive hunger and thirst loss pauses within the town NPC healing radius (`regenHealRadiusVendorMult`).
 
+## Hide combining
+
+Suture combines two hides of the same kind into one stronger hide. Recipes (extra items and fee per hide)
+are in `definitions/sh_hidecrafting.lua`; see [hide effectiveness](../../../../docs/mutant-base.md#hide-effectiveness).
+`libs/sh_hidecrafting.lua` holds the shared formula, recipe lookup and validation, and `libs/sv_hidecrafting.lua`
+the server action; the dialogue lives in `dialogue/libs/sh_townservices.lua`.
+
 ## Hideout crate progression
 
 Ballast, Cleaner and Ledger now assemble personal/squad upgrade crates through **Can you assemble storage

@@ -29,7 +29,7 @@ their raw Source-unit values, without conversion to metres.
 - `AddRow(tooltip, id, text, iconKey, variant)`, `PopulateProtection(tooltip, item)` and
   `Populate(tooltip, item)` render converted rows. Readings with an entry in the client `ICONS` table
   (keyed by row ID, or by a row's optional `icon` key) use a tinted greyscale icon from
-  `vgui/ui/stalker/*_grey` through `PropertyDesc2`; other readings keep the `PropertyDesc` bullet.
+  `cotz_ui`'s `cotz/gamma_icons` through `PropertyDesc2`; other readings keep the `PropertyDesc` bullet.
   Their optional fourth argument supplies a semantic row ID; repeated rows update the existing row and children.
   Effect rows carry an `icon` key for their buff. The cyclic-rate row carries a `variant` from
   `GetFireModeGroup(weapon)`, the fastest CW 2.0 fire mode group (auto, burst, semi, pump, break, bolt),
@@ -56,6 +56,34 @@ do not produce invented capacities.
 Hide inventory icons show effectiveness with a bar styled like the durability bar. Tooltips show the
 exact percentage, including on world drops. Inventory and vendor protection previews and the carry
 bonuses shown on Sprig and Spider legs use the same scaling as installed hides.
+
+## Detailed view
+
+`cl_itemtooltips.lua` owns `ix.itemTooltips`. Item tooltips open in a short view; holding either Shift
+key, including while a tooltip is already open, shows the detailed view. The **Always show item details**
+option (`itemVerboseTooltips`, off by default, STALKER Settings) keeps it on.
+
+The detailed view adds:
+
+- all protection readings, including those on suit attachments and hides;
+- a firearm's compatible ammunition, magazine capacity, cyclic rate, and installed and compatible attachments;
+- a suit's attachment slots and current skin;
+- the item's `longdesc` background text.
+
+Everything else, including condition, weight, effects, filter state, tiers and requirement contacts, shows in
+both views. A "Hold Shift for details" line appears when a tooltip is hiding something. To make another row
+detail-only, set `row.cotzDetail = true`, or `detail = true` on a `GetRows` entry, before
+`ix.itemTooltips.Finish` runs. `Finish` is called from `Schema:PopulateItemTooltip`, after the plugin hooks.
+Rows are built once and then hidden or shown. Hidden rows keep their width, so the tooltip only changes height.
+`longdesc` is removed from the finished description when it appears there after a blank line;
+`GetDescription()` returns the same text as before to every other caller.
+
+Admins also have **Show admin item info** (`itemAdminInfo`, off by default and hidden from other players).
+It adds, in either view, the item ID, instance and inventory IDs, base, plugin, weapon or entity class, ammo
+type, attachment ID, model, size, base price and up to 12 saved data values. Dropped items show the entity
+index instead of the instance and inventory IDs, which are not networked for them. This only displays data
+the client already has and grants no permissions. Vendor listings that show only a stored name and
+description have neither view.
 
 ## Cosmetic conversions
 

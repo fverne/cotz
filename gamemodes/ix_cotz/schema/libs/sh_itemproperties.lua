@@ -267,11 +267,12 @@ function ix.itemProperties.GetAttachmentRows(item)
 	local rows = {}
 	local installed = attachmentNames(item:GetData("attachments", {}))
 	if #installed > 0 then
-		addText(rows, "installedAttachments", "Installed attachments: " .. table.concat(installed, ", "))
+		local text = "Installed attachments: " .. table.concat(installed, ", ")
+		addText(rows, "installedAttachments", text).detail = true
 	end
 	local compatible = item.canAttach and attachmentNames(item.validAttachments or {}) or {}
 	local text = #compatible > 0 and table.concat(compatible, ", ") or "None"
-	addText(rows, "attachments", "Compatible attachments: " .. text)
+	addText(rows, "attachments", "Compatible attachments: " .. text).detail = true
 
 	return rows
 end
@@ -319,14 +320,20 @@ function ix.itemProperties.GetRows(item)
 			local isMelee = weapon.Type == "Melee" or weapon.IsMelee or item.weaponCategory == "knife"
 			if not isMelee and primary.Ammo and primary.Ammo ~= "" and primary.Ammo:lower() ~= "none" then
 				local names = ix.itemProperties.GetAmmoNames(item, weapon)
-				if #names > 0 then addText(rows, "cartridge", "Ammunition: " .. table.concat(names, ", ")) end
+				if #names > 0 then
+					addText(rows, "cartridge", "Ammunition: " .. table.concat(names, ", ")).detail = true
+				end
 				local capacity = primary.ClipSize or weapon.ClipSize
-				if capacity and capacity > 0 then add(rows, "magazine", "Magazine capacity", "number", capacity) end
+				if capacity and capacity > 0 then
+					add(rows, "magazine", "Magazine capacity", "number", capacity).detail = true
+				end
 				local delay = weapon.FireDelay or primary.Delay
 				local rpm = primary.RPM or (delay and delay > 0 and 60 / delay)
 				if rpm then
 					local text = "Cyclic rate: " .. ix.itemProperties.Format("number", rpm) .. " rpm"
-					addText(rows, "fireRate", text).variant = ix.itemProperties.GetFireModeGroup(weapon)
+					local row = addText(rows, "fireRate", text)
+					row.variant = ix.itemProperties.GetFireModeGroup(weapon)
+					row.detail = true
 				end
 			end
 		end

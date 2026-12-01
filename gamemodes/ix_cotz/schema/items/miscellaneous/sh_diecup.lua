@@ -22,7 +22,7 @@ if (CLIENT) then
 end
 
 ITEM.functions.Roll = {
-	icon = "icon16/stalker_grey/dice.png",
+	icon = "cotz/gamma_icons/dice.png",
 	sound = "stalkersound/inv_slot.mp3",
 	OnRun = function(item)
 		local client = item.player
@@ -51,7 +51,7 @@ ITEM.functions.Roll = {
 }
 
 ITEM.functions.Amount = {
-	icon = "icon16/coins.png",
+	icon = "cotz/gamma_icons/dice.png",
 	sound = "physics/body/body_medium_impact_soft1.wav",
 	isMulti = true,
 	multiOptions = function(item, client)

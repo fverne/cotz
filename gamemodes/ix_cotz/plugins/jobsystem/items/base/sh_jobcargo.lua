@@ -49,7 +49,7 @@ end
 
 ITEM.functions.Assignment = {
 	name = "Show assignment",
-	icon = "icon16/map.png",
+	icon = "cotz/gamma_icons/read.png",
 	OnCanRun = function(item) return cargoJob(item) ~= nil end,
 	OnRun = function(item)
 		local npc = cargoJob(item)
@@ -61,7 +61,7 @@ ITEM.functions.Assignment = {
 
 ITEM.functions.BuryParcel = {
 	name = "Bury parcel with digging tool",
-	icon = "icon16/arrow_down.png",
+	icon = "cotz/gamma_icons/drop.png",
 	OnCanRun = function(item)
 		local _, job = cargoJob(item)
 

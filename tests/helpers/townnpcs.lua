@@ -71,7 +71,8 @@ dofile(base .. "jobsystem/libs/sh_regionaljobs.lua")
 FindMetaTable = originalFindMetaTable
 dofile(base .. "jobsystem/libs/sh_tooljobs.lua")
 dofile(base .. "townnpcs/libs/sh_00_townnpcs.lua")
-for _, name in ipairs({"sh_catalogue", "sh_jobs", "sh_regionaljobs", "sh_progressions", "sh_sites", "sh_validation", "sv_runtime"}) do
+for _, name in ipairs({"sh_catalogue", "sh_hidecrafting", "sh_jobs", "sh_regionaljobs", "sh_progressions", "sh_sites",
+	"sh_validation", "sv_runtime"}) do
 	dofile(base .. "townnpcs/libs/" .. name .. ".lua")
 end
 local definitions = assert(io.popen("rg --files gamemodes/ix_cotz/plugins/townnpcs/definitions"))

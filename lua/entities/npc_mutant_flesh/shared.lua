@@ -9,5 +9,4 @@ ENT.Category		= "S.T.A.L.K.E.R RP"
 ENT.Spawnable = false
 ENT.AdminOnly = false
 
-
-
+ENT.FootstepProfile = "flesh"

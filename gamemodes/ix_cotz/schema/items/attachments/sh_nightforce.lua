@@ -6,7 +6,7 @@ ITEM.width = 2
 ITEM.height = 1
 ITEM.attachName = "md_nightforce_nxs"
 ITEM.model = "models/cw2/attachments/pso.mdl"
-ITEM.upgradeIcon = Material("materials/vgui/ui/stalker/weaponupgrades/8xmag.png")
+ITEM.upgradeIcon = Material("cotz/gamma_icons/scope_8x.png")
 ITEM.attachSlot = 1
 ITEM.price = 13000
 

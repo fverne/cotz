@@ -65,7 +65,7 @@ end
 -- ITEM.functions.hidestash = {
 --     name = "Hide the Stash",
 --     tip = "equipTip",
---     icon = "icon16/stalker_grey/drop.png",
+--     icon = "cotz/gamma_icons/drop.png",
 --     OnRun = function(item)
 --         local trace = item.player:GetEyeTraceNoCursor()
 --         local texturecheck = false
@@ -130,7 +130,7 @@ end
 ITEM.functions.unhidestash = {
     name = "Search for a Stash",
     tip = "equipTip",
-    icon = "icon16/stalker_grey/open.png",
+    icon = "cotz/gamma_icons/open.png",
     OnRun = function(item)
 		local character = item.player:GetCharacter()
 		if not character or item.invID ~= character:GetInventory():GetID() then return false end
@@ -159,7 +159,7 @@ ITEM.functions.unhidestash = {
 
 ITEM.functions.JobCache = {
 	name = "Dig up / bury task parcel",
-	icon = "icon16/arrow_refresh.png",
+	icon = "cotz/gamma_icons/open.png",
 	OnCanRun = function(item)
 		local character = IsValid(item.player) and item.player:GetCharacter()
 		if not character or IsValid(item.entity) or item.invID ~= character:GetInventory():GetID() then return false end

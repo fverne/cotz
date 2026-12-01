@@ -12,7 +12,7 @@ ITEM.class = "weapon_pistol"
 ITEM.isWeapon = true
 ITEM.isGrenade = false
 ITEM.weaponCategory = "sidearm"
-ITEM.equipIcon = ix.util.GetMaterial("materials/vgui/ui/stalker/misc/equip.png")
+ITEM.equipIcon = ix.util.GetMaterial("cotz/gamma_icons/equip.png")
 ITEM.exRender = true
 ITEM.canRepair = true
 
@@ -61,13 +61,27 @@ end
 if (CLIENT) then
 	local Texture2 = Material("cotz/panels/hp1.png", "noclamp smooth") 
 
+	-- Also drawn by equipment slot cards, which omit the rest of PaintOver.
+	function ITEM:PaintOverlayIcons(item, width)
+		local iterator = 1
+		for _, id in ipairs(item:GetData("attachments", {})) do
+			local attachment = getAttachmentItem(id)
+			if attachment and attachment.upgradeIcon then
+				surface.SetDrawColor(ix.cotzIcons.propertyColor)
+				surface.SetMaterial(attachment.upgradeIcon)
+				surface.DrawTexturedRect(width - 2 - 22 * iterator, 4, 19, 19)
+				iterator = iterator + 1
+			end
+		end
+	end
+
 	function ITEM:PaintOver(item, w, h)
 		//Equipsquare
 		if (item:GetData("equip")) then
-			surface.SetDrawColor(110, 255, 110, 255)
+			surface.SetDrawColor(ix.cotzIcons.equippedColor)
 			--surface.DrawRect(w - 14, h - 14, 8, 8)
 		else
-			surface.SetDrawColor(255, 110, 110, 255)
+			surface.SetDrawColor(ix.cotzIcons.unequippedColor)
 		end
 
 		surface.SetMaterial(item.equipIcon)
@@ -130,17 +144,7 @@ if (CLIENT) then
 		end
 		surface.DrawTexturedRectUV(5, h - 16, math.Clamp(wear/100, 0, 1)*38, 4.6, 0, 0, math.Clamp(wear/100, 0, 1)*0.2, 1)
 
-
-		local iterator = 1
-		for _, id in ipairs(item:GetData("attachments", {})) do
-			local attachment = getAttachmentItem(id)
-			if attachment and attachment.upgradeIcon then
-				surface.SetDrawColor( Color( 255, 255, 255, 255 ) )
-				surface.SetMaterial(attachment.upgradeIcon)
-				surface.DrawTexturedRect(w-2-(22*iterator),4,19,19)
-				iterator = iterator + 1
-			end
-		end
+		item:PaintOverlayIcons(item, w, h)
 	end
 end
 
@@ -155,10 +159,10 @@ function ITEM:PopulateTooltip(tooltip)
     if (!self.entity) then
         ix.util.PropertyDesc(tooltip, "Firearm", Color(64, 224, 208))
         if self.weaponCategory == "secondary" then
-			ix.util.PropertyDesc2(tooltip, "Secondary Weapon", Color(64, 224, 208), ix.util.GetMaterial("vgui/ui/stalker/weaponupgrades/handling.png"))
+			ix.util.PropertyDesc2(tooltip, "Secondary Weapon", ix.cotzIcons.propertyColor, ix.util.GetMaterial("cotz/gamma_icons/equip.png"))
         end
         if self.weaponCategory == "primary" then
-			ix.util.PropertyDesc2(tooltip, "Primary Weapon", Color(64, 224, 208), ix.util.GetMaterial("vgui/ui/stalker/weaponupgrades/handling.png"))
+			ix.util.PropertyDesc2(tooltip, "Primary Weapon", ix.cotzIcons.propertyColor, ix.util.GetMaterial("cotz/gamma_icons/equip.png"))
         end
     end
 
@@ -230,7 +234,7 @@ end)
 ITEM.functions.EquipUn = { -- sorry, for name order.
 	name = "unequip",
 	tip = "unequipTip",
-	icon = "icon16/stalker_grey/unequip.png",
+	icon = "cotz/gamma_icons/unequip.png",
 	OnRun = function(item)
 		ix.util.PlayerPerformItemAction(item.player, item, "Unequipping...", 4, function(ply)
 			item:Unequip(ply, true)
@@ -249,7 +253,7 @@ ITEM.functions.EquipUn = { -- sorry, for name order.
 ITEM.functions.Equip = {
 	name = "equip",
 	tip = "equipTip",
-	icon = "icon16/stalker_grey/equip.png",
+	icon = "cotz/gamma_icons/equip.png",
 	OnRun = function(item)
 		ix.util.PlayerPerformItemAction(item.player, item, "Equipping...", 4, function(ply)
 			if item.invID != ply:GetCharacter():GetInventory():GetID() then return end
@@ -266,7 +270,7 @@ ITEM.functions.Equip = {
 }
 
 ITEM.functions.Unload = {
-	icon = "icon16/stalker_grey/unload2.png",
+	icon = "cotz/gamma_icons/unload2.png",
 	OnRun = function(item)
 		return item:Unload(item.player)
 	end,
@@ -634,7 +638,7 @@ end
 
 ITEM.functions.detach = {
 	name = "Detach",
-	icon = "icon16/stalker_grey/detach.png",
+	icon = "cotz/gamma_icons/detach.png",
 	isMulti = true,
 	multiOptions = function(item)
 		local targets = {}

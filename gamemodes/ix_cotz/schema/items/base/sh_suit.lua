@@ -26,7 +26,7 @@ ITEM.fpr = 0
 ITEM.flatRadProt = 0
 ITEM.radProt = 0
 
-ITEM.equipIcon = ix.util.GetMaterial("materials/vgui/ui/stalker/misc/equip.png")
+ITEM.equipIcon = ix.util.GetMaterial("cotz/gamma_icons/equip.png")
 
 ITEM.canRepair = true
 
@@ -90,7 +90,7 @@ end
 
 ITEM.functions.InstallFilter = {
 	name = "Swap Gas Tank",
-	icon = "icon16/stalker_grey/attach.png",
+	icon = "cotz/gamma_icons/attach.png",
 	isMulti = true,
 	multiOptions = function(item, client)
 		return ix.util.GetGasmaskFilterOptions(item, client)
@@ -147,9 +147,9 @@ if (CLIENT) then
 	function ITEM:PaintOver(item, w, h)
 		if item.filterType then ix.util.PaintGasmaskFilter(item, w, h) end
 		if (item:GetData("equip")) then
-			surface.SetDrawColor(110, 255, 110, 255)
+			surface.SetDrawColor(ix.cotzIcons.equippedColor)
 		else
-			surface.SetDrawColor(255, 110, 110, 255)
+			surface.SetDrawColor(ix.cotzIcons.unequippedColor)
 		end
 
 		surface.SetMaterial(item.equipIcon)
@@ -190,6 +190,7 @@ if (CLIENT) then
 
 			if self:GetMiscSlotLimit("exteriorSlots") > 0 then
 				local attachmenttitle = tooltip:AddRow("attachments1")
+				attachmenttitle.cotzDetail = true
 				attachmenttitle:SetText("\nExterior Attachments: ")
 				attachmenttitle:SizeToContents()
 
@@ -198,6 +199,7 @@ if (CLIENT) then
 				local attachmentdata = self:GetData("attachments", self.miscSlots)["exteriorSlots"]
 				for i = 1, self:GetMiscSlotLimit("exteriorSlots") do
 					local attachmenttmp = tooltip:AddRowAfter("attachments1", "attachment1"..i)
+					attachmenttmp.cotzDetail = true
 					local attachmentstr = "  ⬜ None"
 					attachmenttmp:SetTextColor(Color(120,120,120))
 					if(attachmentdata[i]) then
@@ -218,6 +220,7 @@ if (CLIENT) then
 
 			if self:GetMiscSlotLimit("interiorSlots") > 0 then
 				local attachmenttitle = tooltip:AddRow("attachments2")
+				attachmenttitle.cotzDetail = true
 				attachmenttitle:SetText("\nInterior Attachments: ")
 				attachmenttitle:SizeToContents()
 
@@ -226,6 +229,7 @@ if (CLIENT) then
 				local attachmentdata = self:GetData("attachments", self.miscSlots)["interiorSlots"]
 				for i = 1, self:GetMiscSlotLimit("interiorSlots") do
 					local attachmenttmp = tooltip:AddRowAfter("attachments2", "attachment2"..i)
+					attachmenttmp.cotzDetail = true
 					local attachmentstr = "  ⬜ None"
 					attachmenttmp:SetTextColor(Color(120,120,120))
 					if(attachmentdata[i]) then
@@ -246,6 +250,7 @@ if (CLIENT) then
 
 			if self:GetMiscSlotLimit("extraSlots") > 0 then
 				local attachmenttitle = tooltip:AddRow("attachments3")
+				attachmenttitle.cotzDetail = true
 				attachmenttitle:SetText("\nMiscellaneous Attachments: ")
 				attachmenttitle:SizeToContents()
 
@@ -254,6 +259,7 @@ if (CLIENT) then
 				local attachmentdata = self:GetData("attachments", self.miscSlots)["extraSlots"]
 				for i = 1, self:GetMiscSlotLimit("extraSlots") do
 					local attachmenttmp = tooltip:AddRowAfter("attachments3", "attachment3"..i)
+					attachmenttmp.cotzDetail = true
 					local attachmentstr = "  ⬜ None"
 					attachmenttmp:SetTextColor(Color(120,120,120))
 					if(attachmentdata[i]) then
@@ -274,6 +280,7 @@ if (CLIENT) then
 			
 			if self.newModel then
 				local skintitle = tooltip:AddRow("skintitle")
+				skintitle.cotzDetail = true
 				skintitle:SetText("\nCurrent skin: " .. ix.suitAppearance.GetSkin(self))
 				skintitle:SizeToContents()
 			end
@@ -287,21 +294,21 @@ if (CLIENT) then
 			end
 
 
-			ix.util.PropertyDesc2(tooltip, "Protective Suit", Color(64, 224, 208), ix.util.GetMaterial("vgui/ui/stalker/weaponupgrades/handling.png"))
+			ix.util.PropertyDesc2(tooltip, "Protective Suit", ix.cotzIcons.propertyColor, ix.util.GetMaterial("cotz/gamma_icons/equip.png"))
 
 			if self.isGasmask then
-				ix.util.PropertyDesc2(tooltip, "Gasmask", Color(64, 224, 208), ix.util.GetMaterial("vgui/ui/stalker/weaponupgrades/handling.png"))
+				ix.util.PropertyDesc2(tooltip, "Gasmask", ix.cotzIcons.propertyColor, ix.util.GetMaterial("cotz/gamma_icons/equip.png"))
 	        end
 	        
 	        if self.isHelmet then
-				ix.util.PropertyDesc2(tooltip, "Helmet", Color(64, 224, 208), ix.util.GetMaterial("vgui/ui/stalker/weaponupgrades/handling.png"))
+				ix.util.PropertyDesc2(tooltip, "Helmet", ix.cotzIcons.propertyColor, ix.util.GetMaterial("cotz/gamma_icons/equip.png"))
 	        end
 
 			if self.isBackpack then
-				ix.util.PropertyDesc2(tooltip, "Backpack", Color(64, 224, 208), ix.util.GetMaterial("vgui/ui/stalker/weaponupgrades/handling.png"))
+				ix.util.PropertyDesc2(tooltip, "Backpack", ix.cotzIcons.propertyColor, ix.util.GetMaterial("cotz/gamma_icons/equip.png"))
 	        end
 	        if self.isExoskeleton then
-				ix.util.PropertyDesc2(tooltip, "Exoskeleton", Color(64, 224, 208), ix.util.GetMaterial("vgui/ui/stalker/weaponupgrades/handling.png"))
+				ix.util.PropertyDesc2(tooltip, "Exoskeleton", ix.cotzIcons.propertyColor, ix.util.GetMaterial("cotz/gamma_icons/equip.png"))
 	        end
 	        if (self.PopulateTooltipIndividual) then
 		      self:PopulateTooltipIndividual(tooltip)
@@ -378,7 +385,7 @@ end
 ITEM.functions.zCustomizeSkin = {
 	name = "Customize Skin",
 	tip = "useTip",
-	icon = "icon16/stalker_grey/customize.png",
+	icon = "cotz/gamma_icons/customize.png",
 	isMulti = true,
 	multiOptions = function(item, client)
 		local targets = {}
@@ -409,7 +416,7 @@ ITEM.functions.zCustomizeSkin = {
 ITEM.functions.Lift = {
 	name = "Lift Hood",
 	tip = "equipTip",
-	icon = "icon16/stalker_grey/customize.png",
+	icon = "cotz/gamma_icons/customize.png",
 	OnRun = function(item)
 		local hood = item.hoodBodygroup
 		local index = item.player:FindBodygroupByName(hood.name)
@@ -438,7 +445,7 @@ end)
 ITEM.functions.EquipUn = { -- sorry, for name order.
 	name = "Take Off",
 	tip = "unequipTip",
-	icon = "icon16/stalker_grey/unequip.png",
+	icon = "cotz/gamma_icons/unequip.png",
 	OnRun = function(item)		
 		ix.util.PlayerPerformItemAction(item.player, item, "Taking off...", 6, function(ply)
 			item:RemoveOutfit(ply)
@@ -461,7 +468,7 @@ ITEM.functions.EquipUn = { -- sorry, for name order.
 ITEM.functions.Equip = {
 	name = "Put On",
 	tip = "equipTip",
-	icon = "icon16/stalker_grey/equip.png",
+	icon = "cotz/gamma_icons/equip.png",
 	OnRun = function(item)
 		local client = item.player
 		local char = client:GetCharacter()
@@ -564,7 +571,7 @@ end
 
 ITEM.functions.detach = {
 	name = "Detach",
-	icon = "icon16/stalker_grey/detach.png",
+	icon = "cotz/gamma_icons/detach.png",
 	isMulti = true,
 	multiOptions = getDetachOptions,
 	OnCanRun = function(item)

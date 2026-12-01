@@ -12,4 +12,4 @@ ITEM.weight = 0.3
 ITEM.attachName = "cw_anomaly_mosin"
 ITEM.attachSlot = 1
 ITEM.noBusiness = true
-ITEM.upgradeIcon = Material("materials/vgui/ui/stalker/weaponupgrades/sights.png")
+ITEM.upgradeIcon = Material("cotz/gamma_icons/sights.png")

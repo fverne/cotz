@@ -16,7 +16,7 @@ ITEM.applicationTime = 4
 
 ITEM.functions.use = {
 	name = "Stab Self",
-    icon = "icon16/help.png",
+    icon = "cotz/gamma_icons/artifact.png",
     sound = "physics/metal/chain_impact_soft2.wav",
     OnRun = function(item)
     	local TEMP_TargetDamage = DamageInfo()

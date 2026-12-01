@@ -28,7 +28,7 @@ end
 
 ITEM.functions.use = {
 	name = "Stare",
-    icon = "icon16/stalker/read.png",
+    icon = "cotz/gamma_icons/read.png",
     sound = "",
 	OnRun = function(item)
 		local destination = {Vector(-7182.672852, -10445.850586, 4972.751465), Angle(), "rp_marsh_cs"}

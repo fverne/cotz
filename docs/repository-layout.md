@@ -33,11 +33,14 @@ See [item properties](item-properties.md) for conversion scales, providers and c
 The client schema library `schema/libs/cl_cotzui.lua` owns shared COTZ UI styling. It loads before
 gameplay plugins through the existing library loader. See [UI and HUD style](ui-style.md).
 
-The client schema library `schema/libs/cl_cotzicons.lua` owns `ix.cotzIcons`, the tints that restore the
-original colours of the greyscale `icon16/stalker_grey` and `icon16/ws2_grey` sets from `cotz_ui`. Item
-actions declare the greyscale path as their `icon`; the inventory menu tints it through
-`ix.cotzIcons.SetMenuImage`. The original-colour (gold) tints are reserved for menu buttons; tooltips and
-other panels tint greyscale icons with the teal `ix.cotzIcons.propertyColor`.
+The client schema library `schema/libs/cl_cotzicons.lua` owns `ix.cotzIcons`: the shared icon palette and
+the tints for greyscale icons. The UI icons are the white-peaked greyscale GAMMA set in
+`cotz_ui/materials/cotz/gamma_icons/` (19 px). Item actions, `equipIcon` and `upgradeIcon` use those paths;
+the inventory menu tints them gold through `ix.cotzIcons.SetMenuImage`. Gold is the menu button colour.
+Tooltips use `ix.cotzIcons.propertyColor` or a reading's own `ix.cotzIcons.palette` colour, and item tiles use
+`equippedColor` and `unequippedColor`. A new icon must be greyscale with white as its brightest tone, since
+the tint multiplies it. The set is built by `work/2026-12-01-cotz-gamma-ui-icons/scripts/build_icons.py` in
+the `cotz_assets` repository; glyphs GAMMA lacks are older COTZ glyphs placed in a GAMMA frame.
 
 `schema/libs/sh_suitappearance.lua` and `sv_suitappearance.lua` own `ix.suitAppearance`: worn suit
 models, finishes and named bodygroups, the shared vest-based skin lists, and the load-time migration
@@ -211,13 +214,16 @@ knives and axes) use `lua/weapons/cw_cotz_melee_base`, which extends Spy's "CW 2
 (`cw_melee_base`, Workshop 707343339, installed unmodified). Their class names are unchanged, so items,
 poaching times and PAC events still match. Primary fire is the only attack input: a tap releases the quick
 `PrimaryAttack*` swing, and holding past `ChargeWindow` winds up the `SecondaryAttack*` swing, released
-with the button. Models with `charge_begin`/`charge_loop` sequences play them while held; the others hold
-`slash_secondary` at `ChargeHoldTime`. `PrimaryAttackImpactTime`/`SecondaryAttackImpactTime` count from the
+with the button. Models with `charge_begin`/`charge_loop` sequences play them while held; the others play
+`slash_secondary` at normal speed and the client stops it exactly at `ChargeHoldTime`. World hits leave a
+server-side decal (`ImpactDecal` for blades, a material impact for blunt weapons). `PrimaryAttackImpactTime`/`SecondaryAttackImpactTime` count from the
 start of the swing animation and `*AttackDelay` is the recovery from release. Swings need 20 stamina,
 spend `punchStamina` and record it for the Looted suit perk. Damage also follows the base's backstab and
 movement-speed bonuses and the `sv_tfa_nmrih_melee_multiplier` convar. `cw_cotz_nmrih_melee_base` keeps the
 NMRiH ports' TFA-format `Offset` world-model placement and `ViewModelBoneMods`; their `SpeedDec` reproduces
-TFA's `MoveSpeed` at the default 235 run speed.
+TFA's `MoveSpeed` at the default 235 run speed. The GAMMA melee `holdPos`/`holdAng` world holds are fitted
+offline from each viewmodel's idle grip (asset task `2026-12-01-gamma-melee-world-hold`); knives use a reverse
+grip, blade out of the pinky end of the fist. Rebuilding them through the firearm staging would overwrite them.
 
 Each concrete item declares `ITEM.longdesc` beside its regular description. The regular description
 identifies the item; the long description adds background, sensory detail, or context without copying

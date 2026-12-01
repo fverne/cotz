@@ -23,7 +23,7 @@ ITEM.iconCam = {
 
 ITEM.functions.use = {
 	name = "Gaze upon",
-	icon = "icon16/help.png",
+	icon = "cotz/gamma_icons/artifact.png",
 	sound = "physics/metal/chain_impact_soft2.wav",
 	OnRun = function(item)
 		ix.util.UseTravelArtifact(item, item.player:GetCharacter():GetData("savedspawn"), "Looking at the Moon")

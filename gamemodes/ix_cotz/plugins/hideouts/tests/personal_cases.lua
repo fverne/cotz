@@ -437,8 +437,9 @@ Test("each map requires local initial claim access and retains saved improvement
 end)
 
 Test("town contacts no longer expose hideout purchases", function()
-	local previousDialogue = ix.dialogue
+	local previousDialogue, previousTown = ix.dialogue, ix.townNPCs
 	ix.dialogue = {}
+	ix.townNPCs = {IsHideCrafter = function() return false end}
 	dofile("gamemodes/ix_cotz/plugins/dialogue/libs/sh_townservices.lua")
 	for _, id in ipairs({"ballast", "cleaner", "ledger"}) do
 		local dialogue = {tree = {GREETING = {options = {}}, BackTopic = {options = {}}}}
@@ -447,6 +448,7 @@ Test("town contacts no longer expose hideout purchases", function()
 		assert(not dialogue.tree.HideoutUpgrades)
 	end
 	ix.dialogue = previousDialogue
+	ix.townNPCs = previousTown
 end)
 
 Test("the entrance barter only arranges room claims", function()

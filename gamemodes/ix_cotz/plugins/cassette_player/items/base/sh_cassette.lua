@@ -38,7 +38,7 @@ end
 if (CLIENT) then
 	function ITEM:PopulateTooltip(tooltip)
 		if !self.entity then
-			local sellIcon = "icon16/stalker_grey/sell.png"
+			local sellIcon = "cotz/gamma_icons/sell.png"
 			ix.util.PropertyDesc(tooltip, "Very Rare Item", Color(200, 200, 200))
 			ix.util.PropertyDesc(tooltip, "Fits into cassette players", Color(200, 200, 200))
 			ix.util.PropertyDesc2(tooltip, "Valuable", ix.cotzIcons.GetColor(sellIcon), ix.util.GetMaterial(sellIcon))
@@ -48,7 +48,7 @@ end
 
 ITEM.functions.insert = {
 	name = "Insert into Target",
-	icon = "icon16/stalker_grey/attach.png",
+	icon = "cotz/gamma_icons/attach.png",
 	OnRun = function(item)
 		local client = item.player
 		local Hit = client:GetEyeTraceNoCursor()

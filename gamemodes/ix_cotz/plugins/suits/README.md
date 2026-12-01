@@ -136,7 +136,15 @@ Each concrete suit declares its own protection, price, repair cost, weight, carr
 - Every family offers Authority, Mercenary, Ecologist, Fanatic, Anarchist, Scavenger and Looted variants.
   SSP-99 offers Ruby, Sapphire, Emerald, Amethyst and Diamond instead. SSP-99M has none.
 - Variants keep the base suit's flat protection, repair cost and slots; Anarchist adds one misc slot.
-- Base impact is the average of bullet and rupture. SEVA's rupture and impact are lower by hand.
+- Base impact is the average of bullet, rupture and anomaly, where anomaly is the mean of the base suit's thermal,
+  electrical and chemical values. Variants apply their type's impact boost or penalty to it; SSP-99 Diamond is
+  set to 30%.
+- Each family has one variance pattern for thermal, electrical and chemical, within 10% of the planned values.
+  The base and every variant share it. `ar` is the average of the three.
+- Authority, Ecologist, Fanatic and Looted also lean toward one anomaly type in every family: Authority
+  thermal, Ecologist electrical, Fanatic and Looted chemical. That type gets about 4% on top of the planned
+  boost or penalty; the other two keep it unchanged. Mercenary (thermal), Scavenger (electrical) and Anarchist (chemical)
+  already have their own boost.
 - Sky-3, Sky-4 and Expedition have definitions but no shop entry or progression yet, so players cannot get
   them. Looted variants are not offered by Suture's conversion service.
 

@@ -60,6 +60,9 @@ local CHARGE_HELD = 3
 
 local MIN_SWING_STAMINA = 20
 local MIN_LOOP_TIME = 0.1
+-- Covers the hit hull's half-diagonal, so the decal trace reaches the surface the hull touched.
+local SURFACE_DECAL_REACH = 24
+local DEFAULT_BLUNT_DECAL = "Impact.Concrete"
 local IMPACT_BULLET_SLACK = 20
 
 local FLESH_MATERIALS = {
@@ -67,6 +70,18 @@ local FLESH_MATERIALS = {
 	[MAT_BLOODYFLESH] = true,
 	[MAT_ALIENFLESH] = true,
 	[MAT_ANTLION] = true,
+}
+
+-- Blunt hits mark surfaces like the TFA melee base's bullet path did; blades use ImpactDecal.
+local MATERIAL_DECALS = {
+	[MAT_METAL] = "Impact.Metal",
+	[MAT_GRATE] = "Impact.Metal",
+	[MAT_VENT] = "Impact.Metal",
+	[MAT_COMPUTER] = "Impact.Metal",
+	[MAT_WOOD] = "Impact.Wood",
+	[MAT_GLASS] = "Impact.Glass",
+	[MAT_SAND] = "Impact.Sand",
+	[MAT_DIRT] = "Impact.Sand",
 }
 
 local hitTrace = {mask = MASK_SHOT_HULL}
@@ -265,14 +280,10 @@ function SWEP:BeginMeleeWindup()
 	self:removeCurSoundTable()
 end
 
+-- Without charge animations, the client's HoldMeleeWindupPose stops the viewmodel on the hold frame.
 function SWEP:HoldMeleeWindup()
 	self:SetMeleeCharge(CHARGE_HELD)
 	self:SetMeleeChargeTime(CurTime())
-	if self:HasChargeAnimations() or not isEffectPass() then return end
-
-	self:sendWeaponAnim("slash_secondary", 0, self:GetHoldCycle())
-	self:removeCurSoundTable()
-	self.meleeIdleAt = nil
 end
 
 function SWEP:LoopMeleeCharge()
@@ -383,8 +394,10 @@ function SWEP:ApplyMeleeHit(trace)
 	if living then
 		self:createBloodEffect(entity, trace)
 		self:FireImpactBullet(trace, true)
-	else
-		self:CreateMeleeImpact(trace)
+	elseif IsValid(entity) then
+		self:FireImpactBullet(trace, false)
+	elseif SERVER then
+		self:LeaveMeleeDecal(trace)
 	end
 
 	if SERVER and IsValid(entity) then
@@ -401,17 +414,12 @@ function SWEP:FireImpactBullet(trace, living)
 	self:GetOwner():FireBullets(impactBullet)
 end
 
-function SWEP:CreateMeleeImpact(trace)
-	if IsValid(trace.Entity) then
-		self:FireImpactBullet(trace, false)
-		return
-	end
-
-	-- The server's decal would reach the attacker twice, so only the predicting client places it.
-	local placesDecal = CLIENT or SP
-	if placesDecal and self.attackDamageType == DMG_SLASH then
-		util.Decal(self.ImpactDecal, trace.HitPos + trace.HitNormal, trace.HitPos - trace.HitNormal)
-	end
+-- World hits get their decal from the server, so every player sees it. A hull trace stops with its centre
+-- short of the surface it touched, so the decal trace reaches past HitPos.
+function SWEP:LeaveMeleeDecal(trace)
+	local decal = self.attackDamageType == DMG_SLASH and self.ImpactDecal
+		or MATERIAL_DECALS[trace.MatType] or DEFAULT_BLUNT_DECAL
+	util.Decal(decal, trace.HitPos, trace.HitPos - trace.HitNormal * SURFACE_DECAL_REACH, self:GetOwner())
 end
 
 function SWEP:DamageMeleeTarget(entity, trace, living)
@@ -444,6 +452,33 @@ function SWEP:getDealtDamage(entity)
 end
 
 if CLIENT then
+	-- Plays the windup at normal speed and stops it on the frame that would pass ChargeHoldTime, so it reaches
+	-- the hold pose without overshooting or waiting for the next tick.
+	function SWEP:HoldMeleeWindupPose()
+		local charge = self:GetMeleeCharge()
+		if charge ~= CHARGE_WINDING and charge ~= CHARGE_HELD then return end
+		if self:HasChargeAnimations() then return end
+
+		local viewModel = self.CW_VM
+		if not IsValid(viewModel) or viewModel:GetPlaybackRate() == 0 then return end
+
+		local windup = viewModel:LookupSequence(self:GetMeleeSequence("slash_secondary"))
+		local duration = viewModel:SequenceDuration()
+		if viewModel:GetSequence() ~= windup or duration <= 0 then return end
+
+		local holdCycle = math.min(self.ChargeHoldTime / duration, 1)
+		local nextCycle = viewModel:GetCycle() + FrameTime() * viewModel:GetPlaybackRate() / duration
+		if nextCycle < holdCycle then return end
+
+		viewModel:SetCycle(holdCycle)
+		viewModel:SetPlaybackRate(0)
+	end
+
+	function SWEP:drawViewModel()
+		self:HoldMeleeWindupPose()
+		baseclass.Get("cw_base").drawViewModel(self)
+	end
+
 	-- cw_melee_base draws its spread circle as a crosshair; COTZ melee weapons keep the shared CW HUD.
 	function SWEP:DrawHUD()
 		baseclass.Get("cw_base").DrawHUD(self)

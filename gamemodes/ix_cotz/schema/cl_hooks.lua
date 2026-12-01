@@ -337,4 +337,5 @@ end
 
 function Schema:PopulateItemTooltip(tooltip, item)
 	ix.itemProperties.Populate(tooltip, item)
+	ix.itemTooltips.Finish(tooltip, item)
 end

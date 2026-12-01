@@ -30,7 +30,7 @@ end
 
 ITEM.functions.use = {
 	name = "Inject",
-	icon = "icon16/stalker_grey/swallow.png",
+	icon = "cotz/gamma_icons/swallow.png",
 	OnRun = function(item)
 		local quantity = item:GetData("quantity", item.quantity)
 		

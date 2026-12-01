@@ -102,6 +102,10 @@ if baseGate.id then complete(baseGate.id) end
 check(sutureTree.ChangeSuitVariant:ShouldAdd(client, suture)
 	and sutureTree.GearCustomizationTopic:ShouldAdd(client, suture),
 	"an unlocked conversion reveals Suture's customization root without inventory requirements")
+check(includes(sutureTree.ServicesTopic, "CombineHides")
+	and includes(sutureTree.ServicesTopic, "GearCustomizationTopic")
+	and not includes(sutureTree.GREETING, "CombineHides") and sutureTree.CombineHides:ShouldAdd(client, suture),
+	"Suture's hide combining sits beside customization in the services menu")
 local hagglerTree = ix.dialogue.list.tradernpc.tree
 local haggler = target("'Haggler'")
 check(not hagglerTree.StartBarter:ShouldAdd(client, haggler), "a legacy barter root is hidden with no active offers")

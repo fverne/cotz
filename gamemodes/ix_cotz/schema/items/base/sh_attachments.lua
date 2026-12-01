@@ -8,7 +8,7 @@ ITEM.height = 1
 ITEM.price = 0
 
 ITEM.attachName = "namegoeshere"
-ITEM.upgradeIcon = Material("materials/vgui/ui/stalker/weaponupgrades/genericmod.png")
+ITEM.upgradeIcon = Material("cotz/gamma_icons/customize.png")
 
 ITEM.weight = 0
 
@@ -32,7 +32,7 @@ end
 ITEM.functions.use = {
 	name = "Install",
 	tip = "useTip",
-	icon = "icon16/stalker_grey/attach.png",
+	icon = "cotz/gamma_icons/attach.png",
 	isMulti = true,
 	multiOptions = function(item, client)
 		local targets = {}

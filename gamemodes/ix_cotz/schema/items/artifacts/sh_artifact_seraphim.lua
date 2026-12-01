@@ -18,7 +18,7 @@ ITEM.exRender = true
 
 ITEM.functions.use = {
 	name = "Meditate",
- 	icon = "icon16/stalker_grey/heal.png",
+ 	icon = "cotz/gamma_icons/heal.png",
     sound = "physics/metal/chain_impact_soft2.wav",
     OnRun = function(item)
         item.player:AddBuff("buff_meditation", item.restoreduration, { min = 1, max = 3, dur = item.restoreduration, aoe = item.meditationRadius, aoeMult = 1, healthNoStop = true, damageNoStop = true })

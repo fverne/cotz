@@ -19,6 +19,7 @@ ENT.fireEffects = {
 }
 
 function ENT:Think()
+	self:STALKERNPCThinkFootsteps()
 
 
 	self.TEMP_Emitter:SetPos(self:GetPos(), false)

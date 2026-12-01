@@ -12,7 +12,7 @@ function ix.item.Register(uniqueID, baseID, isBaseItem, path, luaGenerated)
 		ITEM.functions.throwaway = ITEM.functions.throwaway
 			or {
 				tip = "throwawayTip",
-				icon = "icon16/world.png",
+				icon = "cotz/gamma_icons/drop.png",
 				OnRun = function(item)
 					local success, error = item:Transfer(nil, nil, nil, item.player)
 
@@ -39,7 +39,7 @@ function ix.item.Register(uniqueID, baseID, isBaseItem, path, luaGenerated)
 		ITEM.functions.drop = ITEM.functions.drop
 			or {
 				tip = "dropTip",
-				icon = "icon16/world.png",
+				icon = "cotz/gamma_icons/drop.png",
 				OnRun = function(item)
 					local success, error = item:Transfer(nil, nil, nil, item.player)
 
@@ -63,7 +63,7 @@ function ix.item.Register(uniqueID, baseID, isBaseItem, path, luaGenerated)
 		ITEM.functions.take = ITEM.functions.take
 			or {
 				tip = "takeTip",
-				icon = "icon16/box.png",
+				icon = "cotz/gamma_icons/equip.png",
 				OnRun = function(item)
 					local client = item.player
 					local success, error =

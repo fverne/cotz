@@ -10,7 +10,7 @@ ITEM.weight = 0.310
 ITEM.isHeadLamp = true
 
 ITEM.img = ix.util.GetMaterial("cotz/ui/icons/misc_headlamp.png")
-ITEM.equipIcon = ix.util.GetMaterial("materials/vgui/ui/stalker/misc/equip.png")
+ITEM.equipIcon = ix.util.GetMaterial("cotz/gamma_icons/equip.png")
 
 
 /* exrender for "models/lostsignalproject/items/devices/tactical_torch.mdl"
@@ -26,10 +26,10 @@ if (CLIENT) then
 	function ITEM:PaintOver(item, w, h)
 		//Equipsquare
 		if (item:GetData("equip")) then
-			surface.SetDrawColor(110, 255, 110, 255)
+			surface.SetDrawColor(ix.cotzIcons.equippedColor)
 			--surface.DrawRect(w - 14, h - 14, 8, 8)
 		else
-			surface.SetDrawColor(255, 110, 110, 255)
+			surface.SetDrawColor(ix.cotzIcons.unequippedColor)
 		end
 
 		surface.SetMaterial(item.equipIcon)
@@ -40,7 +40,7 @@ end
 ITEM.functions.Equip = { -- sorry, for name order.
 	name = "Attach to Head",
 	tip = "useTip",
-	icon = "icon16/stalker_grey/equip.png",
+	icon = "cotz/gamma_icons/equip.png",
 	OnRun = function(item)
 		local client = item.player
 		local char = client:GetCharacter()
@@ -80,7 +80,7 @@ ITEM.functions.Equip = { -- sorry, for name order.
 ITEM.functions.EquipUn = { -- sorry, for name order.
 	name = "Detach from Head",
 	tip = "equipTip",
-	icon = "icon16/stalker_grey/unequip.png",
+	icon = "cotz/gamma_icons/unequip.png",
 	OnRun = function(item)
 		local client = item.player
 		item:SetData("equip", false)

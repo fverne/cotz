@@ -7,7 +7,8 @@ local GAMMA_WEAPONS = {
 }
 local installedModels = {}
 
--- Viewmodels animate GAMMA's hand rig; the COTZ arms use different bone frames and distort when bonemerged.
+-- Viewmodels animate GAMMA's hand rig; the hands the server sets use the older c_arms bone frames and distort
+-- when bonemerged onto it.
 -- Batch-generated SWEPs opt in through CotzGammaHands instead of being listed here.
 local function usesGammaHands(weapon)
 	return IsValid(weapon) and (weapon.CotzGammaHands or GAMMA_WEAPONS[weapon:GetClass()])

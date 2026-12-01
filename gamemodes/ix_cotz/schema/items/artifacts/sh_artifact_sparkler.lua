@@ -14,7 +14,7 @@ ITEM.contactDamage = 10
 
 ITEM.functions.use = {
 	name = "Shake",
-    icon = "icon16/help.png",
+    icon = "cotz/gamma_icons/artifact.png",
     sound = "anomaly/electra_blast1.mp3",
     OnRun = function(item)
         if(item.player)then

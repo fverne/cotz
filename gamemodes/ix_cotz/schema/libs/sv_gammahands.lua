@@ -1,7 +1,7 @@
 -- Generated from cotz_assets reports/gamma_suit_sleeves/mapping.json by generate_lua.py (task
 -- 2026-12-01-gamma-suit-sleeve-match). Each suit skin wears the stock GAMMA hands with the closest sleeves.
 -- A table lists its default rig, then {first skin, last skin, rig} exceptions. Rigs that share a mesh are skins of
--- one model: RIG_MODELS gives each rig's {model, skin}. The models ship in the GAMMA addons.
+-- one model: RIG_MODELS gives each rig's {model, skin}. The models ship in cotz_playermodels.
 local HANDS_PATH = "models/cotz/gamma/hands/"
 local SUIT_HANDS = {
 	male_anorak = {

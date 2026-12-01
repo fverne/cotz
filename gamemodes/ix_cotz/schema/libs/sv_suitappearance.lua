@@ -1,6 +1,7 @@
 local LEGACY_ANORAK = "models/stalkerisaac/playermodel/male_01_anorak.mdl"
 local BARE_HANDS = "models/flaymi/hands/wpn_hand_no_outfit.mdl"
 local GLOVED_HANDS = "models/arms/c_arms_stalker.mdl"
+local SWEATER_GAMMA_HANDS = "models/cotz/gamma/hands_standard/pm_no_outfit.mdl"
 local LEGACY_ANORAK_CREATOR_SKINS = {
 	0, 1, 2, 3, 4, 5, 6, 7, 8, 13, 14, 15, 16, 21, 22, 23, 25, 26, 27, 28, 29, 30, 31, 32,
 }
@@ -26,8 +27,26 @@ function ix.suitAppearance.SaveSkin(item, skin)
 	item:SetData("setSkinOverrideModel", nil)
 end
 
+-- GAMMA viewmodels animate their own hand rig and every other viewmodel the older c_arms rig, so each GAMMA
+-- hands model also ships rebuilt on the older one, with the same name and skins.
+local function getStandardRigGammaHands(client)
+	local model, skin = SWEATER_GAMMA_HANDS, 0
+	if client:GetModel() ~= ix.suitAppearance.SWEATER_MODEL then
+		model, skin = ix.suitAppearance.GetGammaHands(client)
+		if not model then return end
+
+		model = string.gsub(model, "/gamma/hands/", "/gamma/hands_standard/")
+	end
+
+	if util.IsValidModel(model) then return model, skin end
+end
+
+-- The older hands below are only for servers without the current cotz_playermodels content.
 function ix.suitAppearance.GetHandsModel(client)
 	if not ix.suitAppearance.IsSectorFourModel(client:GetModel()) then return end
+
+	local gammaHands, gammaSkin = getStandardRigGammaHands(client)
+	if gammaHands then return gammaHands, gammaSkin end
 
 	local gloves = client:FindBodygroupByName("gloves")
 	local gloved = gloves >= 0 and client:GetBodygroup(gloves) == 1

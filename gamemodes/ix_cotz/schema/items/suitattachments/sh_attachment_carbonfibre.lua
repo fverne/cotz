@@ -5,7 +5,7 @@ ITEM.model = "models/lostsignalproject/items/outfit_parts/retardant5.mdl"
 ITEM.category = "Attachments"
 ITEM.width = 1
 ITEM.height = 1
-ITEM.upgradeIcon = Material("materials/vgui/ui/stalker/weaponupgrades/grip.png")
+ITEM.upgradeIcon = Material("cotz/gamma_icons/grip.png")
 ITEM.price = 85000
 
 ITEM.attachName = "carbonfibre"

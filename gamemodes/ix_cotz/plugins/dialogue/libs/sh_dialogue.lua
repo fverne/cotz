@@ -202,10 +202,16 @@ function ix.dialogue.ConfigureCustomization(dialogue)
 	end
 	if #choices == 0 or (#choices == 1 and included.CustomizeGear) then return end
 
+	-- Once the services menu has grouped customization, it stays there when this runs again.
+	local nested = false
+	for _, id in ipairs(tree.ServicesTopic and tree.ServicesTopic.options or {}) do
+		nested = nested or id == "GearCustomizationTopic"
+	end
 	for _, rootID in ipairs({"GREETING", "BackTopic"}) do
 		local root = tree[rootID]
 		if root then
-			local options = {"GearCustomizationTopic"}
+			local options = {}
+			if not nested then options[1] = "GearCustomizationTopic" end
 			for _, id in ipairs(root.options) do
 				if not included[id] and id ~= "GearCustomizationTopic" then options[#options + 1] = id end
 			end

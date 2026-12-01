@@ -6,6 +6,11 @@ runtime behaviour. Where this document and the definitions differ, the definitio
 
 How the implementation differs from the plan below:
 
+- Thermal, electrical and chemical were later varied by up to 10%, with one pattern per family. Authority leans
+  thermal, Ecologist electrical, and Fanatic and Looted chemical in every family.
+- Base impact is now the average of bullet, rupture and the mean anomaly value, replacing the base impact rule.
+  Variant impact boosts and Diamond's 30% still apply. Fanatic psychic and Looted melee were recalculated.
+  Prices were not, so they no longer follow the price score everywhere.
 - Sky-3, Sky-4 and Expedition have item files but **no shop entry, purchase step or conversion unlock**.
 - Existing new variants joined Suture's matching conversion steps. Trenchcoat and SSP-99 variants have new
   one-step branches. Looted variants are not convertible.

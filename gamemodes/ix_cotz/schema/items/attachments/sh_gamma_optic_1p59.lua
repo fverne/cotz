@@ -14,5 +14,5 @@ ITEM.attachName = "md_gamma_1p59"
 ITEM.attachSlot = 1
 ITEM.repairCost = ITEM.price / 100 * 1
 
-ITEM.upgradeIcon = Material("materials/vgui/ui/stalker/weaponupgrades/10xmag.png")
+ITEM.upgradeIcon = Material("cotz/gamma_icons/scope_10x.png")
 ITEM.img = ix.util.GetMaterial("cotz/ui/icons/attachment_pso2.png")

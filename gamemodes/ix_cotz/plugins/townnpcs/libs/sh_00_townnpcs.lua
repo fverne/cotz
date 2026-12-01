@@ -197,6 +197,7 @@ function PLUGIN:Install()
 	assert(ix.progression and ix.jobs and ix.dialogue and ix.npctemplates, "Town NPC dependencies are missing")
 	if self.installed then return end
 	local errors = self:ValidateContacts()
+	table.Add(errors, self:ValidateHideCrafting())
 	assert(#errors == 0, "Invalid town NPC definitions:\n" .. table.concat(errors, "\n"))
 	local categories = {}
 	for _, contact in pairs(self.contacts) do

@@ -198,7 +198,7 @@ function PANEL:DoRightClick()
 					end
 					itemTable.player = nil
 				end)
-				ix.cotzIcons.SetMenuImage(subMenuOption, v.icon or "icon16/brick.png")
+				ix.cotzIcons.SetMenuImage(subMenuOption, v.icon or "cotz/gamma_icons/customize.png")
 
 				if v.multiOptions then
 					local options = isfunction(v.multiOptions) and v.multiOptions(itemTable, LocalPlayer())
@@ -242,7 +242,7 @@ function PANEL:DoRightClick()
 					end
 					itemTable.player = nil
 				end)
-				ix.cotzIcons.SetMenuImage(option, v.icon or "icon16/brick.png")
+				ix.cotzIcons.SetMenuImage(option, v.icon or "cotz/gamma_icons/customize.png")
 			end
 		end
 
@@ -267,7 +267,7 @@ function PANEL:DoRightClick()
 				end
 				itemTable.player = nil
 			end)
-			ix.cotzIcons.SetMenuImage(subMenuOption, "icon16/stalker_grey/drop.png")
+			ix.cotzIcons.SetMenuImage(subMenuOption, "cotz/gamma_icons/drop.png")
 
 			local dropInfo = itemTable.functions.drop
 			local dropOption = subMenu:AddOption("Drop Persistently", function()
@@ -287,7 +287,7 @@ function PANEL:DoRightClick()
 				end
 				itemTable.player = nil
 			end)
-			ix.cotzIcons.SetMenuImage(dropOption, "icon16/stalker_grey/drop.png")
+			ix.cotzIcons.SetMenuImage(dropOption, "cotz/gamma_icons/drop.png")
 		end
 
 		menu:Open()

@@ -45,7 +45,7 @@ include("cotz_gamma/magazine.lua")(SWEP, {
 	shellScale = 1,
 	aimPos = Vector(-0.35196, -0.18831, 0.77103),
 	aimAng = Vector(0.00206, -0.00201, -4.85633),
-	holdPos = Vector(-1.27718, 4.70064, 0.09921),
+	holdPos = Vector(-1.08150, 3.95866, 0.28836),
 	holdAng = Angle(-10, 0, 180),
 	shots = {"fire_1", "fire_2", "fire_3", "fire_4", "fire_5"},
 	cues = {"draw", "holster", "reload", "reload_empty"},

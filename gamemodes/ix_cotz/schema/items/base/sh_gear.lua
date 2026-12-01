@@ -27,7 +27,7 @@ ITEM.flatRadProt = 0
 ITEM.radProt = 0
 ITEM.resistance = true
 
-ITEM.equipIcon = ix.util.GetMaterial("materials/vgui/ui/stalker/misc/equip.png")
+ITEM.equipIcon = ix.util.GetMaterial("cotz/gamma_icons/equip.png")
 
 ITEM.weight = 0
 ITEM.canRepair = true
@@ -88,9 +88,9 @@ if (CLIENT) then
 
 	function ITEM:PaintOver(item, w, h)
 		if (item:GetData("equip")) then
-			surface.SetDrawColor(110, 255, 110, 255)
+			surface.SetDrawColor(ix.cotzIcons.equippedColor)
 		else
-			surface.SetDrawColor(255, 110, 110, 255)
+			surface.SetDrawColor(ix.cotzIcons.unequippedColor)
 		end
 
 		surface.SetMaterial(item.equipIcon)
@@ -127,15 +127,15 @@ if (CLIENT) then
 
 
 			if self.isGasmask then
-				ix.util.PropertyDesc2(tooltip, "Gasmask", Color(64, 224, 208), ix.util.GetMaterial("vgui/ui/stalker/weaponupgrades/handling.png"))
+				ix.util.PropertyDesc2(tooltip, "Gasmask", ix.cotzIcons.propertyColor, ix.util.GetMaterial("cotz/gamma_icons/equip.png"))
 	        end
 
 	        if self.isHelmet then
-				ix.util.PropertyDesc2(tooltip, "Helmet", Color(64, 224, 208), ix.util.GetMaterial("vgui/ui/stalker/weaponupgrades/handling.png"))
+				ix.util.PropertyDesc2(tooltip, "Helmet", ix.cotzIcons.propertyColor, ix.util.GetMaterial("cotz/gamma_icons/equip.png"))
 	        end
 
 			if self.isBackPack then
-				ix.util.PropertyDesc2(tooltip, "Backpack", Color(64, 224, 208), ix.util.GetMaterial("vgui/ui/stalker/weaponupgrades/handling.png"))
+				ix.util.PropertyDesc2(tooltip, "Backpack", ix.cotzIcons.propertyColor, ix.util.GetMaterial("cotz/gamma_icons/equip.png"))
 	        end
 
 	        if (self.PopulateTooltipIndividual) then
@@ -156,7 +156,7 @@ end
 
 ITEM.functions.InstallFilter = {
 	name = "Install Filter",
-	icon = "icon16/stalker_grey/attach.png",
+	icon = "cotz/gamma_icons/attach.png",
 	isMulti = true,
 	multiOptions = function(item, client)
 		return ix.util.GetGasmaskFilterOptions(item, client)
@@ -173,7 +173,7 @@ ITEM.functions.InstallFilter = {
 
 ITEM.functions.RemoveFilter = {
 	name = "Remove Filter",
-	icon = "icon16/stalker_grey/detach.png",
+	icon = "cotz/gamma_icons/detach.png",
 	OnCanRun = function(item)
 		return ix.util.CanChangeGasmaskFilter(item, item.player) and item:GetFilterCondition() ~= false
 			and item.player:GetCharacter():GetInventory():FindEmptySlot(1, 1, true) ~= nil
@@ -209,7 +209,7 @@ end)
 ITEM.functions.EquipUn = { -- sorry, for name order.
 	name = "Take Off",
 	tip = "unequipTip",
-	icon = "icon16/stalker_grey/unequip.png",
+	icon = "cotz/gamma_icons/unequip.png",
 	OnRun = function(item)
 		ix.util.PlayerPerformItemAction(item.player, item, "Taking off...", 4, function(ply)
 			item:SetData("equip", false)
@@ -234,7 +234,7 @@ ITEM.functions.EquipUn = { -- sorry, for name order.
 ITEM.functions.Equip = {
 	name = "Put On",
 	tip = "equipTip",
-	icon = "icon16/stalker_grey/equip.png",
+	icon = "cotz/gamma_icons/equip.png",
 	OnRun = function(item)
 		local char = item.player:GetCharacter()
 		local items = char:GetInventory():GetItems()

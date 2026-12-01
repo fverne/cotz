@@ -244,6 +244,7 @@ CLIENT = true
 Material = function(path) return path end
 Color = function(r, g, b, a) return {r = r, g = g, b = b, a = a} end
 ix.util.GetMaterial = Material
+dofile("gamemodes/ix_cotz/schema/libs/cl_cotzicons.lua")
 local drawColor
 local bars = {}
 surface = {

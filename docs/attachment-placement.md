@@ -130,6 +130,12 @@ true 0.84 to 0.90), a weapon can name its own fit:
 - `SWEP.WorldAttachmentAngle` turns the viewmodel muzzle frame onto the worldmodel's when the two face opposite
   ways (the CZ-52 and AN-94 pairs, whose sights otherwise landed beyond the muzzle).
 
+The GAMMA firearms set all three: config SWEPs through `attachScale`, `attachShift` and `attachAngle`
+(read by `cotz_gamma/magazine.lua` and `smg.lua`), the PM and TOZ-106 through the `SWEP` fields. Their values
+come from registering each world mesh onto its viewmodel in the asset repository
+(`work/2026-12-01-gamma-firearm-world-hold`). Rerun it after rebuilding a gun's models; `weapon_fit.py` is not
+used for them.
+
 `python3 docs/attachments/weapon_fit.py world CLASS... [--write]` measures them. The Anomaly pairs are one mesh
 at a uniform scale, so it compares the gun-only vertices of both models in their muzzle frames and accepts a
 fit only when the length and width ratios agree (the AN-94 pair is accepted on its turn alone, because its

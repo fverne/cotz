@@ -1,39 +1,36 @@
 ix.cotzIcons = ix.cotzIcons or {}
 
--- Teal used for greyscale icons outside menu buttons, matching the weapon upgrade icons in item properties.
-ix.cotzIcons.propertyColor = Color(95, 201, 193)
+-- The greyscale GAMMA icon set in cotz_ui. Its brightest tone is white, so a tint reads as the icon's colour.
+local GAMMA_ICON_ROOT = "cotz/gamma_icons/"
 
--- Menu button tints for the greyscale icon16 sets in cotz_ui. Each colour is a least-squares fit of the original
--- full-colour icon against its greyscale master, so tinted icons match the originals. The ws2 originals
--- are multicoloured, so their tints only approximate the dominant hue. Reserve the stalker gold for menu
--- buttons; tooltips and other panels use propertyColor.
+-- Muted Zone colours shared by menu buttons, item property rows and item tile overlays.
+ix.cotzIcons.palette = {
+	gold = Color(232, 184, 72),
+	teal = Color(104, 198, 186),
+	steel = Color(116, 166, 202),
+	parchment = Color(200, 200, 172),
+	silver = Color(180, 186, 190),
+	health = Color(218, 94, 94),
+	blood = Color(204, 80, 68),
+	thermal = Color(228, 138, 70),
+	electric = Color(128, 188, 240),
+	water = Color(102, 160, 224),
+	chemical = Color(158, 204, 86),
+	radiation = Color(208, 208, 78),
+	stamina = Color(126, 192, 112),
+	psychic = Color(200, 116, 190),
+	impact = Color(160, 144, 214),
+}
+
+-- Gold is for menu buttons; tooltips and other panels use the teal property colour or a reading's own colour.
+ix.cotzIcons.menuColor = ix.cotzIcons.palette.gold
+ix.cotzIcons.propertyColor = ix.cotzIcons.palette.teal
+ix.cotzIcons.equippedColor = Color(126, 204, 108)
+ix.cotzIcons.unequippedColor = Color(198, 92, 78)
+
+-- Tints for the greyscale icon16/ws2_grey set in cotz_ui. Its originals are multicoloured, so these only
+-- approximate each dominant hue.
 ix.cotzIcons.colors = {
-	["icon16/stalker_grey/accept.png"] = Color(246, 188, 43),
-	["icon16/stalker_grey/attach.png"] = Color(240, 188, 57),
-	["icon16/stalker_grey/customize.png"] = Color(242, 188, 53),
-	["icon16/stalker_grey/detach.png"] = Color(240, 188, 57),
-	["icon16/stalker_grey/dice.png"] = Color(242, 188, 51),
-	["icon16/stalker_grey/drink.png"] = Color(243, 188, 49),
-	["icon16/stalker_grey/drop.png"] = Color(242, 188, 50),
-	["icon16/stalker_grey/eat.png"] = Color(244, 188, 48),
-	["icon16/stalker_grey/equip.png"] = Color(242, 188, 49),
-	["icon16/stalker_grey/heal.png"] = Color(241, 188, 54),
-	["icon16/stalker_grey/load.png"] = Color(242, 188, 52),
-	["icon16/stalker_grey/open.png"] = Color(242, 188, 50),
-	["icon16/stalker_grey/read.png"] = Color(243, 188, 48),
-	["icon16/stalker_grey/repair.png"] = Color(244, 188, 47),
-	["icon16/stalker_grey/scrap.png"] = Color(244, 188, 46),
-	["icon16/stalker_grey/sell.png"] = Color(242, 188, 51),
-	["icon16/stalker_grey/smoke.png"] = Color(246, 188, 42),
-	["icon16/stalker_grey/split.png"] = Color(243, 188, 50),
-	["icon16/stalker_grey/swallow.png"] = Color(246, 188, 42),
-	["icon16/stalker_grey/tgasmask.png"] = Color(241, 188, 52),
-	["icon16/stalker_grey/throw.png"] = Color(247, 188, 38),
-	["icon16/stalker_grey/unequip.png"] = Color(243, 188, 48),
-	["icon16/stalker_grey/unload.png"] = Color(242, 188, 52),
-	["icon16/stalker_grey/unload2.png"] = Color(242, 188, 50),
-	["icon16/stalker_grey/unlock.png"] = Color(243, 188, 49),
-
 	["icon16/ws2_grey/beer.png"] = Color(250, 255, 230),
 	["icon16/ws2_grey/brain--exclamation.png"] = Color(255, 216, 180),
 	["icon16/ws2_grey/bug.png"] = Color(130, 255, 133),
@@ -46,8 +43,12 @@ ix.cotzIcons.colors = {
 	["icon16/ws2_grey/water.png"] = Color(208, 255, 255),
 }
 
--- Returns the tint for a greyscale icon path, or nil when the path is not a known greyscale icon.
+-- Returns the menu tint for a greyscale icon path, or nil when the path is not a known greyscale icon.
 function ix.cotzIcons.GetColor(path)
+	if path:sub(1, #GAMMA_ICON_ROOT) == GAMMA_ICON_ROOT then
+		return ix.cotzIcons.menuColor
+	end
+
 	return ix.cotzIcons.colors[path]
 end
 

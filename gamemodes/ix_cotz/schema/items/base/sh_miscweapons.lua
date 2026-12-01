@@ -12,7 +12,7 @@ ITEM.class = "weapon_pistol"
 ITEM.isWeapon = true
 ITEM.isGrenade = false
 ITEM.weaponCategory = "sidearm"
-ITEM.equipIcon = ix.util.GetMaterial("materials/vgui/ui/stalker/misc/equip.png")
+ITEM.equipIcon = ix.util.GetMaterial("cotz/gamma_icons/equip.png")
 
 ITEM.weight = 0
 
@@ -23,10 +23,10 @@ if (CLIENT) then
 	function ITEM:PaintOver(item, w, h)
 		//Equipsquare
 		if (item:GetData("equip")) then
-			surface.SetDrawColor(110, 255, 110, 255)
+			surface.SetDrawColor(ix.cotzIcons.equippedColor)
 			--surface.DrawRect(w - 14, h - 14, 8, 8)
 		else
-			surface.SetDrawColor(255, 110, 110, 255)
+			surface.SetDrawColor(ix.cotzIcons.unequippedColor)
 		end
 
 		surface.SetMaterial(item.equipIcon)
@@ -76,13 +76,13 @@ function ITEM:PopulateTooltip(tooltip)
 
     if (!self.entity) then
         if self.weaponCategory == "secondary" then
-			ix.util.PropertyDesc2(tooltip, "Secondary Weapon", Color(64, 224, 208), ix.util.GetMaterial("vgui/ui/stalker/weaponupgrades/handling.png"))
+			ix.util.PropertyDesc2(tooltip, "Secondary Weapon", ix.cotzIcons.propertyColor, ix.util.GetMaterial("cotz/gamma_icons/equip.png"))
 		elseif self.weaponCategory == "primary" then
-			ix.util.PropertyDesc2(tooltip, "Primary Weapon", Color(64, 224, 208), ix.util.GetMaterial("vgui/ui/stalker/weaponupgrades/handling.png"))
+			ix.util.PropertyDesc2(tooltip, "Primary Weapon", ix.cotzIcons.propertyColor, ix.util.GetMaterial("cotz/gamma_icons/equip.png"))
 		elseif self.weaponCategory == "knife" then
-			ix.util.PropertyDesc2(tooltip, "Knife", Color(64, 224, 208), ix.util.GetMaterial("vgui/ui/stalker/weaponupgrades/handling.png"))
+			ix.util.PropertyDesc2(tooltip, "Knife", ix.cotzIcons.propertyColor, ix.util.GetMaterial("cotz/gamma_icons/equip.png"))
 		elseif self.weaponCategory == "artifactdetector" then
-			ix.util.PropertyDesc2(tooltip, "Artifact Detector", Color(64, 224, 208), ix.util.GetMaterial("vgui/ui/stalker/weaponupgrades/handling.png"))
+			ix.util.PropertyDesc2(tooltip, "Artifact Detector", ix.cotzIcons.propertyColor, ix.util.GetMaterial("cotz/gamma_icons/equip.png"))
         end
     end
 
@@ -138,7 +138,7 @@ end)
 ITEM.functions.EquipUn = { -- sorry, for name order.
 	name = "unequip",
 	tip = "unequipTip",
-	icon = "icon16/stalker_grey/unequip.png",
+	icon = "cotz/gamma_icons/unequip.png",
 	OnRun = function(item)
 		ix.util.PlayerPerformItemAction(item.player, item, "Unequipping...", 4, function(ply)
 			item:Unequip(ply, true)
@@ -157,7 +157,7 @@ ITEM.functions.EquipUn = { -- sorry, for name order.
 ITEM.functions.Equip = {
 	name = "equip",
 	tip = "equipTip",
-	icon = "icon16/stalker_grey/equip.png",
+	icon = "cotz/gamma_icons/equip.png",
 	OnRun = function(item)
 		ix.util.PlayerPerformItemAction(item.player, item, "Equipping...", 4, function(ply)
 			if item.invID != ply:GetCharacter():GetInventory():GetID() then return end

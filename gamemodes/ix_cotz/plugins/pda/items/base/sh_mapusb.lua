@@ -17,7 +17,7 @@ end
 
 ITEM.functions.Install = {
 	name = "Add to Maps",
-	icon = "icon16/map_add.png",
+	icon = "cotz/gamma_icons/read.png",
 	OnRun = function(item)
 		return PLUGIN:InstallMapUSB(item)
 	end,

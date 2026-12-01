@@ -3,6 +3,8 @@ util.AddNetworkString("STALKERNPCRagdoll")
 AddCSLuaFile( "cl_init.lua" )
 AddCSLuaFile( "shared.lua" )
 AddCSLuaFile("cl_procedural_legs.lua")
+AddCSLuaFile("cl_footsteps.lua")
+AddCSLuaFile("cl_footstep_profiles.lua")
 
 
 include( "STALKERNPCBaseVars.lua" )

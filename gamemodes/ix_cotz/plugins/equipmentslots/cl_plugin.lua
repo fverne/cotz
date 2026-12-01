@@ -178,7 +178,9 @@ function PANEL:AddEquipmentIcon(card, item, index)
 	local icon = card:Add("ixItemIcon")
 	icon.Icon:SetVisible(false)
 	-- Slot cards own the condition bars and already identify equipped items.
-	icon.PaintOver = function() end
+	icon.PaintOver = function(_, width, height)
+		if item.PaintOverlayIcons then item:PaintOverlayIcons(item, width, height) end
+	end
 	icon.ExtraPaint = function(_, width, height)
 		local inventoryGrid = self.inventoryPanel.cotzEquipmentInventoryGrid
 		if not IsValid(inventoryGrid) then return end

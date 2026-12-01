@@ -21,7 +21,7 @@ ITEM.iconCam = {
 
 ITEM.functions.use = {
 	name = "Follow",
-	icon = "icon16/help.png",
+	icon = "cotz/gamma_icons/artifact.png",
 	sound = "physics/metal/chain_impact_soft2.wav",
 	OnRun = function(item)
 		ix.util.UseTravelArtifact(item, item:GetData("savedspawn"), "Following the Compass")
@@ -35,7 +35,7 @@ ITEM.functions.use = {
 
 ITEM.functions.useSave = {
 	name = "Record",
-    icon = "icon16/help.png",
+    icon = "cotz/gamma_icons/artifact.png",
     sound = "physics/metal/chain_impact_soft2.wav",
     OnRun = function(item)
 

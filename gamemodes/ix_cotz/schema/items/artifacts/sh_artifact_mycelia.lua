@@ -14,7 +14,7 @@ ITEM.useCooldown = 15 * 60
 
 ITEM.functions.use = {
 	name = "Eat",
-    icon = "icon16/help.png",
+    icon = "cotz/gamma_icons/artifact.png",
     sound = "stalkersound/inv_eat_mutant_food.mp3",
     OnRun = function(item)
         if(item:GetData("cooldown",0) < os.time())then

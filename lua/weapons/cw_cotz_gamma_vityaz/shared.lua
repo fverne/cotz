@@ -27,8 +27,11 @@ include("cotz_gamma/smg.lua")(SWEP, {
 	emptyReload = 142 / 30,
 	aimPos = Vector(-2.1604, -2.3634, 2.1677),
 	aimAng = Vector(-0.0846, -0.0014, 1.9419),
-	holdPos = Vector(-3.49882, -1.90963, 4.88516),
+	holdPos = Vector(-3.53423, -2.25696, 4.31838),
 	holdAng = Angle(-10, 0, 180),
+	attachScale = 1,
+	attachShift = Vector(-0.3125, -0.0508, 0.0815),
+	attachAngle = Angle(0, 0, 0),
 })
 
 if CLIENT then

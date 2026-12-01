@@ -1,5 +1,6 @@
 include( "shared.lua" )
 include("cl_procedural_legs.lua")
+include("cl_footsteps.lua")
 
 -- Mutants render opaque: translucent entities get no bullet or melee decals. Only mutants with see-through
 -- effects override this, with RENDERGROUP_BOTH so the solid body stays in the opaque pass.
@@ -30,6 +31,7 @@ end
 
 function ENT:Think()
 	if self.cotzLegs then self:STALKERNPCThinkProceduralLegs() end
+	self:STALKERNPCThinkFootsteps()
 end
 
 

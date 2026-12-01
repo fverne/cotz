@@ -16,7 +16,7 @@ ITEM.useCooldown = 10
 
 ITEM.functions.use = {
 	name = "Grasp",
-    icon = "icon16/help.png",
+    icon = "cotz/gamma_icons/artifact.png",
     sound = "physics/metal/chain_impact_soft2.wav",
     OnRun = function(item)
     	local player = item.player

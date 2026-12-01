@@ -182,15 +182,24 @@ AddSound("Stalker.Controller.Control.4",CHAN_WEAPON,1,0,98,102,"GSC/S.T.A.L.K.E.
 AddSoundInterval("Stalker.Controller.Glitches",1,11,CHAN_VOICE,0.15,0,98,102,"GSC/S.T.A.L.K.E.R/Monsters/controller/psy_effects/galutination_")
 
 
-sound.Add( {
+-- The burer model plays this from its walk and run events. GAMMA gives burers the chimera step material.
+sound.Add({
 	name = "Stalker.Burer.Footstep",
 	channel = CHAN_BODY,
 	volume = 1,
-	level = 320,
-	pitch = { 98, 102 },
-	sound = {"GSC/S.T.A.L.K.E.R/Monsters/large_step1.wav",
-	"GSC/S.T.A.L.K.E.R/Monsters/large_step2.wav" }
-} )
+	level = 75,
+	pitch = {95, 105},
+	sound = {
+		"cotz/mutant_steps/chimera/step1.wav",
+		"cotz/mutant_steps/chimera/step2.wav",
+		"cotz/mutant_steps/chimera/step3.wav",
+		"cotz/mutant_steps/chimera/step4.wav",
+		"cotz/mutant_steps/chimera/step5.wav",
+		"cotz/mutant_steps/chimera/step6.wav",
+		"cotz/mutant_steps/chimera/step7.wav",
+		"cotz/mutant_steps/chimera/step8.wav",
+	},
+})
 
 sound.Add( {
 	name = "Stalker.Controller.Footstep",

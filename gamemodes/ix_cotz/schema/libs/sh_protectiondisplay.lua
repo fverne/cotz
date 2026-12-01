@@ -61,7 +61,7 @@ function ix.util.DrawResistance(tooltip, resistanceName, value, flatValue)
 		text = text .. "; absorption " .. ix.itemProperties.Format("number", flatValue)
 	end
 
-	ix.itemProperties.AddRow(tooltip, "protection/" .. kind, text)
+	ix.itemProperties.AddRow(tooltip, "protection/" .. kind, text).cotzDetail = true
 end
 
 function ix.util.DrawSuitResistances(tooltip, item)

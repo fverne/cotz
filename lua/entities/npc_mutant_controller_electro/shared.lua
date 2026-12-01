@@ -9,5 +9,4 @@ ENT.Category		= "SNPCs"
 ENT.Spawnable = false
 ENT.AdminOnly = false
 
-
-
+ENT.FootstepProfile = "controller_electro"

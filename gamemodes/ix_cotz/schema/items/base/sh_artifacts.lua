@@ -11,7 +11,7 @@ ITEM.price = 0
 ITEM.JumpPower = 900
 ITEM.NoJump = false
 
-ITEM.equipIcon = ix.util.GetMaterial("materials/vgui/ui/stalker/misc/equip.png")
+ITEM.equipIcon = ix.util.GetMaterial("cotz/gamma_icons/equip.png")
 
 ITEM.baseweight = 1.000
 ITEM.varweight  = 0.500
@@ -44,7 +44,7 @@ end
 
 function ITEM:PopulateTooltip(tooltip)
     if (!self.entity) then
-		ix.util.PropertyDesc(tooltip, "Artifact", Color(255, 255, 0), ix.util.GetMaterial("materials/vgui/ui/stalker/weaponupgrades/genericmod.png"))
+		ix.util.PropertyDesc(tooltip, "Artifact", Color(255, 255, 0), ix.util.GetMaterial("cotz/gamma_icons/customize.png"))
     end
 
     if (self.PopulateTooltipIndividual) then

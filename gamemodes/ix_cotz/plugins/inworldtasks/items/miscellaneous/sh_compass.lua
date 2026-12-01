@@ -17,14 +17,14 @@ ITEM.iconCam = {
 	fov = 59,
 }
 
-ITEM.equipIcon = ix.util.GetMaterial("materials/vgui/ui/stalker/misc/equip.png")
+ITEM.equipIcon = ix.util.GetMaterial("cotz/gamma_icons/equip.png")
 
 if (CLIENT) then
 	function ITEM:PaintOver(item, w, h)
 		if (item:GetData("equip")) then
-			surface.SetDrawColor(110, 255, 110, 255)
+			surface.SetDrawColor(ix.cotzIcons.equippedColor)
 		else
-			surface.SetDrawColor(255, 110, 110, 255)
+			surface.SetDrawColor(ix.cotzIcons.unequippedColor)
 		end
 
 		surface.SetMaterial(item.equipIcon)
@@ -46,7 +46,7 @@ end
 ITEM.functions.Equip = { -- sorry, for name order.
 	name = "Attach to Belt",
 	tip = "useTip",
-	icon = "icon16/stalker_grey/equip.png",
+	icon = "cotz/gamma_icons/equip.png",
 	sound = "stalkersound/inv_dozimetr.ogg",
 	OnRun = function(item)
 		item:Equip(item.player)
@@ -64,7 +64,7 @@ ITEM.functions.Equip = { -- sorry, for name order.
 ITEM.functions.EquipUn = { -- sorry, for name order.
 	name = "Detach from Belt",
 	tip = "equipTip",
-	icon = "icon16/stalker_grey/unequip.png",
+	icon = "cotz/gamma_icons/unequip.png",
 	OnRun = function(item)
 		item:UnEquip(item.player)
 

@@ -33,7 +33,10 @@ local anomalyMounted = true
 local thapMounted = false
 local bakedMounted = false
 local gammaMounted = true
+-- The standard-rig copies of the GAMMA hands; off while the older fallback arms are checked.
+local standardMounted = false
 util = {IsValidModel = function(path)
+	if path:find("/cotz/gamma/hands_standard/", 1, true) then return standardMounted end
 	if path:find("/cotz/gamma/hands/", 1, true) then return gammaMounted end
 	if path:find("/cotz/sleeves/", 1, true) then return bakedMounted end
 	if path:find("/mods/thap/", 1, true) then return thapMounted end
@@ -254,6 +257,28 @@ check(gammaRig(exoModel, 0, {gloves = 1, Exoskeleton = 0}):find("exo$")
 check(not gammaRig(ix.suitAppearance.SWEATER_MODEL, 0, {gloves = 0}),
 	"the sweater keeps the GAMMA guns' default arms")
 check(not gammaRig("models/player/kleiner.mdl", 0, {}), "other playermodels keep the default arms")
+
+-- Every other viewmodel gets the same hands rebuilt on its rig: same name and skin, in the standard-rig folder.
+local STANDARD_PATH = "models/cotz/gamma/hands_standard/"
+standardMounted = true
+for id, definition in pairs(definitions) do
+	local gloves = id:match("^suit_anorak") and 0 or 1
+	local groups = {gloves = gloves, Exoskeleton = definition.bodyGroups and definition.bodyGroups.Exoskeleton}
+	for _, option in ipairs(definition.skincustom) do
+		local client = wearer(definition.newModel, option.skingroup, groups)
+		local gammaPath, gammaSkin = ix.suitAppearance.GetGammaHands(client)
+		local path, handsSkin = ix.suitAppearance.GetHandsModel(client)
+		check(path == gammaPath:gsub(GAMMA_PATH, STANDARD_PATH) and handsSkin == gammaSkin,
+			id .. " wears its GAMMA hands with every weapon, finish " .. option.skingroup)
+	end
+end
+local sweaterClient = wearer(ix.suitAppearance.SWEATER_MODEL, 0, {gloves = 0})
+local sweaterPath, sweaterSkin = ix.suitAppearance.GetHandsModel(sweaterClient)
+check(sweaterPath == STANDARD_PATH .. "pm_no_outfit.mdl" and sweaterSkin == 0,
+	"the sweater wears GAMMA's sweater arms with every weapon")
+check(not ix.suitAppearance.GetHandsModel(wearer("models/player/kleiner.mdl", 0, {})),
+	"other playermodels keep their own hands")
+standardMounted = false
 gammaMounted = false
 check(not gammaRig(exoModel, 0, {gloves = 1, Exoskeleton = 0}), "missing GAMMA content selects no model")
 gammaMounted = true
@@ -476,6 +501,34 @@ check(starterCharacter.model == sweater and starterPlayer.skin == 0 and starterP
 check(starterPlayer:GetHands():GetModel() == "models/flaymi/hands/wpn_hand_no_outfit.mdl",
 	"the sweater uses the CotZ sweater arms")
 check(starterPlayer.gammaHands == "", "removing the suit clears the GAMMA hands")
+
+-- With the current content the server's hands entity itself wears the GAMMA hands.
+standardMounted = true
+ix.suitAppearance.RefreshHands(starterPlayer)
+check(starterPlayer:GetHands():GetModel() == "models/cotz/gamma/hands_standard/pm_no_outfit.mdl",
+	"switching content restores the GAMMA sweater arms")
+starterCharacter.model = starterDefinition.newModel
+local groupsBefore = starterPlayer.groups[3]
+starterPlayer.groups[3] = 0
+local seen = {}
+for skin = 0, 60 do
+	starterPlayer:SetSkin(skin)
+	local previous = starterPlayer:GetHands()
+	local previousModel = previous:GetModel()
+	ix.suitAppearance.RefreshHands(starterPlayer)
+	local hands = starterPlayer:GetHands()
+	local gammaPath, gammaSkin = ix.suitAppearance.GetGammaHands(starterPlayer)
+	check(hands:GetModel() == gammaPath:gsub("/gamma/hands/", "/gamma/hands_standard/")
+		and hands:GetSkin() == gammaSkin and starterPlayer.gammaHands == gammaPath
+		and starterPlayer.gammaSkin == gammaSkin, "a repaint updates both sets of GAMMA hands: " .. skin)
+	if hands:GetModel() == previousModel then
+		check(hands == previous, "finishes sharing a model keep the hands entity: " .. skin)
+		seen.shared = true
+	end
+end
+check(seen.shared, "some neighbouring Anorak finishes share a hands model")
+starterCharacter.model, starterPlayer.groups[3] = sweater, groupsBefore
+standardMounted = false
 
 -- Baked coats change their model skin without replacing the hands entity.
 bakedMounted = true

@@ -27,6 +27,7 @@ end
 math.Clamp = function(value, minimum, maximum) return math.max(minimum, math.min(maximum, value)) end
 weapons = {Get = function() return {Primary = {Ammo = "5.45x39MM", ClipSize = 30}, FireDelay = 0.1} end}
 dofile("gamemodes/ix_cotz/schema/libs/sh_itemproperties.lua")
+dofile("gamemodes/ix_cotz/schema/libs/cl_cotzicons.lua")
 dofile("gamemodes/ix_cotz/schema/libs/cl_itemproperties.lua")
 near(ix.itemProperties.Convert("nutrition", 9), 90, "COTZ hunger normalized to Anomaly kcal")
 near(ix.itemProperties.Convert("radiationRate", -50 / 120), -125, "radiation rate uses actual seconds")
@@ -357,7 +358,7 @@ for _, context in ipairs({"inventory", "vendor", "equipment"}) do
 	local previous = gunPanel.rows["cotz/property/cleanliness"].z
 	check(previous % 1 == 0 and nextPosition > previous, context .. " property order uses distinct integer Z positions")
 	check(panel.rows["cotz/property/nutrition"].propertyImage.material
-		== "vgui/ui/stalker/armorupgrades_grey/hunger.png", "mapped properties use their icon")
+		== "cotz/gamma_icons/eat.png", "mapped properties use their icon")
 	ix.itemProperties.AddRow(panel, "unmapped", "Plain statistic")
 	check(panel.rows["cotz/property/unmapped"].propertyBullet.class == "DLabel", "unmapped properties keep a bullet")
 	count = panel.count
@@ -384,7 +385,7 @@ weighted.GetIndividualProperties = function() error("World tooltip must not eval
 ix.itemProperties.Populate(worldPanel, weighted)
 check(worldPanel.count == 2 and worldPanel.rows["cotz/property/weight"], "world shows only legacy weight")
 check(worldPanel.rows["cotz/property/weight"].propertyImage.material
-	== "vgui/ui/stalker/weaponupgrades_grey/weight.png", "legacy weight icon restored")
+	== "cotz/gamma_icons/weight.png", "legacy weight icon restored")
 suit.entity = {}
 ix.itemProperties.PopulateProtection(worldPanel, suit)
 check(worldPanel.count == 2, "world protection helper does not add converted rows")
@@ -392,7 +393,9 @@ suit.entity = nil
 local carryPanel = tooltip()
 ix.itemProperties.AddRow(carryPanel, "carry", "Carry Capacity Increase: 5 kg")
 check(carryPanel.rows["cotz/property/carry"].propertyImage.material
-	== "vgui/ui/stalker/armorupgrades_grey/carryweightinc.png", "legacy carry icon restored")
+	== "cotz/gamma_icons/open.png", "legacy carry icon restored")
+check(ix.cotzIcons.GetColor("cotz/gamma_icons/equip.png") == ix.cotzIcons.menuColor, "menu icons are tinted")
+check(ix.cotzIcons.GetColor("icon16/help.png") == nil, "full-colour icons keep their colours")
 local wrappedPanel = tooltip()
 local wrappedRow = ix.itemProperties.AddRow(wrappedPanel, "cartridge", "Short")
 wrappedRow.maxWidth = 240

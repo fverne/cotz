@@ -23,7 +23,7 @@ end
 
 ITEM.functions.use = {
 	name = "Put in Wallet",
-	icon = "icon16/stalker_grey/sell.png",
+	icon = "cotz/gamma_icons/sell.png",
 	sound = "physics/metal/chain_impact_soft2.wav",
 	OnRun = function(item)
 		local position = item.player:GetItemDropPos()

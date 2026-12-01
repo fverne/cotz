@@ -60,69 +60,55 @@ use it, so a suit always loads on its current definition. A model change starts 
 default bodygroups. The shared `ApplyBodygroups` also drives Technut's preview, so NBC, SEVA and SSP-99
 suits keep their helmets, masks and hidden balaclava heads. Technut offers skins only for suits.
 Anoraks and the sweater use bare hands on their player models. Other suits, including the Mail
-Jacket, use gloves. The first-person hand selection also uses the worn skin. With
-the [Garry's Mod THAP Rework 2.1 port](https://steamcommunity.com/sharedfiles/filedetails/?id=3130162394)
-mounted, the tan Loner Anorak uses its bare-handed Novice jacket sleeves. Gloved suits prefer
-matching Rework variants when present. The sweater keeps its existing first-person arms.
-The schema falls back to [[Anomaly] Hands](https://steamcommunity.com/sharedfiles/filedetails/?id=2943525727)
-and then to the bundled CotZ hands. Repainting updates the first-person model when the new finish
-uses a different donor.
-
-The baked hand models and their source THAP materials are included in the updated local
-`cotz_playermodels` addon. All arm textures there (sleeves, gloves and normal maps) are at most 512
-pixels on the longest side. Each baked skin recolours the THAP sleeve texture at up to 2048 pixels, then
-shrinks it, so folds, seams, stitching, armour plates, straps, gloves and bare forearm skin follow THAP
-Rework. Only fabric inside the sleeve material's UV area changes:
-
-- A plain finish recolours the fabric to the suit's fabric colour. Camouflage in a donor texture is
-  removed first, so it does not survive as shading.
-- A camouflage finish on a patterned rig keeps that rig's own pattern with the suit's colours. A plain rig
-  that shares its layout with a patterned faction rig uses that rig's texture instead.
-- A camouflage finish on a plain rig with no patterned sibling gets its own pattern, upscaled with
-  crisp edges and randomly arranged so it does not repeat.
-
-The rig's normal map and shader are kept, and Technut's paint switches the skin without recreating the
-hands entity while the rig stays the same. NBC suits wear the gloved Sunrise arms of the matching
-Sunrise finish (NBC skins 2-50 are the Sunrise skins in Sunrise order); SEVA uses NBC-style hands and
-bare-handed Anoraks use the Novice rig. Servers and clients need the updated content build. Older builds
-use the available stock hands.
-
-As of 2026-12-01 the sleeve bake tool and its plan below were not found on disk or in the asset repository's
-history. The compiled `cotz_playermodels` content is unaffected.
-
-`cotz_assets/packs/sectorfour_playermodels/tools/bake_suit_hands.py` builds the skins from
-`source/cotz_sleeve_plan.json`, which lists the donor rig of every suit finish. `sleeve_bake.py` holds the
-image processing, including the reviewed list of patterned donor textures and the clean fabric samples;
-`sleeve_geometry.py` decompiles each donor rig to find the sleeve's UV area and texel density. The
-full-size THAP originals stay in the pack's `source/thap_full`, because the addon's copies are reduced.
-Run it from the pack directory with the asset repository's `.venv/bin/python` (numpy, Pillow and sourcepp),
-into an empty staging folder:
-
-```sh
-python tools/bake_suit_hands.py <cotz_playermodels> source/cotz_sleeve_plan.json <output> <sv_bakedhands.lua> --sources source/thap_full --texture-size 512
-```
+Jacket, use gloves. The first-person hands follow the worn suit and finish, as described below.
 
 The base **Lift Hood** action toggles the bodygroup named in `ITEM.hoodBodygroup`. Its state is not
 saved; respawns lower the hood.
 
-### GAMMA gun hands
+## First-person hands
 
-The ported GAMMA viewmodels animate GAMMA's own hand rig, so they cannot use the arms above. Each suit finish
-instead wears the stock GAMMA hands whose sleeves are closest in colour and pattern. Nothing is recoloured.
-`schema/libs/sv_gammahands.lua` holds the table. Bare Anoraks only use bare-handed rigs, the Mail Jackets
-(same playermodel) use gloved ones, and the exoskeleton's `Exoskeleton` bodygroup picks light or heavy frames.
-The sweater and other playermodels keep the guns' default sweater arms.
+Sector Four characters wear GAMMA's hands with every weapon: GAMMA guns, the older CW and melee weapons, tools
+such as the physgun, and fists. Each suit finish wears the stock GAMMA hands whose sleeves are closest in colour
+and pattern. Nothing is recoloured. `schema/libs/sv_gammahands.lua` holds the table. Bare Anoraks only use
+bare-handed rigs, the Mail Jackets (same playermodel) use gloved ones, and the exoskeleton's `Exoskeleton`
+bodygroup picks light or heavy frames. The sweater wears GAMMA's default sweater arms. Other playermodels keep
+their own hands, and the sweater arms with GAMMA guns.
 
-Hand rigs with the same mesh share one model, with each texture set as a skin (46 models, 102 rigs). The server
-sends the model in the player's `cotz/gamma/hands` network string and the skin in the `cotz/gamma/hands-skin`
-network int, from `PlayerSetHandsModel` and `RefreshHands`. `lua/weapons/cw_cotz_gamma_pm/cl_hands.lua` swaps
-the model onto the hands entity while a GAMMA gun is drawn and restores the suit arms afterwards. It sets the
-GAMMA skin only for the draw itself, so the entity otherwise keeps the suit skin the server sent. A client
-without the model sees the sweater arms. The models ship in `cotz_gamma_models` and their materials in
-`cotz_gamma_matsounds`.
+GAMMA viewmodels animate GAMMA's own hand rig; every other viewmodel animates the older c_arms rig. So each
+hands model ships twice, with the same name, skins and materials:
 
+- `models/cotz/gamma/hands_standard/`: the older rig. `PlayerSetHandsModel` and `RefreshHands` put this on the
+  player's hands entity, so it is what every weapon draws unless a script replaces it.
+- `models/cotz/gamma/hands/`: GAMMA's rig. The server sends its path in the player's `cotz/gamma/hands` network
+  string and the skin in the `cotz/gamma/hands-skin` network int. `lua/weapons/cw_cotz_gamma_pm/cl_hands.lua`
+  swaps it onto the hands entity while a GAMMA gun is drawn and restores the server's model afterwards. It sets
+  the GAMMA skin only for the draw itself, so the entity otherwise keeps the skin the server sent. For the
+  sweater and other playermodels the string is empty, and GAMMA guns use `pm_no_outfit.mdl`.
+
+Hand rigs with the same mesh share one model, with each texture set as a skin (46 models, 102 rigs, plus the
+sweater arms in `hands_standard`). All of them and their materials under `materials/models/cotz/gamma/hands/`
+ship in `cotz_playermodels`. Only the GAMMA-rig `pm_no_outfit.mdl` ships with the guns, in `cotz_gamma_models`,
+because the GAMMA weapon installer expects it there. Servers and clients need the same content build.
+
+The standard-rig models are the GAMMA meshes moved bone by bone onto the older skeleton. The per-bone
+transforms were measured from the older Anomaly and THAP arms, which are the same meshes on that skeleton.
 The table is generated, so do not edit it by hand. In `cotz_assets`, the task
-`work/2026-12-01-gamma-suit-sleeve-match` matches, converts and audits the rigs; its `TASK.md` has the commands.
+`work/2026-12-01-gamma-suit-sleeve-match` matches and converts the GAMMA-rig models, and
+`work/2026-12-01-gamma-hands-standard-rig` rebuilds them on the older rig and ships both; their `TASK.md` files
+have the commands.
+
+### Older fallback arms
+
+Without the GAMMA hands content, the schema falls back to the earlier arms (`sv_suithands.lua` and
+`sv_bakedhands.lua`): baked recolours of
+[Garry's Mod THAP Rework 2.1](https://steamcommunity.com/sharedfiles/filedetails/?id=3130162394) sleeves in
+`cotz_playermodels`, then THAP or [[Anomaly] Hands](https://steamcommunity.com/sharedfiles/filedetails/?id=2943525727)
+donors, then the bundled CotZ hands. GAMMA guns never use these: their rig differs.
+
+The baked arm textures are at most 512 pixels on the longest side. Each baked skin recolours the THAP sleeve
+texture at up to 2048 pixels, then shrinks it, keeping the rig's normal map and shader. As of 2026-12-01 the
+sleeve bake tool (`cotz_assets/packs/sectorfour_playermodels/tools/bake_suit_hands.py`) and its plan were not
+found on disk or in the asset repository's history. The compiled content is unaffected.
 
 ## Saved data
 
@@ -172,3 +158,7 @@ In a multiplayer session, verify:
 - Create a Loner, check their starter color through a reconnect, then remove the Anorak. Compare
   first-person and third-person gloves when swapping between the sweater, Anorak and other suits.
 - Weapon holds, ragdolls and helmet/gear clipping with worn PAC headgear and backpacks.
+- First-person hands with a GAMMA gun, an older rifle, a pistol, a bolt-action, an NMRiH melee, binoculars, a
+  detector, fists, the physgun, gravity gun and toolgun: grip, finger placement, forearm twist and no doubled
+  arms. Repeat with a bare Anorak, the sweater, a SEVA and both exoskeleton frames.
+- Switching between a GAMMA gun and an older weapon, including after a repaint made while holding either.

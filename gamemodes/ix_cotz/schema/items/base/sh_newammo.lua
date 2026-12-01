@@ -68,7 +68,7 @@ end
 ITEM.functions.split = {
     name = "Split",
     tip = "useTip",
-    icon = "icon16/stalker_grey/split.png",
+    icon = "cotz/gamma_icons/split.png",
     isMulti = true,
     multiOptions = function(item, client)
 		local targets = {}

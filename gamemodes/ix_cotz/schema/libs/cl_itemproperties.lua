@@ -2,74 +2,63 @@ ix.itemProperties = ix.itemProperties or {}
 
 local PROPERTY_COLOR = Color(200, 205, 185)
 local PROTECTION_VALUE_GAP = 4
-local ARMOR_ICONS = "vgui/ui/stalker/armorupgrades_grey/"
-local WEAPON_ICONS = "vgui/ui/stalker/weaponupgrades_grey/"
-local MISC_ICONS = "vgui/ui/stalker/misc_grey/"
--- Tints fitted from the full-colour upgrade icons, so family icons match their originals.
-local ARMOR_COLOR = Color(92, 161, 197)
-local WEAPON_COLOR = Color(95, 201, 193)
-local HEALTH_COLOR = Color(220, 85, 95)
-local BLOOD_COLOR = Color(215, 70, 70)
-local RADIATION_COLOR = Color(215, 225, 60)
-local PSYCHIC_COLOR = Color(225, 105, 190)
-local STAMINA_COLOR = Color(110, 200, 120)
-local REPAIR_ICON = "icon16/stalker_grey/repair.png"
+local ICON_ROOT = "cotz/gamma_icons/"
 
 -- This library loads before the schema's ix.util.GetMaterial override, so Helix's version would create these
 -- with point sampling. The 19px icons are drawn at text height, where point sampling drops their frame edges.
-local function icon(path, color, variants)
-	return {material = Material(path, "smooth mips"), color = color, variants = variants}
+local function icon(name, color, variants)
+	return {material = Material(ICON_ROOT .. name .. ".png", "smooth mips"), color = color, variants = variants}
 end
 
 -- Greyscale property icons keyed by row ID or a row's icon key, tinted per reading. Rows without an entry keep
 -- the bullet. Variants recolour one icon by a row's variant, such as the weapon's fastest fire mode.
 local ICONS = {
-	weight = icon(WEAPON_ICONS .. "weight.png", WEAPON_COLOR),
-	carry = icon(ARMOR_ICONS .. "carryweightinc.png", ARMOR_COLOR),
-	nutrition = icon(ARMOR_ICONS .. "hunger.png", WEAPON_COLOR),
-	hydration = icon(ARMOR_ICONS .. "bleeding.png", Color(95, 165, 235)),
-	alcohol = icon(ARMOR_ICONS .. "bottlefeather.png", WEAPON_COLOR),
-	clotting = icon(ARMOR_ICONS .. "bleeding.png", BLOOD_COLOR),
-	clottingDuration = icon(MISC_ICONS .. "time.png", PROPERTY_COLOR),
-	application = icon(MISC_ICONS .. "time.png", PROPERTY_COLOR),
-	cooldown = icon(MISC_ICONS .. "time.png", PROPERTY_COLOR),
-	healing = icon(ARMOR_ICONS .. "hpregen.png", HEALTH_COLOR),
-	cartridge = icon(WEAPON_ICONS .. "impact.png", WEAPON_COLOR),
-	magazine = icon(WEAPON_ICONS .. "ammocap.png", WEAPON_COLOR),
-	fireRate = icon(WEAPON_ICONS .. "firerate.png", WEAPON_COLOR, {
-		auto = Color(225, 85, 65),
-		burst = Color(240, 145, 55),
-		semi = Color(235, 205, 85),
-		pump = Color(140, 200, 95),
-		["break"] = Color(95, 190, 175),
-		bolt = Color(110, 160, 235),
+	weight = icon("weight", ix.cotzIcons.palette.teal),
+	carry = icon("open", ix.cotzIcons.palette.steel),
+	nutrition = icon("eat", ix.cotzIcons.palette.teal),
+	hydration = icon("drink", ix.cotzIcons.palette.water),
+	alcohol = icon("bottle", ix.cotzIcons.palette.teal),
+	clotting = icon("drink", ix.cotzIcons.palette.blood),
+	clottingDuration = icon("time", ix.cotzIcons.palette.parchment),
+	application = icon("time", ix.cotzIcons.palette.parchment),
+	cooldown = icon("time", ix.cotzIcons.palette.parchment),
+	healing = icon("heal", ix.cotzIcons.palette.health),
+	cartridge = icon("cartridge", ix.cotzIcons.palette.teal),
+	magazine = icon("magazine", ix.cotzIcons.palette.teal),
+	fireRate = icon("fire_rate", ix.cotzIcons.palette.teal, {
+		auto = ix.cotzIcons.palette.blood,
+		burst = ix.cotzIcons.palette.thermal,
+		semi = ix.cotzIcons.palette.gold,
+		pump = ix.cotzIcons.palette.stamina,
+		["break"] = ix.cotzIcons.palette.teal,
+		bolt = ix.cotzIcons.palette.water,
 	}),
-	cleanliness = icon(WEAPON_ICONS .. "rechamber.png", WEAPON_COLOR),
-	durability = icon(REPAIR_ICON, WEAPON_COLOR),
-	sharpnessCondition = icon(REPAIR_ICON, WEAPON_COLOR),
-	sharpness = icon(REPAIR_ICON, WEAPON_COLOR),
-	sharpnessLimit = icon(REPAIR_ICON, WEAPON_COLOR),
-	installedAttachments = icon(WEAPON_ICONS .. "genericmod.png", WEAPON_COLOR),
-	attachments = icon(WEAPON_ICONS .. "genericmod.png", WEAPON_COLOR),
-	filter = icon(MISC_ICONS .. "gasmask.png", ARMOR_COLOR),
+	cleanliness = icon("rechamber", ix.cotzIcons.palette.teal),
+	durability = icon("repair", ix.cotzIcons.palette.teal),
+	sharpnessCondition = icon("repair", ix.cotzIcons.palette.teal),
+	sharpness = icon("repair", ix.cotzIcons.palette.teal),
+	sharpnessLimit = icon("repair", ix.cotzIcons.palette.teal),
+	installedAttachments = icon("customize", ix.cotzIcons.palette.teal),
+	attachments = icon("customize", ix.cotzIcons.palette.teal),
+	filter = icon("tgasmask", ix.cotzIcons.palette.steel),
 
-	["protection/ballistics"] = icon(ARMOR_ICONS .. "armor.png", Color(180, 185, 195)),
-	["protection/rupture"] = icon(ARMOR_ICONS .. "bleeding2.png", BLOOD_COLOR),
-	["protection/thermal"] = icon(ARMOR_ICONS .. "thermprot.png", Color(240, 130, 50)),
-	["protection/electrical"] = icon(ARMOR_ICONS .. "elect.png", Color(120, 190, 255)),
-	["protection/chemical"] = icon(ARMOR_ICONS .. "chemprot.png", Color(145, 210, 75)),
-	["protection/impact"] = icon(ARMOR_ICONS .. "impact.png", Color(160, 140, 230)),
-	["protection/psychic"] = icon(ARMOR_ICONS .. "psiprot.png", PSYCHIC_COLOR),
-	["protection/radiation"] = icon(ARMOR_ICONS .. "radprot.png", RADIATION_COLOR),
+	["protection/ballistics"] = icon("armor", ix.cotzIcons.palette.silver),
+	["protection/rupture"] = icon("bleeding", ix.cotzIcons.palette.blood),
+	["protection/thermal"] = icon("thermal", ix.cotzIcons.palette.thermal),
+	["protection/electrical"] = icon("electric", ix.cotzIcons.palette.electric),
+	["protection/chemical"] = icon("chemical", ix.cotzIcons.palette.chemical),
+	["protection/impact"] = icon("impact", ix.cotzIcons.palette.impact),
+	["protection/psychic"] = icon("psi_protection", ix.cotzIcons.palette.psychic),
+	["protection/radiation"] = icon("radiation_protection", ix.cotzIcons.palette.radiation),
 
-	["effect/healing"] = icon(ARMOR_ICONS .. "hpregen.png", HEALTH_COLOR),
-	["effect/stamina"] = icon(ARMOR_ICONS .. "stamina.png", STAMINA_COLOR),
-	["effect/radiationRemoval"] = icon(ARMOR_ICONS .. "radprot.png", RADIATION_COLOR),
-	["effect/radiationExposure"] = icon(ARMOR_ICONS .. "rad.png", RADIATION_COLOR),
-	["effect/psychicRecovery"] = icon(ARMOR_ICONS .. "psiprot.png", PSYCHIC_COLOR),
-	["effect/psychicDamage"] = icon(ARMOR_ICONS .. "psi.png", PSYCHIC_COLOR),
-	["effect/movement"] = icon(ARMOR_ICONS .. "runspeed.png", STAMINA_COLOR),
-	["effect/movementImpairment"] = icon(ARMOR_ICONS .. "runspeed.png", BLOOD_COLOR),
+	["effect/healing"] = icon("heal", ix.cotzIcons.palette.health),
+	["effect/stamina"] = icon("stamina", ix.cotzIcons.palette.stamina),
+	["effect/radiationRemoval"] = icon("radiation_protection", ix.cotzIcons.palette.radiation),
+	["effect/radiationExposure"] = icon("radiation", ix.cotzIcons.palette.radiation),
+	["effect/psychicRecovery"] = icon("psi_protection", ix.cotzIcons.palette.psychic),
+	["effect/psychicDamage"] = icon("psi", ix.cotzIcons.palette.psychic),
+	["effect/movement"] = icon("movement", ix.cotzIcons.palette.stamina),
+	["effect/movementImpairment"] = icon("movement", ix.cotzIcons.palette.blood),
 }
 
 -- Returns {material, color, variants} for a property icon key, or nil when the reading uses a bullet.
@@ -98,6 +87,7 @@ function ix.itemProperties.AddProtectionRow(tooltip, protection)
 		row.protectionValue:SetFont("ixSmallFont")
 	end
 
+	row.cotzDetail = true
 	local valueLabel = row.protectionValue
 	valueLabel:SetText(protection.valueText)
 	valueLabel:SetTextColor(ix.util.GetColorFromValue(protection.value, 0, 1))
@@ -134,7 +124,8 @@ function ix.itemProperties.Populate(tooltip, item)
 		return
 	end
 	for _, row in ipairs(ix.itemProperties.GetRows(item)) do
-		ix.itemProperties.AddRow(tooltip, row.id, row.text, row.icon, row.variant)
+		local panel = ix.itemProperties.AddRow(tooltip, row.id, row.text, row.icon, row.variant)
+		if row.detail then panel.cotzDetail = true end
 	end
 	ix.itemProperties.PopulateProtection(tooltip, item)
 end

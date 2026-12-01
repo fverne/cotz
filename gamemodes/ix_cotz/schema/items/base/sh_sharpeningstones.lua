@@ -51,7 +51,7 @@ end
 
 ITEM.functions.Sharpen = {
 	name = "Sharpen",
-	icon = "icon16/wrench.png",
+	icon = "cotz/gamma_icons/repair.png",
 	isMulti = true,
 	multiOptions = function(item, client)
 		local targets = {}

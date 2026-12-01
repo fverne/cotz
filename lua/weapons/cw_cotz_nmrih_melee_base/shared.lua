@@ -67,7 +67,7 @@ function SWEP:drawViewModel()
 		applyBoneMods(viewModel, self.ViewModelBoneMods or {})
 	end
 
-	baseclass.Get("cw_base").drawViewModel(self)
+	baseclass.Get("cw_cotz_melee_base").drawViewModel(self)
 end
 
 function SWEP:DrawWorldModel()

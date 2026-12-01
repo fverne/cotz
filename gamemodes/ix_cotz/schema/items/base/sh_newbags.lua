@@ -10,7 +10,7 @@ ITEM.price = 0
 ITEM.isBackpack = true
 ITEM.outfitCategory = "Backpack"
 ITEM.pacData = {}
-ITEM.equipIcon = ix.util.GetMaterial("materials/vgui/ui/stalker/misc/equip.png")
+ITEM.equipIcon = ix.util.GetMaterial("cotz/gamma_icons/equip.png")
 
 ITEM.weight = 1
 ITEM.carryinc = 10
@@ -25,10 +25,10 @@ end
 if (CLIENT) then
 	function ITEM:PaintOver(item, width, height)
 		if (item:GetData("equip")) then
-			surface.SetDrawColor(110, 255, 110, 255)
+			surface.SetDrawColor(ix.cotzIcons.equippedColor)
 			--surface.DrawRect(w - 14, h - 14, 8, 8)
 		else
-			surface.SetDrawColor(255, 110, 110, 255)
+			surface.SetDrawColor(ix.cotzIcons.unequippedColor)
 		end
 
 		surface.SetMaterial(item.equipIcon)
@@ -38,7 +38,7 @@ end
 
 function ITEM:PopulateTooltip(tooltip)
     if (!self.entity) then
-		ix.util.PropertyDesc2(tooltip, self.outfitCategory, Color(64, 224, 208), ix.util.GetMaterial("vgui/ui/stalker/weaponupgrades/handling.png"))
+		ix.util.PropertyDesc2(tooltip, self.outfitCategory, ix.cotzIcons.propertyColor, ix.util.GetMaterial("cotz/gamma_icons/equip.png"))
     end
 
     if (self.PopulateTooltipIndividual) then
@@ -49,7 +49,7 @@ end
 ITEM.functions.Equip = {
 	name = "Put On",
 	tip = "equipTip",
-	icon = "icon16/stalker_grey/equip.png",
+	icon = "cotz/gamma_icons/equip.png",
 	OnRun = function(item)
 		local char = item.player:GetCharacter()
 		local items = char:GetInventory():GetItems()
@@ -99,7 +99,7 @@ ITEM.functions.Equip = {
 ITEM.functions.EquipUn = { -- sorry, for name order.
 	name = "Take Off",
 	tip = "unequipTip",
-	icon = "icon16/stalker_grey/unequip.png",
+	icon = "cotz/gamma_icons/unequip.png",
 	OnRun = function(item)
 		local char = item.player:GetCharacter()
 

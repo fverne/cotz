@@ -102,9 +102,11 @@ if CLIENT then
 
 	SWEP.DrawTraditionalWorldModel = false
 	SWEP.WM = SWEP.WorldModel
-	SWEP.WMPos = Vector(-1.3, 4.4817, -2.7009)
+	SWEP.WMPos = Vector(-1.02003, 4.16840, -2.97153)
 	SWEP.WMAng = Vector(-7, 0, 180)
-	SWEP.WorldAttachmentScale = 1
+	SWEP.WorldAttachmentScale = 1.1978
+	SWEP.WorldAttachmentShift = Vector(0.1186, -0.0048, -0.0572)
+	SWEP.WorldAttachmentAngle = Angle(0, 0, 0)
 	SWEP.AttachmentModelsVM = {
 		md_tundra9mm = {
 			model = "models/cotz/gamma/silencer/pm.mdl",

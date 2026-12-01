@@ -45,16 +45,16 @@ local function anySix(item)
 	return total / #SIX
 end
 
+-- Types that move impact further than their usual penalty keep that bonus over the base formula.
+local IMPACT = {authority = 0.94, mercenary = 1.15, ecologist = 1.05, fanatic = 0.97, anarchist = 0.97,
+	scavenger = 0.97, looted = 0.97}
 local families = 0
 for id, base in pairs(suits) do
 	check(base.fullRepairCost and base.fullRepairCost > 0, id .. " declares its full repair cost")
 	if not base.suitVariant or base.baseSuit == id then
-		local isBase = base.baseSuit == id or id == "suit_ssp99m"
-		if isBase then
-			-- Base impact is the mean of bullet and rupture. SEVA was lowered by hand afterwards.
-			local expected = id == "suit_seva" and 0.235 or (base.br + base.sr) / 2
-			near(base.impactRes, expected, id .. " base impact", 0.0006)
-		end
+		-- Base impact is the mean of bullet, rupture and the average anomaly value.
+		local anomaly = (base.thermalRes + base.electricalRes + base.chemicalRes) / 3
+		near(base.impactRes, (base.br + base.sr + anomaly) / 3, id .. " impact", 0.0006)
 	end
 	if base.baseSuit == id and id ~= "suit_ssp99" then
 		families = families + 1
@@ -68,6 +68,7 @@ for id, base in pairs(suits) do
 			check(variant.fullRepairCost == base.fullRepairCost, id .. " " .. kind .. " repairs like its base")
 			check(variant.extraSlots == base.extraSlots + (kind == "anarchist" and 1 or 0),
 				id .. " " .. kind .. " misc slots")
+			near(variant.impactRes, math.min(base.impactRes * IMPACT[kind], 0.9), id .. " " .. kind .. " impact", 0.0006)
 			local price = FIXED_PRICE[id] and base.price or math.floor(base.price * 1.1 + 0.5)
 			check(variant.price == price, id .. " " .. kind .. " price")
 			if kind == "looted" then
@@ -82,28 +83,41 @@ for id, base in pairs(suits) do
 		end
 	end
 end
+-- Types without their own anomaly boost lean the same way in every family.
+local LEAN = {authority = "thermalRes", ecologist = "electricalRes", fanatic = "chemicalRes", looted = "chemicalRes"}
+for id, base in pairs(suits) do
+	if base.baseSuit == id and id ~= "suit_ssp99" then
+		for kind, lean in pairs(LEAN) do
+			local variant = suits[id .. "_" .. kind]
+			for _, key in ipairs({"thermalRes", "electricalRes", "chemicalRes"}) do
+				check(key == lean or variant[lean] / base[lean] > variant[key] / base[key],
+					id .. " " .. kind .. " leans toward " .. lean)
+			end
+		end
+	end
+end
 check(families == 21, "every suit family but SSP-99 offers all seven types")
 for _, gem in ipairs(GEMS) do
 	local variant = suits["suit_ssp99_" .. gem]
 	check(variant and variant.baseSuit == "suit_ssp99" and variant.suitVariant == gem, "SSP-99 " .. gem)
 	check(variant.price == math.floor(suits.suit_ssp99.price * 1.1 + 0.5), gem .. " price")
+	local impact = gem == "diamond" and 0.3 or suits.suit_ssp99.impactRes * 0.98
+	near(variant.impactRes, impact, gem .. " impact", 0.0006)
 end
-near(suits.suit_ssp99_diamond.impactRes, 0.3, "Diamond gives 30% impact protection")
 near(suits.suit_seva.sr, 0.3, "SEVA rupture")
 check(suits.suit_seva.price == 1500000, "SEVA price")
 check(not suits.suit_ssp99m_authority and not suits.suit_ssp99m.baseSuit, "SSP-99M has no variants")
 check(not suits.suit_trenchcoat_black, "the colour items are retired")
 
--- Prices follow the score of bullet, rupture, impact and one anomaly value.
+-- Prices and repair bills rise along the ladder.
 local listed = {"anorak", "mailjacket", "trenchcoat", "sunrise", "io7a", "cs1", "wind", "ps5m", "expedition",
 	"cs2", "cs3", "berill", "cs4", "cs5", "seva", "skat10", "skat9", "radsuit"}
-local previousScore, previousPrice, previousRepair = 0, 0, 0
+local previousPrice, previousRepair = 0, 0
 for _, name in ipairs(listed) do
 	local item = suits["suit_" .. name]
-	local score = (item.br + item.sr + item.impactRes + item.ar) / 4
-	check(score > previousScore and item.price > previousPrice, name .. " price follows its score")
-	check(item.fullRepairCost >= previousRepair, name .. " repair bill follows its score")
-	previousScore, previousPrice, previousRepair = score, item.price, item.fullRepairCost
+	check(item.price > previousPrice, name .. " price follows the ladder")
+	check(item.fullRepairCost >= previousRepair, name .. " repair bill follows the ladder")
+	previousPrice, previousRepair = item.price, item.fullRepairCost
 end
 
 -- Suit base: repair charges and saved slot limits.

@@ -112,9 +112,11 @@ if CLIENT then
 
 	SWEP.DrawTraditionalWorldModel = false
 	SWEP.WM = SWEP.WorldModel
-	SWEP.WMPos = Vector(-1.58634, 4.58063, 1.22962)
+	SWEP.WMPos = Vector(-1.01837, 3.74144, 1.48643)
 	SWEP.WMAng = Vector(-10, 0, 180)
 	SWEP.WorldAttachmentScale = 1
+	SWEP.WorldAttachmentShift = Vector(-0.0006, -0.0011, -0.0016)
+	SWEP.WorldAttachmentAngle = Angle(0, 0, 0)
 	SWEP.AttachmentModelsVM = {
 		cw_anomaly_mosin = {
 			model = MODEL_PATH .. "pu.mdl",

@@ -17,7 +17,7 @@ ITEM.operatorDamage = 80
 
 ITEM.functions.use = {
     name = "Shake",
-    icon = "icon16/help.png",
+    icon = "cotz/gamma_icons/artifact.png",
     sound = "anomaly/electra_blast1.mp3",
     OnRun = function(item)
         if  item.player and ( item:GetData("cooldown",0) < os.time() ) then

@@ -125,6 +125,103 @@ local function addConversions(dialogue)
 	})
 end
 
+local HIDE_RESPONSES = {
+	ready = "Show me the one I'm building on. The second gets cut down to reinforce it; you won't see it again.",
+	none = "Bring me two hides from the same kind of animal. Different skins stretch differently, and I won't sew a seam that pulls.",
+	partner = "Which one goes in with it?",
+	requirements = "I'll also need %s for the seams. Which one goes in with it?",
+}
+
+local function hideLabel(item)
+	local effectiveness = ix.armortables.NormalizeHideEffectiveness(item:GetData("hideEffectiveness"))
+
+	return item:GetName() .. " (" .. effectiveness .. "%)"
+end
+
+local function hidePartners(character, kept)
+	local partners = {}
+	for id in pairs(character:GetInventory():GetItems()) do
+		local item = ix.townNPCs:GetCraftableHide(character, id)
+		if item and id ~= kept:GetID() and item.uniqueID == kept.uniqueID then partners[#partners + 1] = item end
+	end
+	table.sort(partners, function(first, second)
+		local firstValue = ix.armortables.NormalizeHideEffectiveness(first:GetData("hideEffectiveness"))
+		local secondValue = ix.armortables.NormalizeHideEffectiveness(second:GetData("hideEffectiveness"))
+		if firstValue ~= secondValue then return firstValue > secondValue end
+
+		return first:GetID() < second:GetID()
+	end)
+
+	return partners
+end
+
+local function hideOptions(character)
+	local options = {}
+	for id in pairs(character:GetInventory():GetItems()) do
+		local item = ix.townNPCs:GetCraftableHide(character, id)
+		if item and #hidePartners(character, item) > 0 then
+			options[#options + 1] = {statement = hideLabel(item), topicID = "CombineHides", dyndata = {item = id}}
+		end
+	end
+	table.sort(options, function(first, second) return first.statement < second.statement end)
+
+	return options
+end
+
+local function addHideCrafting(dialogue)
+	dialogue.addTopic("CombineHides", {
+		statement = "Can you stitch two hides into one?",
+		response = HIDE_RESPONSES.ready,
+		category = "service",
+		IsDynamic = true, options = {"BackTopic"},
+		preCallback = function(self, client)
+			if CLIENT then
+				self.response = #hideOptions(client:GetCharacter()) > 0 and HIDE_RESPONSES.ready or HIDE_RESPONSES.none
+			end
+		end,
+		ShouldAdd = function(_, client, target) return ix.townNPCs:IsHideCrafter(target:GetDisplayName()) end,
+		GetDynamicOptions = function(_, client) return hideOptions(client:GetCharacter()) end,
+		ResolveDynamicOption = function(_, client, target, data) return "CombineHidesPartner", data end,
+	})
+	dialogue.addTopic("CombineHidesPartner", {
+		category = "service",
+		IsDynamic = true, IsDynamicFollowup = true, options = {"CombineHides", "BackTopic"},
+		DynamicPreCallback = function(self, client, target, data)
+			if not CLIENT or type(data) ~= "table" then return end
+			local kept = ix.townNPCs:GetCraftableHide(client:GetCharacter(), data.item)
+			self.kept = kept and kept:GetID()
+			local requirements = kept and ix.townNPCs:DescribeHideRecipe(ix.townNPCs:GetHideRecipe(kept.uniqueID))
+			self.response = requirements and requirements ~= "" and string.format(HIDE_RESPONSES.requirements,
+				requirements) or HIDE_RESPONSES.partner
+		end,
+		GetDynamicOptions = function(self, client)
+			local character = client:GetCharacter()
+			local kept = ix.townNPCs:GetCraftableHide(character, self.kept)
+			if not kept then return {} end
+			local options = {}
+			for _, partner in ipairs(hidePartners(character, kept)) do
+				local result = ix.townNPCs:CombineHideEffectiveness(kept:GetData("hideEffectiveness"),
+					partner:GetData("hideEffectiveness"))
+				options[#options + 1] = {statement = "Use the " .. hideLabel(partner) .. ". Result: " .. result .. "%.",
+					topicID = "ConfirmCombineHides", dyndata = {kept = kept:GetID(), consumed = partner:GetID()}}
+			end
+
+			return options
+		end,
+	})
+	dialogue.addTopic("ConfirmCombineHides", {
+		category = "service",
+		ResolveDynamicOption = function(_, client, target, data)
+			if SERVER and type(data) == "table" then
+				ix.townNPCs:CombineHides(client, target, data.kept, data.consumed)
+				ix.dialogue.RefreshOptions(client, target, "CombineHides")
+			end
+
+			return "CombineHides"
+		end,
+	})
+end
+
 function ix.dialogue.ConfigureTownServices(dialogue, contact)
 	if contact.id == "brass" or contact.id == "carbon" then
 		dialogue.addTopic("AmmoExchange", {
@@ -165,11 +262,13 @@ function ix.dialogue.ConfigureTownServices(dialogue, contact)
 			options[#options + 1] = "StartBarter"
 		end
 	end
-	local topic
-	if contact.id == "suture" then addConversions(dialogue) topic = "ChangeSuitVariant" end
-	if not topic then return end
-	for _, root in ipairs({"GREETING", "BackTopic"}) do
-		local options = dialogue.tree[root].options
-		options[#options + 1] = topic
+	local topics = {}
+	if contact.id == "suture" then addConversions(dialogue) topics[#topics + 1] = "ChangeSuitVariant" end
+	if ix.townNPCs:IsHideCrafter(contact.name) then addHideCrafting(dialogue) topics[#topics + 1] = "CombineHides" end
+	for _, topic in ipairs(topics) do
+		for _, root in ipairs({"GREETING", "BackTopic"}) do
+			local options = dialogue.tree[root].options
+			options[#options + 1] = topic
+		end
 	end
 end

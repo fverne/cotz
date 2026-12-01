@@ -10,6 +10,6 @@ ITEM.weight = 0.197
 
 ITEM.attachName = "md_cobram2"
 ITEM.attachSlot = 2
-ITEM.upgradeIcon = Material("materials/vgui/ui/stalker/weaponupgrades/silenced.png")
+ITEM.upgradeIcon = Material("cotz/gamma_icons/silencer.png")
 
 ITEM.img = ix.util.GetMaterial("cotz/ui/icons/attachment_silencer14.png")

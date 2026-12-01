@@ -102,7 +102,11 @@ return function(weapon, config)
 		weapon.WM = weapon.WorldModel
 		weapon.WMPos = config.holdPos
 		weapon.WMAng = config.holdAng
-		weapon.WorldAttachmentScale = 1
+		-- World meshes differ from their viewmodels in muzzle position and sometimes size or facing, so each SWEP
+		-- carries its measured fit of the viewmodel muzzle frame inside the worldmodel's.
+		weapon.WorldAttachmentScale = config.attachScale or 1
+		weapon.WorldAttachmentShift = config.attachShift
+		weapon.WorldAttachmentAngle = config.attachAngle
 		weapon.AttachmentModelsVM = {}
 		if config.suppressor then
 			-- Some GAMMA guns animate the muzzle away from the suppressor's own bone; the offset follows it.
