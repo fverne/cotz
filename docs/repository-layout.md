@@ -196,7 +196,7 @@ All generated GAMMA weapon items load from `newweapons/`. The **GAMMA Weapons** 
 category follows the GAMMA 0.9.5 roster (`all_weapons_gamma-0.9.5_217.csv`). Weapons outside
 that roster appear under **GAMMA Weapons (Extra Ports)** in both Items and Weapons. Match the
 GAMMA source section recorded by the port, and keep the Helix item's category aligned with
-`lua/cotz_gamma/extra_ports.lua` in the `cotz_gamma_pm` addon. The 9A-91 retains its
+`lua/cotz_gamma/extra_ports.lua`. The 9A-91 retains its
 `gamma_wpn_9a91` item ID. Both `gamma_pm` and `gamma_pm_custom` use the roster's
 `wpn_pm_custom` source section.
 
