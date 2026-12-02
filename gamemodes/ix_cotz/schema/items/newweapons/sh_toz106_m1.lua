@@ -6,7 +6,7 @@ ITEM.exRender = true
 ITEM.class = "cw_ij600"
 ITEM.weaponCategory = "primary"
 ITEM.price = 5800
-ITEM.width = 6
+ITEM.width = 3
 ITEM.height = 1
 
 ITEM.bulletweight = 0.031

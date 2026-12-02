@@ -6,7 +6,7 @@ ITEM.exRender = true
 ITEM.previousAmmo = ".45 ACP"
 ITEM.class = "cw_toz106"
 ITEM.weaponCategory = "primary"
-ITEM.width = 4
+ITEM.width = 3
 ITEM.price = 4000
 ITEM.height = 1
 

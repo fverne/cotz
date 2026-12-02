@@ -6,8 +6,8 @@ ITEM.exRender = true
 ITEM.class = "cw_sterling"
 ITEM.weaponCategory = "primary"
 ITEM.price = 9600
-ITEM.width = 3
-ITEM.height = 1
+ITEM.width = 2
+ITEM.height = 2
 
 ITEM.bulletweight = 0.008
 ITEM.unloadedweight = 2.7
