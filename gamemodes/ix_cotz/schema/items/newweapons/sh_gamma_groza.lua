@@ -20,7 +20,44 @@ ITEM.validAttachments = {}
 ITEM.anomalyInventoryAttachments = true
 
 ITEM.iconCam = {
-	pos = Vector(5.39747, -207.35513, -4.18306),
+	pos = Vector(-1.38896, -263.38171, 1.59804),
 	ang = Angle(0, 90, 0),
 	fov = 7.334,
+}
+
+ITEM.pacData = {
+[1] = {
+	["children"] = {
+		[1] = {
+			["children"] = {
+				[1] = {
+					["children"] = {
+					},
+					["self"] = {
+						["Angles"] = Angle(4.247, -179.51, -179.139),
+						["Model"] = "models/cotz/gamma/world/groza.mdl",
+						["ClassName"] = "model",
+						["Position"] = Vector(3.33, -5.626, -2.889),
+						["UniqueID"] = "3484261289",
+						["Bone"] = "spine 2",
+						["Name"] = "groza",
+					},
+				},
+			},
+			["self"] = {
+				["AffectChildrenOnly"] = true,
+				["ClassName"] = "event",
+				["UniqueID"] = "3015996375",
+				["Event"] = "weapon_class",
+				["Invert"] = false,
+				["Name"] = "weapon class find simple\"@@1\"",
+				["Arguments"] = "cw_cotz_gamma_groza@@0",
+			},
+		},
+	},
+	["self"] = {
+		["ClassName"] = "group",
+		["UniqueID"] = "1776464309",
+	},
+},
 }

@@ -20,7 +20,44 @@ ITEM.validAttachments = {}
 ITEM.anomalyInventoryAttachments = true
 
 ITEM.iconCam = {
-	pos = Vector(-10.08831, -205.21458, -3.41118),
+	pos = Vector(3.1634, -106.08233, 1.13179),
 	ang = Angle(0, 90, 0),
 	fov = 12.869,
+}
+
+ITEM.pacData = {
+[1] = {
+	["children"] = {
+		[1] = {
+			["children"] = {
+				[1] = {
+					["children"] = {
+					},
+					["self"] = {
+						["Angles"] = Angle(4.247, -179.51, -179.139),
+						["Model"] = "models/cotz/gamma/world/grot_short.mdl",
+						["ClassName"] = "model",
+						["Position"] = Vector(7.897, -4.68, -3.03),
+						["UniqueID"] = "2594348507",
+						["Bone"] = "spine 2",
+						["Name"] = "grot_short",
+					},
+				},
+			},
+			["self"] = {
+				["AffectChildrenOnly"] = true,
+				["ClassName"] = "event",
+				["UniqueID"] = "4007097765",
+				["Event"] = "weapon_class",
+				["Invert"] = false,
+				["Name"] = "weapon class find simple\"@@1\"",
+				["Arguments"] = "cw_cotz_gamma_grot_short@@0",
+			},
+		},
+	},
+	["self"] = {
+		["ClassName"] = "group",
+		["UniqueID"] = "4847415239",
+	},
+},
 }

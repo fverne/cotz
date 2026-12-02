@@ -20,7 +20,44 @@ ITEM.validAttachments = {}
 ITEM.anomalyInventoryAttachments = true
 
 ITEM.iconCam = {
-	pos = Vector(5.54326, -204.9716, -2.60246),
+	pos = Vector(5.64731, -203.60505, -1.01026),
 	ang = Angle(0, 90, 0),
 	fov = 9.280,
+}
+
+ITEM.pacData = {
+[1] = {
+	["children"] = {
+		[1] = {
+			["children"] = {
+				[1] = {
+					["children"] = {
+					},
+					["self"] = {
+						["Angles"] = Angle(4.247, -179.51, -179.139),
+						["Model"] = "models/cotz/gamma/world/ak105_swamp.mdl",
+						["ClassName"] = "model",
+						["Position"] = Vector(10.54, -5.59, -4.969),
+						["UniqueID"] = "3894268052",
+						["Bone"] = "spine 2",
+						["Name"] = "ak105_swamp",
+					},
+				},
+			},
+			["self"] = {
+				["AffectChildrenOnly"] = true,
+				["ClassName"] = "event",
+				["UniqueID"] = "2085832938",
+				["Event"] = "weapon_class",
+				["Invert"] = false,
+				["Name"] = "weapon class find simple\"@@1\"",
+				["Arguments"] = "cw_cotz_gamma_ak105_swamp@@0",
+			},
+		},
+	},
+	["self"] = {
+		["ClassName"] = "group",
+		["UniqueID"] = "1383135880",
+	},
+},
 }

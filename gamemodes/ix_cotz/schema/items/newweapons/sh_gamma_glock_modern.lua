@@ -20,7 +20,44 @@ ITEM.validAttachments = {}
 ITEM.anomalyInventoryAttachments = true
 
 ITEM.iconCam = {
-	pos = Vector(16.74217, -208.10195, -1.76684),
+	pos = Vector(1.87858, -170.49763, 0.53992),
 	ang = Angle(0, 90, 0),
 	fov = 3.360,
+}
+
+ITEM.pacData = {
+[1] = {
+	["children"] = {
+		[1] = {
+			["children"] = {
+				[1] = {
+					["children"] = {
+					},
+					["self"] = {
+						["Angles"] = Angle(-16.447, -95.444, -31.473),
+						["Model"] = "models/cotz/gamma/world/glock_modern.mdl",
+						["ClassName"] = "model",
+						["Position"] = Vector(-8.043, 5.299, 2.127),
+						["UniqueID"] = "4882638602",
+						["Bone"] = "pelvis",
+						["Name"] = "glock_modern",
+					},
+				},
+			},
+			["self"] = {
+				["AffectChildrenOnly"] = true,
+				["ClassName"] = "event",
+				["UniqueID"] = "1190260596",
+				["Event"] = "weapon_class",
+				["Invert"] = false,
+				["Name"] = "weapon class find simple\"@@1\"",
+				["Arguments"] = "cw_cotz_gamma_glock_modern@@0",
+			},
+		},
+	},
+	["self"] = {
+		["ClassName"] = "group",
+		["UniqueID"] = "2564044054",
+	},
+},
 }

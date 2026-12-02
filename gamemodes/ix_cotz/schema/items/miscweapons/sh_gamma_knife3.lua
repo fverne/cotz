@@ -20,7 +20,44 @@ ITEM.knifetier = 2
 ITEM.isPoachKnife = true
 
 ITEM.iconCam = {
-	pos = Vector(-12.44149, -205.17906, 2.37569),
+	pos = Vector(-2.83115, -203.42277, -0.47397),
 	ang = Angle(0, 90, 0),
 	fov = 3.377,
+}
+
+ITEM.pacData = {
+[1] = {
+	["children"] = {
+		[1] = {
+			["children"] = {
+				[1] = {
+					["children"] = {
+					},
+					["self"] = {
+						["Angles"] = Angle(6.663, 15.271, -7.918),
+						["Model"] = "models/cotz/gamma/world/knife3.mdl",
+						["ClassName"] = "model",
+						["Position"] = Vector(11.98, -0.889, -4.506),
+						["UniqueID"] = "4304146932",
+						["Bone"] = "right thigh",
+						["Name"] = "knife3",
+					},
+				},
+			},
+			["self"] = {
+				["AffectChildrenOnly"] = true,
+				["ClassName"] = "event",
+				["UniqueID"] = "1684343178",
+				["Event"] = "weapon_class",
+				["Invert"] = false,
+				["Name"] = "weapon class find simple\"@@1\"",
+				["Arguments"] = "cw_cotz_gamma_knife3@@0",
+			},
+		},
+	},
+	["self"] = {
+		["ClassName"] = "group",
+		["UniqueID"] = "3124706280",
+	},
+},
 }

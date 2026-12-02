@@ -20,7 +20,44 @@ ITEM.validAttachments = {}
 ITEM.anomalyInventoryAttachments = true
 
 ITEM.iconCam = {
-	pos = Vector(8.92817, -204.6733, -3.39797),
+	pos = Vector(-3.08947, -246.57366, 0.29175),
 	ang = Angle(0, 90, 0),
 	fov = 6.447,
+}
+
+ITEM.pacData = {
+[1] = {
+	["children"] = {
+		[1] = {
+			["children"] = {
+				[1] = {
+					["children"] = {
+					},
+					["self"] = {
+						["Angles"] = Angle(4.247, -179.51, -179.139),
+						["Model"] = "models/cotz/gamma/world/sr2_veresk.mdl",
+						["ClassName"] = "model",
+						["Position"] = Vector(1.729, -5.34, -4.322),
+						["UniqueID"] = "3450683573",
+						["Bone"] = "spine 2",
+						["Name"] = "sr2_veresk",
+					},
+				},
+			},
+			["self"] = {
+				["AffectChildrenOnly"] = true,
+				["ClassName"] = "event",
+				["UniqueID"] = "3116619979",
+				["Event"] = "weapon_class",
+				["Invert"] = false,
+				["Name"] = "weapon class find simple\"@@1\"",
+				["Arguments"] = "cw_cotz_gamma_sr2_veresk@@0",
+			},
+		},
+	},
+	["self"] = {
+		["ClassName"] = "group",
+		["UniqueID"] = "1675758249",
+	},
+},
 }

@@ -6,10 +6,16 @@ local now = 100
 local inserts = 0
 local weapon = {
 	ReloadSpeed = 2,
+	GlobalDelay = 0,
+	HolsterWait = 0,
+	HolsterTime = 0.4,
+	_activeSequences = {},
+	dt = {State = 0, HolsterDelay = 0},
 	Animations = {},
-	Primary = {Ammo = "test", ClipSize = 2},
+	Primary = {Ammo = "test", ClipSize = 2, ClipSize_Orig = 2},
 	Owner = {
-		SetAnimation = function() end,
+		SetAnimation = function(owner) owner.stockGesture = true end,
+		LookupSequence = function() return 7 end,
 		KeyPressed = function(owner) return owner.attackPressed end,
 		GetAmmoCount = function(owner) return owner.ammo end,
 		SetAmmo = function(owner, amount) owner.ammo = amount end,
@@ -20,6 +26,10 @@ local weapon = {
 	RefreshInventoryAmmo = function() end,
 	SetNextPrimaryFire = function(self, time) self.nextPrimaryFire = time end,
 	SetNextSecondaryFire = function() end,
+	SetReloadGestureStart = function(self, time) self.gestureStart = time end,
+	SetReloadGestureEnd = function(self, time) self.gestureEnd = time end,
+	SetReloadGestureStage = function(self, stage) self.gestureStage = stage end,
+	filterPrediction = function() return true end,
 	sendWeaponAnim = function(self, animation) self.animation = animation end,
 }
 local environment = {
@@ -29,7 +39,12 @@ local environment = {
 	SWEP = weapon,
 	SERVER = true,
 	SP = false,
+	CW_IDLE = 0,
+	CW_HOLSTER_START = 5,
+	CW_HOLSTER_END = 6,
 	CurTime = function() return now end,
+	IsValid = function(entity) return entity ~= nil end,
+	IsFirstTimePredicted = function() return true end,
 	net = {Start = function() end, Send = function() end},
 	CustomizableWeaponry = {callbacks = {processCategory = function() end}},
 	hook = {
@@ -40,8 +55,11 @@ local environment = {
 	},
 }
 
-local beginReload = assert(source:match("(function SWEP:beginReload%(%)\n.-\nend)"))
-assert(load(beginReload, nil, "t", environment))()
+local gestureAmmo = assert(source:match("(local SHOTGUN_GESTURE_AMMO = {.-\n})"))
+for _, method in ipairs({"SetReloadLock", "PlayReloadGesture", "beginReload", "CancelReload", "Holster"}) do
+	local definition = assert(source:match("(function SWEP:" .. method .. "%([^)]*%)\n.-\nend)"))
+	assert(load(gestureAmmo .. "\n" .. definition, nil, "t", environment))()
+end
 
 local animationsFile = assert(io.open("lua/weapons/cw_base/sh_anims.lua", "r"))
 local animationsSource = animationsFile:read("*a")
@@ -62,6 +80,7 @@ weapon.Animations.reload_empty = "empty"
 weapon.clip = 0
 weapon:beginReload()
 assert(weapon.animation == "reload_empty" and weapon.ReloadDelay == 102 and weapon.nextPrimaryFire == 102)
+assert(weapon.gestureStart == 100 and weapon.gestureEnd == 102)
 
 weapon.clip = 1
 weapon:beginReload()
@@ -80,6 +99,7 @@ weapon.removeCurSoundTable = function() end
 weapon.clip = 1
 weapon:beginReload()
 assert(weapon.animation == "reload" and weapon.ReloadDelay == 100.5 and weapon.nextPrimaryFire == 100.5)
+assert(weapon.gestureEnd == 100.5)
 weapon:playAnim("reload")
 assert(weapon.ActiveReloadChamberCut == weapon.ReloadChamberCuts.shared)
 
@@ -125,6 +145,7 @@ weapon:beginReload()
 assert(weapon.animation == "reload_start_empty" and weapon.ReloadDelay == 101)
 updateReload(weapon, 101.1)
 assert(weapon.animation == "insert_empty" and weapon.clip == 0 and weapon.Owner.ammo == 2)
+assert(weapon.gestureStart == 101.1 and weapon.gestureEnd == 101.6)
 updateReload(weapon, 101.4)
 assert(weapon.clip == 0 and inserts == 0)
 updateReload(weapon, 101.7)
@@ -208,3 +229,141 @@ weapon.Owner.attackPressed = false
 updateReload(weapon, 102.8)
 assert(weapon.animation == "reload_end_empty" and weapon.nextPrimaryFire == 102.75)
 assert(weapon.clip == 2 and weapon.Owner.ammo == 1 and weapon.ShotgunReloadState == 0)
+
+-- A switch replaces the reload with the authored holster sequence immediately.
+local nextWeapon = {}
+weapon.ShotgunReload = false
+weapon.Animations.holster = "put_away"
+weapon.clip = 1
+weapon.Owner.ammo = 2
+now = 200
+weapon:beginReload()
+assert(not weapon:Holster(nextWeapon) and weapon.animation == "holster")
+assert(weapon.SwitchWep == nextWeapon and weapon.dt.HolsterDelay == 200.4)
+assert(weapon.GlobalDelay == 0 and weapon.ReloadDelay == nil and weapon.gestureEnd == 0)
+assert(weapon.clip == 1 and weapon.Owner.ammo == 2)
+now = 200.2
+assert(not weapon:Holster(nextWeapon))
+now = 200.4
+assert(weapon:Holster(nextWeapon) and weapon:Holster(nextWeapon))
+
+-- A committed shell survives the switch and an in-progress insert is discarded.
+now = 300
+weapon.dt.State = environment.CW_IDLE
+weapon.ShotgunReload = true
+weapon.Primary.ClipSize = weapon.Primary.ClipSize_Orig
+weapon.Animations.holster = nil
+weapon.clip = 0
+weapon:beginReload()
+updateReload(weapon, 301.1)
+updateReload(weapon, 301.7)
+assert(weapon.ReloadStage == "insert" and weapon.clip == 1 and weapon.Owner.ammo == 1)
+now = 301.8
+assert(weapon:Holster(nextWeapon))
+assert(weapon.ReloadStage == nil and weapon.ReloadDelay == nil and weapon.ShotgunReloadState == 0)
+assert(weapon.clip == 1 and weapon.Owner.ammo == 1)
+
+-- Other action locks still apply, and a pending launcher load can be interrupted.
+weapon.ShotgunReload = false
+weapon.GlobalDelay = 304
+assert(not weapon:Holster(nextWeapon))
+now = 304
+weapon:SetReloadLock(306.6)
+weapon.m203ReloadAt = 306
+assert(weapon:Holster(nextWeapon))
+assert(weapon.m203ReloadAt == nil and weapon.GlobalDelay == 0)
+
+-- A shell variant still gets a single insert per credited round, then the empty gun chambers.
+now = 400
+weapon.Primary.Ammo = "12 Gauge -SG-"
+weapon.Primary.ClipSize = 2
+weapon.ShotgunReload = true
+weapon.Chamberable = false
+weapon.Owner.stockGesture = false
+weapon.Owner.ammo = 2
+weapon.clip = 0
+weapon:beginReload()
+assert(weapon.gestureStage == "open" and not weapon.Owner.stockGesture)
+updateReload(weapon, 401.1)
+assert(weapon.gestureStage == "firstInsert" and weapon.clip == 0)
+updateReload(weapon, 401.7)
+assert(weapon.gestureStage == "insert" and weapon.clip == 1)
+updateReload(weapon, 402.3)
+assert(weapon.gestureStage == "pump" and weapon.clip == 2 and weapon.gestureEnd == 402.75)
+
+now = 410
+weapon.Owner.ammo = 2
+weapon.clip = 0
+weapon.ReloadStartLoadsRound_Empty = true
+weapon:beginReload()
+assert(weapon.gestureStage == "openingInsert")
+updateReload(weapon, 411.1)
+assert(weapon.gestureStage == "insert" and weapon.clip == 1)
+
+now = 420
+weapon.Owner.ammo = 1
+weapon.clip = 1
+weapon:beginReload()
+updateReload(weapon, 420.3)
+updateReload(weapon, 420.9)
+assert(weapon.gestureStage == "close" and weapon.clip == 2)
+
+weapon.Primary.Ammo = "7.62x54MMR"
+weapon:beginReload()
+assert(weapon.gestureStage == "" and weapon.Owner.stockGesture)
+
+local updateGesture
+assert(loadfile("lua/weapons/cw_base/cl_hooks.lua", "t", {
+	GESTURE_SLOT_ATTACK_AND_RELOAD = 1,
+	ACT_GESTURE_RELOAD_SMG1 = 2,
+	hook = {Add = function(event, _, callback)
+		if event == "UpdateAnimation" then
+			updateGesture = callback
+		end
+	end},
+	IsValid = environment.IsValid,
+	CurTime = environment.CurTime,
+	Lerp = function(progress, first, last) return first + progress * (last - first) end,
+	math = {Clamp = function(value, min, max) return math.max(min, math.min(value, max)) end},
+}))()
+
+weapon.GetReloadGestureStart = function(self) return self.gestureStart end
+weapon.GetReloadGestureEnd = function(self) return self.gestureEnd end
+weapon.GetReloadGestureStage = function(self) return self.gestureStage end
+local observer = {
+	Alive = function() return true end,
+	GetActiveWeapon = function() return weapon end,
+	ixAnimModelClass = "citizen_male",
+	SelectWeightedSequence = function() return 5 end,
+	LookupSequence = function(self, name)
+		if name == "reload_shotgun_base_layer" then return 8 end
+		return self.lacksShotgunSequence and -1 or 7
+	end,
+	AddVCDSequenceToGestureSlot = function(self, _, sequence, cycle)
+		self.sequence, self.cycle = sequence, cycle
+	end,
+	SetLayerPlaybackRate = function(_, _, rate) assert(rate == 0) end,
+	AnimSetGestureWeight = function(self, _, weight) self.weight = weight end,
+	GetLayerSequence = function(self) return self.sequence end,
+	AnimSetGestureSequence = function(self, _, sequence) self.sequence = sequence end,
+	AnimResetGestureSlot = function(self) self.resetSequence = self.sequence end,
+}
+
+weapon.Primary.Ammo = "12 Gauge"
+now = 501
+weapon:PlayReloadGesture(500, 502, "insert")
+updateGesture(observer)
+assert(observer.sequence == 7 and observer.cycle == 29.5 / 79)
+now = 503
+weapon:PlayReloadGesture(502, 504, "close")
+updateGesture(observer)
+assert(observer.cycle == 42.5 / 79 and observer.weight == 0.5)
+weapon:CancelReload()
+updateGesture(observer)
+assert(observer.cotzReloadGesture == nil and observer.resetSequence == 8)
+
+now = 505
+observer.lacksShotgunSequence = true
+weapon:PlayReloadGesture(504, 506, "insert")
+updateGesture(observer)
+assert(observer.sequence == 5 and observer.cycle == 0.5)

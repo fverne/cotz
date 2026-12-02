@@ -1,3 +1,11 @@
+AddCSLuaFile("cotz_gamma/ammo.lua")
+
+local applyAmmoVariants = include("cotz_gamma/ammo.lua")
+
+-- Sound levels (dB) of COTZ's other CW weapons, so GAMMA shots carry as far; suppressed shots carry less far.
+local FIRE_SOUND_LEVEL = 105
+local SUPPRESSED_SOUND_LEVEL = 95
+
 local VIEWMODEL_FOV = 73.5
 
 return function(weapon, config)
@@ -17,6 +25,10 @@ return function(weapon, config)
 	weapon.AimViewModelFOV = VIEWMODEL_FOV
 	weapon.ViewModelFlip = false
 	weapon.UseHands = true
+	if config.ironsBodygroup then
+		-- 3DSS iron sights: CW switches the bodygroup to 1 (folded or no sights) while an optic is attached.
+		weapon.SightBGs = {main = config.ironsBodygroup, none = 1}
+	end
 	weapon.Slot = 3
 	weapon.HoldType = "ar2"
 	weapon.NormalHoldType = "ar2"
@@ -47,6 +59,7 @@ return function(weapon, config)
 	weapon.LuaViewmodelRecoil = false
 
 	weapon.Attachments = {{header = "Suppressor", offset = {410, -170}, atts = {"md_tundra9mm"}}}
+	applyAmmoVariants(weapon)
 	weapon.Animations = {
 		idle = "idle",
 		idle_aim = "idle_aim",
@@ -64,8 +77,9 @@ return function(weapon, config)
 	end
 	weapon.FireSound = soundName .. "FIRE"
 	weapon.FireSoundSuppressed = soundName .. "SUPPRESSED"
-	CustomizableWeaponry:addFireSound(weapon.FireSound, shots)
-	CustomizableWeaponry:addFireSound(weapon.FireSoundSuppressed, soundPath .. "fire_suppressed.wav", 1, 85)
+	CustomizableWeaponry:addFireSound(weapon.FireSound, shots, 1, FIRE_SOUND_LEVEL)
+	CustomizableWeaponry:addFireSound(weapon.FireSoundSuppressed, soundPath .. "fire_suppressed.wav", 1,
+		SUPPRESSED_SOUND_LEVEL)
 
 	weapon.Sounds = {}
 	for _, name in ipairs({"draw", "holster", "reload", "reload_empty"}) do
@@ -109,6 +123,7 @@ return function(weapon, config)
 				bone = "muzzle_mount",
 				pos = Vector(0, 0, 0),
 				angle = Angle(0, 0, 0),
+				worldShift = config.suppressorWorldShift,
 			},
 		}
 

@@ -20,7 +20,44 @@ ITEM.validAttachments = {}
 ITEM.anomalyInventoryAttachments = true
 
 ITEM.iconCam = {
-	pos = Vector(7.97087, -205.0003, 0.64566),
+	pos = Vector(1.94415, -204.48956, 0.49457),
 	ang = Angle(0, 90, 0),
 	fov = 2.735,
+}
+
+ITEM.pacData = {
+[1] = {
+	["children"] = {
+		[1] = {
+			["children"] = {
+				[1] = {
+					["children"] = {
+					},
+					["self"] = {
+						["Angles"] = Angle(-16.447, -95.444, -31.473),
+						["Model"] = "models/cotz/gamma/world/tt33_lazup_pl15.mdl",
+						["ClassName"] = "model",
+						["Position"] = Vector(-8.066, 5.385, 2.178),
+						["UniqueID"] = "2413473335",
+						["Bone"] = "pelvis",
+						["Name"] = "tt33_lazup_pl15",
+					},
+				},
+			},
+			["self"] = {
+				["AffectChildrenOnly"] = true,
+				["ClassName"] = "event",
+				["UniqueID"] = "4087309897",
+				["Event"] = "weapon_class",
+				["Invert"] = false,
+				["Name"] = "weapon class find simple\"@@1\"",
+				["Arguments"] = "cw_cotz_gamma_tt33_lazup_pl15@@0",
+			},
+		},
+	},
+	["self"] = {
+		["ClassName"] = "group",
+		["UniqueID"] = "4999978027",
+	},
+},
 }

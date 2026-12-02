@@ -20,7 +20,44 @@ ITEM.validAttachments = {}
 ITEM.anomalyInventoryAttachments = true
 
 ITEM.iconCam = {
-	pos = Vector(-4.04221, -205.00304, -0.32666),
+	pos = Vector(9.14316, -171.00102, -0.37386),
 	ang = Angle(0, 90, 0),
 	fov = 16.823,
+}
+
+ITEM.pacData = {
+[1] = {
+	["children"] = {
+		[1] = {
+			["children"] = {
+				[1] = {
+					["children"] = {
+					},
+					["self"] = {
+						["Angles"] = Angle(4.247, -179.51, -179.139),
+						["Model"] = "models/cotz/gamma/world/mossberg590_rail.mdl",
+						["ClassName"] = "model",
+						["Position"] = Vector(13.975, -5.054, -4.083),
+						["UniqueID"] = "4858595328",
+						["Bone"] = "spine 2",
+						["Name"] = "mossberg590_rail",
+					},
+				},
+			},
+			["self"] = {
+				["AffectChildrenOnly"] = true,
+				["ClassName"] = "event",
+				["UniqueID"] = "1163972734",
+				["Event"] = "weapon_class",
+				["Invert"] = false,
+				["Name"] = "weapon class find simple\"@@1\"",
+				["Arguments"] = "cw_cotz_gamma_mossberg590_rail@@0",
+			},
+		},
+	},
+	["self"] = {
+		["ClassName"] = "group",
+		["UniqueID"] = "2604864028",
+	},
+},
 }

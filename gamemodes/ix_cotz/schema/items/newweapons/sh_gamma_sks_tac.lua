@@ -20,7 +20,44 @@ ITEM.validAttachments = {}
 ITEM.anomalyInventoryAttachments = true
 
 ITEM.iconCam = {
-	pos = Vector(7.57048, -205.17943, -1.55394),
+	pos = Vector(8.80666, -239.73324, 0.52539),
 	ang = Angle(0, 90, 0),
 	fov = 10.859,
+}
+
+ITEM.pacData = {
+[1] = {
+	["children"] = {
+		[1] = {
+			["children"] = {
+				[1] = {
+					["children"] = {
+					},
+					["self"] = {
+						["Angles"] = Angle(4.247, -179.51, -179.139),
+						["Model"] = "models/cotz/gamma/world/sks_tac.mdl",
+						["ClassName"] = "model",
+						["Position"] = Vector(13.575, -5.339, -3.207),
+						["UniqueID"] = "3454200666",
+						["Bone"] = "spine 2",
+						["Name"] = "sks_tac",
+					},
+				},
+			},
+			["self"] = {
+				["AffectChildrenOnly"] = true,
+				["ClassName"] = "event",
+				["UniqueID"] = "3121488676",
+				["Event"] = "weapon_class",
+				["Invert"] = false,
+				["Name"] = "weapon class find simple\"@@1\"",
+				["Arguments"] = "cw_cotz_gamma_sks_tac@@0",
+			},
+		},
+	},
+	["self"] = {
+		["ClassName"] = "group",
+		["UniqueID"] = "1672995142",
+	},
+},
 }

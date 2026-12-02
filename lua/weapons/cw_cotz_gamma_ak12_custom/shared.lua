@@ -48,10 +48,10 @@ include("cotz_gamma/magazine.lua")(SWEP, {
 	shellScale = 1,
 	aimPos = Vector(-2.30957, -1.11018, 0.75962),
 	aimAng = Vector(0.5961, 1.57555, 0.01639),
-	holdPos = Vector(-1.64028, 0.51830, 1.50931),
+	holdPos = Vector(0.059, 3.833, -0.65573),
 	holdAng = Angle(-10, 0, 180),
-	attachScale = 0.806,
-	attachShift = Vector(-3.0851, -0.3927, -0.6477),
+	attachScale = 0.9982,
+	attachShift = Vector(-3.8209, -0.4864, -0.8022),
 	attachAngle = Angle(0, 0, 0),
 	shots = {"fire_1", "fire_2", "fire_3", "fire_4", "fire_5", "fire_6"},
 	cues = {"draw", "holster", "reload", "reload_empty"},
@@ -60,6 +60,7 @@ include("cotz_gamma/magazine.lua")(SWEP, {
 	reload = 3.43333,
 	emptyReload = 4.46667,
 	suppressor = "md_pbs1",
+	suppressorWorldShift = Vector(8.1186, 0, 0),
 	optics = {
 		{
 			id = "md_aimpoint",

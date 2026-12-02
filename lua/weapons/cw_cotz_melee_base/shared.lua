@@ -84,7 +84,8 @@ local MATERIAL_DECALS = {
 	[MAT_DIRT] = "Impact.Sand",
 }
 
-local hitTrace = {mask = MASK_SHOT_HULL}
+local AIM_TRACE_MASK = bit.bor(MASK_SHOT, CONTENTS_GRATE)
+local hitTrace = {}
 local impactBullet = {Damage = 0, Force = 0, Tracer = 0, Num = 1, Spread = Vector(0, 0, 0)}
 local EFFECTS_ONLY = {effects = true, damage = false}
 
@@ -367,9 +368,21 @@ function SWEP:TraceMeleeHit()
 	hitTrace.maxs = self.attackAABB[2]
 	hitTrace.filter = owner
 
-	owner:LagCompensation(true)
-	local trace = util.TraceHull(hitTrace)
-	owner:LagCompensation(false)
+	if SERVER then
+		owner:LagCompensation(true)
+	end
+
+	-- A wide swing can clip a table edge before reaching the prop under the crosshair.
+	hitTrace.mask = AIM_TRACE_MASK
+	local trace = util.TraceLine(hitTrace)
+	if not trace.Hit then
+		hitTrace.mask = MASK_SHOT_HULL
+		trace = util.TraceHull(hitTrace)
+	end
+
+	if SERVER then
+		owner:LagCompensation(false)
+	end
 
 	return trace
 end
@@ -419,7 +432,8 @@ end
 function SWEP:LeaveMeleeDecal(trace)
 	local decal = self.attackDamageType == DMG_SLASH and self.ImpactDecal
 		or MATERIAL_DECALS[trace.MatType] or DEFAULT_BLUNT_DECAL
-	util.Decal(decal, trace.HitPos, trace.HitPos - trace.HitNormal * SURFACE_DECAL_REACH, self:GetOwner())
+	util.Decal(decal, trace.HitPos + trace.HitNormal, trace.HitPos - trace.HitNormal * SURFACE_DECAL_REACH,
+		self:GetOwner())
 end
 
 function SWEP:DamageMeleeTarget(entity, trace, living)

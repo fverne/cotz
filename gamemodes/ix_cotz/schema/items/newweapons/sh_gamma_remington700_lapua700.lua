@@ -20,7 +20,44 @@ ITEM.validAttachments = {}
 ITEM.anomalyInventoryAttachments = true
 
 ITEM.iconCam = {
-	pos = Vector(9.21911, -205.18894, 0.29401),
+	pos = Vector(5.74646, -179.79692, 2.86043),
 	ang = Angle(0, 90, 0),
 	fov = 11.212,
+}
+
+ITEM.pacData = {
+[1] = {
+	["children"] = {
+		[1] = {
+			["children"] = {
+				[1] = {
+					["children"] = {
+					},
+					["self"] = {
+						["Angles"] = Angle(4.247, -179.51, -179.139),
+						["Model"] = "models/cotz/gamma/world/remington700_lapua700.mdl",
+						["ClassName"] = "model",
+						["Position"] = Vector(10.346, -4.767, -1.113),
+						["UniqueID"] = "2209568809",
+						["Bone"] = "spine 2",
+						["Name"] = "remington700_lapua700",
+					},
+				},
+			},
+			["self"] = {
+				["AffectChildrenOnly"] = true,
+				["ClassName"] = "event",
+				["UniqueID"] = "3753820247",
+				["Event"] = "weapon_class",
+				["Invert"] = false,
+				["Name"] = "weapon class find simple\"@@1\"",
+				["Arguments"] = "cw_cotz_gamma_remington700_lapua700@@0",
+			},
+		},
+	},
+	["self"] = {
+		["ClassName"] = "group",
+		["UniqueID"] = "5065179701",
+	},
+},
 }

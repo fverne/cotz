@@ -20,7 +20,44 @@ ITEM.validAttachments = {}
 ITEM.anomalyInventoryAttachments = true
 
 ITEM.iconCam = {
-	pos = Vector(9.60191, -205.08626, 0.53513),
+	pos = Vector(10.19916, -203.94899, 2.04097),
 	ang = Angle(0, 90, 0),
 	fov = 13.606,
+}
+
+ITEM.pacData = {
+[1] = {
+	["children"] = {
+		[1] = {
+			["children"] = {
+				[1] = {
+					["children"] = {
+					},
+					["self"] = {
+						["Angles"] = Angle(4.247, -179.51, -179.139),
+						["Model"] = "models/cotz/gamma/world/hk417.mdl",
+						["ClassName"] = "model",
+						["Position"] = Vector(14.85, -5.163, -1.594),
+						["UniqueID"] = "1413422288",
+						["Bone"] = "spine 2",
+						["Name"] = "hk417",
+					},
+				},
+			},
+			["self"] = {
+				["AffectChildrenOnly"] = true,
+				["ClassName"] = "event",
+				["UniqueID"] = "5104071854",
+				["Event"] = "weapon_class",
+				["Invert"] = false,
+				["Name"] = "weapon class find simple\"@@1\"",
+				["Arguments"] = "cw_cotz_gamma_hk417@@0",
+			},
+		},
+	},
+	["self"] = {
+		["ClassName"] = "group",
+		["UniqueID"] = "3733728972",
+	},
+},
 }

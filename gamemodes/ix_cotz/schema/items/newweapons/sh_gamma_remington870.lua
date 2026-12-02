@@ -20,7 +20,44 @@ ITEM.validAttachments = {}
 ITEM.anomalyInventoryAttachments = true
 
 ITEM.iconCam = {
-	pos = Vector(13.41751, -207.57883, -4.41099),
+	pos = Vector(9.94526, -341.7111, -0.02596),
 	ang = Angle(0, 90, 0),
 	fov = 6.658,
+}
+
+ITEM.pacData = {
+[1] = {
+	["children"] = {
+		[1] = {
+			["children"] = {
+				[1] = {
+					["children"] = {
+					},
+					["self"] = {
+						["Angles"] = Angle(4.247, -179.51, -179.139),
+						["Model"] = "models/cotz/gamma/world/remington870.mdl",
+						["ClassName"] = "model",
+						["Position"] = Vector(14.743, -4.222, -3.689),
+						["UniqueID"] = "2659655060",
+						["Bone"] = "spine 2",
+						["Name"] = "remington870",
+					},
+				},
+			},
+			["self"] = {
+				["AffectChildrenOnly"] = true,
+				["ClassName"] = "event",
+				["UniqueID"] = "3396466154",
+				["Event"] = "weapon_class",
+				["Invert"] = false,
+				["Name"] = "weapon class find simple\"@@1\"",
+				["Arguments"] = "cw_cotz_gamma_remington870@@0",
+			},
+		},
+	},
+	["self"] = {
+		["ClassName"] = "group",
+		["UniqueID"] = "4636028808",
+	},
+},
 }

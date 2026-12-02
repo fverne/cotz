@@ -20,7 +20,44 @@ ITEM.validAttachments = {}
 ITEM.anomalyInventoryAttachments = true
 
 ITEM.iconCam = {
-	pos = Vector(6.99266, -207.2267, -4.2817),
+	pos = Vector(3.81882, -204.00973, 2.16769),
 	ang = Angle(0, 90, 0),
 	fov = 7.399,
+}
+
+ITEM.pacData = {
+[1] = {
+	["children"] = {
+		[1] = {
+			["children"] = {
+				[1] = {
+					["children"] = {
+					},
+					["self"] = {
+						["Angles"] = Angle(4.247, -179.51, -179.139),
+						["Model"] = "models/cotz/gamma/world/scar_siber_m1_black.mdl",
+						["ClassName"] = "model",
+						["Position"] = Vector(8.516, -5.109, -2.461),
+						["UniqueID"] = "3163973960",
+						["Bone"] = "spine 2",
+						["Name"] = "scar_siber_m1_black",
+					},
+				},
+			},
+			["self"] = {
+				["AffectChildrenOnly"] = true,
+				["ClassName"] = "event",
+				["UniqueID"] = "2824581430",
+				["Event"] = "weapon_class",
+				["Invert"] = false,
+				["Name"] = "weapon class find simple\"@@1\"",
+				["Arguments"] = "cw_cotz_gamma_scar_siber_m1_black@@0",
+			},
+		},
+	},
+	["self"] = {
+		["ClassName"] = "group",
+		["UniqueID"] = "1984525140",
+	},
+},
 }

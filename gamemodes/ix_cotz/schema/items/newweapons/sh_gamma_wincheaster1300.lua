@@ -20,7 +20,44 @@ ITEM.validAttachments = {}
 ITEM.anomalyInventoryAttachments = true
 
 ITEM.iconCam = {
-	pos = Vector(12.37996, -205.00537, -0.5085),
+	pos = Vector(16.95077, -273.3268, 1.3572),
 	ang = Angle(0, 90, 0),
 	fov = 9.084,
+}
+
+ITEM.pacData = {
+[1] = {
+	["children"] = {
+		[1] = {
+			["children"] = {
+				[1] = {
+					["children"] = {
+					},
+					["self"] = {
+						["Angles"] = Angle(4.247, -179.51, -179.139),
+						["Model"] = "models/cotz/gamma/world/wincheaster1300.mdl",
+						["ClassName"] = "model",
+						["Position"] = Vector(21.637, -5.571, -1.769),
+						["UniqueID"] = "3828061394",
+						["Bone"] = "spine 2",
+						["Name"] = "wincheaster1300",
+					},
+				},
+			},
+			["self"] = {
+				["AffectChildrenOnly"] = true,
+				["ClassName"] = "event",
+				["UniqueID"] = "2152103084",
+				["Event"] = "weapon_class",
+				["Invert"] = false,
+				["Name"] = "weapon class find simple\"@@1\"",
+				["Arguments"] = "cw_cotz_gamma_wincheaster1300@@0",
+			},
+		},
+	},
+	["self"] = {
+		["ClassName"] = "group",
+		["UniqueID"] = "1314965198",
+	},
+},
 }

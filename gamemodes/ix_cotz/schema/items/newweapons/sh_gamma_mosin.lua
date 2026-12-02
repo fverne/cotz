@@ -20,7 +20,44 @@ ITEM.validAttachments = {}
 ITEM.anomalyInventoryAttachments = true
 
 ITEM.iconCam = {
-	pos = Vector(6.21639, -205.56546, 1.33256),
+	pos = Vector(13.14785, -249.19081, 0.7354),
 	ang = Angle(0, 90, 0),
 	fov = 11.935,
+}
+
+ITEM.pacData = {
+[1] = {
+	["children"] = {
+		[1] = {
+			["children"] = {
+				[1] = {
+					["children"] = {
+					},
+					["self"] = {
+						["Angles"] = Angle(4.247, -179.51, -179.139),
+						["Model"] = "models/cotz/gamma/world/mosin.mdl",
+						["ClassName"] = "model",
+						["Position"] = Vector(17.885, -4.804, -2.683),
+						["UniqueID"] = "4932517425",
+						["Bone"] = "spine 2",
+						["Name"] = "mosin",
+					},
+				},
+			},
+			["self"] = {
+				["AffectChildrenOnly"] = true,
+				["ClassName"] = "event",
+				["UniqueID"] = "1106826831",
+				["Event"] = "weapon_class",
+				["Invert"] = false,
+				["Name"] = "weapon class find simple\"@@1\"",
+				["Arguments"] = "cw_cotz_gamma_mosin@@0",
+			},
+		},
+	},
+	["self"] = {
+		["ClassName"] = "group",
+		["UniqueID"] = "2345339949",
+	},
+},
 }

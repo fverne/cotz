@@ -20,7 +20,44 @@ ITEM.validAttachments = {}
 ITEM.anomalyInventoryAttachments = true
 
 ITEM.iconCam = {
-	pos = Vector(1.71275, -204.97443, -0.50879),
+	pos = Vector(2.35691, -308.62988, 0.68836),
 	ang = Angle(0, 90, 0),
 	fov = 2.146,
+}
+
+ITEM.pacData = {
+[1] = {
+	["children"] = {
+		[1] = {
+			["children"] = {
+				[1] = {
+					["children"] = {
+					},
+					["self"] = {
+						["Angles"] = Angle(-16.447, -95.444, -31.473),
+						["Model"] = "models/cotz/gamma/world/beretta_camo.mdl",
+						["ClassName"] = "model",
+						["Position"] = Vector(-8.565, 5.86, 2.161),
+						["UniqueID"] = "2520044050",
+						["Bone"] = "pelvis",
+						["Name"] = "beretta_camo",
+					},
+				},
+			},
+			["self"] = {
+				["AffectChildrenOnly"] = true,
+				["ClassName"] = "event",
+				["UniqueID"] = "4064033388",
+				["Event"] = "weapon_class",
+				["Invert"] = false,
+				["Name"] = "weapon class find simple\"@@1\"",
+				["Arguments"] = "cw_cotz_gamma_beretta_camo@@0",
+			},
+		},
+	},
+	["self"] = {
+		["ClassName"] = "group",
+		["UniqueID"] = "4771678222",
+	},
+},
 }

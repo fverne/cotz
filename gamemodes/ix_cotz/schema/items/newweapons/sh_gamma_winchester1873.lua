@@ -20,7 +20,44 @@ ITEM.validAttachments = {}
 ITEM.anomalyInventoryAttachments = true
 
 ITEM.iconCam = {
-	pos = Vector(17.47907, -211.06638, -2.29567),
+	pos = Vector(8.17117, -218.87081, -0.38787),
 	ang = Angle(0, 90, 0),
 	fov = 12.854,
+}
+
+ITEM.pacData = {
+[1] = {
+	["children"] = {
+		[1] = {
+			["children"] = {
+				[1] = {
+					["children"] = {
+					},
+					["self"] = {
+						["Angles"] = Angle(4.247, -179.51, -179.139),
+						["Model"] = "models/cotz/gamma/world/winchester1873.mdl",
+						["ClassName"] = "model",
+						["Position"] = Vector(13.009, -5.292, -4.165),
+						["UniqueID"] = "2745122002",
+						["Bone"] = "spine 2",
+						["Name"] = "winchester1873",
+					},
+				},
+			},
+			["self"] = {
+				["AffectChildrenOnly"] = true,
+				["ClassName"] = "event",
+				["UniqueID"] = "3218724012",
+				["Event"] = "weapon_class",
+				["Invert"] = false,
+				["Name"] = "weapon class find simple\"@@1\"",
+				["Arguments"] = "cw_cotz_gamma_winchester1873@@0",
+			},
+		},
+	},
+	["self"] = {
+		["ClassName"] = "group",
+		["UniqueID"] = "4528541390",
+	},
+},
 }

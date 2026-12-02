@@ -20,7 +20,7 @@ include("cotz_gamma/melee.lua")(SWEP, {
 		RunHoldType = "melee2",
 	},
 	fov = 73.5,
-	holdPos = Vector(-2.4465, 15.9223, -7.3413),
+	holdPos = Vector(-0.76311, -0.46818, -3.78469),
 	holdAng = Angle(-97.16, -10.03, 168.94),
 	cues = {"draw", "fire", "holster", "stab"},
 	deploy = 1.36667,

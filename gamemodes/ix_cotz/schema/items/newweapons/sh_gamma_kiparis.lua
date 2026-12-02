@@ -20,7 +20,44 @@ ITEM.validAttachments = {"md_tundra9mm"}
 ITEM.anomalyInventoryAttachments = true
 
 ITEM.iconCam = {
-	pos = Vector(3, -205, -1),
+	pos = Vector(2.82625, -204.09564, 0.05114),
 	ang = Angle(0, 90, 0),
 	fov = 7.8,
+}
+
+ITEM.pacData = {
+[1] = {
+	["children"] = {
+		[1] = {
+			["children"] = {
+				[1] = {
+					["children"] = {
+					},
+					["self"] = {
+						["Angles"] = Angle(4.247, -179.51, -179.139),
+						["Model"] = "models/cotz/gamma/world/kiparis.mdl",
+						["ClassName"] = "model",
+						["Position"] = Vector(3.787, -4.879, -4.293),
+						["UniqueID"] = "4096371209",
+						["Bone"] = "spine 2",
+						["Name"] = "kiparis",
+					},
+				},
+			},
+			["self"] = {
+				["AffectChildrenOnly"] = true,
+				["ClassName"] = "event",
+				["UniqueID"] = "2421187191",
+				["Event"] = "weapon_class",
+				["Invert"] = false,
+				["Name"] = "weapon class find simple\"@@1\"",
+				["Arguments"] = "cw_cotz_gamma_kiparis@@0",
+			},
+		},
+	},
+	["self"] = {
+		["ClassName"] = "group",
+		["UniqueID"] = "1047961621",
+	},
+},
 }

@@ -20,7 +20,44 @@ ITEM.validAttachments = {}
 ITEM.anomalyInventoryAttachments = true
 
 ITEM.iconCam = {
-	pos = Vector(1.37132, -204.98158, -0.5028),
+	pos = Vector(2.17787, -228.23029, 0.66045),
 	ang = Angle(0, 90, 0),
 	fov = 2.350,
+}
+
+ITEM.pacData = {
+[1] = {
+	["children"] = {
+		[1] = {
+			["children"] = {
+				[1] = {
+					["children"] = {
+					},
+					["self"] = {
+						["Angles"] = Angle(-16.447, -95.444, -31.473),
+						["Model"] = "models/cotz/gamma/world/korth.mdl",
+						["ClassName"] = "model",
+						["Position"] = Vector(-8.234, 5.604, 2.036),
+						["UniqueID"] = "3445655025",
+						["Bone"] = "pelvis",
+						["Name"] = "korth",
+					},
+				},
+			},
+			["self"] = {
+				["AffectChildrenOnly"] = true,
+				["ClassName"] = "event",
+				["UniqueID"] = "3113848207",
+				["Event"] = "weapon_class",
+				["Invert"] = false,
+				["Name"] = "weapon class find simple\"@@1\"",
+				["Arguments"] = "cw_cotz_gamma_korth@@0",
+			},
+		},
+	},
+	["self"] = {
+		["ClassName"] = "group",
+		["UniqueID"] = "1730893805",
+	},
+},
 }

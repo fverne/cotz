@@ -20,7 +20,44 @@ ITEM.validAttachments = {}
 ITEM.anomalyInventoryAttachments = true
 
 ITEM.iconCam = {
-	pos = Vector(5.04715, -205.27877, -1.22415),
+	pos = Vector(4.96751, -184.23176, 0.32964),
 	ang = Angle(0, 90, 0),
 	fov = 10.699,
+}
+
+ITEM.pacData = {
+[1] = {
+	["children"] = {
+		[1] = {
+			["children"] = {
+				[1] = {
+					["children"] = {
+					},
+					["self"] = {
+						["Angles"] = Angle(4.247, -179.51, -179.139),
+						["Model"] = "models/cotz/gamma/world/val_modern.mdl",
+						["ClassName"] = "model",
+						["Position"] = Vector(9.756, -4.677, -3.696),
+						["UniqueID"] = "3059603816",
+						["Bone"] = "spine 2",
+						["Name"] = "val_modern",
+					},
+				},
+			},
+			["self"] = {
+				["AffectChildrenOnly"] = true,
+				["ClassName"] = "event",
+				["UniqueID"] = "3532865814",
+				["Event"] = "weapon_class",
+				["Invert"] = false,
+				["Name"] = "weapon class find simple\"@@1\"",
+				["Arguments"] = "cw_cotz_gamma_val_modern@@0",
+			},
+		},
+	},
+	["self"] = {
+		["ClassName"] = "group",
+		["UniqueID"] = "4231070580",
+	},
+},
 }

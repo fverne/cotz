@@ -20,7 +20,44 @@ ITEM.validAttachments = {}
 ITEM.anomalyInventoryAttachments = true
 
 ITEM.iconCam = {
-	pos = Vector(8.75928, -204.96298, -3.1761),
+	pos = Vector(5.76017, -204.35277, -1.44526),
 	ang = Angle(0, 90, 0),
 	fov = 10.879,
+}
+
+ITEM.pacData = {
+[1] = {
+	["children"] = {
+		[1] = {
+			["children"] = {
+				[1] = {
+					["children"] = {
+					},
+					["self"] = {
+						["Angles"] = Angle(4.247, -179.51, -179.139),
+						["Model"] = "models/cotz/gamma/world/saiga12s.mdl",
+						["ClassName"] = "model",
+						["Position"] = Vector(10.679, -4.848, -5.405),
+						["UniqueID"] = "3727227118",
+						["Bone"] = "spine 2",
+						["Name"] = "saiga12s",
+					},
+				},
+			},
+			["self"] = {
+				["AffectChildrenOnly"] = true,
+				["ClassName"] = "event",
+				["UniqueID"] = "2320507024",
+				["Event"] = "weapon_class",
+				["Invert"] = false,
+				["Name"] = "weapon class find simple\"@@1\"",
+				["Arguments"] = "cw_cotz_gamma_saiga12s@@0",
+			},
+		},
+	},
+	["self"] = {
+		["ClassName"] = "group",
+		["UniqueID"] = "1417011954",
+	},
+},
 }

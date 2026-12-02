@@ -45,7 +45,7 @@ include("cotz_gamma/magazine.lua")(SWEP, {
 	shellScale = 1,
 	aimPos = Vector(-3.21358, -1.73305, 1.35005),
 	aimAng = Vector(0.3642, 0.53639, 0.34718),
-	holdPos = Vector(-0.55126, 0.83389, 1.07511),
+	holdPos = Vector(0.059, 3.833, -0.65573),
 	holdAng = Angle(-10, 0, 180),
 	attachScale = 1,
 	attachShift = Vector(3.0118, 0.3786, -0.5107),

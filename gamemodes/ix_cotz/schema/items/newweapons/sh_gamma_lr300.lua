@@ -20,7 +20,44 @@ ITEM.validAttachments = {}
 ITEM.anomalyInventoryAttachments = true
 
 ITEM.iconCam = {
-	pos = Vector(7.17145, -205.42015, -0.58906),
+	pos = Vector(5.10944, -220.9425, 1.45898),
 	ang = Angle(0, 90, 0),
 	fov = 9.976,
+}
+
+ITEM.pacData = {
+[1] = {
+	["children"] = {
+		[1] = {
+			["children"] = {
+				[1] = {
+					["children"] = {
+					},
+					["self"] = {
+						["Angles"] = Angle(4.247, -179.51, -179.139),
+						["Model"] = "models/cotz/gamma/world/lr300.mdl",
+						["ClassName"] = "model",
+						["Position"] = Vector(9.815, -4.908, -2.556),
+						["UniqueID"] = "1514513065",
+						["Bone"] = "spine 2",
+						["Name"] = "lr300",
+					},
+				},
+			},
+			["self"] = {
+				["AffectChildrenOnly"] = true,
+				["ClassName"] = "event",
+				["UniqueID"] = "5069630167",
+				["Event"] = "weapon_class",
+				["Invert"] = false,
+				["Name"] = "weapon class find simple\"@@1\"",
+				["Arguments"] = "cw_cotz_gamma_lr300@@0",
+			},
+		},
+	},
+	["self"] = {
+		["ClassName"] = "group",
+		["UniqueID"] = "3768236213",
+	},
+},
 }

@@ -20,7 +20,44 @@ ITEM.validAttachments = {}
 ITEM.anomalyInventoryAttachments = true
 
 ITEM.iconCam = {
-	pos = Vector(5.53014, -205.44823, 0.63414),
+	pos = Vector(6.16653, -204.21263, 2.24333),
 	ang = Angle(0, 90, 0),
 	fov = 9.097,
+}
+
+ITEM.pacData = {
+[1] = {
+	["children"] = {
+		[1] = {
+			["children"] = {
+				[1] = {
+					["children"] = {
+					},
+					["self"] = {
+						["Angles"] = Angle(4.247, -179.51, -179.139),
+						["Model"] = "models/cotz/gamma/world/gauss.mdl",
+						["ClassName"] = "model",
+						["Position"] = Vector(10.812, -4.931, -1.695),
+						["UniqueID"] = "3389423457",
+						["Bone"] = "spine 2",
+						["Name"] = "gauss",
+					},
+				},
+			},
+			["self"] = {
+				["AffectChildrenOnly"] = true,
+				["ClassName"] = "event",
+				["UniqueID"] = "2649462559",
+				["Event"] = "weapon_class",
+				["Invert"] = false,
+				["Name"] = "weapon class find simple\"@@1\"",
+				["Arguments"] = "cw_cotz_gamma_gauss@@0",
+			},
+		},
+	},
+	["self"] = {
+		["ClassName"] = "group",
+		["UniqueID"] = "1876512125",
+	},
+},
 }

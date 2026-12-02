@@ -20,7 +20,44 @@ ITEM.validAttachments = {}
 ITEM.anomalyInventoryAttachments = true
 
 ITEM.iconCam = {
-	pos = Vector(-5.30861, -205.20153, -2.33784),
+	pos = Vector(4.06071, -149.77584, 1.30792),
 	ang = Angle(0, 90, 0),
 	fov = 11.464,
+}
+
+ITEM.pacData = {
+[1] = {
+	["children"] = {
+		[1] = {
+			["children"] = {
+				[1] = {
+					["children"] = {
+					},
+					["self"] = {
+						["Angles"] = Angle(4.247, -179.51, -179.139),
+						["Model"] = "models/cotz/gamma/world/xm4.mdl",
+						["ClassName"] = "model",
+						["Position"] = Vector(8.781, -4.996, -2.783),
+						["UniqueID"] = "2576891247",
+						["Bone"] = "spine 2",
+						["Name"] = "xm4",
+					},
+				},
+			},
+			["self"] = {
+				["AffectChildrenOnly"] = true,
+				["ClassName"] = "event",
+				["UniqueID"] = "3982546193",
+				["Event"] = "weapon_class",
+				["Invert"] = false,
+				["Name"] = "weapon class find simple\"@@1\"",
+				["Arguments"] = "cw_cotz_gamma_xm4@@0",
+			},
+		},
+	},
+	["self"] = {
+		["ClassName"] = "group",
+		["UniqueID"] = "4886564723",
+	},
+},
 }

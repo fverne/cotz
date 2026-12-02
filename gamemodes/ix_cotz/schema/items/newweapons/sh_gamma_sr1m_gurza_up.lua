@@ -20,7 +20,44 @@ ITEM.validAttachments = {}
 ITEM.anomalyInventoryAttachments = true
 
 ITEM.iconCam = {
-	pos = Vector(0.74635, -205.00183, 0.27561),
+	pos = Vector(1.8822, -352.48154, 0.7791),
 	ang = Angle(0, 90, 0),
 	fov = 2.444,
+}
+
+ITEM.pacData = {
+[1] = {
+	["children"] = {
+		[1] = {
+			["children"] = {
+				[1] = {
+					["children"] = {
+					},
+					["self"] = {
+						["Angles"] = Angle(-16.447, -95.444, -31.473),
+						["Model"] = "models/cotz/gamma/world/sr1m_gurza_up.mdl",
+						["ClassName"] = "model",
+						["Position"] = Vector(-8.801, 5.428, 2.307),
+						["UniqueID"] = "3131688189",
+						["Bone"] = "pelvis",
+						["Name"] = "sr1m_gurza_up",
+					},
+				},
+			},
+			["self"] = {
+				["AffectChildrenOnly"] = true,
+				["ClassName"] = "event",
+				["UniqueID"] = "3469757571",
+				["Event"] = "weapon_class",
+				["Invert"] = false,
+				["Name"] = "weapon class find simple\"@@1\"",
+				["Arguments"] = "cw_cotz_gamma_sr1m_gurza_up@@0",
+			},
+		},
+	},
+	["self"] = {
+		["ClassName"] = "group",
+		["UniqueID"] = "4311127777",
+	},
+},
 }

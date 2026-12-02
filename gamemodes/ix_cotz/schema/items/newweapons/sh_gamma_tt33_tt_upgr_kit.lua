@@ -20,7 +20,44 @@ ITEM.validAttachments = {}
 ITEM.anomalyInventoryAttachments = true
 
 ITEM.iconCam = {
-	pos = Vector(7.60589, -205.00033, 0.48251),
+	pos = Vector(1.94911, -186.74221, 0.43615),
 	ang = Angle(0, 90, 0),
 	fov = 2.995,
+}
+
+ITEM.pacData = {
+[1] = {
+	["children"] = {
+		[1] = {
+			["children"] = {
+				[1] = {
+					["children"] = {
+					},
+					["self"] = {
+						["Angles"] = Angle(-16.447, -95.444, -31.473),
+						["Model"] = "models/cotz/gamma/world/tt33_tt_upgr_kit.mdl",
+						["ClassName"] = "model",
+						["Position"] = Vector(-7.958, 5.38, 2.179),
+						["UniqueID"] = "4395883839",
+						["Bone"] = "pelvis",
+						["Name"] = "tt33_tt_upgr_kit",
+					},
+				},
+			},
+			["self"] = {
+				["AffectChildrenOnly"] = true,
+				["ClassName"] = "event",
+				["UniqueID"] = "1642935617",
+				["Event"] = "weapon_class",
+				["Invert"] = false,
+				["Name"] = "weapon class find simple\"@@1\"",
+				["Arguments"] = "cw_cotz_gamma_tt33_tt_upgr_kit@@0",
+			},
+		},
+	},
+	["self"] = {
+		["ClassName"] = "group",
+		["UniqueID"] = "2882989859",
+	},
+},
 }

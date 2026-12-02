@@ -20,7 +20,44 @@ ITEM.validAttachments = {}
 ITEM.anomalyInventoryAttachments = true
 
 ITEM.iconCam = {
-	pos = Vector(3.20911, -206.12444, -4.9976),
+	pos = Vector(5.84133, -181.92158, -0.07471),
 	ang = Angle(0, 90, 0),
 	fov = 9.829,
+}
+
+ITEM.pacData = {
+[1] = {
+	["children"] = {
+		[1] = {
+			["children"] = {
+				[1] = {
+					["children"] = {
+					},
+					["self"] = {
+						["Angles"] = Angle(4.247, -179.51, -179.139),
+						["Model"] = "models/cotz/gamma/world/ks23_vorkuta.mdl",
+						["ClassName"] = "model",
+						["Position"] = Vector(10.661, -5.13, -4.028),
+						["UniqueID"] = "1132652500",
+						["Bone"] = "spine 2",
+						["Name"] = "ks23_vorkuta",
+					},
+				},
+			},
+			["self"] = {
+				["AffectChildrenOnly"] = true,
+				["ClassName"] = "event",
+				["UniqueID"] = "4956499882",
+				["Event"] = "weapon_class",
+				["Invert"] = false,
+				["Name"] = "weapon class find simple\"@@1\"",
+				["Arguments"] = "cw_cotz_gamma_ks23_vorkuta@@0",
+			},
+		},
+	},
+	["self"] = {
+		["ClassName"] = "group",
+		["UniqueID"] = "4183291336",
+	},
+},
 }

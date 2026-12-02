@@ -291,8 +291,10 @@ SWEP.SprintingEnabled = true
 SWEP.NearWallEnabled = true
 SWEP.AimingEnabled = true
 SWEP.AccuracyEnabled = true
-SWEP.HolsterUnderwater = true
-SWEP.HolsterOnLadder = true
+-- COTZ: stock CW 2.0 enables both. They force CW_ACTION, which blocks attacking and reloading, and the
+-- schema's ShouldSuppressMenu hook then blocks the inventory, containers and storage.
+SWEP.HolsterUnderwater = false
+SWEP.HolsterOnLadder = false
 SWEP.HoldToAim = true
 SWEP.FiremodesEnabled = true
 SWEP.SuppressedOnEquip = false
@@ -542,8 +544,11 @@ function SWEP:SetupDataTables()
 	self:NetworkVar("Int", 0, "State")
 	self:NetworkVar("Int", 1, "Shots")
 	self:NetworkVar("String", 0, "WorldAttachments")
+	self:NetworkVar("String", 1, "ReloadGestureStage")
 
 	self:NetworkVar("Float", 0, "HolsterDelay")
+	self:NetworkVar("Float", 1, "ReloadGestureStart")
+	self:NetworkVar("Float", 2, "ReloadGestureEnd")
 
 	self:NetworkVar("Bool", 0, "Suppressed")
 	self:NetworkVar("Bool", 1, "BipodDeployed")
@@ -567,6 +572,7 @@ function SWEP:RefreshInventoryAmmo()
 end
 
 function SWEP:Deploy()
+	self:CancelReload()
 	self:RefreshInventoryAmmo()
 	self.holsterSound = true
 	self.dt.State = CW_IDLE
@@ -612,6 +618,7 @@ function SWEP:Deploy()
 	end
 
 	if CLIENT then
+		self.drawEndsAt = deployTime
 		self.lastEyeAngle = self.Owner:EyeAngles()
 	end
 
@@ -622,69 +629,61 @@ function SWEP:Deploy()
 	return true
 end
 
+function SWEP:CancelReload()
+	if self.GlobalDelay == self.reloadLockUntil then
+		self.GlobalDelay = 0
+	end
+
+	self.reloadLockUntil = nil
+	self.ShotgunReloadState = 0
+	self.ReloadDelay = nil
+	self.ReloadStage = nil
+	self.WasEmpty = false
+	self.m203ReloadAt = nil
+	self:SetReloadGestureEnd(0)
+
+	if self.ReloadChamberSound then
+		self:StopSound(self.ReloadChamberSound)
+		self.ReloadChamberSound = nil
+	end
+
+	self.ActiveReloadChamberCut = nil
+	self:removeCurSoundTable()
+end
+
 function SWEP:Holster(wep)
-	-- can't switch if neither the weapon we want to switch to or the wep we're trying to switch to are not valid
-	if not IsValid(wep) and not IsValid(self.SwitchWep) then
-		self.SwitchWep = nil
-		return false
-	end
+	if not IsValid(wep) and not IsValid(self.SwitchWep) then return false end
+	if self.dt.State == CW_HOLSTER_END then return true end
+	if #self._activeSequences > 0 then return false end
 
-	local CT = CurTime()
+	local now = CurTime()
+	if self.dt.State == CW_HOLSTER_START and IsValid(self.SwitchWep) then
+		if now < self.dt.HolsterDelay then return false end
 
-	-- can't holster if we have a global delay on the weapon
-	if CT < self.GlobalDelay or CT < self.HolsterWait then
-		return false
-	end
-
-	if self.dt.HolsterDelay ~= 0 and CT < self.dt.HolsterDelay then
-		return false
-	end
-
-	-- can't holster if there are sequenced actions
-	if #self._activeSequences > 0 then
-		return false
-	end
-
-	if self.ReloadDelay then
-		return false
-	end
-
-	if self.dt.State ~= CW_HOLSTER_START then
-		self.dt.HolsterDelay = CurTime() + self.HolsterTime
-	end
-
-	self.dt.State = CW_HOLSTER_START
-
-	-- if holster sequence is over, let us select the desired weapon
-	if self.SwitchWep and self.dt.State == CW_HOLSTER_START and CurTime() > self.dt.HolsterDelay then
-		self.dt.State = CW_IDLE
+		self.dt.State = CW_HOLSTER_END
 		self.dt.HolsterDelay = 0
-
+		self.SwitchWep = nil
 		return true
 	end
 
-	-- if it isn't, make preparations for it
-	self.ShotgunReloadState = 0
-	self.ReloadDelay = nil
+	local actionLocked = now < self.GlobalDelay and self.GlobalDelay ~= self.reloadLockUntil
+	if not self.CanHolsterDuringActionDelay and (actionLocked or now < self.HolsterWait) then return false end
 
-	if self:filterPrediction() then
-		if self.holsterSound then -- quick'n'dirty prediction fix
+	self:CancelReload()
+	local hasAnimation = self.holsterAnimFunc or self.Animations.holster
+	if self:filterPrediction() and IsFirstTimePredicted() then
+		if self.holsterSound then
 			self:EmitSound("CW_HOLSTER", 70, 100)
 			self.holsterSound = false
+		end
 
-			if IsFirstTimePredicted() then
-				if self.holsterAnimFunc then
-					self:holsterAnimFunc()
-				else
-					if self.Animations.holster then
-						self:sendWeaponAnim("holster")
-					end
-				end
-			end
+		if self.holsterAnimFunc then
+			self:holsterAnimFunc()
+		elseif hasAnimation then
+			self:sendWeaponAnim("holster")
 		end
 	end
 
-	self.SwitchWep = wep
 	self.SuppressTime = nil
 
 	if self.dt.M203Active then
@@ -699,6 +698,12 @@ function SWEP:Holster(wep)
 	end
 
 	self.dt.M203Active = false
+	if not hasAnimation or self.HolsterTime <= 0 then return true end
+
+	self.dt.State = CW_HOLSTER_START
+	self.dt.HolsterDelay = now + self.HolsterTime
+	self.SwitchWep = wep
+	return false
 end
 
 function SWEP:Reload()
@@ -706,7 +711,9 @@ function SWEP:Reload()
 
 	local CT = CurTime()
 
-	if self.ReloadDelay or CT < self.ReloadWait or self.dt.State == CW_ACTION or self.ShotgunReloadState != 0 then
+	if self.dt.State == CW_HOLSTER_START then return end
+
+	if self.ReloadDelay or CT < self.ReloadWait or self.dt.State == CW_ACTION or self.ShotgunReloadState ~= 0 then
 		return
 	end
 
@@ -771,8 +778,43 @@ function SWEP:Reload()
 	self:beginReload()
 end
 
+function SWEP:SetReloadLock(readyAt)
+	self.reloadLockUntil = readyAt
+	self.GlobalDelay = math.max(self.GlobalDelay, readyAt)
+end
+
+local SHOTGUN_GESTURE_AMMO = {
+	["12 Gauge"] = true,
+	["20x70MM"] = true,
+	["23x75MM"] = true,
+	[".45 ACP -41-"] = true,
+}
+
+function SWEP:PlayReloadGesture(startTime, endTime, stage)
+	local closing = stage == "pump" or stage == "close"
+	if stage then
+		local ammo = self.Primary.Ammo
+		local baseAmmo = ammo:gsub(" %-%u%u%-$", "")
+		if not SHOTGUN_GESTURE_AMMO[baseAmmo] then
+			if closing then return end
+			stage = nil
+		end
+	end
+
+	self:SetReloadGestureStart(startTime)
+	self:SetReloadGestureEnd(endTime)
+	self:SetReloadGestureStage(stage or "")
+	if SERVER then
+		local owner = self:GetOwner()
+		if not stage or (not closing and owner:LookupSequence("reload_shotgun") < 0) then
+			owner:SetAnimation(PLAYER_RELOAD)
+		end
+	end
+end
+
 function SWEP:beginReload()
 	local mag = self:Clip1()
+	local now = CurTime()
 
 	if (SERVER) then
 		-- Kill the menu when we start a reload, in case it's up
@@ -784,16 +826,17 @@ function SWEP:beginReload()
 		self.WasEmpty = mag == 0
 		local hasEmptyStart = self.WasEmpty and self.Animations.reload_start_empty
 		local startTime = hasEmptyStart and self.ReloadStartTime_Empty or self.ReloadStartTime
-		local time = CurTime() + startTime / self.ReloadSpeed
+		local time = now + startTime / self.ReloadSpeed
 
 		self.ReloadStage = hasEmptyStart and self.ReloadStartLoadsRound_Empty and "opening" or nil
 		self.ReloadDelay = time
 		self:SetNextPrimaryFire(time)
 		self:SetNextSecondaryFire(time)
-		self.GlobalDelay = time
+		self:SetReloadLock(time)
 		self.ShotgunReloadState = 1
 
 		self:sendWeaponAnim(hasEmptyStart and "reload_start_empty" or "reload_start", self.ReloadSpeed)
+		self:PlayReloadGesture(now, time, self.ReloadStage == "opening" and "openingInsert" or "open")
 	else
 		local reloadTime
 		local reloadHalt
@@ -821,15 +864,13 @@ function SWEP:beginReload()
 			end
 		end
 
-		local CT = CurTime()
-
 		reloadTime = reloadTime / self.ReloadSpeed
 		reloadHalt = reloadHalt / self.ReloadSpeed
 
-		self.ReloadDelay = CT + reloadTime
-		self:SetNextPrimaryFire(CT + reloadHalt)
-		self:SetNextSecondaryFire(CT + reloadHalt)
-		self.GlobalDelay = CT + reloadHalt
+		self.ReloadDelay = now + reloadTime
+		self:SetNextPrimaryFire(now + reloadHalt)
+		self:SetNextSecondaryFire(now + reloadHalt)
+		self:SetReloadLock(now + reloadHalt)
 
 		if self.reloadAnimFunc then
 			self:reloadAnimFunc(mag)
@@ -840,11 +881,11 @@ function SWEP:beginReload()
 				self:sendWeaponAnim("reload", self.ReloadSpeed)
 			end
 		end
+
+		self:PlayReloadGesture(now, now + math.max(reloadTime, reloadHalt))
 	end
 
 	CustomizableWeaponry.callbacks.processCategory(self, "beginReload", mag == 0)
-
-	self.Owner:SetAnimation(PLAYER_RELOAD)
 end
 
 function SWEP:finishReload()
@@ -929,10 +970,12 @@ local function finishShotgunReload(weapon, now, clip, ammo)
 	weapon:SetNextPrimaryFire(readyAt)
 	weapon:SetNextSecondaryFire(readyAt)
 	weapon.ReloadWait = readyAt
-	weapon.GlobalDelay = math.max(weapon.GlobalDelay, readyAt)
+	weapon:SetReloadLock(readyAt)
 	weapon.ShotgunReloadState = canResume and 1 or 0
 	weapon.ReloadDelay = canResume and readyAt or nil
 	weapon.ReloadStage = canResume and "chambering" or nil
+	local gestureStage = weapon.WasEmpty and clip > 0 and animation ~= "idle" and "pump" or "close"
+	weapon:PlayReloadGesture(now, readyAt, gestureStage)
 	weapon.WasEmpty = false
 end
 
@@ -982,12 +1025,17 @@ local function updateShotgunReload(weapon, now)
 
 	local animation = weapon.WasEmpty and weapon.Animations.insert_empty and "insert_empty" or "insert"
 	weapon:sendWeaponAnim(animation, weapon.ReloadSpeed)
-	if SERVER and not SP then
-		owner:SetAnimation(PLAYER_RELOAD)
-	end
 
 	weapon.ReloadStage = "insert"
 	weapon.ReloadDelay = now + weapon.InsertShellTime / weapon.ReloadSpeed
+	local gestureStage = "insert"
+	if finishedChambering then
+		gestureStage = "openingInsert"
+	elseif not stage then
+		gestureStage = "firstInsert"
+	end
+
+	weapon:PlayReloadGesture(now, weapon.ReloadDelay, gestureStage)
 end
 
 function SWEP:CycleFiremodes()
@@ -1126,11 +1174,15 @@ function SWEP:Think()
 	end
 	CustomizableWeaponry.actionSequence.process(self)
 
-	if self.dt.State == CW_HOLSTER_START then
+	if self.dt.State == CW_HOLSTER_START or self.dt.State == CW_HOLSTER_END then
 		return
 	end
 
 	local CT = CurTime()
+
+	if self.m203ReloadAt and UnPredictedCurTime() >= self.m203ReloadAt then
+		self:FinishM203Reload()
+	end
 
 	if CLIENT then
 		if self.SubCustomizationCycleTime then
@@ -1684,15 +1736,25 @@ function SWEP:reloadM203()
 		self:setM203Anim(self.M203Anims.reload)
 	end
 
-	self:setGlobalDelay(2.6)
+	local now = CurTime()
+	self:SetReloadLock(now + 2.6)
+	self.m203ReloadAt = UnPredictedCurTime() + 2
+	self:PlayReloadGesture(now, self.reloadLockUntil)
+end
 
-	CustomizableWeaponry.actionSequence.new(self, 2, nil, function()
-		if SERVER then
-			self.Owner:RemoveAmmo(1, "40MM")
+function SWEP:FinishM203Reload()
+	self.m203ReloadAt = nil
+	if SERVER then
+		local owner = self:GetOwner()
+		local hasAmmo = owner:GetAmmoCount("40MM") > 0
+		if hasAmmo then
+			owner:RemoveAmmo(1, "40MM")
 		end
 
+		self:setM203Chamber(hasAmmo)
+	elseif not SP then
 		self.M203Chamber = true
-	end)
+	end
 end
 
 function SWEP:makeFireEffects()

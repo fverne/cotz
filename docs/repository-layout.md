@@ -152,6 +152,15 @@ Models with one reload sequence share its timing. Set `ReloadTime` and `ReloadHa
 `_Empty` counterparts) from the point where the corresponding model sequence returns the weapon
 to its ready pose. Enter these values at normal playback speed. The base applies `ReloadSpeed`.
 
+Draw and holster use the weapon model's sequences. The CW base suppresses its procedural lowering
+pose during these sequences. Switching cancels the pending reload and starts the holster sequence
+when the weapon has one. Completed magazine loads, shell inserts and launcher loads keep their ammo.
+Clients time the third-person gesture from replicated reload start and end times. Magazine reloads
+use the ready time. Round-by-round shotguns sample `reload_shotgun` by stage, showing one insertion
+per shell and the pump when an empty shotgun plays its closing animation. A loaded shotgun returns
+to its hold pose after the final insert. Models without `reload_shotgun` fall back to their usual
+gesture during the opening and inserts.
+
 Use separate authored sequences where the model has them. When both sequences use the same
 motion and the chambering action has matching entry and exit poses, `ReloadChamberCuts` can
 omit that motion when rounds remain. Index cuts by the actual sequence name and set `from` and
@@ -215,7 +224,8 @@ knives and axes) use `lua/weapons/cw_cotz_melee_base`, which extends Spy's "CW 2
 poaching times and PAC events still match. Primary fire is the only attack input: a tap releases the quick
 `PrimaryAttack*` swing, and holding past `ChargeWindow` winds up the `SecondaryAttack*` swing, released
 with the button. Models with `charge_begin`/`charge_loop` sequences play them while held; the others play
-`slash_secondary` at normal speed and the client stops it exactly at `ChargeHoldTime`. World hits leave a
+`slash_secondary` at normal speed and the client stops it exactly at `ChargeHoldTime`. The hit trace checks
+the crosshair ray first and uses the swing hull when that ray misses. World hits leave a
 server-side decal (`ImpactDecal` for blades, a material impact for blunt weapons). `PrimaryAttackImpactTime`/`SecondaryAttackImpactTime` count from the
 start of the swing animation and `*AttackDelay` is the recovery from release. Swings need 20 stamina,
 spend `punchStamina` and record it for the Looted suit perk. Damage also follows the base's backstab and
@@ -224,6 +234,21 @@ NMRiH ports' TFA-format `Offset` world-model placement and `ViewModelBoneMods`; 
 TFA's `MoveSpeed` at the default 235 run speed. The GAMMA melee `holdPos`/`holdAng` world holds are fitted
 offline from each viewmodel's idle grip (asset task `2026-12-01-gamma-melee-world-hold`); knives use a reverse
 grip, blade out of the pinky end of the fist. Rebuilding them through the firearm staging would overwrite them.
+
+GAMMA world models are at GAMMA's authored size or, where GAMMA's mesh is off-scale, the real gun's length, with
+their origin on the firing hand's grip, so every gun with the same `holdAng` shares one `holdPos`. Optics,
+launchers and built-in suppressors that only the world model has sit in its `addons` bodygroup, blank by default;
+the MP5K and Vepr-12 world models are made from their viewmodels. Viewmodels with 3DSS iron sights carry an `irons` bodygroup: option 0 shows the
+sights, option 1 the folded sights or none. Their config's `ironsBodygroup` makes `cotz_gamma/magazine.lua` and
+`smg.lua` set `SWEP.SightBGs`, so CW switches it while an optic is attached. Each GAMMA item's `ITEM.pacData` draws
+the holstered weapon on the player at its slot's shared anchor (back, hip, thigh or chest). The asset tool
+`tools/gamma_world/gamma_world.sh` generates these models and values; rerun it after rebuilding a GAMMA gun.
+GAMMA shots register at sound level 105 like COTZ's other weapons (suppressed 95), and `magazine.lua` gives the
+`_empty` and `_one` variants of a handling animation their base animation's sound. Loudness lives in the WAVs, which
+the asset tool `tools/gamma_audio` levels: a sound's Lua volume cannot exceed 1.0. A config's `cueEvents` play a
+second sound inside a sequence that chains two GAMMA clips, such as a shotgun's first shell after an empty start.
+`cotz_gamma/ammo.lua` gives every GAMMA firearm CW's Ammo slot with the variants CW registers for its calibre (HP and
+AP, or the 12 gauge slug, tri-shot, dart and magnum buck), as COTZ's other weapons have.
 
 Each concrete item declares `ITEM.longdesc` beside its regular description. The regular description
 identifies the item; the long description adds background, sensory detail, or context without copying

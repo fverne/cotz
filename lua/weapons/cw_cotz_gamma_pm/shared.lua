@@ -1,5 +1,6 @@
 AddCSLuaFile()
 AddCSLuaFile("cl_hands.lua")
+AddCSLuaFile("cotz_gamma/ammo.lua")
 
 local SOUND_PATH = "cotz/gamma/pm/"
 local RELOAD_TIME = 92 / 30
@@ -71,10 +72,11 @@ SWEP.Animations = {
 }
 SWEP.LuaViewmodelRecoil = false
 
-CustomizableWeaponry:addFireSound("COTZ_GAMMA_PM_FIRE", SOUND_PATH .. "fire.wav")
-CustomizableWeaponry:addFireSound("COTZ_GAMMA_PM_FIRE_SUPPRESSED", SOUND_PATH .. "fire_suppressed.wav", 1, 85)
+CustomizableWeaponry:addFireSound("COTZ_GAMMA_PM_FIRE", SOUND_PATH .. "fire.wav", 1, 105)
+CustomizableWeaponry:addFireSound("COTZ_GAMMA_PM_FIRE_SUPPRESSED", SOUND_PATH .. "fire_suppressed.wav", 1, 95)
 CustomizableWeaponry:addReloadSound("COTZ_GAMMA_PM_DRAW", SOUND_PATH .. "draw.wav")
 CustomizableWeaponry:addReloadSound("COTZ_GAMMA_PM_RELOAD", SOUND_PATH .. "reload.wav")
+CustomizableWeaponry:addReloadSound("COTZ_GAMMA_PM_HOLSTER", SOUND_PATH .. "holster.wav")
 CustomizableWeaponry:addReloadSound("COTZ_GAMMA_PM_RELOAD_EMPTY", SOUND_PATH .. "reload_empty.wav")
 
 SWEP.FireSound = "COTZ_GAMMA_PM_FIRE"
@@ -83,9 +85,11 @@ SWEP.Sounds = {
 	draw = {{time = 0, sound = "COTZ_GAMMA_PM_DRAW"}},
 	reload = {{time = 0, sound = "COTZ_GAMMA_PM_RELOAD"}},
 	reload_empty = {{time = 0, sound = "COTZ_GAMMA_PM_RELOAD_EMPTY"}},
+	holster = {{time = 0, sound = "COTZ_GAMMA_PM_HOLSTER"}},
 }
 
 SWEP.Attachments = {{header = "Suppressor", offset = {260, -170}, atts = {"md_tundra9mm"}}}
+include("cotz_gamma/ammo.lua")(SWEP)
 
 if CLIENT then
 	include("cl_hands.lua")
@@ -102,10 +106,10 @@ if CLIENT then
 
 	SWEP.DrawTraditionalWorldModel = false
 	SWEP.WM = SWEP.WorldModel
-	SWEP.WMPos = Vector(-1.02003, 4.16840, -2.97153)
+	SWEP.WMPos = Vector(0.059, 3.86207, -0.45423)
 	SWEP.WMAng = Vector(-7, 0, 180)
-	SWEP.WorldAttachmentScale = 1.1978
-	SWEP.WorldAttachmentShift = Vector(0.1186, -0.0048, -0.0572)
+	SWEP.WorldAttachmentScale = 1.0292
+	SWEP.WorldAttachmentShift = Vector(0.1019, -0.0041, -0.0491)
 	SWEP.WorldAttachmentAngle = Angle(0, 0, 0)
 	SWEP.AttachmentModelsVM = {
 		md_tundra9mm = {

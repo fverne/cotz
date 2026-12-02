@@ -20,7 +20,44 @@ ITEM.validAttachments = {}
 ITEM.anomalyInventoryAttachments = true
 
 ITEM.iconCam = {
-	pos = Vector(-2.1479, -205.12088, -0.00097),
+	pos = Vector(0.26343, -204.21076, 1.04984),
 	ang = Angle(0, 90, 0),
 	fov = 8.387,
+}
+
+ITEM.pacData = {
+[1] = {
+	["children"] = {
+		[1] = {
+			["children"] = {
+				[1] = {
+					["children"] = {
+					},
+					["self"] = {
+						["Angles"] = Angle(4.247, -179.51, -179.139),
+						["Model"] = "models/cotz/gamma/world/kiparis_ots2_upgr_kit.mdl",
+						["ClassName"] = "model",
+						["Position"] = Vector(5.014, -5.001, -3.322),
+						["UniqueID"] = "3183808748",
+						["Bone"] = "spine 2",
+						["Name"] = "kiparis_ots2_upgr_kit",
+					},
+				},
+			},
+			["self"] = {
+				["AffectChildrenOnly"] = true,
+				["ClassName"] = "event",
+				["UniqueID"] = "2846623890",
+				["Event"] = "weapon_class",
+				["Invert"] = false,
+				["Name"] = "weapon class find simple\"@@1\"",
+				["Arguments"] = "cw_cotz_gamma_kiparis_ots2_upgr_kit@@0",
+			},
+		},
+	},
+	["self"] = {
+		["ClassName"] = "group",
+		["UniqueID"] = "1947876080",
+	},
+},
 }

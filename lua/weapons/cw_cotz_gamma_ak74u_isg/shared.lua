@@ -48,10 +48,10 @@ include("cotz_gamma/magazine.lua")(SWEP, {
 	shellScale = 1,
 	aimPos = Vector(-1.62381, -4.05635, 2.40928),
 	aimAng = Vector(0.01263, 0.03942, -6.81252),
-	holdPos = Vector(-1.16839, 3.81759, 0.79420),
+	holdPos = Vector(0.059, 3.833, -0.65573),
 	holdAng = Angle(-10, 0, 180),
-	attachScale = 0.9164,
-	attachShift = Vector(-2.1484, 0.0012, 0.0017),
+	attachScale = 1.0034,
+	attachShift = Vector(1.259, 0.0013, 0.0019),
 	attachAngle = Angle(0, 0, 0),
 	hipRoll = -13.42460,
 	hipPivot = Vector(26.04394, -1.26058, -4.19032),
@@ -62,6 +62,7 @@ include("cotz_gamma/magazine.lua")(SWEP, {
 	reload = 3.5,
 	emptyReload = 4.1,
 	suppressor = "md_pbs1",
+	suppressorWorldShift = Vector(-0.9517, 0, 0),
 	optics = {
 		{
 			id = "md_aimpoint",

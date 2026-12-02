@@ -20,7 +20,44 @@ ITEM.validAttachments = {}
 ITEM.anomalyInventoryAttachments = true
 
 ITEM.iconCam = {
-	pos = Vector(-12.39424, -204.65027, -2.49134),
+	pos = Vector(0.13731, -102.7343, 0.87858),
 	ang = Angle(0, 90, 0),
 	fov = 17.562,
+}
+
+ITEM.pacData = {
+[1] = {
+	["children"] = {
+		[1] = {
+			["children"] = {
+				[1] = {
+					["children"] = {
+					},
+					["self"] = {
+						["Angles"] = Angle(4.247, -179.51, -179.139),
+						["Model"] = "models/cotz/gamma/world/fn2000_nimble.mdl",
+						["ClassName"] = "model",
+						["Position"] = Vector(4.901, -5.004, -3.502),
+						["UniqueID"] = "3182229699",
+						["Bone"] = "spine 2",
+						["Name"] = "fn2000_nimble",
+					},
+				},
+			},
+			["self"] = {
+				["AffectChildrenOnly"] = true,
+				["ClassName"] = "event",
+				["UniqueID"] = "2848202941",
+				["Event"] = "weapon_class",
+				["Invert"] = false,
+				["Name"] = "weapon class find simple\"@@1\"",
+				["Arguments"] = "cw_cotz_gamma_fn2000_nimble@@0",
+			},
+		},
+	},
+	["self"] = {
+		["ClassName"] = "group",
+		["UniqueID"] = "1944183519",
+	},
+},
 }

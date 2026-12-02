@@ -20,7 +20,44 @@ ITEM.validAttachments = {}
 ITEM.anomalyInventoryAttachments = true
 
 ITEM.iconCam = {
-	pos = Vector(1.84311, -205.06216, -0.73736),
+	pos = Vector(1.88436, -223.857, 0.64155),
 	ang = Angle(0, 90, 0),
 	fov = 2.854,
+}
+
+ITEM.pacData = {
+[1] = {
+	["children"] = {
+		[1] = {
+			["children"] = {
+				[1] = {
+					["children"] = {
+					},
+					["self"] = {
+						["Angles"] = Angle(-16.447, -95.444, -31.473),
+						["Model"] = "models/cotz/gamma/world/cz75.mdl",
+						["ClassName"] = "model",
+						["Position"] = Vector(-8.199, 5.313, 2.104),
+						["UniqueID"] = "1784956664",
+						["Bone"] = "pelvis",
+						["Name"] = "cz75",
+					},
+				},
+			},
+			["self"] = {
+				["AffectChildrenOnly"] = true,
+				["ClassName"] = "event",
+				["UniqueID"] = "4270640774",
+				["Event"] = "weapon_class",
+				["Invert"] = false,
+				["Name"] = "weapon class find simple\"@@1\"",
+				["Arguments"] = "cw_cotz_gamma_cz75@@0",
+			},
+		},
+	},
+	["self"] = {
+		["ClassName"] = "group",
+		["UniqueID"] = "3493270756",
+	},
+},
 }

@@ -47,12 +47,16 @@ include("cotz_gamma/magazine.lua")(SWEP, {
 	shellScale = 1,
 	aimPos = Vector(-1.78132, -1.5831, 1.58626),
 	aimAng = Vector(-0.00602, 0.00104, -6.51126),
-	holdPos = Vector(-7.05815, -6.03197, 1.27851),
+	holdPos = Vector(0.059, 3.833, -0.65573),
 	holdAng = Angle(-10, 0, 180),
 	hipRoll = -13.32261,
 	hipPivot = Vector(33.92355, -1.69236, -2.55113),
 	shots = {"fire_1", "fire_2", "fire_3", "fire_4"},
-	cues = {"draw", "fire", "holster", "insert", "reload_end", "reload_start"},
+	cues = {"draw", "fire", "holster", "insert", "reload_end", "reload_start", "reload_start_empty", "reload_start_empty_2"},
+	-- Sequences chaining two GAMMA clips play the second clip's sound at its start.
+	cueEvents = {
+		reload_start_empty = {{time = 0.6667, cue = "reload_start_empty_2"}},
+	},
 	deploy = 0.824373,
 	holster = 0.5,
 	reload = 0.666667,

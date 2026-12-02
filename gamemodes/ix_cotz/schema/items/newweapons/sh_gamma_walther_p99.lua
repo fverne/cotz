@@ -20,7 +20,44 @@ ITEM.validAttachments = {}
 ITEM.anomalyInventoryAttachments = true
 
 ITEM.iconCam = {
-	pos = Vector(2.02571, -205.00356, -0.67189),
+	pos = Vector(1.63501, -243.48134, 0.42723),
 	ang = Angle(0, 90, 0),
 	fov = 2.282,
+}
+
+ITEM.pacData = {
+[1] = {
+	["children"] = {
+		[1] = {
+			["children"] = {
+				[1] = {
+					["children"] = {
+					},
+					["self"] = {
+						["Angles"] = Angle(-16.447, -95.444, -31.473),
+						["Model"] = "models/cotz/gamma/world/walther_p99.mdl",
+						["ClassName"] = "model",
+						["Position"] = Vector(-8.176, 5.135, 2.392),
+						["UniqueID"] = "2412428339",
+						["Bone"] = "pelvis",
+						["Name"] = "walther_p99",
+					},
+				},
+			},
+			["self"] = {
+				["AffectChildrenOnly"] = true,
+				["ClassName"] = "event",
+				["UniqueID"] = "4088353869",
+				["Event"] = "weapon_class",
+				["Invert"] = false,
+				["Name"] = "weapon class find simple\"@@1\"",
+				["Arguments"] = "cw_cotz_gamma_walther_p99@@0",
+			},
+		},
+	},
+	["self"] = {
+		["ClassName"] = "group",
+		["UniqueID"] = "5001023023",
+	},
+},
 }

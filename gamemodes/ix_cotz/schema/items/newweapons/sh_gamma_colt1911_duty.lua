@@ -20,7 +20,44 @@ ITEM.validAttachments = {}
 ITEM.anomalyInventoryAttachments = true
 
 ITEM.iconCam = {
-	pos = Vector(0.68302, -205.01351, -0.47171),
+	pos = Vector(2.7183, -228.16251, 0.61048),
 	ang = Angle(0, 90, 0),
 	fov = 2.697,
+}
+
+ITEM.pacData = {
+[1] = {
+	["children"] = {
+		[1] = {
+			["children"] = {
+				[1] = {
+					["children"] = {
+					},
+					["self"] = {
+						["Angles"] = Angle(-16.447, -95.444, -31.473),
+						["Model"] = "models/cotz/gamma/world/colt1911_duty.mdl",
+						["ClassName"] = "model",
+						["Position"] = Vector(-8.108, 6.115, 1.893),
+						["UniqueID"] = "5104832456",
+						["Bone"] = "pelvis",
+						["Name"] = "colt1911_duty",
+					},
+				},
+			},
+			["self"] = {
+				["AffectChildrenOnly"] = true,
+				["ClassName"] = "event",
+				["UniqueID"] = "1412204470",
+				["Event"] = "weapon_class",
+				["Invert"] = false,
+				["Name"] = "weapon class find simple\"@@1\"",
+				["Arguments"] = "cw_cotz_gamma_colt1911_duty@@0",
+			},
+		},
+	},
+	["self"] = {
+		["ClassName"] = "group",
+		["UniqueID"] = "2325396948",
+	},
+},
 }

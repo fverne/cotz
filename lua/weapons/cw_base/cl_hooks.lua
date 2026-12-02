@@ -40,6 +40,105 @@ end
 
 hook.Add("PostDrawViewModel", "CW20_PostDrawViewModel", CW20_PostDrawViewModel)
 
+local RELOAD_GESTURE_SLOT = GESTURE_SLOT_ATTACK_AND_RELOAD
+
+-- GMod's male and female reload_shotgun have 80 frames. Shells seat at frames 23 and 29.
+-- Frames 26 and 33 have similar hand poses and enclose only the second insert. The pump is at frame 54.
+local SHOTGUN_GESTURE_FRAMES = {
+	open = {0, 15},
+	openingInsert = {0, 26},
+	firstInsert = {15, 26},
+	insert = {26, 33},
+	close = {33, 52},
+	pump = {33, 79},
+}
+local SHOTGUN_LAST_FRAME = 79
+
+local function selectReloadSequence(client)
+	if client.ixAnimModelClass and client.ixAnimModelClass ~= "player" then
+		local animation = client.ixAnimTable
+		return client:SelectWeightedSequence(animation and animation.reload or ACT_GESTURE_RELOAD_SMG1)
+	end
+
+	local activity = client:IsFlagSet(FL_ANIMDUCKING) and ACT_MP_RELOAD_CROUCH or ACT_MP_RELOAD_STAND
+	local translated = client:TranslateWeaponActivity(activity)
+	return client:SelectWeightedSequence(translated ~= activity and translated or ACT_HL2MP_GESTURE_RELOAD)
+end
+
+local function stopReloadGesture(client, gesture, now)
+	if gesture.frames then
+		if client:GetLayerSequence(RELOAD_GESTURE_SLOT) ~= gesture.sequence then return end
+
+		-- Resetting a Source gesture can run its remaining events. The base layer has no sound events.
+		local baseLayer = client:LookupSequence("reload_shotgun_base_layer")
+		if baseLayer >= 0 then
+			client:AnimSetGestureSequence(RELOAD_GESTURE_SLOT, baseLayer)
+		end
+	elseif now >= gesture.endTime or gesture.sequence < 0 then
+		return
+	end
+
+	client:AnimResetGestureSlot(RELOAD_GESTURE_SLOT)
+end
+
+local function updateReloadGesture(client)
+	local weapon = client:GetActiveWeapon()
+	local endTime = IsValid(weapon) and weapon.GetReloadGestureEnd and weapon:GetReloadGestureEnd() or 0
+	local gesture = client.cotzReloadGesture
+	if endTime == 0 and not gesture then return end
+
+	local now = CurTime()
+	if now >= endTime or not client:Alive() then
+		if gesture then
+			stopReloadGesture(client, gesture, now)
+			client.cotzReloadGesture = nil
+		end
+
+		return
+	end
+
+	local startTime = weapon:GetReloadGestureStart()
+	if endTime <= startTime then return end
+
+	if not gesture or gesture.weapon ~= weapon or gesture.startTime ~= startTime then
+		local stage = weapon:GetReloadGestureStage()
+		local frames = SHOTGUN_GESTURE_FRAMES[stage]
+		local sequence = frames and client:LookupSequence("reload_shotgun") or -1
+		if sequence < 0 then
+			frames = nil
+			if stage ~= "close" and stage ~= "pump" then
+				sequence = selectReloadSequence(client)
+			end
+		end
+
+		gesture = {
+			weapon = weapon,
+			startTime = startTime,
+			endTime = endTime,
+			sequence = sequence,
+			frames = frames,
+			fade = stage == "close",
+		}
+		client.cotzReloadGesture = gesture
+	end
+
+	if gesture.sequence < 0 then return end
+
+	-- The player gesture API takes a start cycle. Sample it only while a reload stage is active.
+	local progress = math.Clamp((now - startTime) / (endTime - startTime), 0, 1)
+	local frames = gesture.frames
+	local cycle = frames and Lerp(progress, frames[1], frames[2]) / SHOTGUN_LAST_FRAME or progress
+	client:AddVCDSequenceToGestureSlot(RELOAD_GESTURE_SLOT, gesture.sequence, cycle, true)
+	if frames then
+		client:SetLayerPlaybackRate(RELOAD_GESTURE_SLOT, 0)
+		if gesture.fade then
+			client:AnimSetGestureWeight(RELOAD_GESTURE_SLOT, 1 - progress)
+		end
+	end
+end
+
+hook.Add("UpdateAnimation", "cotz/cw/reload-gesture", updateReloadGesture)
+
 local function CW20_RenderScreenspaceEffects()
 	local ply = LocalPlayer()
 

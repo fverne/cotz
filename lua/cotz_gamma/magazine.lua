@@ -1,8 +1,10 @@
 AddCSLuaFile("cotz_gamma/extra_ports.lua")
 AddCSLuaFile("cotz_gamma/actions.lua")
+AddCSLuaFile("cotz_gamma/ammo.lua")
 
 local EXTRA_PORTS = include("cotz_gamma/extra_ports.lua")
 local applyAction = include("cotz_gamma/actions.lua")
+local applyAmmoVariants = include("cotz_gamma/ammo.lua")
 
 local ANIMATIONS = {
 	idle = "idle",
@@ -16,6 +18,10 @@ local ANIMATIONS = {
 }
 
 local HIP_ROLL_SPEED = 120
+local STATE_SUFFIXES = {"_empty", "_one"}
+-- Sound levels (dB) of COTZ's other CW weapons, so GAMMA shots carry as far; suppressed shots carry less far.
+local FIRE_SOUND_LEVEL = 105
+local SUPPRESSED_SOUND_LEVEL = 95
 
 return function(weapon, config)
 	local soundPath = "cotz/gamma/" .. config.slug .. "/"
@@ -38,6 +44,10 @@ return function(weapon, config)
 	weapon.AimViewModelFOV = config.fov
 	weapon.ViewModelFlip = false
 	weapon.UseHands = true
+	if config.ironsBodygroup then
+		-- 3DSS iron sights: CW switches the bodygroup to 1 (folded or no sights) while an optic is attached.
+		weapon.SightBGs = {main = config.ironsBodygroup, none = 1}
+	end
 	-- The viewmodel animates GAMMA's hand rig, so cw_cotz_gamma_pm/cl_hands.lua swaps in matching c_hands.
 	weapon.CotzGammaHands = true
 	weapon.SpeedDec = config.tuning.SpeedDec or 0
@@ -57,18 +67,43 @@ return function(weapon, config)
 		shots[index] = soundPath .. name .. ".wav"
 	end
 	weapon.FireSound = soundName .. "FIRE"
-	CustomizableWeaponry:addFireSound(weapon.FireSound, shots)
+	CustomizableWeaponry:addFireSound(weapon.FireSound, shots, 1, FIRE_SOUND_LEVEL)
 	if config.suppressor then
 		weapon.Attachments[1] = {header = "Suppressor", offset = {410, -170}, atts = {config.suppressor}}
 		weapon.FireSoundSuppressed = soundName .. "SUPPRESSED"
-		CustomizableWeaponry:addFireSound(weapon.FireSoundSuppressed, soundPath .. "fire_suppressed.wav", 1, 85)
+		CustomizableWeaponry:addFireSound(weapon.FireSoundSuppressed, soundPath .. "fire_suppressed.wav", 1,
+			SUPPRESSED_SOUND_LEVEL)
 	end
+	applyAmmoVariants(weapon)
 
 	weapon.Sounds = {}
 	for _, name in ipairs(config.cues) do
 		local cue = soundName .. string.upper(name)
 		CustomizableWeaponry:addReloadSound(cue, soundPath .. name .. ".wav")
 		weapon.Sounds[name] = {{time = 0, sound = cue}}
+	end
+
+	-- A sequence chaining two GAMMA clips (an empty start's open and first shell) plays each clip's sound.
+	for sequence, events in pairs(config.cueEvents or {}) do
+		local list = weapon.Sounds[sequence] or {}
+		for _, event in ipairs(events) do
+			list[#list + 1] = {time = event.time, sound = soundName .. string.upper(event.cue)}
+		end
+		weapon.Sounds[sequence] = list
+	end
+
+	-- GAMMA's state variants (draw_empty, holster_one, reload_start_empty) play their base animation's handling
+	-- sound unless they have their own, and a base without one plays its empty variant's.
+	local handling = table.GetKeys(weapon.Sounds)
+	for _, name in ipairs(handling) do
+		for _, suffix in ipairs(STATE_SUFFIXES) do
+			local base = string.match(name, "^(.+)" .. suffix .. "$")
+			if base then
+				weapon.Sounds[base] = weapon.Sounds[base] or weapon.Sounds[name]
+			else
+				weapon.Sounds[name .. suffix] = weapon.Sounds[name .. suffix] or weapon.Sounds[name]
+			end
+		end
 	end
 
 	if config.boltTime then
@@ -115,6 +150,7 @@ return function(weapon, config)
 				bone = "muzzle_mount",
 				pos = config.suppressorPos or Vector(),
 				angle = config.suppressorAng or Angle(),
+				worldShift = config.suppressorWorldShift,
 			}
 		end
 		-- GAMMA lens discs map the render target upright, so md_pso1 must not turn its reticle.

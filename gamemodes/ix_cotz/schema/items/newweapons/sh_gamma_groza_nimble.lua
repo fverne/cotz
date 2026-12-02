@@ -20,7 +20,44 @@ ITEM.validAttachments = {}
 ITEM.anomalyInventoryAttachments = true
 
 ITEM.iconCam = {
-	pos = Vector(7.67353, -207.36068, -3.92439),
+	pos = Vector(-0.85545, -331.40948, 2.23519),
 	ang = Angle(0, 90, 0),
 	fov = 5.833,
+}
+
+ITEM.pacData = {
+[1] = {
+	["children"] = {
+		[1] = {
+			["children"] = {
+				[1] = {
+					["children"] = {
+					},
+					["self"] = {
+						["Angles"] = Angle(4.247, -179.51, -179.139),
+						["Model"] = "models/cotz/gamma/world/groza_nimble.mdl",
+						["ClassName"] = "model",
+						["Position"] = Vector(3.817, -5.892, -2.21),
+						["UniqueID"] = "2029129993",
+						["Bone"] = "spine 2",
+						["Name"] = "groza_nimble",
+					},
+				},
+			},
+			["self"] = {
+				["AffectChildrenOnly"] = true,
+				["ClassName"] = "event",
+				["UniqueID"] = "4513532279",
+				["Event"] = "weapon_class",
+				["Invert"] = false,
+				["Name"] = "weapon class find simple\"@@1\"",
+				["Arguments"] = "cw_cotz_gamma_groza_nimble@@0",
+			},
+		},
+	},
+	["self"] = {
+		["ClassName"] = "group",
+		["UniqueID"] = "3265084181",
+	},
+},
 }

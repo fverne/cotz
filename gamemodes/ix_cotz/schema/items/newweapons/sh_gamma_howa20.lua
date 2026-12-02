@@ -20,7 +20,44 @@ ITEM.validAttachments = {}
 ITEM.anomalyInventoryAttachments = true
 
 ITEM.iconCam = {
-	pos = Vector(-5.35245, -205.43318, -2.33995),
+	pos = Vector(6.85779, -181.22877, 1.98708),
 	ang = Angle(0, 90, 0),
 	fov = 12.357,
+}
+
+ITEM.pacData = {
+[1] = {
+	["children"] = {
+		[1] = {
+			["children"] = {
+				[1] = {
+					["children"] = {
+					},
+					["self"] = {
+						["Angles"] = Angle(4.247, -179.51, -179.139),
+						["Model"] = "models/cotz/gamma/world/howa20.mdl",
+						["ClassName"] = "model",
+						["Position"] = Vector(11.578, -5.061, -2.662),
+						["UniqueID"] = "2106015764",
+						["Bone"] = "spine 2",
+						["Name"] = "howa20",
+					},
+				},
+			},
+			["self"] = {
+				["AffectChildrenOnly"] = true,
+				["ClassName"] = "event",
+				["UniqueID"] = "3916552298",
+				["Event"] = "weapon_class",
+				["Invert"] = false,
+				["Name"] = "weapon class find simple\"@@1\"",
+				["Arguments"] = "cw_cotz_gamma_howa20@@0",
+			},
+		},
+	},
+	["self"] = {
+		["ClassName"] = "group",
+		["UniqueID"] = "5223221768",
+	},
+},
 }

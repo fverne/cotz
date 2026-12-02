@@ -133,8 +133,14 @@ true 0.84 to 0.90), a weapon can name its own fit:
 The GAMMA firearms set all three: config SWEPs through `attachScale`, `attachShift` and `attachAngle`
 (read by `cotz_gamma/magazine.lua` and `smg.lua`), the PM and TOZ-106 through the `SWEP` fields. Their values
 come from registering each world mesh onto its viewmodel in the asset repository
-(`work/2026-12-01-gamma-firearm-world-hold`). Rerun it after rebuilding a gun's models; `weapon_fit.py` is not
-used for them.
+(`work/2026-12-01-gamma-firearm-world-hold`). The world stage (`tools/gamma_world`) rescales them with the world
+model, so rerun both after rebuilding a gun's models; `weapon_fit.py` is not used for them. When the world stage
+moves a muzzle attachment back to the visible barrel, it adds the move to `attachShift` so the attachments stay put.
+
+An `AttachmentModelsVM` entry can also carry `worldShift` (Vector, worldmodel muzzle frame), added after the shared
+fit for that model alone. GAMMA configs set it through `suppressorWorldShift` where the barrel ends at a different
+place on the world mesh than on the viewmodel, so the suppressor sits on the visible barrel as it does in first
+person (`work/2026-12-02-gamma-attach-ammo` in the asset repository measures it).
 
 `python3 docs/attachments/weapon_fit.py world CLASS... [--write]` measures them. The Anomaly pairs are one mesh
 at a uniform scale, so it compares the gun-only vertices of both models in their muzzle frames and accepts a

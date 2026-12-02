@@ -27,9 +27,7 @@ SWEP.lastMouseActivity = 0
 
 SWEP.autoCenterExclusions = { -- if the weapon's state is any of this, then we will force-auto-center if it is enabled
 	[CW_RUNNING] = true,
-	[CW_ACTION] = true,
-	[CW_HOLSTER_START] = true,
-	[CW_HOLSTER_END] = true
+	[CW_ACTION] = true
 }
 -- end here
 

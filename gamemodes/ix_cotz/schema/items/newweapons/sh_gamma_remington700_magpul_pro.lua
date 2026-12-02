@@ -20,7 +20,44 @@ ITEM.validAttachments = {}
 ITEM.anomalyInventoryAttachments = true
 
 ITEM.iconCam = {
-	pos = Vector(10.43034, -205.19091, 0.68607),
+	pos = Vector(6.78295, -204.27533, 2.8247),
 	ang = Angle(0, 90, 0),
 	fov = 10.407,
+}
+
+ITEM.pacData = {
+[1] = {
+	["children"] = {
+		[1] = {
+			["children"] = {
+				[1] = {
+					["children"] = {
+					},
+					["self"] = {
+						["Angles"] = Angle(4.247, -179.51, -179.139),
+						["Model"] = "models/cotz/gamma/world/remington700_magpul_pro.mdl",
+						["ClassName"] = "model",
+						["Position"] = Vector(11.383, -4.855, -1.071),
+						["UniqueID"] = "2938592626",
+						["Bone"] = "spine 2",
+						["Name"] = "remington700_magpul_pro",
+					},
+				},
+			},
+			["self"] = {
+				["AffectChildrenOnly"] = true,
+				["ClassName"] = "event",
+				["UniqueID"] = "3679630604",
+				["Event"] = "weapon_class",
+				["Invert"] = false,
+				["Name"] = "weapon class find simple\"@@1\"",
+				["Arguments"] = "cw_cotz_gamma_remington700_magpul_pro@@0",
+			},
+		},
+	},
+	["self"] = {
+		["ClassName"] = "group",
+		["UniqueID"] = "4386484078",
+	},
+},
 }

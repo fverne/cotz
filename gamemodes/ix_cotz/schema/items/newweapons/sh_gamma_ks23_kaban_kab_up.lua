@@ -20,7 +20,44 @@ ITEM.validAttachments = {}
 ITEM.anomalyInventoryAttachments = true
 
 ITEM.iconCam = {
-	pos = Vector(5.73715, -206.13279, -4.67733),
+	pos = Vector(4.77449, -216.94037, 0.09225),
 	ang = Angle(0, 90, 0),
 	fov = 8.248,
+}
+
+ITEM.pacData = {
+[1] = {
+	["children"] = {
+		[1] = {
+			["children"] = {
+				[1] = {
+					["children"] = {
+					},
+					["self"] = {
+						["Angles"] = Angle(4.247, -179.51, -179.139),
+						["Model"] = "models/cotz/gamma/world/ks23_kaban_kab_up.mdl",
+						["ClassName"] = "model",
+						["Position"] = Vector(9.586, -5.322, -3.938),
+						["UniqueID"] = "2007833902",
+						["Bone"] = "spine 2",
+						["Name"] = "ks23_kaban_kab_up",
+					},
+				},
+			},
+			["self"] = {
+				["AffectChildrenOnly"] = true,
+				["ClassName"] = "event",
+				["UniqueID"] = "4492358992",
+				["Event"] = "weapon_class",
+				["Invert"] = false,
+				["Name"] = "weapon class find simple\"@@1\"",
+				["Arguments"] = "cw_cotz_gamma_ks23_kaban_kab_up@@0",
+			},
+		},
+	},
+	["self"] = {
+		["ClassName"] = "group",
+		["UniqueID"] = "3252825906",
+	},
+},
 }

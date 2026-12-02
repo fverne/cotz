@@ -20,7 +20,44 @@ ITEM.validAttachments = {}
 ITEM.anomalyInventoryAttachments = true
 
 ITEM.iconCam = {
-	pos = Vector(6.95302, -205.2456, -0.08536),
+	pos = Vector(8.43637, -243.32669, 1.04773),
 	ang = Angle(0, 90, 0),
 	fov = 10.329,
+}
+
+ITEM.pacData = {
+[1] = {
+	["children"] = {
+		[1] = {
+			["children"] = {
+				[1] = {
+					["children"] = {
+					},
+					["self"] = {
+						["Angles"] = Angle(4.247, -179.51, -179.139),
+						["Model"] = "models/cotz/gamma/world/steyr_scout_big.mdl",
+						["ClassName"] = "model",
+						["Position"] = Vector(13.167, -5.281, -2.714),
+						["UniqueID"] = "2641065191",
+						["Bone"] = "spine 2",
+						["Name"] = "steyr_scout_big",
+					},
+				},
+			},
+			["self"] = {
+				["AffectChildrenOnly"] = true,
+				["ClassName"] = "event",
+				["UniqueID"] = "3381042329",
+				["Event"] = "weapon_class",
+				["Invert"] = false,
+				["Name"] = "weapon class find simple\"@@1\"",
+				["Arguments"] = "cw_cotz_gamma_steyr_scout_big@@0",
+			},
+		},
+	},
+	["self"] = {
+		["ClassName"] = "group",
+		["UniqueID"] = "4682966779",
+	},
+},
 }

@@ -1455,7 +1455,12 @@ function SWEP:performViewmodelMovement()
 
 		self.ApproachSpeed = math.Approach(self.ApproachSpeed, 10, FT * 300)
 		CurPosMod, CurAngMod = Vec0 * 1, Vec0 * 1
-	elseif self.dt.State == CW_ACTION or self.dt.State == CW_HOLSTER_START or self.dt.State == CW_HOLSTER_END then
+	elseif self.dt.State == CW_HOLSTER_START or self.dt.State == CW_HOLSTER_END or CT < (self.drawEndsAt or 0) then
+		-- The model sequence handles the draw and holster motion.
+		TargetPos = (cw_alternative_vm_pos:GetInt() > 0 and self.AlternativePos or Vec0) * 1
+		TargetAng = (cw_alternative_vm_pos:GetInt() > 0 and self.AlternativeAng or Vec0) * 1
+		self.ApproachSpeed = math.Approach(self.ApproachSpeed, 10, FT * 100)
+	elseif self.dt.State == CW_ACTION then
 		-- ladder climb/swim movement modifiers
 		TargetPos, TargetAng = self.SwimPos * 1, self.SwimAng * 1
 		self.ApproachSpeed = math.Approach(self.ApproachSpeed, 5, FT * 100)
@@ -1847,6 +1852,12 @@ local function drawWorldAttachment(weapon, data, name, active, muzzle, scale)
 	local shift, turn = weapon.WorldAttachmentShift, weapon.WorldAttachmentAngle
 	if shift or turn then
 		pos, ang = LocalToWorld(pos, ang, shift or vector_origin, turn or angle_zero)
+	end
+
+	-- A model's own correction in the worldmodel muzzle frame, for a suppressor whose barrel end differs between
+	-- the two meshes after the shared fit.
+	if data.worldShift then
+		pos = pos + data.worldShift
 	end
 
 	pos, ang = LocalToWorld(pos, ang, muzzle.Pos, muzzle.Ang)

@@ -20,7 +20,44 @@ ITEM.validAttachments = {"md_eotech", "md_acog", "md_tundra9mm"}
 ITEM.anomalyInventoryAttachments = true
 
 ITEM.iconCam = {
-	pos = Vector(3, -205, -1),
+	pos = Vector(-3.73267, -243.29888, 4.80072),
 	ang = Angle(0, 90, 0),
 	fov = 9,
+}
+
+ITEM.pacData = {
+[1] = {
+	["children"] = {
+		[1] = {
+			["children"] = {
+				[1] = {
+					["children"] = {
+					},
+					["self"] = {
+						["Angles"] = Angle(4.247, -179.51, -179.139),
+						["Model"] = "models/cotz/gamma/world/vityaz.mdl",
+						["ClassName"] = "model",
+						["Position"] = Vector(7.444, -5.419, -3.968),
+						["UniqueID"] = "3341275597",
+						["Bone"] = "spine 2",
+						["Name"] = "vityaz",
+					},
+				},
+			},
+			["self"] = {
+				["AffectChildrenOnly"] = true,
+				["ClassName"] = "event",
+				["UniqueID"] = "2740013491",
+				["Event"] = "weapon_class",
+				["Invert"] = false,
+				["Name"] = "weapon class find simple\"@@1\"",
+				["Arguments"] = "cw_cotz_gamma_vityaz@@0",
+			},
+		},
+	},
+	["self"] = {
+		["ClassName"] = "group",
+		["UniqueID"] = "1836252113",
+	},
+},
 }

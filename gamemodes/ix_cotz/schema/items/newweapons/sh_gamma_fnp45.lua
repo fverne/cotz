@@ -20,7 +20,44 @@ ITEM.validAttachments = {}
 ITEM.anomalyInventoryAttachments = true
 
 ITEM.iconCam = {
-	pos = Vector(-1.15498, -205.03697, -0.23666),
+	pos = Vector(6.42103, -271.54706, 0.4789),
 	ang = Angle(0, 90, 0),
 	fov = 4.095,
+}
+
+ITEM.pacData = {
+[1] = {
+	["children"] = {
+		[1] = {
+			["children"] = {
+				[1] = {
+					["children"] = {
+					},
+					["self"] = {
+						["Angles"] = Angle(-16.447, -95.444, -31.473),
+						["Model"] = "models/cotz/gamma/world/fnp45.mdl",
+						["ClassName"] = "model",
+						["Position"] = Vector(-7.83, 9.711, 1.031),
+						["UniqueID"] = "5042981332",
+						["Bone"] = "pelvis",
+						["Name"] = "fnp45",
+					},
+				},
+			},
+			["self"] = {
+				["AffectChildrenOnly"] = true,
+				["ClassName"] = "event",
+				["UniqueID"] = "1482445226",
+				["Event"] = "weapon_class",
+				["Invert"] = false,
+				["Name"] = "weapon class find simple\"@@1\"",
+				["Arguments"] = "cw_cotz_gamma_fnp45@@0",
+			},
+		},
+	},
+	["self"] = {
+		["ClassName"] = "group",
+		["UniqueID"] = "2253034440",
+	},
+},
 }
