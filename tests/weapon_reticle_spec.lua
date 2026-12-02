@@ -142,6 +142,36 @@ for _, id in ipairs({"md_acog", "md_acog_fixed"}) do
 	end
 end
 
+local rotations
+function angleMethods:RotateAroundAxis(_, degrees)
+	rotations[#rotations + 1] = degrees
+end
+
+local calibratedScopes = {
+	{"md_pso1", "PSO1AxisAlign", {right = 0, up = 0, forward = 0}},
+	{"md_pso1", "PSO1AxisAlign", {right = 0, up = 0, forward = 90}},
+	{"md_acog", "ACOGAxisAlign", {right = 0, up = 0, forward = -8}},
+	{"md_nightforce_nxs", "NXSAlign", {right = 0, up = 0, forward = 45}},
+	{"md_schmidt_shortdot", "SchmidtShortDotAxisAlign", {right = 180, up = 180, forward = 180}},
+	{"md_gamma_posp", "GammaPospAxisAlign", {right = 0, up = 0, forward = 6}},
+}
+Color = function(...) return {...} end
+surface.DrawRect = function() end
+for _, case in ipairs(calibratedScopes) do
+	local id, field, align = table.unpack(case)
+	dofile("lua/cw/shared/attachments/" .. id .. ".lua")
+	scope[field] = align
+	for _, freeAim in ipairs({false, true}) do
+		scope.freeAimOn = freeAim
+		rotations = {}
+		view = nil
+		registered.drawRenderTarget(scope, scopeOrigin, scopeAngles)
+		assert(view and view.origin == scopeOrigin)
+		assert(#rotations == 3 and rotations[1] == align.right and rotations[2] == align.up
+			and rotations[3] == align.forward, id .. " must use the lens calibration in both aim modes")
+	end
+end
+
 local apertures = dofile("lua/cotz/optic_apertures.lua")
 local environment = setmetatable({
 	SWEP = SWEP,

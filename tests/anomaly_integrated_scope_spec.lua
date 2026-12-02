@@ -203,7 +203,8 @@ surface.SetTexture = function() end
 surface.DrawTexturedRectRotated = function() end
 function Color(...) return {...} end
 function Angle(p, y, r)
-	return {p = p, y = y, r = r, Forward = function() return 1 end}
+	local function axis() return 1 end
+	return {p = p, y = y, r = r, Forward = axis, Right = axis, Up = axis, RotateAroundAxis = function() end}
 end
 function FrameTime() return 0.1 end
 function math.Approach(current, target, step)
@@ -213,6 +214,7 @@ render.ComputeLighting = function() return {1, 1, 1} end
 dofile("lua/cw/shared/attachments/md_schmidt_shortdot.lua")
 
 legacy.freeAimOn = true
+legacy.SchmidtShortDotAxisAlign = {right = 0, up = 0, forward = 0}
 legacy.BlendAng = {x = 0, y = 0, z = 0}
 legacy.Owner = {EyeAngles = function() return Angle(0, 0, 0) end, GetShootPos = function() return origin end}
 legacy.getRenderTargetSize = function() return 512 end

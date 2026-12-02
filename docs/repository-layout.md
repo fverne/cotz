@@ -252,8 +252,12 @@ second sound inside a sequence that chains two GAMMA clips, such as a shotgun's 
 `cotz_gamma/ammo.lua` fills CW's Ammo slot from the final calibre. Rifle and pistol ports use HP
 and AP, 12 gauge has slug, tri-shot, dart and magnum buck, and 23x75mm has buckshot and slug.
 The dedicated .410 loads, Gauss batteries and RPG rockets each use one ammunition type.
-On inventory-managed guns the CW customization menu shows the Ammo slot. Optics and suppressors
-are managed through Helix inventory items. Unloading returns the selected variant to its own box.
+Press C (the context-menu binding) while the gun is idle to cycle its Ammo slot. The CW customization
+menu also shows this slot on inventory-managed guns. Optics and suppressors are managed through Helix
+inventory items. Switching ammo returns loaded rounds to their matching box.
+
+GAMMA shotgun definitions set pellet count and clump spread per model. The default loads fire nine
+pellets for 12-gauge and 23×75mm and five for .410 Magnum Buck.
 
 Selected legacy firearms load their GAMMA donor SWEP in the existing weapon class, then apply COTZ tuning.
 Firearms with new names use matching item filenames and migrate existing saves through

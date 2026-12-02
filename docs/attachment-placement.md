@@ -108,7 +108,8 @@ correction uses the live mount, including static pistol slide mounts, and keeps 
 Free Aim and backup sights retain their own aim behavior. The CW scope cameras start from the scene view, and their dot or chevron is centered
 in the square render target and the simple scope overlay. Reticle texture offsets account for artwork
 whose aiming point is a few texels away from the texture center. Keep model and mount orientation in
-the placement and use the scope camera alignment fields for calibration and lens roll.
+the placement and use the scope camera alignment fields for calibration and lens roll. CW applies the
+same lens calibration in standard ADS and Free Aim, including when a lens needs a fixed roll correction.
 Mounted CW optics bind their render target to the attachment model's lens, so a weapon's built-in
 lens material can use its own binding. Magnification comes from each optic's CW definition.
 

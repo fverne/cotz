@@ -248,9 +248,10 @@ local source = sourceFile:read("*a"):gsub("&&", "and")
 sourceFile:close()
 assert(load(source))()
 sourceFile = assert(io.open("lua/weapons/cw_base/sh_general.lua"))
-local slotPolicy = sourceFile:read("*a"):match("(function SWEP:CanCustomizeAttachmentSlot%(category%)\n.-\nend)")
+source = sourceFile:read("*a")
 sourceFile:close()
-assert(load(slotPolicy))()
+assert(load(source:match("(function SWEP:CanCustomizeAttachmentSlot%(category%)\n.-\nend)")))()
+assert(load(source:match("(function SWEP:CanCycleAmmoWhileIdle%(%)\n.-\nend)")))()
 
 local calls = 0
 local function getData(item, key, default)
@@ -320,17 +321,73 @@ equipped.ActiveAttachments = {}
 equipped:attachSpecificAttachment(OPTIC)
 assert(calls == 2, "A newly equipped SWEP must restore the saved attachment.")
 CW_CUSTOMIZE = 6
+CW_IDLE = 0
+CW_AIMING = 2
+local now = 1
+CurTime = function() return now end
 equipped.dt.State = CW_CUSTOMIZE
-equipped.Attachments["+reload"] = {atts = {"am_hollowpoint", "am_armorpiercing"}}
+local ammoSlot = {atts = {"am_hollowpoint", "am_armorpiercing"}}
+equipped.Attachments["+reload"] = ammoSlot
 local cycled, unloaded
 equipped.attach = function(_, category) cycled = category end
-rifle.Unload = function(_, owner) unloaded = owner end
+rifle.Unload = function(_, owner)
+	unloaded = owner
+	assert(not cycled, "Loaded rounds must be returned before changing the ammo type.")
+end
 CustomizableWeaponry.callbacks = {processCategory = function() end}
 hook.Run = function() end
 commands.cw_attach(client, nil, {"1"})
 assert(not cycled and not unloaded, "Native CW hardware cycling must respect inventory ownership.")
 commands.cw_attach(client, nil, {"+reload"})
 assert(cycled == "+reload" and unloaded == client, "Inventory-managed guns can cycle ammo and unload the old variant.")
+
+local bindPress
+hook.Add = function(event, _, callback)
+	if event == "PlayerBindPress" then bindPress = callback end
+end
+dofile("lua/weapons/cw_base/cl_playerbindpress.lua")
+CustomizableWeaponry.customizationMenuKey = "+menu_context"
+equipped.dt.State = CW_IDLE
+equipped.ReloadWait = 0
+equipped.ShotgunReloadState = 0
+equipped.Owner = client
+local sentCommands = 0
+RunConsoleCommand = function(command, category)
+	sentCommands = sentCommands + 1
+	commands[command](client, nil, {category})
+end
+cycled, unloaded = nil, nil
+commands.cw_attach(client, nil, {"+reload"})
+assert(not cycled and not unloaded, "The server limits repeated ammo-cycle requests.")
+now = now + 1
+assert(bindPress(client, "+menu_context", true) and sentCommands == 1)
+assert(cycled == "+reload" and unloaded == client, "The context-menu key cycles ammo directly from idle.")
+
+cycled, unloaded = nil, nil
+now = now + 1
+equipped.ReloadDelay = now + 1
+bindPress(client, "+menu_context", true)
+commands.cw_attach(client, nil, {"+reload"})
+assert(sentCommands == 1 and not cycled and not unloaded, "Both realms reject cycling during a magazine reload.")
+equipped.ReloadDelay = nil
+equipped.ShotgunReloadState = 1
+commands.cw_attach(client, nil, {"+reload"})
+assert(not cycled and not unloaded, "The server rejects cycling during a shell reload.")
+equipped.ShotgunReloadState = 0
+equipped.ixAmmoRestorePending = true
+commands.cw_attach(client, nil, {"+reload"})
+assert(not cycled and not unloaded, "The server waits for saved ammo to finish restoring.")
+equipped.ixAmmoRestorePending = nil
+equipped.Attachments["+reload"] = nil
+bindPress(client, "+menu_context", true)
+commands.cw_attach(client, nil, {"+reload"})
+assert(sentCommands == 1 and not cycled and not unloaded, "Single-load weapons have no ammo variant to cycle.")
+equipped.Attachments["+reload"] = ammoSlot
+equipped.GetNWBool = function() return false end
+commands.cw_attach(client, nil, {"1"})
+assert(not cycled, "Only the ammo slot can be cycled from idle.")
+equipped.GetNWBool = function() return true end
+
 equipped._attach = function(self, category, index, definition)
 	assert(category == "+reload" and index == 2 and definition.name == "am_armorpiercing")
 	self.ActiveAttachments[definition.name] = true

@@ -69,11 +69,9 @@ if CLIENT then
 			ang.r = self.BlendAng.z
 		end
 		
-		if not self.freeAimOn then
-			ang:RotateAroundAxis(ang:Right(), self.SchmidtShortDotAxisAlign.right)
-			ang:RotateAroundAxis(ang:Up(), self.SchmidtShortDotAxisAlign.up)
-			ang:RotateAroundAxis(ang:Forward(), self.SchmidtShortDotAxisAlign.forward)
-		end
+		ang:RotateAroundAxis(ang:Right(), self.SchmidtShortDotAxisAlign.right)
+		ang:RotateAroundAxis(ang:Up(), self.SchmidtShortDotAxisAlign.up)
+		ang:RotateAroundAxis(ang:Forward(), self.SchmidtShortDotAxisAlign.forward)
 		
 		local size = self:getRenderTargetSize()
 		

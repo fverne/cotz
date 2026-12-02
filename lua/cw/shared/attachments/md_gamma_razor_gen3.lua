@@ -41,12 +41,10 @@ if CLIENT then
 
 		local ang = viewAngles and Angle(viewAngles.p, viewAngles.y, viewAngles.r) or self:getTelescopeAngles()
 		ang.r = self.ViewModelFlip and -self.BlendAng.z or self.BlendAng.z
-		if not self.freeAimOn then
-			local align = self.GammaRazorGen3AxisAlign or NO_ALIGN
-			ang:RotateAroundAxis(ang:Right(), align.right)
-			ang:RotateAroundAxis(ang:Up(), align.up)
-			ang:RotateAroundAxis(ang:Forward(), align.forward)
-		end
+		local align = self.GammaRazorGen3AxisAlign or NO_ALIGN
+		ang:RotateAroundAxis(ang:Right(), align.right)
+		ang:RotateAroundAxis(ang:Up(), align.up)
+		ang:RotateAroundAxis(ang:Forward(), align.forward)
 
 		local size = self:getRenderTargetSize()
 		view.w, view.h = size, size

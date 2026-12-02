@@ -56,12 +56,10 @@ if CLIENT then
 	
 		ang = self:getTelescopeAngles()
 		
-		if not self.freeAimOn then
-			ang.r = self.BlendAng.z
-			ang:RotateAroundAxis(ang:Right(), self.ACOGAxisAlign.right)
-			ang:RotateAroundAxis(ang:Up(), self.ACOGAxisAlign.up)
-			ang:RotateAroundAxis(ang:Forward(), self.ACOGAxisAlign.forward)
-		end
+		ang.r = self.BlendAng.z
+		ang:RotateAroundAxis(ang:Right(), self.ACOGAxisAlign.right)
+		ang:RotateAroundAxis(ang:Up(), self.ACOGAxisAlign.up)
+		ang:RotateAroundAxis(ang:Forward(), self.ACOGAxisAlign.forward)
 		
 		local size = self:getRenderTargetSize()
 

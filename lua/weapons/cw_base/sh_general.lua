@@ -611,6 +611,11 @@ function SWEP:CanCustomizeAttachmentSlot(category)
 	return category == "+reload" or not self:GetNWBool("cotz/anomaly/inventory-attachments", false)
 end
 
+function SWEP:CanCycleAmmoWhileIdle()
+	return self.dt.State == CW_IDLE and CurTime() > self.ReloadWait
+		and not self.ReloadDelay and self.ShotgunReloadState == 0
+end
+
 function SWEP:canOpenInteractionMenu()
 	if self:GetNWBool("cotz/anomaly/inventory-attachments", false) and not self.Attachments["+reload"] then
 		return false

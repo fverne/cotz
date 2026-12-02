@@ -61,13 +61,9 @@ if CLIENT then
 		
 		ang = viewAngles and Angle(viewAngles.p, viewAngles.y, viewAngles.r) or self:getTelescopeAngles()
 		
-		if not self.freeAimOn then
-			ang:RotateAroundAxis(ang:Right(), self.PSO1AxisAlign.right)
-			ang:RotateAroundAxis(ang:Up(), self.PSO1AxisAlign.up)
-			ang:RotateAroundAxis(ang:Forward(), self.PSO1AxisAlign.forward)
-		else
-			ang:RotateAroundAxis(ang:Forward(), 90)
-		end
+		ang:RotateAroundAxis(ang:Right(), self.PSO1AxisAlign.right)
+		ang:RotateAroundAxis(ang:Up(), self.PSO1AxisAlign.up)
+		ang:RotateAroundAxis(ang:Forward(), self.PSO1AxisAlign.forward)
 		
 		local size = self:getRenderTargetSize()
 		

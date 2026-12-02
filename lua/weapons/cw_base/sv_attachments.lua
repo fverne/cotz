@@ -179,6 +179,8 @@ function SWEP:toggleCustomization()
 	self:delayEverything(self.CUSTOMIZATION_MENU_TOGGLE_WAIT)
 end
 
+local AMMO_CYCLE_INTERVAL = 0.1
+
 local function CW20_Attach(ply, com, args)
 	if not CustomizableWeaponry.canOpenInteractionMenu or not CustomizableWeaponry.customizationEnabled then
 		return
@@ -190,17 +192,17 @@ local function CW20_Attach(ply, com, args)
 
 	local wep = ply:GetActiveWeapon()
 
-	if not IsValid(wep) or not wep.CW20Weapon or wep.dt.State ~= CW_CUSTOMIZE or wep.ixAmmoRestorePending then
-		return
-	end
-
-	if CustomizableWeaponry.callbacks.processCategory(wep, "disableInteractionMenu") then
+	if not IsValid(wep) or not wep.CW20Weapon or wep.ixAmmoRestorePending then
 		return
 	end
 
 	local category = args[1]
+	if not category then return end
 
-	if not category then
+	local isAmmoSlot = category == "+reload"
+	if wep.dt.State ~= CW_CUSTOMIZE and not (isAmmoSlot and wep:CanCycleAmmoWhileIdle()) then return end
+
+	if CustomizableWeaponry.callbacks.processCategory(wep, "disableInteractionMenu") then
 		return
 	end
 
@@ -212,8 +214,14 @@ local function CW20_Attach(ply, com, args)
 	end
 	if not wep:CanCustomizeAttachmentSlot(category) or not wep.Attachments[category] then return end
 
-	if wep.ixItem and category == "+reload" then
-		wep.ixItem:Unload(ply)
+	if isAmmoSlot then
+		local now = CurTime()
+		if now < (wep.nextAmmoCycle or 0) then return end
+
+		wep.nextAmmoCycle = now + AMMO_CYCLE_INTERVAL
+		if wep.ixItem then
+			wep.ixItem:Unload(ply)
+		end
 	end
 	wep:attach(category)
 	hook.Run("AmmoCheck", wep.Owner, wep)
