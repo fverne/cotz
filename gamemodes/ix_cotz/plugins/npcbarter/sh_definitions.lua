@@ -466,17 +466,17 @@ ix.npcbarter.Register("'Spicy Lemon'", "spicylemonfoodbarter1", {
 	reqItem = {"drug_morphine", 3},
 })
 
-ix.npcbarter.Register("'Spicy Lemon'", "spicylemonfoodbarter2", {
-	name = "FoodAndDrugs",
-	description = "I'll give you a Russian MRE for some classic Monster.",
-	defaultActive = true,
+-- ix.npcbarter.Register("'Spicy Lemon'", "spicylemonfoodbarter2", {
+-- 	name = "FoodAndDrugs",
+-- 	description = "I'll give you a Russian MRE for some classic Monster.",
+-- 	defaultActive = true,
 
-	-- Item that will awarded when barter is completed
-	barterItem = {"food_mre_russia", 1},
+-- 	-- Item that will awarded when barter is completed
+-- 	barterItem = {"food_mre_russia", 1},
 
-	-- Only one type of item can be required at a time
-	reqItem = {"drink_energydrink_5", 1},
-})
+-- 	-- Only one type of item can be required at a time
+-- 	reqItem = {"drink_energydrink_5", 1},
+-- })
 
 ix.npcbarter.Register("'Spicy Lemon'", "spicylemonfoodbarter3", {
 	name = "FoodAndDrugs",
