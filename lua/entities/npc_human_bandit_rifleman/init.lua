@@ -15,7 +15,7 @@ ENT.ModelGroup = "bandit"
 ENT.weapons = {
 	{{"ppsh", { ["durability"] = 5, ["wear"] = 15, ["ammo"] = 7 }}, "weapon_npc_ppsh"},
 	{{"skorpion", { ["durability"] = 5, ["wear"] = 15, ["ammo"] = 5 }}, "weapon_npc_skorpion"},
-	{{"saigasemi545", { ["durability"] = 5, ["wear"] = 15, ["ammo"] = 3 }}, "weapon_npc_rugermini14"},
+	{{"sks_545", { ["durability"] = 5, ["wear"] = 15, ["ammo"] = 3 }}, "weapon_npc_rugermini14"},
 	{{"ruger1022", { ["durability"] = 5, ["wear"] = 15, ["ammo"] = 5 }}, "weapon_npc_rugermini14"},
 }
 

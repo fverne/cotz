@@ -4,7 +4,11 @@
 CLIENT = true
 SERVER = false
 AddCSLuaFile = function() end
-include = function(path) return dofile("lua/" .. path) end
+include = function(path)
+	if path == "cl_hands.lua" then return end
+
+	return dofile("lua/" .. path)
+end
 Vector = function(x, y, z) return {x = x or 0, y = y or 0, z = z or 0} end
 Angle = function(p, y, r) return {p = p or 0, y = y or 0, r = r or 0} end
 table.Copy = function(values)
@@ -30,9 +34,49 @@ CustomizableWeaponry = {
 	addRegularSound = function() end,
 	addReloadSound = function(_, name) registered[name] = true end,
 }
-for _, name in ipairs({"12 Gauge -SG-", "12 Gauge -TR-", "12 Gauge -DT-", "12 Gauge -MG-", "5.56x45MM -AP-",
-	"5.56x45MM -HP-"}) do
-	CustomizableWeaponry.ammoTypes[name] = {}
+game = {AddAmmoType = function() end}
+language = {Add = function() end}
+dofile("lua/cw/shared/cw_ammo.lua")
+
+ix = {}
+dofile("gamemodes/ix_cotz/schema/libs/sh_weapontables.lua")
+local ammoDirectory = "gamemodes/ix_cotz/schema/items/newammo/"
+
+local expectedSlots = {
+	["12 Gauge"] = {SG = "am_slugrounds", TR = "am_trishot", DT = "am_dartrounds", MG = "am_magnumbuck"},
+	["23x75MM"] = {SG = "am_slugrounds"},
+	[".45 ACP -41-"] = {},
+	["Gauss Battery"] = {},
+	["OG-7B Rocket"] = {},
+}
+local bulletVariants = {HP = "am_hollowpoint", AP = "am_armorpiercing"}
+
+local function checkBox(id, ammo)
+	local file = assert(io.open(ammoDirectory .. "sh_" .. id .. ".lua"))
+	local source = file:read("*a")
+	file:close()
+	assert(source:match('ITEM%.ammo%s*=%s*"([^"]+)"') == ammo, id .. " has the wrong ammo type")
+end
+
+local function checkAmmo(class, weapon)
+	if weapon.Base ~= "cw_base" then return end
+
+	local ammo = weapon.Primary.Ammo
+	assert(CustomizableWeaponry.ammoTypes[ammo], class .. " uses unregistered ammo " .. ammo)
+	local base = ammo:gsub(" %-%w+%-$", "")
+	local box = assert(ix.weapontables.ammotypes[base], class .. " has no inventory ammo mapping").uID
+	checkBox(box .. (ammo:match(" %-(%w+)%-$") or ""):lower(), ammo)
+	local expected = expectedSlots[ammo] or bulletVariants
+	local slot = weapon.Attachments["+reload"]
+	local count = 0
+	for subtype, attachment in pairs(expected) do
+		local variant = ammo .. " -" .. subtype .. "-"
+		assert(CustomizableWeaponry.ammoTypes[variant], class .. " is missing " .. variant)
+		assert(slot and string.find(table.concat(slot.atts, " "), attachment, 1, true), class .. " missing " .. attachment)
+		checkBox(box .. subtype:lower(), variant)
+		count = count + 1
+	end
+	assert((slot and #slot.atts or 0) == count, class .. " has unexpected ammunition choices")
 end
 
 local function load(class)
@@ -58,4 +102,66 @@ local suppressor = rifle.AttachmentModelsVM[rifle.Attachments[1].atts[1]]
 assert(suppressor.worldShift and suppressor.worldShift.x > 0, "the suppressor carries its third-person shift")
 
 local noVariants = load("cw_cotz_gamma_toz106")
-assert(not (noVariants.Attachments or {})["+reload"], "20x70MM has no registered variants")
+assert(noVariants.Primary.Ammo == ".45 ACP -41-" and not noVariants.Attachments["+reload"],
+	"the TOZ-106 takes only COTZ .410 buckshot")
+
+local classDirectory = "lua/weapons/"
+local replacementModels = {}
+local extraPorts = 0
+for class in lfs.dir(classDirectory) do
+	local file = io.open(classDirectory .. class .. "/shared.lua")
+	if file then
+		local source = file:read("*a")
+		file:close()
+		if class:match("^cw_cotz_gamma_") then
+			local weapon = load(class)
+			checkAmmo(class, weapon)
+			if weapon.Base == "cw_base" and weapon.Category == "GAMMA Weapons (Extra Ports)" then
+				extraPorts = extraPorts + 1
+			end
+		end
+		local donorClass = source:match('include%("weapons/(cw_cotz_gamma_[%w_]+)/shared%.lua"%)')
+		if donorClass then
+			local donor, replacement = load(donorClass), load(class)
+			checkAmmo(class, replacement)
+			assert(replacement.Base == "cw_base" and replacement.CotzGammaHands, class)
+			assert(replacement.ViewModel == donor.ViewModel and replacement.WorldModel == donor.WorldModel, class)
+			for action, sequence in pairs(donor.Animations) do
+				assert(replacement.Animations[action] == sequence, class .. " " .. action)
+			end
+			assert(replacement.FireSound == donor.FireSound and replacement.ReloadSpeed == donor.ReloadSpeed, class)
+			assert(replacement.Primary.Ammo ~= "20x70MM" and replacement.Damage > 0, class)
+			local key = replacement.ViewModel .. ":" .. replacement.Primary.Ammo
+			assert(not replacementModels[key], class .. " duplicates " .. tostring(replacementModels[key]))
+			replacementModels[key] = class
+		end
+	end
+end
+assert(extraPorts > 0, "the catalogue audit includes Extra Ports")
+
+local k98 = load("cw_cotz_gamma_k98_mod")
+assert(k98.CotzFixedScope.zoom == 5 and k98.CotzFixedScope.reticle:find("/k98_mod/", 1, true))
+assert(load("cw_cotz_gamma_fnx45_custom").CotzFixedScope.zoom == 1)
+
+local deagle = load("cw_deagle")
+assert(deagle.Primary.Ammo == ".50 AE" and deagle.Primary.ClipSize == 7 and deagle.Damage == 180)
+assert(load("cw_an94k").FireModes[1] == "2burst", "AN-94 starts in burst")
+local sks = load("cw_sks")
+assert(sks.Primary.Ammo == "7.62x39MM" and sks.Primary.ClipSize == 10)
+local sks545 = load("cw_saigasport545")
+assert(sks545.Primary.Ammo == "5.45x39MM" and sks545.Primary.ClipSize == 10)
+local mts255 = load("cw_lax410s")
+assert(mts255.Primary.ClipSize == 5 and mts255.Primary.Ammo == ".45 ACP -41-" and not mts255.Chamberable)
+local vssk = load("cw_vssk")
+assert(vssk.Primary.Ammo == "12.7x55mm" and vssk.Primary.ClipSize == 5 and vssk.Damage == 650)
+assert(load("cw_m1911chic").FireModes[1] == "auto" and SWEP.Damage == 70 and SWEP.Primary.Ammo == ".45 ACP")
+
+local doubleBarrel = load("cw_toz34")
+doubleBarrel.FireMode = "2burst"
+doubleBarrel.Recoil_Orig = doubleBarrel.Recoil
+doubleBarrel.Clip1 = function() return 2 end
+doubleBarrel:IndividualThink()
+assert(doubleBarrel.AmmoPerShot == 2 and doubleBarrel.Shots == 18)
+doubleBarrel.Clip1 = function() return 1 end
+doubleBarrel:IndividualThink()
+assert(doubleBarrel.AmmoPerShot == 1 and doubleBarrel.Shots == 9)

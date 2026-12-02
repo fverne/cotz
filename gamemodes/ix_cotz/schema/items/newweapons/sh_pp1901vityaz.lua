@@ -1,13 +1,13 @@
 ITEM.name = "PP-19-01 'Vityaz'"
 ITEM.description= "A folding-stock sub machine gun chambered for 9x19mm."
 ITEM.longdesc = "The Vityaz-SN is a 9×19mm Parabellum submachine gun developed in 2004 by Izhmash (now Kalashnikov). It is based on the AK-74 and offers a high degree of parts commonality with the AK-74. The gun is directly developed from the PP-19 Bizon."
-ITEM.model = ("models/weapons/w_smg_pp19vityaz.mdl")
+ITEM.model = "models/cotz/gamma/world/vityaz.mdl"
+ITEM.exRender = true
 ITEM.class = "cw_pp1901_vityaz"
 ITEM.weaponCategory = "primary"
 ITEM.width = 3
 ITEM.price = 17500
 ITEM.height = 2
-ITEM.validAttachments = {"md_microt1","md_eotech","md_aimpoint","md_cmore","md_reflex", "md_schmidt_shortdot", "md_tundra9mm"}
 
 ITEM.bulletweight = 0.008
 ITEM.unloadedweight = 2.9
@@ -20,9 +20,9 @@ function ITEM:GetWeight()
 end
 
 ITEM.iconCam = {
-	pos = Vector(9.5, -45, 0.80000001192093),
+	pos = Vector(-3.73267, -243.29888, 4.80072),
 	ang = Angle(0, 90, 0),
-	fov = 45,
+	fov = 9,
 }
 
 ITEM.pacData = {
@@ -34,25 +34,22 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(0, 180, 180),
-						["Position"] = Vector(16.922, -5.174, -0.666),
-						["Model"] = "models/weapons/w_smg_pp19vityaz.mdl",
+						["Angles"] = Angle(4.247, -179.51, -179.139),
+						["Model"] = "models/cotz/gamma/world/vityaz.mdl",
 						["ClassName"] = "model",
-						["Translucent"] = true,
-						["EditorExpand"] = true,
-						["UniqueID"] = "7793894673",
+						["Position"] = Vector(7.444, -5.419, -3.968),
+						["UniqueID"] = "3319668768",
 						["Bone"] = "spine 2",
-						["Name"] = "biz",
+						["Name"] = "vityaz",
 					},
 				},
 			},
 			["self"] = {
 				["AffectChildrenOnly"] = true,
 				["ClassName"] = "event",
-				["UniqueID"] = "1237579522",
+				["UniqueID"] = "3000570038",
 				["Event"] = "weapon_class",
 				["Invert"] = false,
-				["EditorExpand"] = true,
 				["Name"] = "weapon class find simple\"@@1\"",
 				["Arguments"] = "cw_pp1901_vityaz@@0",
 			},
@@ -60,8 +57,7 @@ ITEM.pacData = {
 	},
 	["self"] = {
 		["ClassName"] = "group",
-		["UniqueID"] = "2784686348",
-		["EditorExpand"] = true,
+		["UniqueID"] = "735068428",
 	},
 },
 }

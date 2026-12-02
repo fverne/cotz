@@ -14,7 +14,15 @@ function SWEP:attachSpecificAttachment(attachmentName)
 
 					return self:_attach(category, key, definition)
 				end
-				if item and item.anomalyInventoryAttachments then return end
+				if not self:CanCustomizeAttachmentSlot(category) then return end
+				if category == "+reload" then
+					if self.ActiveAttachments[attachmentName] then return end
+
+					local definition = CustomizableWeaponry:findAttachment(attachmentName)
+					if not definition then return end
+
+					return self:_attach(category, key, definition)
+				end
 
 				self:attach(category, key - 1, false)
 			end
@@ -182,11 +190,9 @@ local function CW20_Attach(ply, com, args)
 
 	local wep = ply:GetActiveWeapon()
 
-	if not IsValid(wep) or not wep.CW20Weapon or not wep.dt.State == CW_CUSTOMIZE then
+	if not IsValid(wep) or not wep.CW20Weapon or wep.dt.State ~= CW_CUSTOMIZE or wep.ixAmmoRestorePending then
 		return
 	end
-
-	if wep:GetNWBool("cotz/anomaly/inventory-attachments", false) then return end
 
 	if CustomizableWeaponry.callbacks.processCategory(wep, "disableInteractionMenu") then
 		return
@@ -204,9 +210,10 @@ local function CW20_Attach(ply, com, args)
 	if numberCategory then
 		category = numberCategory
 	end
+	if not wep:CanCustomizeAttachmentSlot(category) or not wep.Attachments[category] then return end
 
-	if wep.ixItem && category == "+reload" then
-		wep.ixItem:Unload()
+	if wep.ixItem and category == "+reload" then
+		wep.ixItem:Unload(ply)
 	end
 	wep:attach(category)
 	hook.Run("AmmoCheck", wep.Owner, wep)
@@ -253,7 +260,7 @@ local function CW20_Customize(ply, com, args)
 		return
 	end
 
-	if wep:GetNWBool("cotz/anomaly/inventory-attachments", false) then return end
+	if not wep:canOpenInteractionMenu() then return end
 
 	if wep:canCustomize() then
 		wep:toggleCustomization()

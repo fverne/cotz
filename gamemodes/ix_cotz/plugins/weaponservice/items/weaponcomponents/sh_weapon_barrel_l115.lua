@@ -1,6 +1,6 @@
-ITEM.name = "L115 Barrel"
-ITEM.description = "A replacement barrel prepared for the L115."
-ITEM.longdesc = "The mounting surfaces are cut for the L115. A technician fits this barrel together with a matching receiver to rebuild the weapon."
+ITEM.name = "Accuracy International AWSM Barrel"
+ITEM.description = "A replacement barrel prepared for the Accuracy International AWSM."
+ITEM.longdesc = "The mounting surfaces are cut for the Accuracy International AWSM. A technician fits this barrel together with a matching receiver to rebuild the weapon."
 
 ITEM.model = "models/illusion/eftcontainers/weaponparts.mdl"
 
@@ -9,7 +9,7 @@ ITEM.width = 2
 ITEM.height = 1
 ITEM.flatweight = 0.35
 
-ITEM.weaponID = "l115"
+ITEM.weaponID = "awsm"
 ITEM.componentKind = "barrel"
 ITEM.commissionRate = 0.2
 ITEM.recipe = {

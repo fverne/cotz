@@ -1,6 +1,6 @@
-ITEM.name = "SVU-A Receiver"
-ITEM.description = "A replacement receiver prepared for the SVU-A."
-ITEM.longdesc = "The action housing and its fitted mechanism are matched to the SVU-A. A technician fits this receiver together with a matching barrel to rebuild the weapon."
+ITEM.name = "OTs-03A SVU-A Receiver"
+ITEM.description = "A replacement receiver prepared for the OTs-03A SVU-A."
+ITEM.longdesc = "The action housing and its fitted mechanism are matched to the OTs-03A SVU-A. A technician fits this receiver together with a matching barrel to rebuild the weapon."
 
 ITEM.model = "models/illusion/eftcontainers/weaponparts.mdl"
 
@@ -9,7 +9,7 @@ ITEM.width = 2
 ITEM.height = 1
 ITEM.flatweight = 0.45
 
-ITEM.weaponID = "svu"
+ITEM.weaponID = "svu_a"
 ITEM.componentKind = "receiver"
 ITEM.commissionRate = 0.2
 ITEM.recipe = {

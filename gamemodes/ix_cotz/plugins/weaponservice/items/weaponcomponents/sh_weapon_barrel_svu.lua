@@ -1,6 +1,6 @@
-ITEM.name = "SVU-A Barrel"
-ITEM.description = "A replacement barrel prepared for the SVU-A."
-ITEM.longdesc = "The mounting surfaces are cut for the SVU-A. A technician fits this barrel together with a matching receiver to rebuild the weapon."
+ITEM.name = "OTs-03A SVU-A Barrel"
+ITEM.description = "A replacement barrel prepared for the OTs-03A SVU-A."
+ITEM.longdesc = "The mounting surfaces are cut for the OTs-03A SVU-A. A technician fits this barrel together with a matching receiver to rebuild the weapon."
 
 ITEM.model = "models/illusion/eftcontainers/weaponparts.mdl"
 
@@ -9,7 +9,7 @@ ITEM.width = 2
 ITEM.height = 1
 ITEM.flatweight = 0.35
 
-ITEM.weaponID = "svu"
+ITEM.weaponID = "svu_a"
 ITEM.componentKind = "barrel"
 ITEM.commissionRate = 0.2
 ITEM.recipe = {

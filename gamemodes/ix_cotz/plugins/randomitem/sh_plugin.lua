@@ -6,6 +6,7 @@ PLUGIN.desc = "Weight based random item selection. Can also persist a list of dr
 
 function PLUGIN:LoadData()
 	ix.randomitems.droppedplayeritems = self:GetData() or {}
+	ix.firearmMigration.MigrateDroppedItems(ix.randomitems.droppedplayeritems)
 end
 
 function PLUGIN:SaveData()

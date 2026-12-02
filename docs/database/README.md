@@ -68,3 +68,14 @@ legacy save hook. Verify reconnect, character switching, task/kill rewards, admi
 travel in multiplayer. Existing saved values and database fields are retained. Reputation already
 overwritten with zero needs a known value from a backup or administrator correction using
 `/CharSetReputation`; this fix cannot reconstruct it.
+
+## Firearm renames
+
+`gamemodes/ix_cotz/schema/libs/sh_firearm_migration.lua` lists the old and new Helix item IDs.
+On connection it updates only the item definition ID in each affected database row. Item instance
+IDs, inventory positions, owner fields and item data stay attached to the same row. The same mapping
+updates stored vendor stock, dropped loot and pending rewards as those records load. Workshop
+component IDs stay compatible with components already in circulation.
+
+Deploy this change to all servers sharing the database at the same time and restart them so the
+connection hook runs against the same set of item definitions on every server.

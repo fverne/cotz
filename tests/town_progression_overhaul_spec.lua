@@ -56,13 +56,13 @@ for slug, contact in pairs(ix.townNPCs.contacts) do
 			"HP/AP ammunition has no town cash route")
 	end
 end
-for item, seller in pairs({makarov = "gasket", mp153 = "haggler", akm = "vesper",
-	mp5 = "smartass", fnfal = "quartermaster", sako85 = "spoor", suit_seva = "egghead",
+for item, seller in pairs({makarov = "gasket", mp153 = "haggler", akms = "vesper",
+	mp5a3 = "smartass", sa58 = "quartermaster", sako85 = "spoor", suit_seva = "egghead",
 	suit_skat9 = "technut", backpack_2_large = "wake", drug_morphine = "spool",
 	attachment_kevlar_2 = "suture", pso1 = "beanstalk", detectorveles = "intern"}) do
 	check(ix.townNPCs.canonicalSellers[item] == seller, "the approved specialist owns " .. item)
 end
-for _, item in ipairs({"ij600", "lax410", "ruger1022", "walkman", "cassette_standart",
+for _, item in ipairs({"toz106_m1", "ruger1022", "walkman", "cassette_standart",
 	"sharpening_stone", "sharpening_stone_fine"}) do
 	for _, contact in pairs(ix.townNPCs.contacts) do
 		check(not contact.catalogue[item], "deferred or job-awarded item stays outside progression sales")

@@ -1,6 +1,6 @@
-ITEM.name = "HK G36C Receiver"
-ITEM.description = "A replacement receiver prepared for the HK G36C."
-ITEM.longdesc = "The action housing and its fitted mechanism are matched to the HK G36C. A technician fits this receiver together with a matching barrel to rebuild the weapon."
+ITEM.name = "G36C Receiver"
+ITEM.description = "A replacement receiver prepared for the G36C."
+ITEM.longdesc = "The action housing and its fitted mechanism are matched to the G36C. A technician fits this receiver together with a matching barrel to rebuild the weapon."
 
 ITEM.model = "models/illusion/eftcontainers/weaponparts.mdl"
 

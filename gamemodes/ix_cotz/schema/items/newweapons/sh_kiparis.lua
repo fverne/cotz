@@ -1,13 +1,13 @@
-﻿ITEM.name = "OTs-02 Kiparis"
+ITEM.name = "OTs-02 Kiparis"
 ITEM.description= "A submachinegun with a folded stock. Fires 9x18mm."
 ITEM.longdesc = "A russian submachinegun, the OTS-02 is a blowback-operated weapon of a conventional design chambered in 9×18mm Makarov."
-ITEM.model = ("models/dobytchick/weapons/gmzone/deadair/w_kiparis.mdl")
+ITEM.model = "models/cotz/gamma/world/kiparis.mdl"
+ITEM.exRender = true
 ITEM.class = "cw_kiparis"
 ITEM.weaponCategory = "primary"
 ITEM.price = 6300
 ITEM.width = 3
 ITEM.height = 1
-ITEM.validAttachments = {"md_tundra9mm"}
 
 ITEM.bulletweight = 0.011
 ITEM.unloadedweight = 1.6
@@ -20,9 +20,9 @@ function ITEM:GetWeight()
 end
 
 ITEM.iconCam = {
-	ang = Angle(0, 270, 0),
-	fov = 5,
-	pos = Vector(1, 320, 0),
+	pos = Vector(2.82625, -204.09564, 0.05114),
+	ang = Angle(0, 90, 0),
+	fov = 7.8,
 }
 
 ITEM.pacData = {
@@ -34,13 +34,11 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(0, 0, 180),
-						["Position"] = Vector(4.75, -4.25, -5.38),
-						["Model"] = "models/dobytchick/weapons/gmzone/deadair/w_kiparis.mdl",
+						["Angles"] = Angle(4.247, -179.51, -179.139),
+						["Model"] = "models/cotz/gamma/world/kiparis.mdl",
 						["ClassName"] = "model",
-						["Translucent"] = true,
-						["EditorExpand"] = true,
-						["UniqueID"] = "8544325421",
+						["Position"] = Vector(3.787, -4.879, -4.293),
+						["UniqueID"] = "1218482025",
 						["Bone"] = "spine 2",
 						["Name"] = "kiparis",
 					},
@@ -49,10 +47,9 @@ ITEM.pacData = {
 			["self"] = {
 				["AffectChildrenOnly"] = true,
 				["ClassName"] = "event",
-				["UniqueID"] = "1036853672",
+				["UniqueID"] = "1067958271",
 				["Event"] = "weapon_class",
 				["Invert"] = false,
-				["EditorExpand"] = true,
 				["Name"] = "weapon class find simple\"@@1\"",
 				["Arguments"] = "cw_kiparis@@0",
 			},
@@ -60,8 +57,7 @@ ITEM.pacData = {
 	},
 	["self"] = {
 		["ClassName"] = "group",
-		["UniqueID"] = "8537651483",
-		["EditorExpand"] = true,
+		["UniqueID"] = "2796482117",
 	},
 },
 }

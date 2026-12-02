@@ -1,6 +1,6 @@
-ITEM.name = "Striker Receiver"
-ITEM.description = "A replacement receiver prepared for the Striker."
-ITEM.longdesc = "The action housing and its fitted mechanism are matched to the Striker. A technician fits this receiver together with a matching barrel to rebuild the weapon."
+ITEM.name = "Armsel Protecta Receiver"
+ITEM.description = "A replacement receiver prepared for the Armsel Protecta."
+ITEM.longdesc = "The action housing and its fitted mechanism are matched to the Armsel Protecta. A technician fits this receiver together with a matching barrel to rebuild the weapon."
 
 ITEM.model = "models/illusion/eftcontainers/weaponparts.mdl"
 
@@ -9,7 +9,7 @@ ITEM.width = 2
 ITEM.height = 1
 ITEM.flatweight = 0.45
 
-ITEM.weaponID = "striker"
+ITEM.weaponID = "protecta"
 ITEM.componentKind = "receiver"
 ITEM.commissionRate = 0.2
 ITEM.recipe = {

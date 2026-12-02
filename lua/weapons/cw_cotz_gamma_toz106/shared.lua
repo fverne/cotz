@@ -25,10 +25,11 @@ SWEP.HoldType = "ar2"
 SWEP.NormalHoldType = "ar2"
 SWEP.RunHoldType = "passive"
 SWEP.FireModes = {"bolt"}
-SWEP.Primary = {ClipSize = 2, DefaultClip = 2, Automatic = false, Ammo = "20x70MM"}
+SWEP.Primary = {ClipSize = 2, DefaultClip = 2, Automatic = false, Ammo = ".45 ACP -41-"}
 SWEP.Chamberable = true
-SWEP.Damage = 75
-SWEP.Shots = 1
+SWEP.Damage = 37.5
+SWEP.Shots = 5
+SWEP.ClumpSpread = 0.03
 SWEP.FireDelay = 0.7
 SWEP.GlobalDelayOnShoot = 1.1
 SWEP.Recoil = 4.5

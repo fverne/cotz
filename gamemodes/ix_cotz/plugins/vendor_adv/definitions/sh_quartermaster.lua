@@ -32,7 +32,7 @@ ix.npctemplates.templates["unisgnpc"] = {
 		["50ae"] = {nil, 4, SELLANDBUY, 4, 12, 1},
 
 		["glock17"] = {nil, 1, SELLANDBUY, 1, 48, 1},
-		["ar159mm"] = {nil, 1, SELLANDBUY, 1, 48, 1},
+		["udp9"] = {nil, 1, SELLANDBUY, 1, 48, 1},
 		["mp5k"] = {nil, 1, SELLANDBUY, 1, 48, 1},
 		["pp2000"] = {nil, 1, SELLANDBUY, 1, 48, 1},
 
@@ -40,7 +40,7 @@ ix.npctemplates.templates["unisgnpc"] = {
 		["stoegerddshort"] = {nil, 1, SELLANDBUY, 1, 48, 1},
 		["m3supershort"] = {nil, 1, SELLANDBUY, 1, 48, 1},
 
-		["beretta92"] = {nil, 1, SELLANDBUY, 1, 48, 1},
+		["beretta_m9a3"] = {nil, 1, SELLANDBUY, 1, 48, 1},
 		["p99"] = {nil, 1, SELLANDBUY, 1, 48, 1},
 	},
 }

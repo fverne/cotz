@@ -150,7 +150,7 @@ function SWEP:processSlotKeyPress(bind, pressed)
 		category = self.Attachments[num]
 	end
 
-	if category then
+	if category and self:CanCustomizeAttachmentSlot(num) then
 		if pressed then
 			local lastAtt = category.last
 

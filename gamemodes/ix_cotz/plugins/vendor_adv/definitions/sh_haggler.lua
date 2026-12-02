@@ -23,8 +23,8 @@ ix.npctemplates.templates["tradernpc"] = {
 		["45acp"] = {nil, 4, SELLANDBUY, 4, 12, 1},
 		["45acp41"] = {nil, 4, SELLANDBUY, 4, 12, 1},
 
-		["ij600"] = {nil, 1, SELLANDBUY, 1, 48, 1},
-		["mp27"] = {nil, 1, SELLANDBUY, 1, 48, 1},
+		["toz106_m1"] = {nil, 1, SELLANDBUY, 1, 48, 1},
+		["toz106"] = {nil, 1, SELLANDBUY, 1, 48, 1},
 		["c96"] = {nil, 1, SELLANDBUY, 1, 48, 1},
 		["cz52"] = {nil, 1, SELLANDBUY, 1, 48, 1},
 		["makarov"] = {nil, 1, SELLANDBUY, 1, 48, 1},

@@ -27,6 +27,11 @@ ix.weapontables.ammotypes["20x70MM"] = {uID = "20x70"}
 ix.weapontables.ammotypes[".700 Nitro Express"] = {uID = "700nitro"}
 ix.weapontables.ammotypes["12.7x55mm"] = {uID = "127x55"}
 ix.weapontables.ammotypes["9.3x64mm"] = {uID = "93x64"}
+ix.weapontables.ammotypes["7.92x33MM"] = {uID = "gamma_792x33"}
+ix.weapontables.ammotypes[".300 Win Mag"] = {uID = "gamma_300winmag"}
+ix.weapontables.ammotypes["23x75MM"] = {uID = "gamma_23x75"}
+ix.weapontables.ammotypes["Gauss Battery"] = {uID = "gamma_gauss"}
+ix.weapontables.ammotypes["OG-7B Rocket"] = {uID = "gamma_og7b"}
 
 ix.weapontables.attachments = {}
 

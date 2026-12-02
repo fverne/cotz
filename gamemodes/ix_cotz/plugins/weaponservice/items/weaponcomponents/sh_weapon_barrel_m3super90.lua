@@ -1,6 +1,6 @@
-ITEM.name = "M3 Super 90 Barrel"
-ITEM.description = "A replacement barrel prepared for the M3 Super 90."
-ITEM.longdesc = "The mounting surfaces are cut for the M3 Super 90. A technician fits this barrel together with a matching receiver to rebuild the weapon."
+ITEM.name = "MP-133 Barrel"
+ITEM.description = "A replacement barrel prepared for the MP-133."
+ITEM.longdesc = "The mounting surfaces are cut for the MP-133. A technician fits this barrel together with a matching receiver to rebuild the weapon."
 
 ITEM.model = "models/illusion/eftcontainers/weaponparts.mdl"
 
@@ -9,7 +9,7 @@ ITEM.width = 2
 ITEM.height = 1
 ITEM.flatweight = 0.35
 
-ITEM.weaponID = "m3super90"
+ITEM.weaponID = "mp133"
 ITEM.componentKind = "barrel"
 ITEM.commissionRate = 0.2
 ITEM.recipe = {

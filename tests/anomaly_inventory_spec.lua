@@ -47,6 +47,83 @@ local function loadBase(name)
 end
 
 local base = loadBase("sh_newweapons.lua")
+local buckshot = {Primary = {Ammo = ".45 ACP -41-"}}
+weapons = {Get = function() return buckshot end}
+game = {
+	GetAmmoID = function(name) return name end,
+	GetAmmoName = function(id) return id end,
+}
+local oldAmmo = {
+	previousAmmo = "20x70MM",
+	data = {ammo = 3, equip = true},
+	GetOwner = function() end,
+	GetData = function(self, key, fallback) return self.data[key] or fallback end,
+	SetData = function(self, key, data) self.data[key] = data end,
+}
+setmetatable(oldAmmo, {__index = base})
+local returned = 0
+local inventory = {
+	GetItemsByUniqueID = function() return {} end,
+	Add = function(_, id, _, data)
+		assert(id == "20x70", "a stored 20-gauge load returns its original shells")
+		returned = returned + data.quantity
+		return true
+	end,
+}
+local character = {GetInventory = function() return inventory end}
+local client = {
+	GetCharacter = function() return character end,
+	GetWeapon = function() return buckshot end,
+	EmitSound = function() end,
+}
+oldAmmo:ConvertStoredAmmo(client, buckshot)
+assert(oldAmmo:GetData("ammo") == 0 and oldAmmo:GetAmmoType() == ".45 ACP -41-")
+oldAmmo:SetData("ammo", 2)
+oldAmmo:SetData("ammoType", "41")
+oldAmmo:ConvertStoredAmmo(client, buckshot)
+assert(returned == 3 and oldAmmo:GetData("ammo") == 2 and oldAmmo:GetAmmoType() == ".45 ACP -41-")
+
+local alreadyBuckshot = table.Copy(oldAmmo)
+alreadyBuckshot.previousAmmo = ".45 ACP"
+alreadyBuckshot.data.gammaAmmoConverted = nil
+setmetatable(alreadyBuckshot, {__index = base})
+alreadyBuckshot:ConvertStoredAmmo(client, buckshot)
+assert(returned == 3 and alreadyBuckshot:GetData("ammo") == 2 and alreadyBuckshot:GetData("ammoType") == nil)
+
+local sks = {Primary = {Ammo = "7.62x39MM", ClipSize = 10}, Chamberable = false}
+weapons.Get = function() return sks end
+local savedSKS = table.Copy(oldAmmo)
+savedSKS.previousAmmo = nil
+savedSKS.limitStoredAmmo = true
+savedSKS.data = {ammo = 28, ammoType = "AP", equip = true}
+setmetatable(savedSKS, {__index = base})
+inventory.Add = function(_, id, _, data)
+	assert(id == "762x39ap")
+	returned = returned + data.quantity
+	return true
+end
+savedSKS:PrepareStoredAmmo(client, sks)
+assert(savedSKS:GetData("ammo") == 10 and returned == 21)
+savedSKS:PrepareStoredAmmo(client, sks)
+assert(savedSKS:GetData("ammo") == 10 and returned == 21, "restoring again cannot refund the same rounds")
+
+local sks545 = {Primary = {Ammo = "5.45x39MM", ClipSize = 10}, Chamberable = false}
+weapons.Get = function() return sks545 end
+local interimSKS = table.Copy(savedSKS)
+interimSKS.previousConvertedAmmo = "7.62x39MM"
+interimSKS.data.gammaAmmoConverted = true
+setmetatable(interimSKS, {__index = base})
+interimSKS:PrepareStoredAmmo(client, sks545)
+assert(returned == 31 and interimSKS:GetData("ammo") == 0 and interimSKS:GetAmmoType() == "5.45x39MM")
+interimSKS:SetData("ammo", 4)
+interimSKS:PrepareStoredAmmo(client, sks545)
+assert(returned == 31 and interimSKS:GetData("ammo") == 4, "keep a load from the new calibre")
+local originalSKS = table.Copy(savedSKS)
+originalSKS.previousConvertedAmmo = "7.62x39MM"
+setmetatable(originalSKS, {__index = base})
+originalSKS:PrepareStoredAmmo(client, sks545)
+assert(returned == 31 and originalSKS:GetAmmoType() == "5.45x39MM -AP-")
+
 local firearmCount, reskinCount = 0, 0
 local classes, anomalyHardware, standardHardware = {}, {}, {}
 for file in lfs.dir(PREFIX .. "items/newweapons") do
@@ -54,13 +131,14 @@ for file in lfs.dir(PREFIX .. "items/newweapons") do
 	if file:match("^sh_.*%.lua$") and not file:match("^sh_debug_") then
 		local firearm = setmetatable(loadItem("newweapons", file), {__index = base})
 		firearm.uniqueID = file:match("^sh_(.*)%.lua$")
-		local sourceClass = PROFILES.GetSourceClass(firearm.class)
+		local sourceClass = PROFILES.GetSourceClass(firearm.class, firearm.model)
 		assert(PROFILES.weapons[sourceClass], file)
 		local isReskin = file:match("^sh_anomaly_reskin_")
 		local isStandalone = not isReskin and file:match("^sh_anomaly_")
 		local profile = PROFILES.GetForModel(firearm.class, firearm.model)
 		local suppressor = profile and profile.suppressor
 		classes[firearm.class] = true
+		classes[sourceClass] = true
 		local declaredAttachments, declaredCanAttach = firearm.validAttachments, firearm.canAttach
 		local extra = table.HasValue(firearm.validAttachments, "md_foregrip")
 		firearm:OnRegistered()
@@ -115,7 +193,7 @@ for file in lfs.dir(PREFIX .. "items/newweapons") do
 		end
 		if profile then
 			assert(muzzleCount == (suppressor and 1 or 0), file)
-			for _, id in ipairs(PROFILES.GetSights(firearm.class)) do
+			for _, id in ipairs(PROFILES.GetSights(firearm.class, firearm.model)) do
 				assert(table.HasValue(firearm.validAttachments, id), file .. " missing " .. id)
 			end
 		end
@@ -130,6 +208,8 @@ for class in pairs(PROFILES.weapons) do assert(classes[class], class) end
 
 assert(not PROFILES.GetForModel("cw_mp5", "models/srp/weapons/w_mp5.mdl"))
 assert(PROFILES.GetForModel("cw_mp5", "models/flaymi/anomaly/weapons/w_models/wpn_mp5.mdl"))
+assert(PROFILES.GetSourceClass("cw_mp5", "models/cotz/gamma/view/mp5.mdl") == "cw_cotz_gamma_mp5")
+assert(PROFILES.GetSourceClass("cw_mp5", "models/cotz/gamma/world/mp5.mdl") == "cw_cotz_gamma_mp5")
 assert(PROFILES.GetForModel("cw_cotz_anomaly_mp5", "models/flaymi/anomaly/weapons/w_models/wpn_mp5.mdl"))
 assert(not PROFILES.GetForModel("cw_cotz_anomaly_mp5", "models/srp/weapons/w_mp5.mdl"))
 
@@ -167,6 +247,10 @@ local sourceFile = assert(io.open("lua/weapons/cw_base/sv_attachments.lua"))
 local source = sourceFile:read("*a"):gsub("&&", "and")
 sourceFile:close()
 assert(load(source))()
+sourceFile = assert(io.open("lua/weapons/cw_base/sh_general.lua"))
+local slotPolicy = sourceFile:read("*a"):match("(function SWEP:CanCustomizeAttachmentSlot%(category%)\n.-\nend)")
+sourceFile:close()
+assert(load(slotPolicy))()
 
 local calls = 0
 local function getData(item, key, default)
@@ -235,8 +319,24 @@ assert(calls == 1, "Restoration must be idempotent when the item is already inst
 equipped.ActiveAttachments = {}
 equipped:attachSpecificAttachment(OPTIC)
 assert(calls == 2, "A newly equipped SWEP must restore the saved attachment.")
+CW_CUSTOMIZE = 6
+equipped.dt.State = CW_CUSTOMIZE
+equipped.Attachments["+reload"] = {atts = {"am_hollowpoint", "am_armorpiercing"}}
+local cycled, unloaded
+equipped.attach = function(_, category) cycled = category end
+rifle.Unload = function(_, owner) unloaded = owner end
+CustomizableWeaponry.callbacks = {processCategory = function() end}
+hook.Run = function() end
 commands.cw_attach(client, nil, {"1"})
-assert(calls == 2, "Native CW cycling must respect inventory ownership.")
+assert(not cycled and not unloaded, "Native CW hardware cycling must respect inventory ownership.")
+commands.cw_attach(client, nil, {"+reload"})
+assert(cycled == "+reload" and unloaded == client, "Inventory-managed guns can cycle ammo and unload the old variant.")
+equipped._attach = function(self, category, index, definition)
+	assert(category == "+reload" and index == 2 and definition.name == "am_armorpiercing")
+	self.ActiveAttachments[definition.name] = true
+end
+equipped:attachSpecificAttachment("am_armorpiercing")
+assert(equipped.ActiveAttachments.am_armorpiercing, "Inventory-managed guns restore the exact saved ammo variant.")
 
 local detached = 0
 equipped.detach = function(_, group)

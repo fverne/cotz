@@ -1,14 +1,14 @@
 ITEM.name = "Glock 17"
-ITEM.description= "An Austrian handgun that fires 9x19mm."
-ITEM.longdesc = "The Glock is an Austrian polymer handgun, famous for it's price, reliability and trigger safety mechanism.\nIt's favored by police agencies around the world and comes in many flavors."
-ITEM.model = "models/cw2_g18/w_dmg_glock.mdl"
+ITEM.description = "Glock 17, chambered for 9x19mm."
+ITEM.longdesc = "A classic polymer-framed, short recoil-operated pistol trusted by law enforcement officers and military personnel around the globe because of its unsurpassed reliability, optimal magazine capacity and low weight. The Glock 17 is easy to operate and maintain and is a versatile weapon that can be used for self-defense, target shooting, or combat situations. This pistol has been equipped with an integrated base for sight installation, a tactical rubber grip and a threaded barrel among various internal modifications."
+ITEM.model = "models/cotz/gamma/world/glock17_m1.mdl"
+ITEM.exRender = true
 ITEM.class = "cw_glock17"
 ITEM.weaponCategory = "secondary"
 ITEM.price = 4800
 ITEM.width = 2
 ITEM.height = 1
 
-ITEM.validAttachments = {"md_tundra9mm"}
 
 ITEM.bulletweight = 0.008
 ITEM.unloadedweight = 0.625
@@ -21,9 +21,9 @@ function ITEM:GetWeight()
 end
 
 ITEM.iconCam = {
-	pos = Vector(20, 0, -2.9000000953674),
-	ang = Angle(0, 180, 5),
-	fov = 45,
+	pos = Vector(1.61163, -203.74102, 0.83113),
+	ang = Angle(0, 90, 0),
+	fov = 2.908,
 }
 
 ITEM.pacData = {
@@ -35,25 +35,22 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Model"] = "models/cw2_g18/w_dmg_glock.mdl",
+						["Angles"] = Angle(-16.447, -95.444, -31.473),
+						["Model"] = "models/cotz/gamma/world/glock17_m1.mdl",
 						["ClassName"] = "model",
-						["Translucent"] = true,
-						["Position"] = Vector(-6.774, 2.172, 3.359),
-						["EditorExpand"] = true,
-						["UniqueID"] = "3547633835",
+						["Position"] = Vector(-7.997, 5.106, 2.432),
+						["UniqueID"] = "787531927",
 						["Bone"] = "pelvis",
-						["Name"] = "glock17",
-						["Angles"] = Angle(180, 0, 210),
+						["Name"] = "glock17_m1",
 					},
 				},
 			},
 			["self"] = {
 				["AffectChildrenOnly"] = true,
 				["ClassName"] = "event",
-				["UniqueID"] = "1640766402",
+				["UniqueID"] = "1509423105",
 				["Event"] = "weapon_class",
 				["Invert"] = false,
-				["EditorExpand"] = true,
 				["Name"] = "weapon class find simple\"@@1\"",
 				["Arguments"] = "cw_glock17@@0",
 			},
@@ -61,8 +58,7 @@ ITEM.pacData = {
 	},
 	["self"] = {
 		["ClassName"] = "group",
-		["UniqueID"] = "1980487467",
-		["EditorExpand"] = true,
+		["UniqueID"] = "3237915067",
 	},
 },
 }

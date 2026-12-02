@@ -1,6 +1,6 @@
 -- Ammunition variants a GAMMA port offers in CW's Ammo slot, in the order COTZ's other weapons list them. A gun
--- gets every variant that CW registers for its calibre (lua/cw/shared/cw_ammo.lua), so calibres without variants,
--- such as 20x70MM, keep their single ammunition.
+-- gets every variant that CW registers for its calibre (lua/cw/shared/cw_ammo.lua).
+-- Dedicated .410 guns already use a specific load and keep their single ammunition.
 local VARIANTS = {
 	{suffix = "-HP-", attachment = "am_hollowpoint"},
 	{suffix = "-AP-", attachment = "am_armorpiercing"},
@@ -21,7 +21,12 @@ return function(weapon)
 			choices[#choices + 1] = variant.attachment
 		end
 	end
-	if #choices == 0 then return end
+	if #choices == 0 then
+		if weapon.Attachments then
+			weapon.Attachments["+reload"] = nil
+		end
+		return
+	end
 
 	weapon.Attachments = weapon.Attachments or {}
 	weapon.Attachments["+reload"] = {header = "Ammo", offset = SLOT_OFFSET, atts = choices}

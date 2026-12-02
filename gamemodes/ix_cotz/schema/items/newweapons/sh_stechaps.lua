@@ -1,13 +1,13 @@
 ITEM.name = "Stechkin APS"
 ITEM.description= "A fully-automatic handgun with a large magazine. Fires 9x18mm."
 ITEM.longdesc = "When the Stetchkin automatic pistol was phased out of Soviet army service, a few hundred mysteriously made their way into the Zone.\nIt's low weight, fully automatic capacity and concealability makes it an useful alternative to a submachinegun.\nAutomatic fire makes recoil control an issue."
-ITEM.model = "models/weapons/w_ma85_wf_pt10.mdl"
+ITEM.model = "models/cotz/gamma/world/aps.mdl"
+ITEM.exRender = true
 ITEM.class = "cw_stechaps"
 ITEM.weaponCategory = "secondary"
 ITEM.price =  7500
 ITEM.width = 2
 ITEM.height = 1
-ITEM.validAttachments = {"md_tundra9mm"}
 
 ITEM.bulletweight = 0.011
 ITEM.unloadedweight = 1.22
@@ -19,8 +19,6 @@ function ITEM:GetWeight()
   return self:GetData("weight", self.unloadedweight) + (self.bulletweight * self:GetData("ammo", 0))
 end
 
-ITEM.exRender = false
-ITEM.img = ix.util.GetMaterial("vgui/hud/weapons/stechaps.png")
 
 ITEM.pacData = {
 [1] = {
@@ -31,25 +29,22 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Model"] = "models/weapons/w_ma85_wf_pt10.mdl",
+						["Angles"] = Angle(-16.447, -95.444, -31.473),
+						["Model"] = "models/cotz/gamma/world/aps.mdl",
 						["ClassName"] = "model",
-						["Translucent"] = true,
-						["Position"] = Vector(-5.97, -1.028, 4.074),
-						["EditorExpand"] = true,
-						["UniqueID"] = "3532329835",
+						["Position"] = Vector(-7.904, 5.99, 1.379),
+						["UniqueID"] = "266565401",
 						["Bone"] = "pelvis",
-						["Name"] = "stech aps",
-						["Angles"] = Angle(-30, 180, 0),
+						["Name"] = "aps",
 					},
 				},
 			},
 			["self"] = {
 				["AffectChildrenOnly"] = true,
 				["ClassName"] = "event",
-				["UniqueID"] = "1640777222",
+				["UniqueID"] = "2028226447",
 				["Event"] = "weapon_class",
 				["Invert"] = false,
-				["EditorExpand"] = true,
 				["Name"] = "weapon class find simple\"@@1\"",
 				["Arguments"] = "cw_stechaps@@0",
 			},
@@ -57,8 +52,13 @@ ITEM.pacData = {
 	},
 	["self"] = {
 		["ClassName"] = "group",
-		["UniqueID"] = "1915262467",
-		["EditorExpand"] = true,
+		["UniqueID"] = "3790411317",
 	},
 },
+}
+
+ITEM.iconCam = {
+	pos = Vector(2.76262, -110.51568, 0.94472),
+	ang = Angle(0, 90, 0),
+	fov = 6.093,
 }

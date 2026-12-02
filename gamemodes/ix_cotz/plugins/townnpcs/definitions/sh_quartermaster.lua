@@ -90,7 +90,7 @@ PLUGIN:Register("quartermaster", {
 			step = "v3/nato-rifles/l85",
 			terms = {nil, 1, "SELLONLY", 1, 48, 1},
 		},
-		m16a4 = {
+		m4a1_burst = {
 			step = "v3/nato-rifles/m16a4",
 			terms = {nil, 1, "SELLONLY", 1, 48, 1},
 		},
@@ -98,7 +98,7 @@ PLUGIN:Register("quartermaster", {
 			step = "v3/nato-rifles/lr300",
 			terms = {nil, 1, "SELLONLY", 1, 48, 1},
 		},
-		sg552 = {
+		sg550 = {
 			step = "v3/nato-rifles/sg552",
 			terms = {nil, 1, "SELLONLY", 1, 48, 1},
 		},
@@ -122,7 +122,7 @@ PLUGIN:Register("quartermaster", {
 			step = "v3/nato-rifles/g3a3",
 			terms = {nil, 1, "SELLONLY", 1, 48, 1},
 		},
-		fnfal = {
+		sa58 = {
 			step = "v3/nato-rifles/fnfal",
 			terms = {nil, 1, "SELLONLY", 1, 48, 1},
 		},
@@ -268,11 +268,11 @@ PLUGIN:Register("quartermaster", {
 		{
 			id = "v3/nato-rifles/m16a4",
 			branch = "nato-rifles",
-			name = "M16A4",
+			name = "M4A1",
 			kind = "delivery",
 			requires = {"v3/nato-rifles/l85", "v3/nato-rifles/m16a4/stock"},
-			briefing = "The M16A4 purchase route uses this delivery. Check all the entries. I prefer a person who takes a minute to understand the request to one who agrees immediately and renegotiates it from outside.",
-			completion = "M16A4 purchase access is ready. Every required entry has arrived.",
+			briefing = "The burst-fire M4A1 purchase route uses this delivery. Check all the entries. I prefer a person who takes a minute to understand the request to one who agrees immediately and renegotiates it from outside.",
+			completion = "burst-fire M4A1 purchase access is ready. Every required entry has arrived.",
 			requirements = {
 				{pool = "town_expansion_429fc498f1b3", quantity = 1, mode = "random"},
 			},
@@ -326,7 +326,7 @@ PLUGIN:Register("quartermaster", {
 		{
 			id = "v3/nato-rifles/sg552",
 			branch = "nato-rifles",
-			name = "SIG SG 552",
+			name = "SIG SG 550",
 			kind = "delivery",
 			requires = {"v3/nato-rifles/lr300", "v3/nato-rifles/sg552/stock"},
 			briefing = "The SG 552 is available through this request. Bring what is listed. I have no reason to complicate a clear supply agreement by asking you to justify every other item in your kit.",
@@ -344,7 +344,7 @@ PLUGIN:Register("quartermaster", {
 		{
 			id = "v3/nato-rifles/g36c/stock",
 			branch = "nato-rifles",
-			name = "SIG SG 552 stock increase",
+			name = "SIG SG 550 stock increase",
 			kind = "delivery",
 			requires = {"v3/nato-rifles/sg552"},
 			briefing = "I'd like this SG 552 reserve order completed before proceeding. It increases how much stock can be held for you. A useful reserve is part of procurement even when the next rifle has captured everyone's attention.",
@@ -354,7 +354,7 @@ PLUGIN:Register("quartermaster", {
 				{pool = "town_expansion_a9671194f353", quantity = 1, mode = "any"},
 			},
 			stock = {
-				items = {"sg552"},
+				items = {"sg550"},
 				bonus = 1,
 			},
 			intermissionFor = "v3/nato-rifles/g36c",
@@ -367,7 +367,7 @@ PLUGIN:Register("quartermaster", {
 		{
 			id = "v3/nato-rifles/g36c",
 			branch = "nato-rifles",
-			name = "HK G36C",
+			name = "G36C",
 			kind = "delivery",
 			requires = {"v3/nato-rifles/sg552", "v3/nato-rifles/g36c/stock"},
 			briefing = "For the G36C, this is the supply request. Complete it before treating the rifle as available to buy. I would rather repeat a clear condition now than discuss why somebody's departure depended on assuming it away.",
@@ -385,7 +385,7 @@ PLUGIN:Register("quartermaster", {
 		{
 			id = "v3/nato-rifles/aug/stock",
 			branch = "nato-rifles",
-			name = "HK G36C stock increase",
+			name = "G36C stock increase",
 			kind = "delivery",
 			requires = {"v3/nato-rifles/g36c"},
 			briefing = "This order increases the G36C reserve. Bring the smaller delivery here. Keep it separate from the AUG request; the two arrangements have different results even if you intend to finish both.",
@@ -450,7 +450,7 @@ PLUGIN:Register("quartermaster", {
 		{
 			id = "v3/nato-rifles/f2000",
 			branch = "nato-rifles",
-			name = "f2000",
+			name = "FN F2000",
 			kind = "delivery",
 			requires = {"v3/nato-rifles/aug", "v3/nato-rifles/f2000/stock"},
 			briefing = "For the F2000, bring this procurement order. A distinctive rifle attracts enough commentary without mine. The terms you need from me are the supplies listed and purchase access after the full delivery.",
@@ -469,7 +469,7 @@ PLUGIN:Register("quartermaster", {
 		{
 			id = "v3/nato-rifles/hk416/stock",
 			branch = "nato-rifles",
-			name = "f2000 stock increase",
+			name = "FN F2000 stock increase",
 			kind = "delivery",
 			requires = {"v3/nato-rifles/f2000"},
 			briefing = "This is the F2000 reserve request. Complete it and capacity rises. An allowance is useful precisely because you needn't argue for it again whenever stock comes in.",
@@ -627,7 +627,7 @@ PLUGIN:Register("quartermaster", {
 		{
 			id = "v3/nato-rifles/fnfal",
 			branch = "nato-rifles",
-			name = "fnfal",
+			name = "sa58",
 			kind = "delivery",
 			requires = {"v3/nato-rifles/g3a3", "v3/nato-rifles/fnfal/stock"},
 			briefing = "The FAL requires this supply request. Bring all entries back here. I appreciate a measured undertaking more than a quick assurance; the supplies still have to be carried by the person agreeing to the delivery.",
@@ -663,7 +663,7 @@ PLUGIN:Register("quartermaster", {
 				{pool = "town_expansion_8e5e40077d43", quantity = 1, mode = "any"},
 			},
 			stock = {
-				items = {"fnfal"},
+				items = {"sa58"},
 				bonus = 1,
 			},
 			intermissionFor = "v3/nato-rifles/m14",
@@ -681,11 +681,11 @@ PLUGIN:Register("quartermaster", {
 		{
 			id = "v3/nato-rifles/m14",
 			branch = "nato-rifles",
-			name = "m14",
+			name = "M14 EBR",
 			kind = "delivery",
 			requires = {"v3/nato-rifles/fnfal", "v3/nato-rifles/m14/stock"},
-			briefing = "The M14 is the final purchase arrangement in this line. Bring the full procurement request. We can conclude the series as we began it: clear terms, a complete return, and no need to make the delivery mean anything beyond what was agreed.",
-			completion = "M14 purchase access is approved. The rifle procurement line is complete.",
+			briefing = "The M14 EBR is the final purchase arrangement in this line. Bring the full procurement request. We can conclude the series as we began it: clear terms, a complete return, and no need to make the delivery mean anything beyond what was agreed.",
+			completion = "M14 EBR purchase access is approved. The rifle procurement line is complete.",
 			requirements = {
 				{pool = "town_expansion_cdb68b829caa", quantity = 4, mode = "any"},
 				{pool = "town_expansion_867a15727340", quantity = 3, mode = "any"},

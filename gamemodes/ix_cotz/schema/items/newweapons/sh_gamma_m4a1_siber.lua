@@ -40,7 +40,7 @@ ITEM.pacData = {
 						["Position"] = Vector(9.815, -4.908, -2.556),
 						["UniqueID"] = "1598683681",
 						["Bone"] = "spine 2",
-						["Name"] = "m4a1_siber",
+						["Name"] = "hk416",
 					},
 				},
 			},

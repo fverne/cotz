@@ -1,13 +1,13 @@
 ITEM.name = "SV-98"
 ITEM.description= "A Russian sniper rifle. Fires 7.62x54mm."
 ITEM.longdesc = "The SV-98 is a Russian-made sniper rifle that was based on a civillian sport shooting rifle by Izhmash. \nAccording to the manufacturer, the rifle can be used to engage targets up to 1000 meters. But that requires match ammunition, which is hard to find in the Zone. \nEven without a sight or suppressor, the rifle is a substantial load."
-ITEM.model = ("models/weapons/w_sv98_scopeless.mdl")
+ITEM.model = "models/cotz/gamma/world/sv98.mdl"
+ITEM.exRender = true
 ITEM.class = "cw_sv98"
 ITEM.weaponCategory = "primary"
 ITEM.price = 38500
 ITEM.width = 6
 ITEM.height = 1
-ITEM.validAttachments = {"md_microt1","md_eotech","md_aimpoint","md_cmore","md_schmidt_shortdot","md_acog","md_nightforce_nxs","md_reflex","md_saker","md_foregrip"}
 
 ITEM.bulletweight = 0.022
 ITEM.unloadedweight = 5.8
@@ -19,8 +19,6 @@ function ITEM:GetWeight()
   return self:GetData("weight", self.unloadedweight) + (self.bulletweight * self:GetData("ammo", 0))
 end
 
-ITEM.exRender = false
-ITEM.img = ix.util.GetMaterial("vgui/hud/weapons/sv98.png")
 
 ITEM.pacData = {
 [1] = {
@@ -31,13 +29,11 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(0, 0, 180),
-						["Position"] = Vector(2.152, -4.554, -3.132),
-						["Model"] = "models/weapons/w_sv98_scopeless.mdl",
+						["Angles"] = Angle(4.247, -179.51, -179.139),
+						["Model"] = "models/cotz/gamma/world/sv98.mdl",
 						["ClassName"] = "model",
-						["Translucent"] = true,
-						["EditorExpand"] = true,
-						["UniqueID"] = "8544253421",
+						["Position"] = Vector(15.806, -5.111, -0.413),
+						["UniqueID"] = "4006422133",
 						["Bone"] = "spine 2",
 						["Name"] = "sv98",
 					},
@@ -46,10 +42,9 @@ ITEM.pacData = {
 			["self"] = {
 				["AffectChildrenOnly"] = true,
 				["ClassName"] = "event",
-				["UniqueID"] = "1234444222",
+				["UniqueID"] = "2580158179",
 				["Event"] = "weapon_class",
 				["Invert"] = false,
-				["EditorExpand"] = true,
 				["Name"] = "weapon class find simple\"@@1\"",
 				["Arguments"] = "cw_sv98@@0",
 			},
@@ -57,8 +52,13 @@ ITEM.pacData = {
 	},
 	["self"] = {
 		["ClassName"] = "group",
-		["UniqueID"] = "8412651483",
-		["EditorExpand"] = true,
+		["UniqueID"] = "12797785",
 	},
 },
+}
+
+ITEM.iconCam = {
+	pos = Vector(11.23982, -242.28677, 3.1491),
+	ang = Angle(0, 90, 0),
+	fov = 12.467,
 }

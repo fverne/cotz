@@ -1,13 +1,13 @@
 ITEM.name = "Five-seveN"
 ITEM.description= "A polymer-framed pistol chambered for 5.7x28mm."
 ITEM.longdesc = "The Five-seveN and its iconic cartridge, the FN 5.7x28mm, was designed to replace the aging 9x19mm cartridge.\nThe cartridge sports excellent penetration power and impressively tight groupings.\nAcquiring the FiveseveN in the Zone is fairly tough and will cost you dearly, as will supplying the pistol with ammunition."
-ITEM.model = "models/weapons/w_pist_fiveseven.mdl"
+ITEM.model = "models/cotz/gamma/world/fn57.mdl"
+ITEM.exRender = true
 ITEM.class = "cw_fiveseven"
 ITEM.weaponCategory = "secondary"
 ITEM.price = 17500
 ITEM.width = 2
 ITEM.height = 1
-ITEM.validAttachments = {"md_microt1","md_eotech","md_rmr","md_tundra9mm"}
 
 ITEM.bulletweight = 0.006
 ITEM.unloadedweight = 0.610
@@ -20,9 +20,9 @@ function ITEM:GetWeight()
 end
 
 ITEM.iconCam = {
-	pos = Vector(3, -205, 3.4000000953674),
+	pos = Vector(2.35292, -241.25641, 0.84682),
 	ang = Angle(0, 90, 0),
-	fov = 4,
+	fov = 2.515,
 }
 
 ITEM.pacData = {
@@ -34,25 +34,22 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Model"] = "models/weapons/w_pist_fiveseven.mdl",
+						["Angles"] = Angle(-16.447, -95.444, -31.473),
+						["Model"] = "models/cotz/gamma/world/fn57.mdl",
 						["ClassName"] = "model",
-						["Translucent"] = true,
-						["Position"] = Vector(-10.246, 4.888, -1.755),
-						["EditorExpand"] = true,
-						["UniqueID"] = "3544603835",
+						["Position"] = Vector(-8.414, 5.761, 1.89),
+						["UniqueID"] = "1531746387",
 						["Bone"] = "pelvis",
-						["Name"] = "five7",
-						["Angles"] = Angle(0, 270, -30),
+						["Name"] = "fn57",
 					},
 				},
 			},
 			["self"] = {
 				["AffectChildrenOnly"] = true,
 				["ClassName"] = "event",
-				["UniqueID"] = "1087768762",
+				["UniqueID"] = "743155909",
 				["Event"] = "weapon_class",
 				["Invert"] = false,
-				["EditorExpand"] = true,
 				["Name"] = "weapon class find simple\"@@1\"",
 				["Arguments"] = "cw_fiveseven@@0",
 			},
@@ -60,8 +57,7 @@ ITEM.pacData = {
 	},
 	["self"] = {
 		["ClassName"] = "group",
-		["UniqueID"] = "1197387467",
-		["EditorExpand"] = true,
+		["UniqueID"] = "3041065343",
 	},
 },
 }

@@ -68,13 +68,13 @@ ix.randomitems.tables["worldspawn_3"] = {
   {64, {"hidestash_2"}},
   {26, {"hidestash_3"}},
 
-  {60, {"fort12", {["durability"] = 5, ["ammo"] = 5}}},
+  {60, {"fort17", {["durability"] = 5, ["ammo"] = 5}}},
   {53, {"lugerp08", {["durability"] = 5, ["ammo"] = 3}}},
   {43, {"m1911", {["durability"] = 5, ["ammo"] = 4}}},
-  {19, {"ar159mm", {["durability"] = 5, ["ammo"] = 3}}},
-  {57, {"sten", {["durability"] = 5, ["ammo"] = 7}}},
+  {19, {"udp9", {["durability"] = 5, ["ammo"] = 3}}},
+  {57, {"uzi_micro", {["durability"] = 5, ["ammo"] = 7}}},
   {53, {"ppsh", {["durability"] = 5, ["ammo"] = 6}}},
-  {30, {"lax410", {["durability"] = 5, ["ammo"] = 2}}},
+  {30, {"mts255", {["durability"] = 5, ["ammo"] = 2}}},
 
   {45, {"9x18", {["quantity"] = 17}}},
   {56, {"22lrhp", {["quantity"] = 18}}},

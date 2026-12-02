@@ -1,13 +1,13 @@
 ITEM.name = "PKM"
 ITEM.description= "A large machinegun. Fires 7.62x54mm."
 ITEM.longdesc = "The PK is a 7.62x54mm general-purpose machine gun designed in the Soviet Union and currently in production in Russia.\nThe original PK machine gun was introduced in 1961 and then the improved PKM in 1969 to replace the SGM and RP-46 machine guns in Soviet service.\nIt remains in use as a front-line infantry and vehicle-mounted weapon with Russia's armed forces.\nThe PK has been exported extensively and produced in several other countries under license."
-ITEM.model = ("models/weapons/w_mach_pkmbenis.mdl")
+ITEM.model = "models/cotz/gamma/world/pkm_siber.mdl"
+ITEM.exRender = true
 ITEM.class = "cw_pkm"
 ITEM.weaponCategory = "primary"
 ITEM.price = 50000
 ITEM.width = 6
 ITEM.height = 2
-ITEM.validAttachments = {"md_microt1","md_eotech","md_aimpoint","md_cmore","md_reflex","md_pbs1"}
 
 ITEM.bulletweight = 0.022
 ITEM.unloadedweight = 7.9
@@ -20,9 +20,9 @@ function ITEM:GetWeight()
 end
 
 ITEM.iconCam = {
-	pos = Vector(9.5, -205, 2.5),
-	ang = Angle(0, 90, -2),
-	fov = 12.5,
+	pos = Vector(9.83437, -231.55217, -0.06431),
+	ang = Angle(0, 90, 0),
+	fov = 12.845,
 }
 
 ITEM.pacData = {
@@ -34,25 +34,22 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(0, 180, 180),
-						["Position"] = Vector(11.188, -5.175, -0.658),
-						["Model"] = "models/weapons/w_mach_pkmbenis.mdl",
+						["Angles"] = Angle(4.247, -179.51, -179.139),
+						["Model"] = "models/cotz/gamma/world/pkm_siber.mdl",
 						["ClassName"] = "model",
-						["Translucent"] = true,
-						["EditorExpand"] = true,
-						["UniqueID"] = "7923894673",
+						["Position"] = Vector(14.643, -5.304, -3.719),
+						["UniqueID"] = "2426982774",
 						["Bone"] = "spine 2",
-						["Name"] = "pkm",
+						["Name"] = "pkm_siber",
 					},
 				},
 			},
 			["self"] = {
 				["AffectChildrenOnly"] = true,
 				["ClassName"] = "event",
-				["UniqueID"] = "1237573522",
+				["UniqueID"] = "3887063520",
 				["Event"] = "weapon_class",
 				["Invert"] = false,
-				["EditorExpand"] = true,
 				["Name"] = "weapon class find simple\"@@1\"",
 				["Arguments"] = "cw_pkm@@0",
 			},
@@ -60,8 +57,7 @@ ITEM.pacData = {
 	},
 	["self"] = {
 		["ClassName"] = "group",
-		["UniqueID"] = "2787236348",
-		["EditorExpand"] = true,
+		["UniqueID"] = "2124853338",
 	},
 },
 }

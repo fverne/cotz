@@ -1,13 +1,13 @@
 ITEM.name = "IMI Desert Eagle .44"
 ITEM.description= "A large semi-automatic pistol chambered for .44 Magnum"
 ITEM.longdesc = "The IMI Desert Eagle is a semi-automatic handgun notable for chambering the largest centerfire cartridge of any magazine fed, self-loading pistol.\nThis variant is chambered in .44 Magnum.\nCompared to its larger sibling, this variant has a larger magazine and more controllable recoil.\nMore common than the .50 AE variant, but doesn't hit as hard."
-ITEM.model = "models/weapons/w_pist_deagle.mdl"
+ITEM.model = "models/cotz/gamma/world/desert_eagle_nimble.mdl"
+ITEM.exRender = true
 ITEM.class = "cw_deagle44"
 ITEM.weaponCategory = "secondary"
 ITEM.price = 14000
 ITEM.width = 2
 ITEM.height = 1
-ITEM.validAttachments = {"md_microt1","md_eotech","md_rmr","md_cobram2"}
 
 ITEM.bulletweight = 0.028
 ITEM.unloadedweight = 1.995
@@ -20,9 +20,9 @@ function ITEM:GetWeight()
 end
 
 ITEM.iconCam = {
-	pos = Vector(4, -205, 3.7000000476837),
+	pos = Vector(2.98709, -214.43757, 0.56692),
 	ang = Angle(0, 90, 0),
-	fov = 4.5,
+	fov = 3.662,
 }
 
 ITEM.pacData = {
@@ -34,34 +34,30 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Model"] = "models/weapons/w_pist_deagle.mdl",
+						["Angles"] = Angle(-16.447, -95.444, -31.473),
+						["Model"] = "models/cotz/gamma/world/desert_eagle_nimble.mdl",
 						["ClassName"] = "model",
-						["Translucent"] = true,
-						["Position"] = Vector(-10.63, 5.552, -2.062),
-						["EditorExpand"] = true,
-						["UniqueID"] = "3544642735",
+						["Position"] = Vector(-8.145, 6.404, 1.904),
+						["UniqueID"] = "245178794",
 						["Bone"] = "pelvis",
-						["Name"] = "deagle",
-						["Angles"] = Angle(0, 270, -30),
+						["Name"] = "desert_eagle_nimble",
 					},
 				},
 			},
 			["self"] = {
 				["AffectChildrenOnly"] = true,
 				["ClassName"] = "event",
-				["UniqueID"] = "1087631762",
+				["UniqueID"] = "2040140092",
 				["Event"] = "weapon_class",
 				["Invert"] = false,
-				["EditorExpand"] = true,
 				["Name"] = "weapon class find simple\"@@1\"",
-				["Arguments"] = "cw_deagle@@0",
+				["Arguments"] = "cw_deagle44@@0",
 			},
 		},
 	},
 	["self"] = {
 		["ClassName"] = "group",
-		["UniqueID"] = "1197387613",
-		["EditorExpand"] = true,
+		["UniqueID"] = "3767746694",
 	},
 },
 }

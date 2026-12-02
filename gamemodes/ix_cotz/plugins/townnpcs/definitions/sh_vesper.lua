@@ -71,12 +71,8 @@ PLUGIN:Register("vesper", {
 		workPrompt = "About the assignments.",
 	},
 	catalogue = {
-		saigasemi545 = {
+		sks_545 = {
 			step = "v3/pact-rifles/saigasemi545",
-			terms = {nil, 1, "SELLONLY", 1, 48, 1},
-		},
-		saigasemi = {
-			step = "v3/pact-rifles/saigasemi",
 			terms = {nil, 1, "SELLONLY", 1, 48, 1},
 		},
 		aks74u = {
@@ -84,18 +80,18 @@ PLUGIN:Register("vesper", {
 			terms = {nil, 1, "SELLONLY", 1, 48, 1},
 		},
 		sks = {
-			step = "v3/pact-rifles/sks",
+			step = "v3/pact-rifles/saigasemi",
 			terms = {nil, 1, "SELLONLY", 1, 48, 1},
 		},
 		ak74 = {
 			step = "v3/pact-rifles/ak74",
 			terms = {nil, 1, "SELLONLY", 1, 48, 1},
 		},
-		an94k = {
+		an94 = {
 			step = "v3/pact-rifles/an94k",
 			terms = {nil, 1, "SELLONLY", 1, 48, 1},
 		},
-		akm = {
+		akms = {
 			step = "v3/pact-rifles/akm",
 			terms = {nil, 1, "SELLONLY", 1, 48, 1},
 		},
@@ -107,7 +103,7 @@ PLUGIN:Register("vesper", {
 			step = "v3/pact-rifles/ak12",
 			terms = {nil, 1, "SELLONLY", 1, 48, 1},
 		},
-		rk95 = {
+		ak103 = {
 			step = "v3/pact-rifles/rk95",
 			terms = {nil, 1, "SELLONLY", 1, 48, 1},
 		},
@@ -119,7 +115,7 @@ PLUGIN:Register("vesper", {
 			step = "v3/pact-rifles/vss",
 			terms = {nil, 1, "SELLONLY", 1, 48, 1},
 		},
-		rpk = {
+		rpk16 = {
 			step = "v3/pact-rifles/rpk",
 			terms = {nil, 1, "SELLONLY", 1, 48, 1},
 		},
@@ -176,11 +172,11 @@ PLUGIN:Register("vesper", {
 		{
 			id = "v3/pact-rifles/saigasemi545",
 			branch = "pact-rifles",
-			name = "Saiga Semi-Automatic Rifle",
+			name = "SKS",
 			kind = "delivery",
 			requires = {},
-			briefing = "The 5.45 Saiga is the first rifle arrangement. Bring the expedition supplies listed here and I can make it available to buy. I enjoy the point where a trip is still a plan and everything seems to fit. The actual packing is usually less elegant, so read the whole order before volunteering.",
-			completion = "The 5.45 Saiga is open for purchase. Good to have the real delivery match the plan.",
+			briefing = "The 5.45 SKS is the first rifle arrangement. Bring the expedition supplies listed here and I can make it available to buy. I enjoy the point where a trip is still a plan and everything seems to fit. The actual packing is usually less elegant, so read the whole order before volunteering.",
+			completion = "The 5.45 SKS is open for purchase. Good to have the real delivery match the plan.",
 			requirements = {
 				{pool = "town_expansion_409e675b1118", quantity = 1, mode = "any"},
 			},
@@ -196,7 +192,7 @@ PLUGIN:Register("vesper", {
 			name = "5.45x39mm",
 			kind = "delivery",
 			requires = {"v3/pact-rifles/saigasemi545"},
-			briefing = "You've got the Saiga in 5.45, and a rifle without cartridges is just an elaborate walking stick. Bring this order and I'll stock rounds, so the next expedition doesn't stall on a technicality.",
+			briefing = "This order gets the 5.45 rounds for that SKS onto the shelf. A rifle without cartridges is an elaborate walking stick, and I'd rather get the supplies sorted before somebody sets off.",
 			completion = "5.45x39 is on the shelf. Take what you need for the trip. I'll want a proper account when you get back, preferably with the untidy parts left in.",
 			requirements = {
 				{pool = "town_expansion_409e675b1118", quantity = 1, mode = "any"},
@@ -211,11 +207,11 @@ PLUGIN:Register("vesper", {
 		{
 			id = "v3/pact-rifles/saigasemi",
 			branch = "pact-rifles",
-			name = "Saiga Semi-Automatic Rifle",
+			name = "7.62 SKS",
 			kind = "delivery",
 			requires = {"v3/pact-rifles/saigasemi545"},
-			briefing = "The other Saiga has a separate purchase request. This one uses the list below; don't let the matching name do the reading for you. I've persuaded myself something was familiar often enough to know how much work that can cause later.",
-			completion = "The second Saiga purchase route is open. This delivery is accounted for separately.",
+			briefing = "This order gets the 7.62 SKS reserve started. This one uses the list below. I've persuaded myself something was familiar often enough to know how much work that can cause later.",
+			completion = "The 7.62 SKS is available to purchase. This delivery is accounted for separately.",
 			requirements = {
 				{pool = "town_expansion_f4d04381205b", quantity = 1, mode = "any"},
 			},
@@ -231,7 +227,7 @@ PLUGIN:Register("vesper", {
 			name = "7.62x39mm",
 			kind = "delivery",
 			requires = {"v3/pact-rifles/saigasemi"},
-			briefing = "The other Saiga takes 7.62x39. Bring this order and I'll stock rounds for it. It's an easy cartridge to forget, and an annoying one to have run out of in the middle of nowhere.",
+			briefing = "This SKS takes 7.62x39. Bring this order and I'll stock rounds for it. It's an easy cartridge to forget, and an annoying one to have run out of in the middle of nowhere.",
 			completion = "7.62x39 is available. Pack it before you leave, not at the edge of the road when you're out of it and I'm laughing at you.",
 			requirements = {
 				{pool = "town_expansion_f4d04381205b", quantity = 1, mode = "any"},
@@ -246,16 +242,16 @@ PLUGIN:Register("vesper", {
 		{
 			id = "v3/pact-rifles/aks74u/stock",
 			branch = "pact-rifles",
-			name = "Saiga Semi-Automatic Rifle stock increase",
+			name = "SKS stock increase",
 			kind = "delivery",
 			requires = {"v3/pact-rifles/saigasemi"},
-			briefing = "I'd like the reserve for that Saiga increased before the AKs-74u. Bring this smaller order and the stock capacity rises. An allowance isn't an immediate gun, however neatly it fits the trip you were imagining.",
-			completion = "Your Saiga reserve capacity is larger. Stock still needs its ordinary refill.",
+			briefing = "I'd like the reserve for the 7.62 SKS increased before the AKs-74u. Bring this smaller order and the stock capacity rises. An allowance isn't an immediate gun, however neatly it fits the trip you were imagining.",
+			completion = "Your 7.62 SKS reserve capacity is larger. Stock still needs its ordinary refill.",
 			requirements = {
 				{pool = "town_expansion_f4d04381205b", quantity = 1, mode = "any"},
 			},
 			stock = {
-				items = {"saigasemi"},
+				items = {"sks"},
 				bonus = 1,
 			},
 			intermissionFor = "v3/pact-rifles/aks74u",
@@ -307,11 +303,11 @@ PLUGIN:Register("vesper", {
 		{
 			id = "v3/pact-rifles/sks",
 			branch = "pact-rifles",
-			name = "SKS",
+			name = "SKS supply order",
 			kind = "delivery",
 			requires = {"v3/pact-rifles/aks74u", "v3/pact-rifles/sks/stock"},
-			briefing = "The SKS is next on the purchase list. Bring these supplies back here. Sometimes the best equipment conversation is somebody having a look, deciding what they think, and getting a chance to finish saying it before a third opinion arrives.",
-			completion = "The SKS is available to purchase. I'll leave you room for your own opinion first.",
+			briefing = "Bring these supplies back before we expand the SKS reserve. Sometimes the best equipment conversation is somebody having a look, deciding what they think, and getting a chance to finish saying it before a third opinion arrives.",
+			completion = "The SKS supply order is complete. I'll leave you room for your own opinion first.",
 			requirements = {
 				{pool = "town_expansion_f4d04381205b", quantity = 1, mode = "any"},
 			},
@@ -402,11 +398,11 @@ PLUGIN:Register("vesper", {
 		{
 			id = "v3/pact-rifles/akm",
 			branch = "pact-rifles",
-			name = "akm",
+			name = "AKMS",
 			kind = "delivery",
 			requires = {"v3/pact-rifles/an94k"},
-			briefing = "The AKM has a purchase request of its own. Bring what's listed here. A choice of rifles is useful even if you never end up buying every one; nobody needs to arrange a lifetime of expeditions in a single conversation.",
-			completion = "AKM purchase access is ready. You can make the buying decision when it fits your plans.",
+			briefing = "The AKMS has a purchase request of its own. Bring what's listed here. A choice of rifles is useful even if you never end up buying every one; nobody needs to arrange a lifetime of expeditions in a single conversation.",
+			completion = "AKMS purchase access is ready. You can make the buying decision when it fits your plans.",
 			requirements = {
 				{pool = "town_expansion_43b520596561", quantity = 2, mode = "any"},
 				{pool = "town_expansion_72c916d0abcb", quantity = 1, mode = "random"},
@@ -420,17 +416,17 @@ PLUGIN:Register("vesper", {
 		{
 			id = "v3/pact-rifles/aek971/stock",
 			branch = "pact-rifles",
-			name = "akm stock increase",
+			name = "AKMS stock increase",
 			kind = "delivery",
 			requires = {"v3/pact-rifles/akm"},
-			briefing = "This order increases the AKM reserve before the AEK. Bring the whole smaller list. I appreciate a return with the agreed supplies, even when it lacks the exciting detour somebody wanted to tell me about.",
-			completion = "Your AKM stock capacity is larger. A useful result, with normal refill afterwards.",
+			briefing = "This order increases the AKMS reserve before the AEK. Bring the whole smaller list. I appreciate a return with the agreed supplies, even when it lacks the exciting detour somebody wanted to tell me about.",
+			completion = "Your AKMS stock capacity is larger. A useful result, with normal refill afterwards.",
 			requirements = {
 				{pool = "town_expansion_43b520596561", quantity = 1, mode = "any"},
 				{pool = "town_expansion_05132b8d0238", quantity = 1, mode = "any"},
 			},
 			stock = {
-				items = {"akm"},
+				items = {"akms"},
 				bonus = 1,
 			},
 			intermissionFor = "v3/pact-rifles/aek971",
@@ -505,7 +501,7 @@ PLUGIN:Register("vesper", {
 			name = "AK-12 stock increase",
 			kind = "delivery",
 			requires = {"v3/pact-rifles/ak12"},
-			briefing = "Before the RK 95, I'd like the AK-12 reserve sorted. These supplies raise your stock capacity. It is a smaller arrangement that can still be worth doing properly.",
+			briefing = "Before the AK-103, I'd like the AK-12 reserve sorted. These supplies raise your stock capacity. It is a smaller arrangement that can still be worth doing properly.",
 			completion = "Your AK-12 reserve is larger. Fresh stock arrives on the normal refill.",
 			requirements = {
 				{pool = "town_expansion_43b520596561", quantity = 1, mode = "any"},
@@ -525,11 +521,11 @@ PLUGIN:Register("vesper", {
 		{
 			id = "v3/pact-rifles/rk95",
 			branch = "pact-rifles",
-			name = "SAKO RK 95",
+			name = "SAKO AK-103",
 			kind = "delivery",
 			requires = {"v3/pact-rifles/ak12", "v3/pact-rifles/rk95/stock"},
-			briefing = "For the RK 95, bring the listed expedition materials here. You can take the time to compare the rifle afterwards; an order being complete isn't an instruction to buy before you've caught your breath.",
-			completion = "The RK 95 is available to purchase. The delivery is received, so take a moment.",
+			briefing = "For the AK-103, bring the listed expedition materials here. You can take the time to compare the rifle afterwards; an order being complete isn't an instruction to buy before you've caught your breath.",
+			completion = "The AK-103 is available to purchase. The delivery is received, so take a moment.",
 			requirements = {
 				{pool = "town_expansion_43b520596561", quantity = 2, mode = "any"},
 				{pool = "town_expansion_a3908ffe8d9d", quantity = 1, mode = "random"},
@@ -543,17 +539,17 @@ PLUGIN:Register("vesper", {
 		{
 			id = "v3/pact-rifles/svt40/stock",
 			branch = "pact-rifles",
-			name = "SAKO RK 95 stock increase",
+			name = "SAKO AK-103 stock increase",
 			kind = "delivery",
 			requires = {"v3/pact-rifles/rk95"},
-			briefing = "This order supports the RK 95 reserve before the SVT. It increases capacity for the rifle you've unlocked. I like leaving a familiar choice on the list rather than making every new arrangement replace it.",
-			completion = "RK 95 stock capacity increased. The reserve will fill normally.",
+			briefing = "This order supports the AK-103 reserve before the SVT. It increases capacity for the rifle you've unlocked. I like leaving a familiar choice on the list rather than making every new arrangement replace it.",
+			completion = "AK-103 stock capacity increased. The reserve will fill normally.",
 			requirements = {
 				{pool = "town_expansion_43b520596561", quantity = 1, mode = "any"},
 				{pool = "town_expansion_51ebdbd40920", quantity = 1, mode = "any"},
 			},
 			stock = {
-				items = {"rk95"},
+				items = {"ak103"},
 				bonus = 1,
 			},
 			intermissionFor = "v3/pact-rifles/svt40",
@@ -692,11 +688,11 @@ PLUGIN:Register("vesper", {
 		{
 			id = "v3/pact-rifles/rpk",
 			branch = "pact-rifles",
-			name = "RPK",
+			name = "RPK-16",
 			kind = "delivery",
 			requires = {"v3/pact-rifles/vss", "v3/pact-rifles/rpk/stock"},
-			briefing = "The RPK purchase route uses this request. I like getting the load agreed before leaving; the return is quite inventive enough without adding forgotten supplies. Bring the full list here and you can purchase it.",
-			completion = "RPK purchase access is complete. Nothing on this delivery was left for a second return.",
+			briefing = "The RPK-16 purchase route uses this request. I like getting the load agreed before leaving; the return is quite inventive enough without adding forgotten supplies. Bring the full list here and you can purchase it.",
+			completion = "RPK-16 purchase access is complete. Nothing on this delivery was left for a second return.",
 			requirements = {
 				{pool = "town_expansion_43b520596561", quantity = 3, mode = "any"},
 				{pool = "town_expansion_9b08d7a6b279", quantity = 2, mode = "any"},
@@ -716,18 +712,18 @@ PLUGIN:Register("vesper", {
 		{
 			id = "v3/pact-rifles/9a91/stock",
 			branch = "pact-rifles",
-			name = "RPK stock increase",
+			name = "RPK-16 stock increase",
 			kind = "delivery",
 			requires = {"v3/pact-rifles/rpk"},
-			briefing = "The RPK reserve needs these materials before the next rifle. It increases your stock allowance. A practical order isn't less useful because I've found a more entertaining piece of equipment to discuss.",
-			completion = "Your RPK capacity is larger. The reserve refills on the normal schedule.",
+			briefing = "The RPK-16 reserve needs these materials before the next rifle. It increases your stock allowance. A practical order isn't less useful because I've found a more entertaining piece of equipment to discuss.",
+			completion = "Your RPK-16 capacity is larger. The reserve refills on the normal schedule.",
 			requirements = {
 				{pool = "town_expansion_43b520596561", quantity = 2, mode = "any"},
 				{pool = "town_expansion_9b08d7a6b279", quantity = 1, mode = "any"},
 				{pool = "town_expansion_431c32d21d4a", quantity = 1, mode = "any"},
 			},
 			stock = {
-				items = {"rpk"},
+				items = {"rpk16"},
 				bonus = 1,
 			},
 			intermissionFor = "v3/pact-rifles/9a91",

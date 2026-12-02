@@ -1,13 +1,13 @@
 ITEM.name = "Makarov"
 ITEM.description= "A Russian steel-framed police pistol that fires 9x18 rounds."
 ITEM.longdesc = "The Makarov is the replacement for the Tokarev pistol.\nIt's a cheap, compact and reliable choice, but it's not very comfortable and has a smaller magazine than other handguns of same weight category."
-ITEM.model = "models/weapons/w_makarov_pm_fixed.mdl"
+ITEM.model = "models/cotz/gamma/world/pm.mdl"
+ITEM.exRender = true
 ITEM.class = "cw_makarov"
 ITEM.weaponCategory = "secondary"
 ITEM.price = 900
 ITEM.width = 2
 ITEM.height = 1
-ITEM.canAttach = false
 
 ITEM.bulletweight = 0.011
 ITEM.unloadedweight = 0.73
@@ -20,9 +20,9 @@ function ITEM:GetWeight()
 end
 
 ITEM.iconCam = {
-	pos = Vector(-7.5, -205, 4.5),
-	ang = Angle(0, 90, -5),
-	fov = 3.5,
+	pos = Vector(1.20839, -175.22016, 0.28587),
+	ang = Angle(0, 90, 0),
+	fov = 3.1,
 }
 
 ITEM.pacData = {
@@ -34,25 +34,22 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Model"] = "models/cw2/pistols/w_makarov.mdl",
+						["Angles"] = Angle(-16.447, -95.444, -31.473),
+						["Model"] = "models/cotz/gamma/world/pm.mdl",
 						["ClassName"] = "model",
-						["Translucent"] = true,
-						["Position"] = Vector(-8.516, 6.039, -0.924),
-						["EditorExpand"] = true,
-						["UniqueID"] = "3589789835",
+						["Position"] = Vector(-7.927, 4.717, 2.511),
+						["UniqueID"] = "2921773141",
 						["Bone"] = "pelvis",
-						["Name"] = "makarov",
-						["Angles"] = Angle(-30, 180, 0),
+						["Name"] = "pm",
 					},
 				},
 			},
 			["self"] = {
 				["AffectChildrenOnly"] = true,
 				["ClassName"] = "event",
-				["UniqueID"] = "1640777682",
+				["UniqueID"] = "3642853571",
 				["Event"] = "weapon_class",
 				["Invert"] = false,
-				["EditorExpand"] = true,
 				["Name"] = "weapon class find simple\"@@1\"",
 				["Arguments"] = "cw_makarov@@0",
 			},
@@ -60,8 +57,7 @@ ITEM.pacData = {
 	},
 	["self"] = {
 		["ClassName"] = "group",
-		["UniqueID"] = "1977897467",
-		["EditorExpand"] = true,
+		["UniqueID"] = "1076418937",
 	},
 },
 }

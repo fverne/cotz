@@ -58,6 +58,11 @@ for id in pairs(used) do
 	local swep = assert(read("lua/weapons/" .. class .. "/shared.lua") or read("lua/weapons/" .. class .. ".lua"),
 		"Item class has no SWEP: " .. class)
 	local hold = swep:match('\n%s*SWEP.HoldType%s*=%s*"([^"]+)"')
+	local donor = swep:match('include%("weapons/(cw_cotz_gamma_[%w_]+)/shared%.lua"%)')
+	if not hold and donor then
+		local source = assert(read("lua/weapons/" .. donor .. "/shared.lua"))
+		hold = source:match('SWEP.HoldType%s*=%s*"([^"]+)"') or source:match('HoldType%s*=%s*"([^"]+)"')
+	end
 	check(entry.hold == (hold == "pistol" and "pistol" or "rifle"), id .. " hold style follows its SWEP hold type")
 	check(entry.model:find("^models/flaymi/anomaly/weapons/w_models/"), id .. " holds an Anomaly world model")
 	checkHand(entry.hand, id)

@@ -56,7 +56,7 @@ for poolID, rows in pairs(ix.randomitems.tables) do
 end
 check(pooled > 700, "firearm loot and reward pools were inspected")
 
-local fallback = read(plugins .. "randomitem/libs/sh_randomitems.lua"):match('"mp5",%s*{.-%["durability"%]%s*=%s*([%d.]+)')
+local fallback = read(plugins .. "randomitem/libs/sh_randomitems.lua"):match('"mp5a3",%s*{.-%["durability"%]%s*=%s*([%d.]+)')
 check(tonumber(fallback) >= MIN_DURABILITY and tonumber(fallback) <= MAX_DURABILITY,
 	"default pool firearm is within the found durability range")
 

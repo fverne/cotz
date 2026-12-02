@@ -44,7 +44,7 @@ ITEM.pacData = {
 						["EditorExpand"] = true,
 						["UniqueID"] = "3547633835",
 						["Bone"] = "pelvis",
-						["Name"] = "glock18",
+						["Name"] = "glock19",
 						["Angles"] = Angle(0, 180, 0),
 					},
 				},

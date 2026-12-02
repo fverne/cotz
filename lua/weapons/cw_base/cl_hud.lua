@@ -137,12 +137,13 @@ function SWEP:DrawHUD()
 		if (self.dt.M203Active and (not self.M203Chamber or CustomizableWeaponry.grenadeTypes:canUseProperSights(self.Grenade40MM))) or not self.dt.M203Active then
 			local simpleTelescopics = not self:canUseComplexTelescopics()
 
-			local scope = simpleTelescopics and self:GetCotzIntegratedScope()
-			if scope and UCT > self.AimTime then
+			local scope = self:GetCotzIntegratedScope()
+			local showScopeOverlay = self:UsesCotzIntegratedScopeOverlay(scope)
+			if showScopeOverlay and UCT > self.AimTime then
 				self:DrawCotzSimpleIntegratedScope(scope, x, y)
 			end
 
-			local hasZoom = self.SimpleTelescopicsFOV and not scope
+			local hasZoom = self.SimpleTelescopicsFOV and not showScopeOverlay
 			local canUseSimpleTelescopics = (simpleTelescopics and hasZoom)
 
 			if UCT > self.AimTime or self.InstantDissapearOnAim then

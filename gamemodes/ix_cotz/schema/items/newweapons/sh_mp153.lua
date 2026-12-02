@@ -6,13 +6,13 @@ ITEM.longdesc = "Originally made for the civilian market, its gas-operated actio
 	.. "\n"
 	.. "Ammo: 12 Gauge\n"
 	.. "Magazine Capacity: 7"
-ITEM.model = ("models/wick/weapons/stalker/stcopwep/w_mp153_model.mdl")
+ITEM.model = "models/cotz/gamma/world/mp153.mdl"
+ITEM.exRender = true
 ITEM.class = "cw_mp153"
 ITEM.weaponCategory = "primary"
 ITEM.price = 11000
 ITEM.width = 6
 ITEM.height = 1
-ITEM.canAttach = false
 
 ITEM.bulletweight = 0.031
 ITEM.unloadedweight = 3.45
@@ -25,9 +25,9 @@ function ITEM:GetWeight()
 end
 
 ITEM.iconCam = {
-	pos = Vector(-10, 184, -1),
-	ang = Angle(0, 270, 0),
-	fov = 12.5,
+	pos = Vector(10.5703, -151.27529, -0.74118),
+	ang = Angle(0, 90, 0),
+	fov = 18.573,
 }
 
 ITEM.pacData = {
@@ -39,13 +39,11 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(0, 0, 180),
-						["Position"] = Vector(11.98, -4.153, -3.575),
-						["Model"] = "models/wick/weapons/stalker/stcopwep/w_mp153_model.mdl",
+						["Angles"] = Angle(4.247, -179.51, -179.139),
+						["Model"] = "models/cotz/gamma/world/mp153.mdl",
 						["ClassName"] = "model",
-						["Translucent"] = true,
-						["EditorExpand"] = true,
-						["UniqueID"] = "15635315",
+						["Position"] = Vector(15.422, -4.603, -4.35),
+						["UniqueID"] = "46584611",
 						["Bone"] = "spine 2",
 						["Name"] = "mp153",
 					},
@@ -54,10 +52,9 @@ ITEM.pacData = {
 			["self"] = {
 				["AffectChildrenOnly"] = true,
 				["ClassName"] = "event",
-				["UniqueID"] = "5312253",
+				["UniqueID"] = "1975641013",
 				["Event"] = "weapon_class",
 				["Invert"] = false,
-				["EditorExpand"] = true,
 				["Name"] = "weapon class find simple\"@@1\"",
 				["Arguments"] = "cw_mp153@@0",
 			},
@@ -65,8 +62,7 @@ ITEM.pacData = {
 	},
 	["self"] = {
 		["ClassName"] = "group",
-		["UniqueID"] = "132562561",
-		["EditorExpand"] = true,
+		["UniqueID"] = "3972575759",
 	},
 },
 }

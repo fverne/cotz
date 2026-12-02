@@ -34,7 +34,7 @@ ix.randomitems.tables["reward_generic_valuable"] = {
   {1000, {"drug_morphine"}},
   {1000, {"drug_marijuana"}},
   {1000, {"drug_cigar"}},
-  {1000, {"ar159mm", {["durability"] = 5}}},
+  {1000, {"udp9", {["durability"] = 5}}},
   {1000, {"lugerp08", {["durability"] = 5}}},
   {1000, {"mateba", {["durability"] = 5}}},
   {1000, {"mp40", {["durability"] = 5}}},

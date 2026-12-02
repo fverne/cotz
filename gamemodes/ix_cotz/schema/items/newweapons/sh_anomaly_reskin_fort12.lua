@@ -43,7 +43,7 @@ ITEM.pacData = {
 						["EditorExpand"] = true,
 						["UniqueID"] = "3540503835",
 						["Bone"] = "pelvis",
-						["Name"] = "fort12",
+						["Name"] = "fort17",
 						["Angles"] = Angle(0, 270, -30),
 					},
 				},

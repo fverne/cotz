@@ -1,15 +1,16 @@
 ITEM.name = "TOZ-106"
-ITEM.description= "A russian bolt action shotgun."
-ITEM.longdesc = "The TOZ-106 is a small, lightweight bolt-action shotgun produced and sold by Tulsky Oruzheiny Zavod. It features a metal stock that folds underneath the weapon in order to make it more compact, and a pistol grip. The rest of the stock is wooden. This shotgun was officially marketed as a hunting shotgun, but became popular among farmers, adventurers, travelers, campers, truck drivers and of course STALKERs, as a compact personal defense weapon. This version has been modified to fire .410 gauge buckshot."
-ITEM.model = "models/weapons/arc9/darsu_eft/w_toz106.mdl"
+ITEM.description = "A compact, magazine-fed bolt-action shotgun chambered for .410 buckshot."
+ITEM.longdesc = "The stock folds beneath the action. Its short barrel and two-round magazine make the weapon compact enough to carry folded."
+ITEM.model = "models/cotz/gamma/world/toz106.mdl"
+ITEM.exRender = true
+ITEM.previousAmmo = ".45 ACP"
 ITEM.class = "cw_toz106"
 ITEM.weaponCategory = "primary"
 ITEM.width = 4
 ITEM.price = 4000
 ITEM.height = 1
-ITEM.canAttach = false
 
-ITEM.bulletweight = 0.031
+ITEM.bulletweight = 0.015
 ITEM.unloadedweight = 2.4
 
 
@@ -20,9 +21,9 @@ function ITEM:GetWeight()
 end
 
 ITEM.iconCam = {
-	pos = Vector(61.03, -194.75, -5.3),
-	ang = Angle(-0.07, -257.11, 0),
-	fov = 10.68
+	pos = Vector(4.09547, -277.60548, 1.55486),
+	ang = Angle(0, 90, 0),
+	fov = 8.5,
 }
 
 ITEM.pacData = {
@@ -34,13 +35,11 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(-15.857076644897, 180, -180),
-						["Position"] = Vector(15.658, 0.29, -12.885),
-						["Model"] = "models/weapons/arc9/darsu_eft/w_toz106.mdl",
+						["Angles"] = Angle(4.247, -179.51, -179.139),
+						["Model"] = "models/cotz/gamma/world/toz106.mdl",
 						["ClassName"] = "model",
-						["Translucent"] = true,
-						["EditorExpand"] = true,
-						["UniqueID"] = "135635161356",
+						["Position"] = Vector(8.739, -5.319, -2.47),
+						["UniqueID"] = "3582151880",
 						["Bone"] = "spine 2",
 						["Name"] = "toz106",
 					},
@@ -49,10 +48,9 @@ ITEM.pacData = {
 			["self"] = {
 				["AffectChildrenOnly"] = true,
 				["ClassName"] = "event",
-				["UniqueID"] = "216521563356",
+				["UniqueID"] = "2726591582",
 				["Event"] = "weapon_class",
 				["Invert"] = false,
-				["EditorExpand"] = true,
 				["Name"] = "weapon class find simple\"@@1\"",
 				["Arguments"] = "cw_toz106@@0",
 			},
@@ -60,8 +58,7 @@ ITEM.pacData = {
 	},
 	["self"] = {
 		["ClassName"] = "group",
-		["UniqueID"] = "13631651356",
-		["EditorExpand"] = true,
+		["UniqueID"] = "999108068",
 	},
 },
 }

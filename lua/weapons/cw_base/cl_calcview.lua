@@ -240,7 +240,7 @@ function SWEP:CalcView(ply, pos, ang, fov)
 			local scope = self:GetCotzIntegratedScope()
 			local zoomAmount = scope and scope.complexZoom or self.ZoomAmount
 			local simpleZoom = scope and scope.simpleZoom or self.SimpleTelescopicsFOV
-			local simpleTelescopics = not self:canUseComplexTelescopics()
+			local simpleTelescopics = self:UsesCotzIntegratedScopeOverlay(scope) or not self:canUseComplexTelescopics()
 			local shouldDelay = false
 
 			if simpleTelescopics then
@@ -512,6 +512,10 @@ function SWEP:AdjustMouseSensitivity()
 
 	if self.dt.State == CW_AIMING then
 		-- if we're aiming and our aiming position is that of the sight we have installed - decrease our mouse sensitivity
+		local scope = self:GetCotzIntegratedScope()
+		if scope and scope.overlay and not self.dt.M203Active then
+			return math.Clamp(1 / scope.zoom, 0.1, 1) * mod * freeAimMod
+		end
 		if (self.OverrideAimMouseSens and self.AimPos == self.ActualSightPos) and (self.dt.M203Active and CustomizableWeaponry.grenadeTypes:canUseProperSights(self.Grenade40MM) or not self.dt.M203Active) then
 			--return self.OverrideAimMouseSens * mod
 			sensitivity = self.OverrideAimMouseSens

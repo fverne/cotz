@@ -22,7 +22,8 @@ progression unlock is required. Restart the server and reconnect clients to load
 - Outputs awaiting inventory space remain saved. Collect them through either technician or let the
   character-load retry deliver them. Collect outstanding workshop items before starting another action.
 
-There are 130 supported firearms, 260 exact-model components and four salvage items. Components
+There are 126 supported firearms, 252 exact-model components and four salvage items. Components
+for merged firearms migrate to their surviving counterparts. Components
 use the existing loose-mechanism model with explicit names and compatibility. Component item values
 range from 20–200 RU, separately from technician exchange costs. Town vendors buy components through
 buy-only catalogue rows; the workshop prevents vendors selling components to players. Salvage keeps
@@ -33,7 +34,7 @@ its vendor restriction. Player transfers remain available. The existing valuable
 
 The reviewed catalogue in `sh_catalogue.lua` uses each weapon's highest-weight occurrence in the
 active `task_rewards_weapons` tables, merging low/high variants. Melee tier 00 and commented tier 08
-are excluded. Counts for tiers 1–7 are 11, 12, 14, 19, 57, 8 and 9. F2000 resolves to tier 5.
+are excluded. Counts for tiers 1–7 are 11, 11, 13, 18, 56, 8 and 9. F2000 resolves to tier 5.
 Runtime audits warn about changed or conflicting loot tiers; they do not silently retune the catalogue.
 
 Families follow cartridge and mechanism class, not primary/secondary equipment slots:

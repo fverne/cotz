@@ -1,5 +1,5 @@
 ITEM.name = "RAPTR (USAS-12)"
-ITEM.description = "RAPTR (USAS-12), chambered for 20x70mm."
+ITEM.description = "RAPTR (USAS-12), chambered for .410 buckshot."
 ITEM.longdesc = "A gas-operated, selective fire, automatic shotgun designed to provide sustained firepower in close-combat scenarios. Although semi-automatic shotguns are common in military and law enforcement use, automatic shotguns are a niche market. Within that niche market, the USAS-12 is one of the most common and successful models available."
 ITEM.category = "GAMMA Weapons (Extra Ports)"
 
@@ -9,8 +9,9 @@ ITEM.price = 28400
 ITEM.width = 5
 ITEM.height = 2
 ITEM.unloadedweight = 5.5
-ITEM.bulletweight = 0.031
+ITEM.bulletweight = 0.015
 
+ITEM.previousAmmo = "20x70MM"
 ITEM.class = "cw_cotz_gamma_usas12"
 ITEM.weaponCategory = "primary"
 ITEM.noBusiness = true

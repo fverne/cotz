@@ -24,8 +24,8 @@ ix.randomitems.tables["specialsale_owlnpc_headgear"] = {
 
 ix.randomitems.tables["specialsale_owlnpc_weapon_pistol"] = {
   {100, {"stechaps"}},
-  {100, {"glock18"}},
-  {100,  {"m1911chic"}},
+  {100, {"glock19"}},
+  {100,  {"grizzly_winmag"}},
   {100,  {"deagle"}},
   {100,  {"fiveseven"}},
   {100,  {"g2contender500"}},
@@ -46,41 +46,41 @@ ix.randomitems.tables["specialsale_owlnpc_weapon_smg"] = {
   {100, {"uzi50ae"}},
   {100, {"pp19"}},
   {100, {"mp9a1"}},
-  {100, {"mp5"}},
-  {100, {"m1928"}},
+  {100, {"mp5a3"}},
+  {100, {"thompson1921"}},
   {100, {"gepardpdw"}},
 }
 
 ix.randomitems.tables["specialsale_owlnpc_weapon_rifle"] = {
   {100, {"g3a3"}},
-  {100, {"rk95"}},
+  {100, {"ak103"}},
   {100, {"f2000"}},
   {100, {"aek971"}}, 
   {100, {"ak12"}}, 
-  {100, {"an94k"}}, 
-  {100, {"akm"}}, 
+  {100, {"an94"}},
+  {100, {"akms"}},
   {100, {"vss"}},
   {100, {"asval"}},
   {100, {"sr3m"}}, 
   {100, {"9a91"}},
   {100, {"aug"}},
   {100, {"famas"}},
-  {100, {"fnfal"}},
+  {100, {"sa58"}},
   {100, {"g36c"}},
   {100, {"hk416"}},
-  {100, {"rpk"}},
+  {100, {"rpk16"}},
   {100, {"dp28"}},
   {100, {"pkm"}},
 }
 
 ix.randomitems.tables["specialsale_owlnpc_weapon_shotgun"] = {
   {100, {"ithaca37"}},
-  {100, {"m3super90"}},
+  {100, {"mp133"}},
   {100, {"saiga410"}},
-  {100, {"striker"}},
+  {100, {"protecta"}},
   {100, {"saiga12"}},
   {100, {"m1887"}},
-  {100, {"rem870ae"}},
+  {100, {"remington870"}},
 }
 
 ix.randomitems.tables["specialsale_owlnpc_weapon_sniper"] = { 
@@ -91,7 +91,7 @@ ix.randomitems.tables["specialsale_owlnpc_weapon_sniper"] = {
   {100, {"barrettm98b"}},
   {100, {"w1895"}},
   {100, {"sako85"}},
-  {100, {"svu"}},
+  {100, {"svu_a"}},
   {100, {"remmsr"}},
   {100, {"nitro"}},
   {100, {"lax44"}},

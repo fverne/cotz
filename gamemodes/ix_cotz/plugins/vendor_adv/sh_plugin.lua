@@ -204,6 +204,7 @@ if SERVER then
 			for uniqueID, data in pairs(v.items) do
 				items[tostring(uniqueID)] = data
 			end
+			ix.firearmMigration.RemapKeys(items)
 
 			entity.items = items
 			entity.factions = v.factions or {}

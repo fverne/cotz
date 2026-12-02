@@ -44,7 +44,7 @@ local function applyModels()
 	for class, data in pairs(conversions) do
 		local weapon = weapons.GetStored(class)
 
-		if weapon and not string.StartWith(weapon.ViewModel or "", ANOMALY_VIEWMODELS) then
+		if weapon and not weapon.CotzGammaHands and not string.StartWith(weapon.ViewModel or "", ANOMALY_VIEWMODELS) then
 			weapon.ViewModel = data.model
 			weapon.UseHands = true
 

@@ -19,13 +19,13 @@ ix.randomitems.tables["specialsale_raritynpc_smg_1"] = {
   {50, {"sr2"}},
   {100, {"pp2000"}},
   {100, {"stechaps"}},
-  {100, {"glock18"}},
-  {100,  {"m1911chic"}},
+  {100, {"glock19"}},
+  {100,  {"grizzly_winmag"}},
 }
 
 ix.randomitems.tables["specialsale_raritynpc_rifle_1"] = {
-  {100, {"fnfal"}},
-  {100, {"rk95"}},
+  {100, {"sa58"}},
+  {100, {"ak103"}},
   {100, {"f2000"}},
   {100, {"an94"}},
 }
@@ -33,18 +33,18 @@ ix.randomitems.tables["specialsale_raritynpc_rifle_1"] = {
 ix.randomitems.tables["specialsale_raritynpc_heavy_1"] = {
   {100, {"dp28"}},
   {100, {"pkm"}},
-  {100, {"rpk"}},
+  {100, {"rpk16"}},
 }
 
 ix.randomitems.tables["specialsale_raritynpc_longrifle_1"] = { 
-  {100, {"l115"}},
+  {100, {"awsm"}},
   {100, {"trg42"}},
   {100, {"m14"}},
 }
 
 ix.randomitems.tables["specialsale_raritynpc_shotgun_1"] = {
-  {100, {"saiga12"}}, 
-  {100, {"striker"}},
+  {100, {"saiga12"}},
+  {100, {"protecta"}},
   {100, {"mp153"}},
 }
 

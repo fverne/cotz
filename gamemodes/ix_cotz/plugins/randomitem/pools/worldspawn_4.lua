@@ -53,7 +53,7 @@ ix.randomitems.tables["worldspawn_4"] = {
   {179, {"value_powerbank"}},
   {80, {"value_tape_electric"}},
 
-  {51, {"lax410", {["durability"] = 5, ["ammo"] = 2}}},
+  {51, {"mts255", {["durability"] = 5, ["ammo"] = 2}}},
   {46, {"toz34short", {["durability"] = 5, ["ammo"] = 1}}},
   {49, {"toz66short", {["durability"] = 5, ["ammo"] = 1}}},
   {52, {"stoegerddshort", {["durability"] = 5, ["ammo"] = 1}}},

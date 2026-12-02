@@ -1,7 +1,7 @@
 local ACTIONS = {barrel = true, receiver = true, rebuild = true, dismantle = true}
 
 function PLUGIN:ComponentID(weaponID, kind)
-	return "weapon_" .. kind .. "_" .. weaponID
+	return "weapon_" .. kind .. "_" .. ix.firearmMigration.OriginalID(weaponID)
 end
 
 function PLUGIN:CanUse(client, target)

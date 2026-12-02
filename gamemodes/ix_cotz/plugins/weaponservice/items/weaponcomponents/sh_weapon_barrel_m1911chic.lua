@@ -1,6 +1,6 @@
-ITEM.name = "Colt Chicago Barrel"
-ITEM.description = "A replacement barrel prepared for the Colt Chicago."
-ITEM.longdesc = "The mounting surfaces are cut for the Colt Chicago. A technician fits this barrel together with a matching receiver to rebuild the weapon."
+ITEM.name = "L.A.R. Grizzly Win Mag Barrel"
+ITEM.description = "A replacement barrel prepared for the L.A.R. Grizzly Win Mag."
+ITEM.longdesc = "The mounting surfaces are cut for the L.A.R. Grizzly Win Mag. A technician fits this barrel together with a matching receiver to rebuild the weapon."
 
 ITEM.model = "models/illusion/eftcontainers/weaponparts.mdl"
 
@@ -9,7 +9,7 @@ ITEM.width = 2
 ITEM.height = 1
 ITEM.flatweight = 0.35
 
-ITEM.weaponID = "m1911chic"
+ITEM.weaponID = "grizzly_winmag"
 ITEM.componentKind = "barrel"
 ITEM.commissionRate = 0.2
 ITEM.recipe = {

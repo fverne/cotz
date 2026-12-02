@@ -18,7 +18,7 @@ end
 return {
 	-- Ranked donors. For each sight, the first donor that shares the anchor model in the same slot and
 	-- places the sight on the anchor's bone supplies its relative placement and aim.
-	donors = {"cw_ak74", "cw_saigasport", "cw_dragunov", "cw_sks", "cw_toz34"},
+	donors = {"cw_ak74", "cw_dragunov", "cw_sks", "cw_toz34"},
 
 	families = {
 		rifle = {sights = ALL_SIGHTS},
@@ -58,14 +58,12 @@ return {
 
 		cw_ij600 = "shotgun",
 		cw_ithaca37 = "shotgun",
-		cw_lax410 = "shotgun",
 		cw_lax410s = "shotgun",
 		cw_m1887 = "shotgun",
 		cw_m3super90 = "shotgun",
 		cw_m3supershort = "shotgun",
 		cw_mossberg500 = "shotgun",
 		cw_mp153 = "shotgun",
-		cw_mp27 = "shotgun",
 		cw_rem870ae = "shotgun",
 		cw_saiga12 = "shotgun",
 		cw_saiga410 = "shotgun",

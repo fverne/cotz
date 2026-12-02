@@ -1,6 +1,6 @@
-ITEM.name = "AR15 9mm Barrel"
-ITEM.description = "A replacement barrel prepared for the AR15 9mm."
-ITEM.longdesc = "The mounting surfaces are cut for the AR15 9mm. A technician fits this barrel together with a matching receiver to rebuild the weapon."
+ITEM.name = "UDP-9 Carbine Barrel"
+ITEM.description = "A replacement barrel prepared for the UDP-9 Carbine."
+ITEM.longdesc = "The mounting surfaces are cut for the UDP-9 Carbine. A technician fits this barrel together with a matching receiver to rebuild the weapon."
 
 ITEM.model = "models/illusion/eftcontainers/weaponparts.mdl"
 
@@ -9,7 +9,7 @@ ITEM.width = 2
 ITEM.height = 1
 ITEM.flatweight = 0.35
 
-ITEM.weaponID = "ar159mm"
+ITEM.weaponID = "udp9"
 ITEM.componentKind = "barrel"
 ITEM.commissionRate = 0.2
 ITEM.recipe = {

@@ -66,17 +66,6 @@ local function applyLauncher(weapon, config)
 	end
 end
 
-local function applyScope(weapon, scope)
-	-- cw_base/cl_cotzintegratedscope.lua renders this through the viewmodel's lense_rt material.
-	weapon.AnomalyScopeZoom = scope.zoom
-	weapon.AnomalyReticle = scope.reticle or "cw2/reticles/scope_leo"
-	if scope.zoom > 1 then
-		weapon.OverrideAimMouseSens = 1 / scope.zoom
-		weapon.SimpleTelescopicsFOV = 70
-		weapon.BlurOnAim = true
-	end
-end
-
 return function(weapon, config)
 	weapon.Animations = table.Copy(config.animations)
 
@@ -91,10 +80,6 @@ return function(weapon, config)
 		applyLauncher(weapon, config)
 	end
 
-	if config.scope then
-		applyScope(weapon, config.scope)
-	end
-
 	function weapon:playAnim(anim, speed, cycle, entity)
 		entity = entity or self.CW_VM
 		if entity == self.CW_VM and STATE_VARIANTS[anim] then
@@ -105,9 +90,9 @@ return function(weapon, config)
 	end
 
 	function weapon:fireAnimFunc()
-		-- Called before CW takes the round, so one round left means this shot empties the weapon.
+		-- Called before CW consumes the shells, including a simultaneous double-barrel shot.
 		local name = self.dt.State == CW_AIMING and "fire_aim" or "fire"
-		if self:Clip1() <= 1 then
+		if self:Clip1() <= (self.AmmoPerShot or 1) then
 			if self.Animations[name .. "_last"] then
 				name = name .. "_last"
 			elseif self.Animations.fire_last then

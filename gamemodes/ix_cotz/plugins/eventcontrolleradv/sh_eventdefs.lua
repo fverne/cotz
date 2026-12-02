@@ -122,7 +122,7 @@
 			return shouldend
 		end,
 		funcEnd = function(dat)
-			ix.item.Spawn("mp5", dat.eventpoint[1], nil, AngleRand(), {["durability"] = 100})
+			ix.item.Spawn("mp5a3", dat.eventpoint[1], nil, AngleRand(), {["durability"] = 100})
 			return dat
 		end
 	}

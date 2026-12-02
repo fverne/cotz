@@ -1,5 +1,5 @@
 ITEM.name = "MTS-255"
-ITEM.description = "MTS-255, chambered for 20x70mm."
+ITEM.description = "MTS-255, chambered for .410 buckshot."
 ITEM.longdesc = "Shells sit in a five-round revolving cylinder behind the barrel, rotated by a hammer the shooter cocks."
 ITEM.category = "GAMMA Weapons"
 
@@ -9,8 +9,9 @@ ITEM.price = 8000
 ITEM.width = 4
 ITEM.height = 1
 ITEM.unloadedweight = 2.9
-ITEM.bulletweight = 0.031
+ITEM.bulletweight = 0.015
 
+ITEM.previousAmmo = "20x70MM"
 ITEM.class = "cw_cotz_gamma_eft_mts_255"
 ITEM.weaponCategory = "primary"
 ITEM.noBusiness = true

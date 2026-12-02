@@ -1,13 +1,13 @@
-﻿ITEM.name = "FN F2000"
-ITEM.description= "A polymer-framed rifle chambered for 5.56x45mm."
-ITEM.longdesc = "The FN F2000 is a 5.56×45mm NATO bullpup assault rifle, designed by FN Herstal in Belgium.\nIt is a gas operated, fully automatic and ambidextrous bullpup rifle.\nBoth the safety system and trigger mechanism were adopted from the P90 personal defense weapon; the selector toggle is a rotating disc located below the trigger.\nThe fire selector doubles as the weapon’s manual safety and secures the firearm against accidental discharge.\nThe hammers, group pins, and springs are steel while all other components are nylon injection molding.\nThe shell of the rifle is made of composite materials."
-ITEM.model = ("models/cw2/weapons/w_cw2_efi.mdl")
+ITEM.name = "FN F2000"
+ITEM.description = "FN F2000, chambered for 5.56x45mm."
+ITEM.longdesc = "The rounded bullpup receiver houses a forward ejection chute."
+ITEM.model = "models/cotz/gamma/world/fn2000_nimble.mdl"
+ITEM.exRender = true
 ITEM.class = "cw_f2000"
 ITEM.weaponCategory = "primary"
 ITEM.price = 28500
 ITEM.width = 4
 ITEM.height = 2
-ITEM.validAttachments = {"md_microt1","md_eotech","md_aimpoint","md_cmore","md_schmidt_shortdot","md_acog","md_reflex","md_saker"}
 
 ITEM.bulletweight = 0.012
 ITEM.unloadedweight = 3.6
@@ -20,9 +20,9 @@ function ITEM:GetWeight()
 end
 
 ITEM.iconCam = {
-	pos = Vector(9.6000003814697, -205, 2.5),
+	pos = Vector(0.13731, -102.7343, 0.87858),
 	ang = Angle(0, 90, 0),
-	fov = 8,
+	fov = 17.562,
 }
 
 ITEM.pacData = {
@@ -34,25 +34,22 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(180, 0, 0),
-						["Position"] = Vector(16.652, -5.194, -1.132),
-						["Model"] = "models/cw2/weapons/w_cw2_efi.mdl",
+						["Angles"] = Angle(4.247, -179.51, -179.139),
+						["Model"] = "models/cotz/gamma/world/fn2000_nimble.mdl",
 						["ClassName"] = "model",
-						["Translucent"] = true,
-						["EditorExpand"] = true,
-						["UniqueID"] = "5551187212",
+						["Position"] = Vector(4.901, -5.004, -3.502),
+						["UniqueID"] = "1252608869",
 						["Bone"] = "spine 2",
-						["Name"] = "f2000",
+						["Name"] = "fn2000_nimble",
 					},
 				},
 			},
 			["self"] = {
 				["AffectChildrenOnly"] = true,
 				["ClassName"] = "event",
-				["UniqueID"] = "7408540013",
+				["UniqueID"] = "1034845171",
 				["Event"] = "weapon_class",
 				["Invert"] = false,
-				["EditorExpand"] = true,
 				["Name"] = "weapon class find simple\"@@1\"",
 				["Arguments"] = "cw_f2000@@0",
 			},
@@ -60,8 +57,7 @@ ITEM.pacData = {
 	},
 	["self"] = {
 		["ClassName"] = "group",
-		["UniqueID"] = "9751620001",
-		["EditorExpand"] = true,
+		["UniqueID"] = "2762418761",
 	},
 },
 }

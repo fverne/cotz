@@ -1,13 +1,13 @@
 ITEM.name = "Mosin Nagant"
 ITEM.description= "An old bolt action rifle mostly made out of wood. Fires 7.62x54mm."
 ITEM.longdesc = "The Mosin Nagant is an old bolt action design with it's origins in the Russian Empire, 1891.\nIt was used extensively as the official service rifle for multiple states and remains in arsenals of guerillas and other formations that needs to utilize a reliable, powerful and cheap rifle.\nIt's especially popular with the hunters in the Zone as the large bullet takes a wild animal out in a single shot.\nVery devastating towards unarmored personnel and personnel in armor alike, with the right ammunition."
-ITEM.model = ("models/weapons/ws mosin/w_ws_mosin.mdl")
+ITEM.model = "models/cotz/gamma/world/mosin.mdl"
+ITEM.exRender = true
 ITEM.class = "cw_ws_mosin"
 ITEM.weaponCategory = "primary"
 ITEM.price = 26000
 ITEM.width = 6
 ITEM.height = 1
-ITEM.validAttachments = {"md_microt1","md_eotech","md_aimpoint","md_cmore","md_schmidt_shortdot","md_acog","md_nightforce_nxs","md_pso1","md_reflex","md_pbs1"}
 
 ITEM.bulletweight = 0.022
 ITEM.unloadedweight = 4.1
@@ -20,9 +20,9 @@ function ITEM:GetWeight()
 end
 
 ITEM.iconCam = {
-	pos = Vector(11, -205, -0.5),
+	pos = Vector(13.14785, -249.19081, 0.7354),
 	ang = Angle(0, 90, 0),
-	fov = 15,
+	fov = 11.935,
 }
 
 ITEM.pacData = {
@@ -34,13 +34,11 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(0, 180, 180),
-						["Position"] = Vector(12.493, -3.812, -3.803),
-						["Model"] = "models/weapons/ws mosin/w_ws_mosin.mdl",
+						["Angles"] = Angle(4.247, -179.51, -179.139),
+						["Model"] = "models/cotz/gamma/world/mosin.mdl",
 						["ClassName"] = "model",
-						["Translucent"] = true,
-						["EditorExpand"] = true,
-						["UniqueID"] = "8542553421",
+						["Position"] = Vector(17.885, -4.804, -2.683),
+						["UniqueID"] = "936011197",
 						["Bone"] = "spine 2",
 						["Name"] = "mosin",
 					},
@@ -49,10 +47,9 @@ ITEM.pacData = {
 			["self"] = {
 				["AffectChildrenOnly"] = true,
 				["ClassName"] = "event",
-				["UniqueID"] = "1234453672",
+				["UniqueID"] = "1087198507",
 				["Event"] = "weapon_class",
 				["Invert"] = false,
-				["EditorExpand"] = true,
 				["Name"] = "weapon class find simple\"@@1\"",
 				["Arguments"] = "cw_ws_mosin@@0",
 			},
@@ -60,8 +57,7 @@ ITEM.pacData = {
 	},
 	["self"] = {
 		["ClassName"] = "group",
-		["UniqueID"] = "8235351483",
-		["EditorExpand"] = true,
+		["UniqueID"] = "3653502097",
 	},
 },
 }

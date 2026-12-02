@@ -1,6 +1,6 @@
-ITEM.name = "Striker Barrel"
-ITEM.description = "A replacement barrel prepared for the Striker."
-ITEM.longdesc = "The mounting surfaces are cut for the Striker. A technician fits this barrel together with a matching receiver to rebuild the weapon."
+ITEM.name = "Armsel Protecta Barrel"
+ITEM.description = "A replacement barrel prepared for the Armsel Protecta."
+ITEM.longdesc = "The mounting surfaces are cut for the Armsel Protecta. A technician fits this barrel together with a matching receiver to rebuild the weapon."
 
 ITEM.model = "models/illusion/eftcontainers/weaponparts.mdl"
 
@@ -9,7 +9,7 @@ ITEM.width = 2
 ITEM.height = 1
 ITEM.flatweight = 0.35
 
-ITEM.weaponID = "striker"
+ITEM.weaponID = "protecta"
 ITEM.componentKind = "barrel"
 ITEM.commissionRate = 0.2
 ITEM.recipe = {

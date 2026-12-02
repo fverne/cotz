@@ -1,13 +1,13 @@
 ITEM.name = "MP5k"
 ITEM.description= "A small, black submachinegun. Fires 9x19mm."
 ITEM.longdesc = "A shorter version of the German MP5 submachinegun, mostly identical to the original. It lacks the stock and thus suffers from higher recoil.\nHowever, the gun is very compact and can be easily hidden under most jackets, making it a formidable backup solution.\nThe shorter design means that the bolt is lighter, leading to a higher rate of fire."
-ITEM.model = ("models/weapons/w_tfa_dmm5k.mdl")
+ITEM.model = "models/cotz/gamma/world/mp5_kurtz.mdl"
+ITEM.exRender = true
 ITEM.class = "cw_mp5k"
 ITEM.weaponCategory = "primary"
 ITEM.width = 2
 ITEM.price = 9500
 ITEM.height = 2
-ITEM.validAttachments = {"md_microt1","md_eotech","md_aimpoint","md_cmore","md_reflex","md_tundra9mm"}
 
 ITEM.bulletweight = 0.008
 ITEM.unloadedweight = 1.95
@@ -20,9 +20,9 @@ function ITEM:GetWeight()
 end
 
 ITEM.iconCam = {
-	pos = Vector(1.2999999523163, -205, 5),
+	pos = Vector(0.77168, -264.26607, 1.3459),
 	ang = Angle(0, 90, 0),
-	fov = 3.8,
+	fov = 3.723,
 }
 
 ITEM.pacData = {
@@ -34,25 +34,22 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(75, -180, -90),
-						["Position"] = Vector(-8.25, 1.7, 3),
-						["Model"] = "models/weapons/w_tfa_dmm5k.mdl",
+						["Angles"] = Angle(4.247, -179.51, -179.139),
+						["Model"] = "models/cotz/gamma/world/mp5_kurtz.mdl",
 						["ClassName"] = "model",
-						["Translucent"] = true,
-						["EditorExpand"] = true,
-						["UniqueID"] = "79468794673",
-						["Bone"] = "chest",
-						["Name"] = "mp5k",
+						["Position"] = Vector(8.836, -5.778, -2.287),
+						["UniqueID"] = "2088607599",
+						["Bone"] = "spine 2",
+						["Name"] = "mp5_kurtz",
 					},
 				},
 			},
 			["self"] = {
 				["AffectChildrenOnly"] = true,
 				["ClassName"] = "event",
-				["UniqueID"] = "8937478922",
+				["UniqueID"] = "192589817",
 				["Event"] = "weapon_class",
 				["Invert"] = false,
-				["EditorExpand"] = true,
 				["Name"] = "weapon class find simple\"@@1\"",
 				["Arguments"] = "cw_mp5k@@0",
 			},
@@ -60,8 +57,7 @@ ITEM.pacData = {
 	},
 	["self"] = {
 		["ClassName"] = "group",
-		["UniqueID"] = "2778996348",
-		["EditorExpand"] = true,
+		["UniqueID"] = "2457075267",
 	},
 },
 }

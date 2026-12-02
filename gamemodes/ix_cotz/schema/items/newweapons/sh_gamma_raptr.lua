@@ -1,5 +1,5 @@
 ITEM.name = "RAPTR"
-ITEM.description = "RAPTR, chambered for 20x70mm."
+ITEM.description = "RAPTR, chambered for .410 buckshot."
 ITEM.longdesc = "An automatic mag-fed shotgun born in and tailored to the specific needs of the Zone. Its high rate of fire, large magazine and unparalleled ergonomics have granted it the nickname \"Bloodsucker Killer\". It is considered as one of the finest 12x70mm weapons available in the Zone."
 ITEM.category = "GAMMA Weapons"
 
@@ -9,8 +9,9 @@ ITEM.price = 28400
 ITEM.width = 5
 ITEM.height = 2
 ITEM.unloadedweight = 5.5
-ITEM.bulletweight = 0.031
+ITEM.bulletweight = 0.015
 
+ITEM.previousAmmo = "20x70MM"
 ITEM.class = "cw_cotz_gamma_raptr"
 ITEM.weaponCategory = "primary"
 ITEM.noBusiness = true

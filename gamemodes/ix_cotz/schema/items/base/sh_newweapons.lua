@@ -27,7 +27,7 @@ function ITEM:OnRegistered()
 	local profile = ATTACHMENT_PROFILES.GetForModel(self.class, self.model)
 	if not profile or string.StartWith(self.uniqueID, "debug_") then return end
 
-	local attachments = ATTACHMENT_PROFILES.GetSights(self.class)
+	local attachments = ATTACHMENT_PROFILES.GetSights(self.class, self.model)
 	if profile.suppressor then
 		attachments[#attachments + 1] = profile.suppressor
 	end
@@ -291,9 +291,9 @@ function ITEM:RemovePAC(client)
 	end
 end
 
-function ITEM:Unload(player)
+function ITEM:Unload(player, storedLimit)
 	local client = self:GetOwner() or player
-	local isEquipped = self:GetData("equip", false)
+	local isEquipped = storedLimit == nil and self:GetData("equip", false)
 	local weapon = client:GetWeapon(self.class)
 	local ammoType
 	local ammoAmount
@@ -305,7 +305,7 @@ function ITEM:Unload(player)
 		ammoAmount = weapon:Clip1()
 	else 
 		ammoType = self:GetAmmoType()
-		ammoAmount = self:GetData("ammo", 0)
+		ammoAmount = self:GetData("ammo", 0) - (storedLimit or 0)
 	end
 
 	if ammoAmount > 0 then
@@ -344,12 +344,37 @@ function ITEM:Unload(player)
 		if isEquipped then
 			weapon:SetClip1(0)
 		else
-			self:SetData("ammo", 0)
+			self:SetData("ammo", storedLimit or 0)
 		end
 		client:EmitSound("stalkersound/inv_properties.mp3", 80)
 	
 	end
 	return false
+end
+
+local function getPreviousAmmo(item)
+	local converted = item:GetData("gammaAmmoConverted")
+	if converted == true then return item.previousConvertedAmmo end
+	if not converted then return item.previousAmmo end
+end
+
+function ITEM:ConvertStoredAmmo(client, weapon)
+	if not getPreviousAmmo(self) then return end
+
+	if self:GetAmmoType() ~= game.GetAmmoID(weapon.Primary.Ammo) then
+		self:Unload(client, 0)
+	end
+	self:SetData("ammoType", nil)
+	self:SetData("ammoRechamber", nil)
+	self:SetData("gammaAmmoConverted", weapon.Primary.Ammo)
+end
+
+function ITEM:PrepareStoredAmmo(client, weapon)
+	self:ConvertStoredAmmo(client, weapon)
+	if self.limitStoredAmmo then
+		local capacity = weapon.Primary.ClipSize + (weapon.Chamberable and 1 or 0)
+		self:Unload(client, capacity)
+	end
 end
 
 function ITEM:Equip(client)
@@ -385,6 +410,7 @@ function ITEM:Equip(client)
 	local weapon = client:Give(self.class, !self.isGrenade)
 
 	if (IsValid(weapon)) then
+		self:PrepareStoredAmmo(client, weapon)
 		local ammoType = weapon:GetPrimaryAmmoType()
 
 		-- if wish granted
@@ -433,6 +459,9 @@ function ITEM:Equip(client)
 end
 
 function ITEM:OnInstanced(invID, x, y)
+	if self.previousAmmo then
+		self:SetData("gammaAmmoConverted", true)
+	end
 	
 	if !self:GetData("durability") then
 		self:SetData("durability", 100)
@@ -552,6 +581,7 @@ function ITEM:OnLoadout()
 				weapon.DurabilityDamage = 0
 			end
 
+			self:PrepareStoredAmmo(client, weapon)
 			self:RestoreWeaponAmmo(client, weapon)
 
 			weapon.ixItem = self
@@ -564,17 +594,20 @@ function ITEM:OnLoadout()
 end
 
 function ITEM:GetAmmoType()
-	local subtype = ""
-	if self:GetData("ammoType") then
-		subtype = " -"..self:GetData("ammoType").."-"
-	end
-
-
-	if !self:GetData("ammoRechamber") then
-		return game.GetAmmoID(weapons.Get(self.class).Primary.Ammo..subtype)
+	local rechamber = self:GetData("ammoRechamber")
+	local ammo = weapons.Get(self.class).Primary.Ammo
+	if rechamber then
+		ammo = rechamber.ammotypeName
 	else
-		return game.GetAmmoID(self:GetData("ammoRechamber").ammotypeName..subtype)
+		ammo = getPreviousAmmo(self) or ammo
 	end
+
+	local subtype = self:GetData("ammoType")
+	if subtype and not ammo:match(" %-%w+%-$") then
+		ammo = ammo .. " -" .. subtype .. "-"
+	end
+
+	return game.GetAmmoID(ammo)
 end
 
 function ITEM:GetWeaponAmmoType(weapon)

@@ -1,0 +1,64 @@
+ITEM.name = "OTs-03A SVU-A"
+ITEM.description = "OTs-03A SVU-A, chambered for 7.62x54mmR."
+ITEM.longdesc = "A rare, compact, fully automatic version of the SVD sniper rifle created for use by the airborne infantry but later employed mainly by the Russian Ministry of Internal Affairs. The main difference between it and the SVD is its compact size and thus improved handling, thanks to a bullpup configuration and shortened barrel."
+ITEM.model = "models/cotz/gamma/world/svu_nimble.mdl"
+ITEM.exRender = true
+ITEM.class = "cw_svu"
+ITEM.weaponCategory = "primary"
+ITEM.price = 76000
+ITEM.width = 5
+ITEM.height = 2
+
+ITEM.bulletweight = 0.022
+ITEM.unloadedweight = 3.6
+
+
+
+
+function ITEM:GetWeight()
+  return self:GetData("weight", self.unloadedweight) + (self.bulletweight * self:GetData("ammo", 0))
+end
+
+ITEM.iconCam = {
+	pos = Vector(1.85909, -204.42722, 1.51318),
+	ang = Angle(0, 90, 0),
+	fov = 9.803,
+}
+
+
+ITEM.pacData = {
+[1] = {
+	["children"] = {
+		[1] = {
+			["children"] = {
+				[1] = {
+					["children"] = {
+					},
+					["self"] = {
+						["Angles"] = Angle(4.247, -179.51, -179.139),
+						["Model"] = "models/cotz/gamma/world/svu_nimble.mdl",
+						["ClassName"] = "model",
+						["Position"] = Vector(6.569, -4.764, -2.745),
+						["UniqueID"] = "1733219884",
+						["Bone"] = "spine 2",
+						["Name"] = "svu_nimble",
+					},
+				},
+			},
+			["self"] = {
+				["AffectChildrenOnly"] = true,
+				["ClassName"] = "event",
+				["UniqueID"] = "273278650",
+				["Event"] = "weapon_class",
+				["Invert"] = false,
+				["Name"] = "weapon class find simple\"@@1\"",
+				["Arguments"] = "cw_svu@@0",
+			},
+		},
+	},
+	["self"] = {
+		["ClassName"] = "group",
+		["UniqueID"] = "2302719744",
+	},
+},
+}

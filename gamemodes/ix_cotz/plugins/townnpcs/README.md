@@ -416,10 +416,10 @@ existing catalogue compiler. The eight reserved guns remain outside these five c
 
 | Route | Guns | Coverage |
 | --- | ---: | --- |
-| Sidearm | 30 | Every gun configured for the secondary slot, including the short .410 Henry |
-| Eastern close-range | 21 | Eastern SMGs, PDWs, shotguns and Obrez variants |
-| Eastern rifles | 21 | Eastern-pattern carbines, rifles, machine guns and precision rifles |
-| Western close-range | 27 | Western SMGs, PDWs, shotguns and pistol-calibre carbines |
+| Sidearm | 30 | Every gun configured for the secondary slot, including the MTS-255 |
+| Eastern close-range | 20 | Eastern SMGs, PDWs, shotguns and Obrez variants |
+| Eastern rifles | 20 | Eastern-pattern carbines, rifles, machine guns and precision rifles |
+| Western close-range | 25 | Western SMGs, PDWs, shotguns and pistol-calibre carbines |
 | Western rifles | 23 | Western sporting rifles, military rifles and precision rifles |
 
 Sidearm order (item IDs):
@@ -428,14 +428,14 @@ Sidearm order (item IDs):
 nagantrev → g2contender → tokarev → m1917 → makarov → brhp →
 cz52 → fort12 → beretta92 → rugermk3 → c96 → lugerp08 →
 p99 → glock17 → m1911 → glock18 → taurusjudge → g2contender500 →
-stechaps → mr96 → lax410s → swr8 → swmodel29 → deagle →
+stechaps → mr96 → mts255 → swr8 → swmodel29 → deagle →
 taurusragingbull → deagle44 → mateba → fiveseven → sw500 → m1911chic
 ```
 
 Eastern close-range order (item IDs):
 
 ```text
-toz106 → toz34short → ppsh → toz66short → mp27 → skorpion →
+toz106 → toz34short → ppsh → toz66short → skorpion →
 kiparis → obrez → obrezmalfunction → toz34 → toz66 → toz194 →
 mp153 → pp2000 → gepardpdw → pp19 → pp1901vityaz → sr2 →
 saiga12 → saiga410 → toz34special
@@ -444,7 +444,7 @@ saiga12 → saiga410 → toz34special
 Eastern rifles order (item IDs):
 
 ```text
-aks74u → sks → ak74 → saigasemi545 → akm → saigasemi →
+sks_545 → sks → aks74u → ak74 → akm →
 aek971 → rk95 → mosin → an94k → ak12 → svt40 →
 9a91 → rpk → dp28 → sv98 → asval → svd →
 sr3m → vss → pkm
@@ -455,8 +455,8 @@ Western close-range order (item IDs):
 ```text
 sten → ij600 → mac11 → mp34 → c96carbine → mp40 →
 m3supershort → uzi → mp18 → mp5k → m1887 → stoegerddshort →
-mossberg500 → kp31 → sterling → lax410 → mp9a1 → m3super90 →
-stoegerdd → mp5 → ithaca37 → rem870ae → ump45 → ar159mm →
+mossberg500 → kp31 → sterling → mp9a1 → m3super90 →
+stoegerdd → mp5 → ithaca37 → ump45 → ar159mm →
 m1928 → p90 → striker
 ```
 

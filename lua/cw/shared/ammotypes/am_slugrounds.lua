@@ -16,14 +16,14 @@ function att:attachFunc()
 	self.Shots_Base = 1
 	self.Shots = 1
 	self:unloadWeapon()
-	self.Primary.Ammo = "12 Gauge -SG-"
+	self.Primary.Ammo = self.Primary.Ammo .. " -SG-"
 end
 
 function att:detachFunc()
 	self:unloadWeapon()
 	self.Shots = self.Shots_Orig
 	self.Shots_Base = self.Shots_Orig
-	self.Primary.Ammo = "12 Gauge"
+	self.Primary.Ammo = self.Primary.Ammo:sub(1, -6)
 end
 
 CustomizableWeaponry:registerAttachment(att)

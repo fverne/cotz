@@ -1,13 +1,13 @@
-ITEM.name = "HK G36C"
-ITEM.description= "An assault rifle that fires 5.56x45mm rounds."
-ITEM.longdesc = "This subcarbine model is a further development of the G36K.\nIt has a shorter barrel than the G36K, and a four-prong open-type flash hider.\nThe extremely short barrel forced designers to move the gas block closer to the muzzle end and reduce the length of the gas piston operating rod.\nThe handguard and stock were also shortened and the fixed carry handle (with optics) was replaced with a carrying handle with an integrated Picatinny rail."
-ITEM.model = "models/weapons/cw20_g36c.mdl"
+ITEM.name = "G36C"
+ITEM.description = "A compact 5.56x45mm G36 with a fixed optic."
+ITEM.longdesc = "The short fore-end keeps the rifle easy to bring around a corner. Its optic sits high above the receiver and gives the shooter a clear sight picture over the handguard."
+ITEM.model = "models/cotz/gamma/world/g36v_rwap_cut_kit.mdl"
+ITEM.exRender = true
 ITEM.class = "cw_g36c"
 ITEM.weaponCategory = "primary"
 ITEM.price = 24900
 ITEM.width = 4
 ITEM.height = 2
-ITEM.validAttachments = {"md_microt1","md_eotech","md_aimpoint","md_cmore","md_schmidt_shortdot","md_acog","md_reflex","md_saker","md_foregrip"}
 
 ITEM.bulletweight = 0.012
 ITEM.unloadedweight = 2.82
@@ -20,9 +20,9 @@ function ITEM:GetWeight()
 end
 
 ITEM.iconCam = {
-	pos = Vector(6.5, -205, 1.3999999761581),
+	pos = Vector(2.15223, -197.73918, 1.03568),
 	ang = Angle(0, 90, 0),
-	fov = 9,
+	fov = 9.299,
 }
 
 ITEM.pacData = {
@@ -34,25 +34,22 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(0, 180, 180),
-						["Position"] = Vector(14.673, -5.309, -1.334),
-						["Model"] = "models/weapons/cw20_g36c.mdl",
+						["Angles"] = Angle(4.247, -179.51, -179.139),
+						["Model"] = "models/cotz/gamma/world/g36v_rwap_cut_kit.mdl",
 						["ClassName"] = "model",
-						["Translucent"] = true,
-						["EditorExpand"] = true,
-						["UniqueID"] = "7809869091",
+						["Position"] = Vector(6.896, -4.724, -3.2),
+						["UniqueID"] = "3725811910",
 						["Bone"] = "spine 2",
-						["Name"] = "g36c",
+						["Name"] = "g36v_rwap_cut_kit",
 					},
 				},
 			},
 			["self"] = {
 				["AffectChildrenOnly"] = true,
 				["ClassName"] = "event",
-				["UniqueID"] = "1237780642",
+				["UniqueID"] = "2836680784",
 				["Event"] = "weapon_class",
 				["Invert"] = false,
-				["EditorExpand"] = true,
 				["Name"] = "weapon class find simple\"@@1\"",
 				["Arguments"] = "cw_g36c@@0",
 			},
@@ -60,8 +57,7 @@ ITEM.pacData = {
 	},
 	["self"] = {
 		["ClassName"] = "group",
-		["UniqueID"] = "2784642348",
-		["EditorExpand"] = true,
+		["UniqueID"] = "807207402",
 	},
 },
 }

@@ -63,9 +63,9 @@ ix.randomitems.tables["worldspawn_5"] = {
 
  {27, {"brhp", {["durability"] = 5, ["ammo"] = 5}}},
  {32, {"mr96", {["durability"] = 5, ["ammo"] = 3}}},
- {37, {"beretta92", {["durability"] = 5, ["ammo"] = 4}}},
+ {37, {"beretta_m9a3", {["durability"] = 5, ["ammo"] = 4}}},
  {37, {"p99", {["durability"] = 5, ["ammo"] = 3}}},
- {31, {"sterling", {["durability"] = 5, ["ammo"] = 7}}},
+ {31, {"uzi_mini", {["durability"] = 5, ["ammo"] = 7}}},
  {35, {"mp34", {["durability"] = 5, ["ammo"] = 6}}},
  {31, {"mp5k", {["durability"] = 5, ["ammo"] = 2}}},
  {35, {"mp40", {["durability"] = 5, ["ammo"] = 1}}},

@@ -213,8 +213,10 @@ GAMMA source section recorded by the port, and keep the Helix item's category al
 `gamma_wpn_9a91` item ID. Both `gamma_pm` and `gamma_pm_custom` use the roster's
 `wpn_pm_custom` source section.
 
-New GAMMA ports use `lua/cotz_gamma/actions.lua` for weapon-specific reload states and integrated
-sights, and `lua/cotz_gamma/melee.lua` to configure melee weapons on `cw_cotz_melee_base`. Models ship
+New GAMMA ports use `lua/cotz_gamma/actions.lua` for weapon-specific reload states and
+`lua/cotz_gamma/melee.lua` to configure melee weapons on `cw_cotz_melee_base`. CW renders a magnified
+fixed scope as a full-screen reticle using the port's magnification. Fixed 1x sights use the viewmodel
+lens. Models ship
 in `cotz_gamma_models`. Materials and sounds ship in `cotz_gamma_matsounds`. The new ammunition types are
 available as spawnable items with provisional prices and stack sizes.
 
@@ -247,8 +249,28 @@ GAMMA shots register at sound level 105 like COTZ's other weapons (suppressed 95
 `_empty` and `_one` variants of a handling animation their base animation's sound. Loudness lives in the WAVs, which
 the asset tool `tools/gamma_audio` levels: a sound's Lua volume cannot exceed 1.0. A config's `cueEvents` play a
 second sound inside a sequence that chains two GAMMA clips, such as a shotgun's first shell after an empty start.
-`cotz_gamma/ammo.lua` gives every GAMMA firearm CW's Ammo slot with the variants CW registers for its calibre (HP and
-AP, or the 12 gauge slug, tri-shot, dart and magnum buck), as COTZ's other weapons have.
+`cotz_gamma/ammo.lua` fills CW's Ammo slot from the final calibre. Rifle and pistol ports use HP
+and AP, 12 gauge has slug, tri-shot, dart and magnum buck, and 23x75mm has buckshot and slug.
+The dedicated .410 loads, Gauss batteries and RPG rockets each use one ammunition type.
+On inventory-managed guns the CW customization menu shows the Ammo slot. Optics and suppressors
+are managed through Helix inventory items. Unloading returns the selected variant to its own box.
+
+Selected legacy firearms load their GAMMA donor SWEP in the existing weapon class, then apply COTZ tuning.
+Firearms with new names use matching item filenames and migrate existing saves through
+`schema/libs/sh_firearm_migration.lua`. Converted items use their model names in the interface.
+A filename can distinguish separately balanced items with the same model name. Their inventory model, icon
+camera and holstered PAC placement use the donor's art, and attachment fitting follows the donor model.
+The legacy and standalone guns that use the former 20-gauge ports fire COTZ .410 Magnum Buck
+(`.45 ACP -41-`). On the first equip or character load after a calibre change, a stored load of a
+different calibre is unloaded as its original ammunition. Existing 20-gauge ammo boxes still load
+from saves. The two Henry .410 items converge on one five-shell MTS-255 in the secondary slot.
+Its inventory footprint fits both former items. If the merged item conflicts with an equipped sidearm,
+that sidearm stays equipped and the MTS-255 stays in inventory. The PPSh uses the GAMMA drum model
+and its 71-round capacity. The standard SKS takes ten rounds of 7.62x39mm, and the `sks_545` takes
+ten rounds of 5.45x39mm. Equipping a saved SKS returns any rounds above capacity or from an earlier
+calibre. The MP-27 conversion merges into the standard TOZ-106, and the former IJ600 uses the
+four-round TOZ-106 model. The Remington 870 conversions share one item. The TOZ-34 Special uses
+the scoped model and fires 12-gauge shells.
 
 Each concrete item declares `ITEM.longdesc` beside its regular description. The regular description
 identifies the item; the long description adds background, sensory detail, or context without copying

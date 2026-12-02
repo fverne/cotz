@@ -1,13 +1,13 @@
 ITEM.name = "Dragunov SVD"
 ITEM.description= "A sharpshooter rifle based on the AK. Fires 7.62x54mm."
 ITEM.longdesc = "The SVD is a marksman's rifle designed to fill the gap between assault and sniper rifle for infantry squads. It was designed from the AK rifle. \nThe SVD is able to deliver accurate shots in rapid succession, but it is not as precise as a sniper rifle."
-ITEM.model = ("models/weapons/drag/w_snip_dragn.mdl")
+ITEM.model = "models/cotz/gamma/world/svd_m1.mdl"
+ITEM.exRender = true
 ITEM.class = "cw_dragunov"
 ITEM.weaponCategory = "primary"
 ITEM.price = 44000
 ITEM.width = 6
 ITEM.height = 1
-ITEM.validAttachments = {"md_kobra","md_pso1","md_microt1","md_eotech","md_aimpoint","md_cmore","md_schmidt_shortdot","md_acog","md_nightforce_nxs","md_reflex","md_pbs1","md_foregrip"}
 
 ITEM.bulletweight = 0.022
 ITEM.unloadedweight = 4.0
@@ -20,9 +20,9 @@ function ITEM:GetWeight()
 end
 
 ITEM.iconCam = {
-	pos = Vector(15, -205, 1.6000000238419),
-	ang = Angle(0, 90, -3),
-	fov = 12,
+	pos = Vector(13.09517, -255.13649, 2.52646),
+	ang = Angle(0, 90, 0),
+	fov = 12.001,
 }
 
 ITEM.pacData = {
@@ -34,25 +34,22 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Model"] = "models/weapons/drag/w_snip_dragn.mdl",
+						["Angles"] = Angle(4.247, -179.51, -179.139),
+						["Model"] = "models/cotz/gamma/world/svd_m1.mdl",
 						["ClassName"] = "model",
-						["Translucent"] = true,
-						["Position"] = Vector(17.784, -4.804, -1.356),
-						["EditorExpand"] = true,
-						["UniqueID"] = "3859539124",
+						["Position"] = Vector(17.702, -5.116, -0.896),
+						["UniqueID"] = "2057969515",
 						["Bone"] = "spine 2",
-						["Name"] = "svd",
-						["Angles"] = Angle(0, 180, 180),
+						["Name"] = "svd_m1",
 					},
 				},
 			},
 			["self"] = {
 				["AffectChildrenOnly"] = true,
 				["ClassName"] = "event",
-				["UniqueID"] = "2428315201",
+				["UniqueID"] = "229453821",
 				["Event"] = "weapon_class",
 				["Invert"] = false,
-				["EditorExpand"] = true,
 				["Name"] = "weapon class find simple\"@@1\"",
 				["Arguments"] = "cw_dragunov@@0",
 			},
@@ -60,8 +57,7 @@ ITEM.pacData = {
 	},
 	["self"] = {
 		["ClassName"] = "group",
-		["UniqueID"] = "0004518261",
-		["EditorExpand"] = true,
+		["UniqueID"] = "2493808199",
 	},
 },
 }

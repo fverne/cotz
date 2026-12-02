@@ -43,7 +43,7 @@ ITEM.pacData = {
 						["EditorExpand"] = true,
 						["UniqueID"] = "3522668235",
 						["Bone"] = "spine 2",
-						["Name"] = "sg552",
+						["Name"] = "sg550",
 						["Angles"] = Angle(0, 180, 180),
 					},
 				},

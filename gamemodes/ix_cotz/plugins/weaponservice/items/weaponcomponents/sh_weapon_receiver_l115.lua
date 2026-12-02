@@ -1,6 +1,6 @@
-ITEM.name = "L115 Receiver"
-ITEM.description = "A replacement receiver prepared for the L115."
-ITEM.longdesc = "The action housing and its fitted mechanism are matched to the L115. A technician fits this receiver together with a matching barrel to rebuild the weapon."
+ITEM.name = "Accuracy International AWSM Receiver"
+ITEM.description = "A replacement receiver prepared for the Accuracy International AWSM."
+ITEM.longdesc = "The action housing and its fitted mechanism are matched to the Accuracy International AWSM. A technician fits this receiver together with a matching barrel to rebuild the weapon."
 
 ITEM.model = "models/illusion/eftcontainers/weaponparts.mdl"
 
@@ -9,7 +9,7 @@ ITEM.width = 2
 ITEM.height = 1
 ITEM.flatweight = 0.45
 
-ITEM.weaponID = "l115"
+ITEM.weaponID = "awsm"
 ITEM.componentKind = "receiver"
 ITEM.commissionRate = 0.2
 ITEM.recipe = {

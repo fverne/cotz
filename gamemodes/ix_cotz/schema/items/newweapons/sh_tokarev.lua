@@ -1,14 +1,14 @@
 ITEM.name = "Tokarev TT-33"
 ITEM.description= "An old semi-automatic handgun. Fires 7.62x25mm."
 ITEM.longdesc = "The TT-33 is a Russian semi-automatic pistol.\nIt was developed in the early 1930s by Fedor Tokarev as a service pistol for the Soviet military to replace the Nagant M1895 revolver that had been in use since Tsarist times, though it ended up being used in conjunction with rather than replacing the M1895.\nIt served until 1952, when it was replaced by the Makarov pistol."
-ITEM.model = ("models/weapons/w_pist_tt38.mdl")
+ITEM.model = "models/cotz/gamma/world/tt33.mdl"
+ITEM.exRender = true
 ITEM.class = "cw_tokarev"
 ITEM.weaponCategory = "secondary"
 ITEM.price = 800
 ITEM.width = 2
 ITEM.height = 1
 
-ITEM.canAttach = false
 
 ITEM.bulletweight = 0.010
 ITEM.unloadedweight = 0.854
@@ -21,9 +21,9 @@ function ITEM:GetWeight()
 end
 
 ITEM.iconCam = {
-	pos = Vector(-0.5, 200, -1.7000000476837),
-	ang = Angle(0, 270, 0),
-	fov = 4,
+	pos = Vector(1.99559, -204.49171, 0.57934),
+	ang = Angle(0, 90, 0),
+	fov = 2.735,
 }
 
 ITEM.pacData = {
@@ -35,25 +35,22 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Model"] = "models/weapons/w_pist_tt38.mdl",
+						["Angles"] = Angle(-16.447, -95.444, -31.473),
+						["Model"] = "models/cotz/gamma/world/tt33.mdl",
 						["ClassName"] = "model",
-						["Translucent"] = true,
-						["Position"] = Vector(-6.473, 2.927, 2.687),
-						["EditorExpand"] = true,
-						["UniqueID"] = "3546344651",
+						["Position"] = Vector(-8.105, 5.417, 2.093),
+						["UniqueID"] = "3564289577",
 						["Bone"] = "pelvis",
-						["Name"] = "tt38",
-						["Angles"] = Angle(0, 90, 30),
+						["Name"] = "tt33",
 					},
 				},
 			},
 			["self"] = {
 				["AffectChildrenOnly"] = true,
 				["ClassName"] = "event",
-				["UniqueID"] = "1563412402",
+				["UniqueID"] = "2742390463",
 				["Event"] = "weapon_class",
 				["Invert"] = false,
-				["EditorExpand"] = true,
 				["Name"] = "weapon class find simple\"@@1\"",
 				["Arguments"] = "cw_tokarev@@0",
 			},
@@ -61,8 +58,7 @@ ITEM.pacData = {
 	},
 	["self"] = {
 		["ClassName"] = "group",
-		["UniqueID"] = "835841183",
-		["EditorExpand"] = true,
+		["UniqueID"] = "981262085",
 	},
 },
 }

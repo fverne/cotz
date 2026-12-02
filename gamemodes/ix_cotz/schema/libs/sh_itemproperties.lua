@@ -233,7 +233,7 @@ function ix.itemProperties.GetAmmoNames(item, weapon)
 	local rechamber = item:GetData("ammoRechamber", {})
 	local ammo = rechamber.ammotypeName or registered.Primary.Ammo
 	local baseAmmo = ammo:gsub(" %-%w+%-$", "")
-	local allowed = {[baseAmmo] = true, [ammo] = true}
+	local allowed = {[ammo] = true}
 	local attachments = {}
 	for _, slot in pairs(registered.Attachments or {}) do
 		for _, attachment in ipairs(slot.atts or {}) do attachments[attachment] = true end

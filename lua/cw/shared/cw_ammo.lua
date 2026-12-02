@@ -61,6 +61,7 @@ CustomizableWeaponry:registerAmmo("12 Gauge -SG-", "12 Gauge Slug Shells", 5, 10
 CustomizableWeaponry:registerAmmo("12 Gauge -TR-", "12 Gauge Tri Rounds", 5, 10)
 CustomizableWeaponry:registerAmmo("12 Gauge -DT-", "12 Gauge Dart Shells", 5, 10,DMG_AIRBOAT)
 CustomizableWeaponry:registerAmmo("12 Gauge -MG-", "12 Gauge Magnum Buckshot", 5, 10)
+CustomizableWeaponry:registerAmmo("23x75MM -SG-", "23x75mm Slugs", 23, 75)
 
 --Armor Piercing
 CustomizableWeaponry:registerAmmo("7.62x25MM -AP-", "7.62x25MM Rounds - Armor Piercing", 7.62, 25,DMG_AIRBOAT)
@@ -85,6 +86,9 @@ CustomizableWeaponry:registerAmmo("9x21MM -AP-", "9x21MM Gyurza - Armor Piercing
 CustomizableWeaponry:registerAmmo("9x39MM -AP-", "9x39MM Rounds - Armor Piercing", 9, 39,DMG_AIRBOAT)
 CustomizableWeaponry:registerAmmo("12.7x55mm", "12.7x55mm STs-130", 12.7, 55,DMG_AIRBOAT)
 CustomizableWeaponry:registerAmmo("9.3x64mm", "9.3x64mm 7N33", 9.3, 64,DMG_AIRBOAT)
+CustomizableWeaponry:registerAmmo("7.92x33MM -AP-", "7.92x33mm Rounds - Armor Piercing", 7.92, 33, DMG_AIRBOAT)
+CustomizableWeaponry:registerAmmo(".300 Win Mag -AP-", ".300 Winchester Magnum - Armor Piercing", 7.82, 67, DMG_AIRBOAT)
+CustomizableWeaponry:registerAmmo("12.7x55mm -AP-", "12.7x55mm Rounds - Armor Piercing", 12.7, 55, DMG_AIRBOAT)
 
 --HOLLOWPOINT AMMO
 CustomizableWeaponry:registerAmmo("7.62x25MM -HP-", "7.62x25MM Rounds - Overpressure", 7.62, 25)
@@ -107,3 +111,6 @@ CustomizableWeaponry:registerAmmo("9x18MM -HP-", "9x18MM Rounds - Overpressure",
 CustomizableWeaponry:registerAmmo("9x19MM -HP-", "9x19MM Rounds - Overpressure", 9, 19)
 CustomizableWeaponry:registerAmmo("9x21MM -HP-", "9x21MM Gyurza - Overpressure", 9, 21)
 CustomizableWeaponry:registerAmmo("9x39MM -HP-", "9x39MM Rounds - Overpressure", 9, 39)
+CustomizableWeaponry:registerAmmo("7.92x33MM -HP-", "7.92x33mm Rounds - Overpressure", 7.92, 33)
+CustomizableWeaponry:registerAmmo(".300 Win Mag -HP-", ".300 Winchester Magnum - Overpressure", 7.82, 67)
+CustomizableWeaponry:registerAmmo("12.7x55mm -HP-", "12.7x55mm Rounds - Overpressure", 12.7, 55)

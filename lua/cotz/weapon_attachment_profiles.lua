@@ -2631,7 +2631,6 @@ local PROFILES = {
 		cw_kp31 = {suppressor = "md_tundra9mm"},
 		cw_l115 = {suppressor = "md_saker", family = "fixed"},
 		cw_l85 = {suppressor = "md_saker", family = "fixed"},
-		cw_lax410 = {suppressor = "md_cobram2"},
 		cw_lax410s = {suppressor = "md_cobram2"},
 		cw_lax44 = {suppressor = "md_cobram2"},
 		cw_lr300 = {anomalyModel = true, suppressor = "md_saker", railOnly = true},
@@ -2650,7 +2649,6 @@ local PROFILES = {
 		cw_mossberg500 = {anomalyModel = true, railOnly = true},
 		cw_mp153 = {anomalyModel = true, railOnly = true},
 		cw_mp18 = {suppressor = "md_pbs1"},
-		cw_mp27 = {},
 		cw_mp34 = {suppressor = "md_tundra9mm"},
 		cw_mp40 = {suppressor = "md_tundra9mm"},
 		cw_mp5 = {anomalyModel = true, suppressor = "md_tundra9mm", railOnly = true},
@@ -2680,7 +2678,6 @@ local PROFILES = {
 		cw_rugermk3 = {suppressor = "md_tundra9mm", family = "pistol"},
 		cw_saiga12 = {anomalyModel = true, optics = {"cw_anomaly_1p29"}},
 		cw_saiga410 = {},
-		cw_saigasport = {suppressor = "md_pbs1", optics = {"md_pso1"}},
 		cw_saigasport545 = {suppressor = "md_pbs1", optics = {"md_pso1"}},
 		cw_sako85 = {suppressor = "md_saker"},
 		cw_sako85nato = {suppressor = "md_saker"},
@@ -2728,7 +2725,14 @@ local PROFILES = {
 	},
 }
 
-function PROFILES.GetSourceClass(class)
+function PROFILES.GetSourceClass(class, model)
+	local gammaSlug = (model or ""):match("^models/cotz/gamma/view/([%w_]+)%.mdl$")
+		or (model or ""):match("^models/cotz/gamma/world/([%w_]+)%.mdl$")
+	if gammaSlug then
+		local gammaClass = "cw_cotz_gamma_" .. gammaSlug
+		if PROFILES.weapons[gammaClass] then return gammaClass end
+	end
+
 	if class and string.StartWith(class, RESKIN_CLASS_PREFIX) then
 		return "cw_" .. class:sub(#RESKIN_CLASS_PREFIX + 1)
 	end
@@ -2742,7 +2746,7 @@ function PROFILES.GetSourceClass(class)
 end
 
 function PROFILES.GetForModel(class, model)
-	local profile = PROFILES.weapons[PROFILES.GetSourceClass(class)]
+	local profile = PROFILES.weapons[PROFILES.GetSourceClass(class, model)]
 	if not profile then return end
 
 	-- Reskin placements and slots are calibrated for the Anomaly models.
@@ -2751,8 +2755,8 @@ function PROFILES.GetForModel(class, model)
 	return profile
 end
 
-function PROFILES.GetSights(class)
-	class = PROFILES.GetSourceClass(class)
+function PROFILES.GetSights(class, model)
+	class = PROFILES.GetSourceClass(class, model)
 	local profile = PROFILES.weapons[class]
 	local family = POLICY.weapons[class] or profile.family or "rifle"
 	local rules = POLICY.families[family]

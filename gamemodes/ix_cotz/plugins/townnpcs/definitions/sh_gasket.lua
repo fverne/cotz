@@ -88,11 +88,11 @@ PLUGIN:Register("gasket", {
 			step = "v3/sidearms/c96",
 			terms = {nil, 1, "SELLONLY", 1, 48, 1},
 		},
-		lax410s = {
+		mts255 = {
 			step = "v3/sidearms/lax410s",
 			terms = {nil, 1, "SELLONLY", 1, 48, 1},
 		},
-		fort12 = {
+		fort17 = {
 			step = "v3/sidearms/fort12",
 			terms = {nil, 1, "SELLONLY", 1, 48, 1},
 		},
@@ -100,7 +100,7 @@ PLUGIN:Register("gasket", {
 			step = "v3/sidearms/brhp",
 			terms = {nil, 1, "SELLONLY", 1, 48, 1},
 		},
-		beretta92 = {
+		beretta_m9a3 = {
 			step = "v3/sidearms/beretta92",
 			terms = {nil, 1, "SELLONLY", 1, 48, 1},
 		},
@@ -120,7 +120,7 @@ PLUGIN:Register("gasket", {
 			step = "v3/sidearms/stechaps",
 			terms = {nil, 1, "SELLONLY", 1, 48, 1},
 		},
-		glock18 = {
+		glock19 = {
 			step = "v3/sidearms/glock18",
 			terms = {nil, 1, "SELLONLY", 1, 48, 1},
 		},
@@ -156,7 +156,7 @@ PLUGIN:Register("gasket", {
 			step = "v3/sidearms/deagle44",
 			terms = {nil, 1, "SELLONLY", 1, 48, 1},
 		},
-		m1911chic = {
+		grizzly_winmag = {
 			step = "v3/sidearms/m1911chic",
 			terms = {nil, 1, "SELLONLY", 1, 48, 1},
 		},
@@ -429,7 +429,7 @@ PLUGIN:Register("gasket", {
 			name = "Mauser C96 stock increase",
 			kind = "delivery",
 			requires = {"v3/sidearms/c96"},
-			briefing = "I'd like to increase the C96 reserve before the short Henry. These supplies cover the capacity. There are enough requests arriving with 'while you're there' attached; this one ends where the list does.",
+			briefing = "I'd like to increase the C96 reserve before the MTS-255. These supplies cover the capacity. There are enough requests arriving with 'while you're there' attached; this one ends where the list does.",
 			completion = "Your C96 allowance is larger. Nothing has been added to the finished order.",
 			requirements = {
 				{pool = "town_expansion_2b87f36b3a5c", quantity = 1, mode = "any"},
@@ -448,11 +448,11 @@ PLUGIN:Register("gasket", {
 		{
 			id = "v3/sidearms/lax410s",
 			branch = "sidearms",
-			name = "Henry Lever Action X Model .410 Short",
+			name = "MTS-255",
 			kind = "delivery",
 			requires = {"v3/sidearms/c96", "v3/sidearms/lax410s/stock"},
-			briefing = "The short .410 Henry has a purchase arrangement of its own. Bring the maintenance supplies here. A name that long makes me grateful the parts list doesn't need to repeat it on every line.",
-			completion = "The short Henry is available to buy. The complete delivery took less explaining than its name.",
+			briefing = "For the MTS-255, bring the maintenance supplies on this list. I can make room for the shotgun once I've put the delivery away.",
+			completion = "The MTS-255 is available to buy. The maintenance order is complete.",
 			requirements = {
 				{pool = "town_expansion_2b87f36b3a5c", quantity = 1, mode = "any"},
 			},
@@ -465,16 +465,16 @@ PLUGIN:Register("gasket", {
 		{
 			id = "v3/sidearms/fort12/stock",
 			branch = "sidearms",
-			name = "Henry Lever Action X Model .410 Short stock increase",
+			name = "MTS-255 stock increase",
 			kind = "delivery",
 			requires = {"v3/sidearms/lax410s"},
-			briefing = "The short-Henry reserve needs this order before the Fort. Capacity increases when you finish it. Keep a little room for your own things; I'm asking for supplies, not the contents of your entire pack.",
-			completion = "Short-Henry stock capacity increased. Normal refill, and your own supplies stay yours.",
+			briefing = "The MTS-255 reserve needs this order before the Fort. Capacity increases when you finish it. Keep a little room for your own things; I'm asking for supplies, not the contents of your entire pack.",
+			completion = "MTS-255 stock capacity increased. Normal refill, and your own supplies stay yours.",
 			requirements = {
 				{pool = "town_expansion_e19a010d3045", quantity = 1, mode = "any"},
 			},
 			stock = {
-				items = {"lax410s"},
+				items = {"mts255"},
 				bonus = 1,
 			},
 			intermissionFor = "v3/sidearms/fort12",
@@ -487,11 +487,11 @@ PLUGIN:Register("gasket", {
 		{
 			id = "v3/sidearms/fort12",
 			branch = "sidearms",
-			name = "Fort-12",
+			name = "Fort-17",
 			kind = "delivery",
 			requires = {"v3/sidearms/lax410s", "v3/sidearms/fort12/stock"},
-			briefing = "For the Fort-12, bring the electrical and maintenance order below. I'd enjoy getting a request finished before somebody brings me an object and says it was already loose when they touched it.",
-			completion = "Fort-12 purchase access is open. You brought supplies rather than another explanation of a broken thing.",
+			briefing = "For the Fort-17, bring the electrical and maintenance order below. I'd enjoy getting a request finished before somebody brings me an object and says it was already loose when they touched it.",
+			completion = "Fort-17 purchase access is open. You brought supplies rather than another explanation of a broken thing.",
 			requirements = {
 				{pool = "town_expansion_9f54f7183eca", quantity = 1, mode = "random"},
 			},
@@ -504,16 +504,16 @@ PLUGIN:Register("gasket", {
 		{
 			id = "v3/sidearms/brhp/stock",
 			branch = "sidearms",
-			name = "Fort-12 stock increase",
+			name = "Fort-17 stock increase",
 			kind = "delivery",
 			requires = {"v3/sidearms/fort12"},
-			briefing = "This delivery increases your Fort-12 allowance. It won't put a gun straight into stock. I know the reserve is less interesting to discuss; sometimes less interesting is precisely what I want from an afternoon.",
+			briefing = "This delivery increases your Fort-17 allowance. It won't put a gun straight into stock. I know the reserve is less interesting to discuss; sometimes less interesting is precisely what I want from an afternoon.",
 			completion = "Your Fort reserve is larger. The ordinary refill can do its job.",
 			requirements = {
 				{pool = "town_expansion_e19a010d3045", quantity = 1, mode = "any"},
 			},
 			stock = {
-				items = {"fort12"},
+				items = {"fort17"},
 				bonus = 1,
 			},
 			intermissionFor = "v3/sidearms/brhp",
@@ -565,10 +565,10 @@ PLUGIN:Register("gasket", {
 		{
 			id = "v3/sidearms/beretta92",
 			branch = "sidearms",
-			name = "Beretta 92",
+			name = "Beretta M9A3",
 			kind = "delivery",
 			requires = {"v3/sidearms/brhp", "v3/sidearms/beretta92/stock"},
-			briefing = "For the Beretta 92, complete this camp-supply delivery. I need the listed materials, without the extra thing someone assured you I could probably use. I have an impressive collection of probably already.",
+			briefing = "For the Beretta M9A3, complete this camp-supply delivery. I need the listed materials, without the extra thing someone assured you I could probably use. I have an impressive collection of probably already.",
 			completion = "The Beretta is available to purchase. Everything here has an actual place to go.",
 			requirements = {
 				{pool = "town_expansion_26c6aac8b583", quantity = 1, mode = "random"},
@@ -726,7 +726,7 @@ PLUGIN:Register("gasket", {
 			name = "Stechkin APS stock increase",
 			kind = "delivery",
 			requires = {"v3/sidearms/stechaps"},
-			briefing = "The Stechkin reserve comes before the Glock 18. Complete these supplies for increased capacity. You can leave the pistol comparisons until I've got the order put away.",
+			briefing = "The Stechkin reserve comes before the Glock 19. Complete these supplies for increased capacity. You can leave the pistol comparisons until I've got the order put away.",
 			completion = "Your Stechkin allowance is larger. Fresh stock will arrive normally.",
 			requirements = {
 				{pool = "town_expansion_e19a010d3045", quantity = 1, mode = "any"},
@@ -746,11 +746,11 @@ PLUGIN:Register("gasket", {
 		{
 			id = "v3/sidearms/glock18",
 			branch = "sidearms",
-			name = "Glock 18",
+			name = "Glock 19",
 			kind = "delivery",
 			requires = {"v3/sidearms/stechaps", "v3/sidearms/glock18/stock"},
-			briefing = "The Glock 18 has a purchase order separate from the 17. Use the list here. Similar names are a reliable way to get somebody nodding before you've finished the number, so I'm finishing that part first.",
-			completion = "Glock 18 purchase access is ready. This order belongs to the right pistol.",
+			briefing = "The Glock 19 has a purchase order separate from the 17. Use the list here. Similar names are a reliable way to get somebody nodding before you've finished the number, so I'm finishing that part first.",
+			completion = "Glock 19 purchase access is ready. This order belongs to the right pistol.",
 			requirements = {
 				{pool = "town_expansion_e19a010d3045", quantity = 2, mode = "any"},
 				{pool = "town_expansion_4a275fcf876d", quantity = 1, mode = "random"},
@@ -764,17 +764,17 @@ PLUGIN:Register("gasket", {
 		{
 			id = "v3/sidearms/g2contender500/stock",
 			branch = "sidearms",
-			name = "Glock 18 stock increase",
+			name = "Glock 19 stock increase",
 			kind = "delivery",
 			requires = {"v3/sidearms/glock18"},
-			briefing = "I'd like the Glock 18 reserve increased before the Contender. Bring the listed supplies. A larger stock capacity isn't an instant refill, however quickly somebody expects me to get everything else done.",
-			completion = "Your Glock 18 capacity is increased. The refill still has its ordinary schedule.",
+			briefing = "I'd like the Glock 19 reserve increased before the Contender. Bring the listed supplies. A larger stock capacity isn't an instant refill, however quickly somebody expects me to get everything else done.",
+			completion = "Your Glock 19 capacity is increased. The refill still has its ordinary schedule.",
 			requirements = {
 				{pool = "town_expansion_e19a010d3045", quantity = 1, mode = "any"},
 				{pool = "town_expansion_15c973ec8c45", quantity = 1, mode = "any"},
 			},
 			stock = {
-				items = {"glock18"},
+				items = {"glock19"},
 				bonus = 1,
 			},
 			intermissionFor = "v3/sidearms/g2contender500",
@@ -1215,11 +1215,11 @@ PLUGIN:Register("gasket", {
 		{
 			id = "v3/sidearms/m1911chic",
 			branch = "sidearms",
-			name = "Colt Chicago",
+			name = "Grizzly",
 			kind = "delivery",
 			requires = {"v3/sidearms/deagle44", "v3/sidearms/m1911chic/stock"},
-			briefing = "For the Colt Chicago, complete this supply order. I need the list brought back in full. You can save the comparison with the other Colt for the point where we have both names written in front of us.",
-			completion = "Colt Chicago purchase access is ready. Nothing is missing from this order.",
+			briefing = "For the Grizzly, complete this supply order. I need the list brought back in full. You can save the comparison with the other Colt for the point where we have both names written in front of us.",
+			completion = "Grizzly purchase access is ready. Nothing is missing from this order.",
 			requirements = {
 				{pool = "town_expansion_e19a010d3045", quantity = 3, mode = "any"},
 				{pool = "town_expansion_95320215b0ba", quantity = 2, mode = "any"},
@@ -1239,18 +1239,18 @@ PLUGIN:Register("gasket", {
 		{
 			id = "v3/sidearms/fiveseven/stock",
 			branch = "sidearms",
-			name = "Colt Chicago stock increase",
+			name = "Grizzly stock increase",
 			kind = "delivery",
 			requires = {"v3/sidearms/m1911chic"},
-			briefing = "The Colt Chicago reserve needs these materials before the Five-seveN. It increases stock capacity. Another practical arrangement I would rather finish than keep remembering between interruptions.",
-			completion = "Colt Chicago capacity increased. That request can stop taking up space in my head.",
+			briefing = "The Grizzly reserve needs these materials before the Five-seveN. It increases stock capacity. Another practical arrangement I would rather finish than keep remembering between interruptions.",
+			completion = "Grizzly capacity increased. That request can stop taking up space in my head.",
 			requirements = {
 				{pool = "town_expansion_e19a010d3045", quantity = 2, mode = "any"},
 				{pool = "town_expansion_95320215b0ba", quantity = 1, mode = "any"},
 				{pool = "town_expansion_a5605073b6ac", quantity = 1, mode = "any"},
 			},
 			stock = {
-				items = {"m1911chic"},
+				items = {"grizzly_winmag"},
 				bonus = 1,
 			},
 			intermissionFor = "v3/sidearms/fiveseven",

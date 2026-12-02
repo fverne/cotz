@@ -1,6 +1,6 @@
-ITEM.name = "M3 Super 90 Receiver"
-ITEM.description = "A replacement receiver prepared for the M3 Super 90."
-ITEM.longdesc = "The action housing and its fitted mechanism are matched to the M3 Super 90. A technician fits this receiver together with a matching barrel to rebuild the weapon."
+ITEM.name = "MP-133 Receiver"
+ITEM.description = "A replacement receiver prepared for the MP-133."
+ITEM.longdesc = "The action housing and its fitted mechanism are matched to the MP-133. A technician fits this receiver together with a matching barrel to rebuild the weapon."
 
 ITEM.model = "models/illusion/eftcontainers/weaponparts.mdl"
 
@@ -9,7 +9,7 @@ ITEM.width = 2
 ITEM.height = 1
 ITEM.flatweight = 0.45
 
-ITEM.weaponID = "m3super90"
+ITEM.weaponID = "mp133"
 ITEM.componentKind = "receiver"
 ITEM.commissionRate = 0.2
 ITEM.recipe = {

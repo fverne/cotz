@@ -1,6 +1,6 @@
-ITEM.name = "HK G36C Barrel"
-ITEM.description = "A replacement barrel prepared for the HK G36C."
-ITEM.longdesc = "The mounting surfaces are cut for the HK G36C. A technician fits this barrel together with a matching receiver to rebuild the weapon."
+ITEM.name = "G36C Barrel"
+ITEM.description = "A replacement barrel prepared for the G36C."
+ITEM.longdesc = "The mounting surfaces are cut for the G36C. A technician fits this barrel together with a matching receiver to rebuild the weapon."
 
 ITEM.model = "models/illusion/eftcontainers/weaponparts.mdl"
 

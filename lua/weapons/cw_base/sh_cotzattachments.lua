@@ -245,7 +245,7 @@ function SWEP:ApplyCotzAttachmentProfile()
 	local suppressor = profile.suppressor
 	self.cotzAttachmentDefinitions = {}
 	local choices = {}
-	for _, id in ipairs(PROFILES.GetSights(class)) do
+	for _, id in ipairs(PROFILES.GetSights(class, self.ViewModel)) do
 		local definition = CustomizableWeaponry:findAttachment(id)
 		if definition then
 			choices[#choices + 1] = id
@@ -273,7 +273,7 @@ function SWEP:ApplyCotzAttachmentProfile()
 	end
 
 	if CLIENT then
-		addModels(self, PROFILES.GetSourceClass(class))
+		addModels(self, PROFILES.GetSourceClass(class, self.ViewModel))
 	end
 	if self.ApplyAnomalyAttachments then
 		applyAnomalyAdapters(self, suppressor)

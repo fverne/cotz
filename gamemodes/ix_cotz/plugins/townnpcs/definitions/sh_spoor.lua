@@ -107,7 +107,7 @@ PLUGIN:Register("spoor", {
 			step = "v3/slow-rifles/lax44",
 			terms = {nil, 1, "SELLONLY", 1, 48, 1},
 		},
-		l115 = {
+		awsm = {
 			step = "v3/slow-rifles/l115",
 			terms = {nil, 1, "SELLONLY", 1, 48, 1},
 		},
@@ -607,7 +607,7 @@ PLUGIN:Register("spoor", {
 			name = "Henry Lever Action X Model .44 stock increase",
 			kind = "delivery",
 			requires = {"v3/slow-rifles/lax44"},
-			briefing = "Before the L115, this delivery increases your Henry reserve. It is capacity for the rifle already available. Make the choice about another purchase when you've had a look at the actual stock.",
+			briefing = "Before the AWSM, this delivery increases your Henry reserve. It is capacity for the rifle already available. Make the choice about another purchase when you've had a look at the actual stock.",
 			completion = "Your Henry stock allowance has increased. The reserve remains on its ordinary refill.",
 			requirements = {
 				{pool = "town_expansion_2453b1622777", quantity = 2, mode = "any"},
@@ -633,11 +633,11 @@ PLUGIN:Register("spoor", {
 		{
 			id = "v3/slow-rifles/l115",
 			branch = "slow-rifles",
-			name = "L115",
+			name = "AWSM",
 			kind = "delivery",
 			requires = {"v3/slow-rifles/lax44", "v3/slow-rifles/l115/stock"},
-			briefing = "For the L115, bring this field-supply order. An interesting rifle can occupy a whole return conversation. I'd still be glad to hear about something you watched without taking a shot.",
-			completion = "L115 purchase access is complete. The supplies are received, and the rest of the walk can have its own account.",
+			briefing = "For the AWSM, bring this field-supply order. An interesting rifle can occupy a whole return conversation. I'd still be glad to hear about something you watched without taking a shot.",
+			completion = "AWSM purchase access is complete. The supplies are received, and the rest of the walk can have its own account.",
 			requirements = {
 				{pool = "town_expansion_2453b1622777", quantity = 3, mode = "any"},
 				{pool = "town_expansion_26dee0f0dae1", quantity = 2, mode = "any"},
@@ -660,7 +660,7 @@ PLUGIN:Register("spoor", {
 			name = ".338 Lapua",
 			kind = "delivery",
 			requires = {"v3/slow-rifles/l115"},
-			briefing = "The L115 asks a lot of the person carrying it, and a lot of the cartridge. Bring this order and I'll stock .338 Lapua. If you're using it, use it from far enough away to see what happens.",
+			briefing = "The AWSM asks a lot of the person carrying it, and a lot of the cartridge. Bring this order and I'll stock .338 Lapua. If you're using it, use it from far enough away to see what happens.",
 			completion = "The .338 Lapua is on the shelf. Expensive and heavy. I'd carry fewer than you'd like, and think before every one.",
 			requirements = {
 				{pool = "town_expansion_2453b1622777", quantity = 1, mode = "any"},
@@ -680,11 +680,11 @@ PLUGIN:Register("spoor", {
 		{
 			id = "v3/slow-rifles/trg42/stock",
 			branch = "slow-rifles",
-			name = "L115 stock increase",
+			name = "AWSM stock increase",
 			kind = "delivery",
 			requires = {"v3/slow-rifles/l115"},
-			briefing = "The L115 reserve needs these materials before the last rifle. Complete the smaller delivery and capacity increases. No need to bring more simply because this part of the line looks nearly finished.",
-			completion = "L115 reserve capacity increased. Exactly the listed order, with normal restocking.",
+			briefing = "The AWSM reserve needs these materials before the last rifle. Complete the smaller delivery and capacity increases. No need to bring more simply because this part of the line looks nearly finished.",
+			completion = "AWSM reserve capacity increased. Exactly the listed order, with normal restocking.",
 			requirements = {
 				{pool = "town_expansion_2453b1622777", quantity = 2, mode = "any"},
 				{pool = "town_expansion_f90cbd1a38e0", quantity = 2, mode = "any"},
@@ -692,7 +692,7 @@ PLUGIN:Register("spoor", {
 				{pool = "town_expansion_299bbe142b4b", quantity = 1, mode = "any"},
 			},
 			stock = {
-				items = {"l115"},
+				items = {"awsm"},
 				bonus = 1,
 			},
 			intermissionFor = "v3/slow-rifles/trg42",

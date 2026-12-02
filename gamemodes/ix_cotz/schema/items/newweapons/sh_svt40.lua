@@ -1,13 +1,13 @@
 ITEM.name = "SVT 40"
 ITEM.description= "A semi-automatic battle rifle that fires 7.62x54mm rounds."
 ITEM.longdesc = "The SVT-40 is a Soviet semi-automatic battle rifle.\nThe SVT-40 saw widespread service during and after World War II.\nAfter the war, SVTs were mostly withdrawn from service and refurbished in arsenals, then stored.\nMany of these storages have since then been found, and black market operatives have ensured a steady influx of SVT-40's to the zone."
-ITEM.model = ("models/weapons/w_svt40.mdl")
+ITEM.model = "models/cotz/gamma/world/svt40.mdl"
+ITEM.exRender = true
 ITEM.class = "cw_svt40"
 ITEM.weaponCategory = "primary"
 ITEM.price = 33000
 ITEM.width = 6
 ITEM.height = 1
-ITEM.validAttachments = {"md_pso1","md_pbs1"}
 
 ITEM.bulletweight = 0.022
 ITEM.unloadedweight = 3.85
@@ -20,9 +20,9 @@ function ITEM:GetWeight()
 end
 
 ITEM.iconCam = {
-	pos = Vector(3, 200, 1.5),
-	ang = Angle(0, 270, 0),
-	fov = 12.7,
+	pos = Vector(12.94788, -235.24414, 0.86866),
+	ang = Angle(0, 90, 0),
+	fov = 12.353,
 }
 
 ITEM.pacData = {
@@ -34,13 +34,11 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(0, 0, 180),
-						["Position"] = Vector(-1.1, -4.828, -2.039),
-						["Model"] = "models/weapons/w_svt40.mdl",
+						["Angles"] = Angle(4.247, -179.51, -179.139),
+						["Model"] = "models/cotz/gamma/world/svt40.mdl",
 						["ClassName"] = "model",
-						["Translucent"] = true,
-						["EditorExpand"] = true,
-						["UniqueID"] = "8824425421",
+						["Position"] = Vector(17.674, -4.612, -2.568),
+						["UniqueID"] = "3382172072",
 						["Bone"] = "spine 2",
 						["Name"] = "svt40",
 					},
@@ -49,10 +47,9 @@ ITEM.pacData = {
 			["self"] = {
 				["AffectChildrenOnly"] = true,
 				["ClassName"] = "event",
-				["UniqueID"] = "1062346542",
+				["UniqueID"] = "3197167934",
 				["Event"] = "weapon_class",
 				["Invert"] = false,
-				["EditorExpand"] = true,
 				["Name"] = "weapon class find simple\"@@1\"",
 				["Arguments"] = "cw_svt40@@0",
 			},
@@ -60,8 +57,7 @@ ITEM.pacData = {
 	},
 	["self"] = {
 		["ClassName"] = "group",
-		["UniqueID"] = "8123985183",
-		["EditorExpand"] = true,
+		["UniqueID"] = "664385668",
 	},
 },
 }

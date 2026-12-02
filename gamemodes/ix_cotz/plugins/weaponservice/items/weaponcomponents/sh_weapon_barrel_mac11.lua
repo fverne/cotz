@@ -1,6 +1,6 @@
-ITEM.name = "Mac-11 Barrel"
-ITEM.description = "A replacement barrel prepared for the Mac-11."
-ITEM.longdesc = "The mounting surfaces are cut for the Mac-11. A technician fits this barrel together with a matching receiver to rebuild the weapon."
+ITEM.name = "Ingram MAC-10 Barrel"
+ITEM.description = "A replacement barrel prepared for the Ingram MAC-10."
+ITEM.longdesc = "The mounting surfaces are cut for the Ingram MAC-10. A technician fits this barrel together with a matching receiver to rebuild the weapon."
 
 ITEM.model = "models/illusion/eftcontainers/weaponparts.mdl"
 
@@ -9,7 +9,7 @@ ITEM.width = 2
 ITEM.height = 1
 ITEM.flatweight = 0.35
 
-ITEM.weaponID = "mac11"
+ITEM.weaponID = "mac10"
 ITEM.componentKind = "barrel"
 ITEM.commissionRate = 0.2
 ITEM.recipe = {

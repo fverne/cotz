@@ -1,13 +1,13 @@
 ITEM.name = "IMI Uzi"
-ITEM.description= "A submachinegun with a folded stock. Fires 9x19mm."
-ITEM.longdesc = "The Uzi is a name that many know of, remaining one of the most known guns after the AK47 with ten million built.\nThe weapon still remains somewhat rare in the Zone compared to weapons like the MP5 and Mac-11.\nIt was designed in the late 1940's by the Israeli Major Uziel Gal and has been in service since the 1950s.\nIts compact automatic action suits short engagements."
-ITEM.model = ("models/weapons/w_uzi.mdl")
+ITEM.description = "An automatic submachine gun chambered in 9x19mm."
+ITEM.longdesc = "The Uzi feeds through the pistol grip. Its open-bolt action and telescoping bolt fit inside a short stamped receiver."
+ITEM.model = "models/cotz/gamma/world/uzi.mdl"
+ITEM.exRender = true
 ITEM.class = "cw_uzi"
 ITEM.weaponCategory = "primary"
 ITEM.width = 3
 ITEM.price = 7500
 ITEM.height = 2
-ITEM.validAttachments = {"md_microt1","md_eotech","md_aimpoint","md_cmore","md_reflex","md_tundra9mm","md_foregrip"}
 
 ITEM.bulletweight = 0.008
 ITEM.unloadedweight = 3.5
@@ -20,9 +20,9 @@ function ITEM:GetWeight()
 end
 
 ITEM.iconCam = {
-	pos = Vector(10, 200, 0),
-	ang = Angle(0, 270, 0),
-	fov = 6.5,
+	pos = Vector(2.24711, -263.72846, 0.84645),
+	ang = Angle(0, 90, 0),
+	fov = 5.435,
 }
 
 ITEM.pacData = {
@@ -34,13 +34,11 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(0, 0, 180),
-						["Position"] = Vector(-7.7, -5.5, -3.3),
-						["Model"] = "models/weapons/w_uzi.mdl",
+						["Angles"] = Angle(4.247, -179.51, -179.139),
+						["Model"] = "models/cotz/gamma/world/uzi.mdl",
 						["ClassName"] = "model",
-						["Translucent"] = true,
-						["EditorExpand"] = true,
-						["UniqueID"] = "8544325421",
+						["Position"] = Vector(7.013, -5.827, -3.366),
+						["UniqueID"] = "3085223456",
 						["Bone"] = "spine 2",
 						["Name"] = "uzi",
 					},
@@ -49,10 +47,9 @@ ITEM.pacData = {
 			["self"] = {
 				["AffectChildrenOnly"] = true,
 				["ClassName"] = "event",
-				["UniqueID"] = "1036853672",
+				["UniqueID"] = "3236165302",
 				["Event"] = "weapon_class",
 				["Invert"] = false,
-				["EditorExpand"] = true,
 				["Name"] = "weapon class find simple\"@@1\"",
 				["Arguments"] = "cw_uzi@@0",
 			},
@@ -60,8 +57,7 @@ ITEM.pacData = {
 	},
 	["self"] = {
 		["ClassName"] = "group",
-		["UniqueID"] = "8537651483",
-		["EditorExpand"] = true,
+		["UniqueID"] = "1508550412",
 	},
 },
 }

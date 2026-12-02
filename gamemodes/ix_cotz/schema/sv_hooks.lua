@@ -82,6 +82,7 @@ end
 -- Runs before Helix's character setup applies the saved model, skin and bodygroups.
 function Schema:PrePlayerLoadedCharacter(client, character)
 	ix.suitAppearance.MigrateCharacter(character)
+	ix.firearmMigration.MigrateCharacter(character)
 end
 
 function Schema:PostPlayerLoadout(client)

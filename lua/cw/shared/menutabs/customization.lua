@@ -28,7 +28,7 @@ if CLIENT then
 			local meetsReqs = false
 			
 			-- check whether the current attachment category matches requirements for attaching
-			meetsReqs = self:isCategoryEligible(v.dependencies, v.exclusions)
+			meetsReqs = self:CanCustomizeAttachmentSlot(k) and self:isCategoryEligible(v.dependencies, v.exclusions)
 			
 			if meetsReqs then
 				self.HUDColors.white.a = 255 * self.CustomizeMenuAlpha

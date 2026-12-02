@@ -77,15 +77,20 @@ function SWEP:GetCotzLegacyAttachmentLens()
 end
 
 function SWEP:SetupCotzIntegratedScope()
-	local zoom, reticle = self.AnomalyScopeZoom, self.AnomalyReticle
+	local fixed = self.CotzFixedScope
+	local zoom = fixed and fixed.zoom or self.AnomalyScopeZoom
+	local reticle = fixed and (fixed.reticle or "cw2/reticles/scope_leo") or self.AnomalyReticle
 	if not zoom or zoom < 1 or not reticle or self.RenderTargetFunc or self.cotzIntegratedScope then return end
 	if not IsValid(self.CW_VM) then return end
 
-	local slot = findLensSlot(self.CW_VM)
-	if slot then
+	-- GAMMA's magnified fixed optics use a screen overlay independent of the model's glass.
+	local overlay = fixed ~= nil and zoom > 1
+	local slot = not overlay and findLensSlot(self.CW_VM) or nil
+	if slot or overlay then
 		self.cotzIntegratedScope = {
 			slot = slot,
 			zoom = zoom,
+			overlay = overlay,
 			simpleZoom = SIMPLE_BASE_FOV - SIMPLE_BASE_FOV / zoom,
 			complexZoom = zoom > 1 and COMPLEX_ZOOM or 0,
 			reticle = getReticle(reticle),
@@ -111,6 +116,10 @@ function SWEP:GetCotzIntegratedScope()
 	if state and (state.INS2_SightVElement or state.StencilSight) then return end
 
 	return scope
+end
+
+function SWEP:UsesCotzIntegratedScopeOverlay(scope)
+	return scope and (scope.overlay or not self:canUseComplexTelescopics())
 end
 
 local function drawReticle(scope, x, y, size)
@@ -166,7 +175,7 @@ end
 
 function SWEP:DrawCotzIntegratedScope(origin, angles, fov)
 	local config = self.cotzIntegratedScope
-	if not config or renderingScope or not IsValid(self.CW_VM) then return end
+	if not config or not config.slot or renderingScope or not IsValid(self.CW_VM) then return end
 
 	-- Replace the TFA-proxied placeholder on this viewmodel without changing the original material.
 	local vm = self.CW_VM

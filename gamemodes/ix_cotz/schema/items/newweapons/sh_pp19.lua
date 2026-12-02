@@ -1,13 +1,13 @@
 ITEM.name = "PP19 'Bizon'"
 ITEM.description= "A folding-stock sub machine gun chambered for 9x18mm."
 ITEM.longdesc = "The Bizon is a submachinegun that features an uncommon large helical magazine, doubling as a grip.\nIt's very similiar to the AK74 rifles and 60 percent of the parts for the weapons are interchangable.\nAn effective submachinegun for police and security purposes."
-ITEM.model = ("models/weapons/w_smg_biz.mdl")
+ITEM.model = "models/cotz/gamma/world/bizon.mdl"
+ITEM.exRender = true
 ITEM.class = "cw_pp19"
 ITEM.weaponCategory = "primary"
 ITEM.price = 16000
 ITEM.width = 3
 ITEM.height = 1
-ITEM.validAttachments = {"md_kobra","md_microt1","md_eotech","md_aimpoint","md_cmore","md_reflex","md_tundra9mm"}
 
 ITEM.bulletweight = 0.011
 ITEM.unloadedweight = 2.1
@@ -20,9 +20,9 @@ function ITEM:GetWeight()
 end
 
 ITEM.iconCam = {
-	pos = Vector(-4, -205, -1),
+	pos = Vector(4.07399, -273.87775, 2.01049),
 	ang = Angle(0, 90, 0),
-	fov = 8.8,
+	fov = 6.111,
 }
 
 ITEM.pacData = {
@@ -34,25 +34,22 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(0, 180, 180),
-						["Position"] = Vector(4.174, -6.064, -3.862),
-						["Model"] = "models/weapons/w_smg_biz.mdl",
+						["Angles"] = Angle(4.247, -179.51, -179.139),
+						["Model"] = "models/cotz/gamma/world/bizon.mdl",
 						["ClassName"] = "model",
-						["Translucent"] = true,
-						["EditorExpand"] = true,
-						["UniqueID"] = "7793894673",
+						["Position"] = Vector(8.747, -5.546, -2.073),
+						["UniqueID"] = "594535331",
 						["Bone"] = "spine 2",
-						["Name"] = "biz",
+						["Name"] = "bizon",
 					},
 				},
 			},
 			["self"] = {
 				["AffectChildrenOnly"] = true,
 				["ClassName"] = "event",
-				["UniqueID"] = "1237579522",
+				["UniqueID"] = "1416155957",
 				["Event"] = "weapon_class",
 				["Invert"] = false,
-				["EditorExpand"] = true,
 				["Name"] = "weapon class find simple\"@@1\"",
 				["Arguments"] = "cw_pp19@@0",
 			},
@@ -60,8 +57,7 @@ ITEM.pacData = {
 	},
 	["self"] = {
 		["ClassName"] = "group",
-		["UniqueID"] = "2784686348",
-		["EditorExpand"] = true,
+		["UniqueID"] = "3445719695",
 	},
 },
 }

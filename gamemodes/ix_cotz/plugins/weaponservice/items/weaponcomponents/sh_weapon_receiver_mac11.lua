@@ -1,6 +1,6 @@
-ITEM.name = "Mac-11 Receiver"
-ITEM.description = "A replacement receiver prepared for the Mac-11."
-ITEM.longdesc = "The action housing and its fitted mechanism are matched to the Mac-11. A technician fits this receiver together with a matching barrel to rebuild the weapon."
+ITEM.name = "Ingram MAC-10 Receiver"
+ITEM.description = "A replacement receiver prepared for the Ingram MAC-10."
+ITEM.longdesc = "The action housing and its fitted mechanism are matched to the Ingram MAC-10. A technician fits this receiver together with a matching barrel to rebuild the weapon."
 
 ITEM.model = "models/illusion/eftcontainers/weaponparts.mdl"
 
@@ -9,7 +9,7 @@ ITEM.width = 2
 ITEM.height = 1
 ITEM.flatweight = 0.45
 
-ITEM.weaponID = "mac11"
+ITEM.weaponID = "mac10"
 ITEM.componentKind = "receiver"
 ITEM.commissionRate = 0.2
 ITEM.recipe = {

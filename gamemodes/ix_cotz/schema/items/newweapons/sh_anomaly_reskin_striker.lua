@@ -43,7 +43,7 @@ ITEM.pacData = {
 						["EditorExpand"] = true,
 						["UniqueID"] = "8883923491",
 						["Bone"] = "spine 2",
-						["Name"] = "striker",
+						["Name"] = "protecta",
 					},
 				},
 			},

@@ -607,8 +607,14 @@ function SWEP:isReloading()
 	return false
 end
 
+function SWEP:CanCustomizeAttachmentSlot(category)
+	return category == "+reload" or not self:GetNWBool("cotz/anomaly/inventory-attachments", false)
+end
+
 function SWEP:canOpenInteractionMenu()
-	if self:GetNWBool("cotz/anomaly/inventory-attachments", false) then return false end
+	if self:GetNWBool("cotz/anomaly/inventory-attachments", false) and not self.Attachments["+reload"] then
+		return false
+	end
 
 	if self.dt.State == CW_CUSTOMIZE then
 		return true
@@ -675,8 +681,10 @@ function SWEP:canUseComplexTelescopics()
 end
 
 function SWEP:canUseSimpleTelescopics()
+	if CLIENT and self:UsesCotzIntegratedScopeOverlay(self:GetCotzIntegratedScope()) then return true end
+
 	if not self:canUseComplexTelescopics()
-		and (self.SimpleTelescopicsFOV or CLIENT and self:GetCotzIntegratedScope()) then
+		and self.SimpleTelescopicsFOV then
 		return true
 	end
 

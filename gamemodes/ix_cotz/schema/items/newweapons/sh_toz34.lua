@@ -1,24 +1,13 @@
 ITEM.name = "TOZ-34 Hunting Shotgun"
 ITEM.description= "A break-action hunting shotgun firing 12 gauge shells."
 ITEM.longdesc = "A double barrel hunting shotgun, a classic Russian design popular with hunters and loners alike.\nThe cheap price and long barrel makes it useful for engaging animals and unarmed targets at ranges up to fifty meters.\nThe over-and-under barrel placement helps to place shots in the center, but makes the gun more mechanically complex."
-ITEM.model = ("models/weapons/w_sv10.mdl")
+ITEM.model = "models/cotz/gamma/world/toz34.mdl"
+ITEM.exRender = true
 ITEM.class = "cw_toz34"
 ITEM.weaponCategory = "primary"
 ITEM.price = 7500
 ITEM.width = 6
 ITEM.height = 1
-ITEM.canAttach = true
-ITEM.validAttachments = {
-	"md_nightforce_nxs",
-	"md_kobra",
-	"md_microt1",
-	"md_eotech",
-	"md_aimpoint",
-	"md_cmore",
-	"md_reflex",
-	"md_schmidt_shortdot",
-	"md_acog",
-}
 
 ITEM.bulletweight = 0.031
 ITEM.unloadedweight = 3.3
@@ -31,9 +20,9 @@ function ITEM:GetWeight()
 end
 
 ITEM.iconCam = {
-	pos = Vector(4, 200, -0.5),
-	ang = Angle(0, 270, 0),
-	fov = 14,
+	pos = Vector(9.37452, -224.26757, -1.20605),
+	ang = Angle(0, 90, 0),
+	fov = 11.131,
 }
 
 ITEM.pacData = {
@@ -45,13 +34,11 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(0, 0, 180),
-						["Position"] = Vector(0.066, -4.327, -3.147),
-						["Model"] = "models/weapons/w_sv10.mdl",
+						["Angles"] = Angle(4.247, -179.51, -179.139),
+						["Model"] = "models/cotz/gamma/world/toz34.mdl",
 						["ClassName"] = "model",
-						["Translucent"] = true,
-						["EditorExpand"] = true,
-						["UniqueID"] = "8592523121",
+						["Position"] = Vector(14.272, -5.687, -4.886),
+						["UniqueID"] = "218602097",
 						["Bone"] = "spine 2",
 						["Name"] = "toz34",
 					},
@@ -60,10 +47,9 @@ ITEM.pacData = {
 			["self"] = {
 				["AffectChildrenOnly"] = true,
 				["ClassName"] = "event",
-				["UniqueID"] = "1424656542",
+				["UniqueID"] = "2046864103",
 				["Event"] = "weapon_class",
 				["Invert"] = false,
-				["EditorExpand"] = true,
 				["Name"] = "weapon class find simple\"@@1\"",
 				["Arguments"] = "cw_toz34@@0",
 			},
@@ -71,8 +57,7 @@ ITEM.pacData = {
 	},
 	["self"] = {
 		["ClassName"] = "group",
-		["UniqueID"] = "81242563283",
-		["EditorExpand"] = true,
+		["UniqueID"] = "3809082205",
 	},
 },
 }

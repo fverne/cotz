@@ -3,7 +3,7 @@ AddCSLuaFile("cotz_gamma/magazine.lua")
 
 include("cotz_gamma/magazine.lua")(SWEP, {
 	slug = "ithacam37_stakeout_20x70",
-	name = "Ithaca M37 Stakeout [20x70]",
+	name = "Ithaca M37 Stakeout",
 	author = table.concat({
 		"23- THAP Rework - IENCE",
 		"292- Ithaca M37 Shotgun - Blackgrowl",
@@ -18,7 +18,7 @@ include("cotz_gamma/magazine.lua")(SWEP, {
 		RunHoldType = "passive",
 		SpeedDec = 15,
 		Damage = 42,
-		Shots = 9,
+		Shots = 5,
 		FireDelay = 0.8,
 		Recoil = 4.2,
 		HipSpread = 0.06,
@@ -35,7 +35,7 @@ include("cotz_gamma/magazine.lua")(SWEP, {
 		ClipSize = 5,
 		DefaultClip = 0,
 		Automatic = false,
-		Ammo = "20x70MM",
+		Ammo = ".45 ACP -41-",
 	},
 	fireModes = {"semi"},
 	fov = 73.5,

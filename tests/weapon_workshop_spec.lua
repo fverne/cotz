@@ -65,6 +65,8 @@ ix = {
 	progression = {definitions = {}, CanUseNPC = function(character) return not character.denied end},
 	dialogue = {OrderOptions = function(options) return options end},
 }
+Schema = {}
+dofile("gamemodes/ix_cotz/schema/libs/sh_firearm_migration.lua")
 dofile("gamemodes/ix_cotz/schema/libs/sh_economystats.lua")
 local base = "gamemodes/ix_cotz/plugins/weaponservice/"
 dofile(base .. "sh_catalogue.lua")
@@ -143,10 +145,10 @@ local function ingredientAvailable(id, tier)
 	return false
 end
 workshop:AuditCatalogue()
-local expectedCounts = {11, 12, 14, 19, 57, 8, 9}
+local expectedCounts = {11, 11, 13, 18, 56, 8, 9}
 for tier, count in ipairs(expectedCounts) do check(counts[tier] == count, "reviewed tier distribution") end
 check(workshop.catalogue.f2000.tier == 5, "F2000 uses its highest-weight occurrence")
-check(workshop.catalogue.fnfal.family == "long_rifle", "full-power battle rifle uses long rifle salvage")
+check(workshop.catalogue.sa58.family == "long_rifle", "full-power battle rifle uses long rifle salvage")
 check(workshop.catalogue.vss.family == "intermediate", "9x39 uses intermediate salvage")
 check(workshop.catalogue.sako85varmint.family == "pistol_smg", "rimfire uses light salvage")
 -- Gun care stock is in heavy demand from progression hand-ins, so technicians do not ask for it.

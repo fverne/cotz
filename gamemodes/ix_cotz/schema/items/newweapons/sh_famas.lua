@@ -1,13 +1,13 @@
 ITEM.name = "FAMAS"
-ITEM.description= "A black bull-pup assault rifle. Fires 5.56x45mm."
-ITEM.longdesc = "The FAMAS is the French army's service rifle, one of the more well-known bullpup designs. It has a large carrying handle with scope attachment slots. \nThis one is the older F1 variant, denoted by the straight magazine and a lack of an extended handguard. It's a very fast rifle at 1000 RPM and has thus found it's use in close quarters faction combat."
-ITEM.model = "models/weapons/w_rif_famas.mdl"
+ITEM.description = "A French bullpup rifle chambered in 5.56x45mm."
+ITEM.longdesc = "The F1 feeds from a straight 25-round magazine. Its carry handle bridges the receiver and protects the sights."
+ITEM.model = "models/cotz/gamma/world/famas3.mdl"
+ITEM.exRender = true
 ITEM.class = "cw_famas"
 ITEM.weaponCategory = "primary"
 ITEM.price = 23700
 ITEM.width = 5
 ITEM.height = 2
-ITEM.validAttachments = {"md_microt1","md_eotech","md_aimpoint","md_cmore","md_schmidt_shortdot","md_acog","md_reflex","md_saker"}
 
 ITEM.bulletweight = 0.012
 ITEM.unloadedweight = 3.61
@@ -20,9 +20,9 @@ function ITEM:GetWeight()
 end
 
 ITEM.iconCam = {
-	pos = Vector(-6, -205, 6),
+	pos = Vector(2.03931, -193.92834, 2.15237),
 	ang = Angle(0, 90, 0),
-	fov = 10.5,
+	fov = 10.563,
 }
 
 ITEM.pacData = {
@@ -34,25 +34,22 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(180, 0, 0),
-						["Position"] = Vector(2.141, -5.444, 2.193),
-						["Model"] = "models/weapons/w_rif_famas.mdl",
+						["Angles"] = Angle(4.247, -179.51, -179.139),
+						["Model"] = "models/cotz/gamma/world/famas3.mdl",
 						["ClassName"] = "model",
-						["Translucent"] = true,
-						["EditorExpand"] = true,
-						["UniqueID"] = "7809869952",
+						["Position"] = Vector(6.703, -5.002, -2.091),
+						["UniqueID"] = "22896920",
 						["Bone"] = "spine 2",
-						["Name"] = "famas",
+						["Name"] = "famas3",
 					},
 				},
 			},
 			["self"] = {
 				["AffectChildrenOnly"] = true,
 				["ClassName"] = "event",
-				["UniqueID"] = "1327780001",
+				["UniqueID"] = "1985630606",
 				["Event"] = "weapon_class",
 				["Invert"] = false,
-				["EditorExpand"] = true,
 				["Name"] = "weapon class find simple\"@@1\"",
 				["Arguments"] = "cw_famas@@0",
 			},
@@ -60,8 +57,7 @@ ITEM.pacData = {
 	},
 	["self"] = {
 		["ClassName"] = "group",
-		["UniqueID"] = "2748642348",
-		["EditorExpand"] = true,
+		["UniqueID"] = "4015194164",
 	},
 },
 }

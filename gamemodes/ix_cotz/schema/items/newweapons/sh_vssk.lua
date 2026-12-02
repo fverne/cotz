@@ -1,14 +1,14 @@
 ITEM.name = "VSSK 'Vykhlop'"
 ITEM.description= "A special forces silent sniper rifle. Fires 12.7x55mm."
 ITEM.longdesc = "The VSSK is a Russian bullpup, straight-pull bolt-action, magazine-fed sniper rifle chambered for the 12.7x55mm STs-130 subsonic round. It is also known as the VKS. The 12.7×55mm VKS silenced sniper rifle is intended for special operations that require silent firing and penetration much superior to that provided by 9×39mm VSS silenced sniper rifle. Typical targets for the VKS are combatants in heavy body armor or behind cover. The weapon uses an integral suppressor."
-ITEM.model = "models/flaymi/anomaly/weapons/w_models/wpn_vssk_w.mdl"
+ITEM.model = "models/cotz/gamma/world/vssk.mdl"
+ITEM.exRender = true
 ITEM.class = "cw_vssk"
 ITEM.weaponCategory = "primary"
 ITEM.width = 7
 ITEM.price = 95000
 ITEM.height = 2
 
-ITEM.canAttach = false
 
 ITEM.bulletweight = 0.017
 ITEM.unloadedweight = 7.0
@@ -18,9 +18,9 @@ function ITEM:GetWeight()
 end
 
 ITEM.iconCam = {
-	pos = Vector(6.95, -199.12, -17.43),
-	ang = Angle(-6.99, 90.13, 0),
-	fov = 14.35
+	pos = Vector(6.63766, -204.27857, 1.69251),
+	ang = Angle(0, 90, 0),
+	fov = 13.788,
 }
 
 
@@ -34,13 +34,11 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(0, 180, 180),
-						["Position"] = Vector(6.6, -3.8, 1.35),
-						["Model"] = "models/flaymi/anomaly/weapons/w_models/wpn_vssk_w.mdl",
+						["Angles"] = Angle(4.247, -179.51, -179.139),
+						["Model"] = "models/cotz/gamma/world/vssk.mdl",
 						["ClassName"] = "model",
-						["Translucent"] = true,
-						["EditorExpand"] = true,
-						["UniqueID"] = "7946869091",
+						["Position"] = Vector(11.322, -4.868, -2.21),
+						["UniqueID"] = "2912819645",
 						["Bone"] = "spine 2",
 						["Name"] = "vssk",
 					},
@@ -49,10 +47,9 @@ ITEM.pacData = {
 			["self"] = {
 				["AffectChildrenOnly"] = true,
 				["ClassName"] = "event",
-				["UniqueID"] = "1237786422",
+				["UniqueID"] = "3667470635",
 				["Event"] = "weapon_class",
 				["Invert"] = false,
-				["EditorExpand"] = true,
 				["Name"] = "weapon class find simple\"@@1\"",
 				["Arguments"] = "cw_vssk@@0",
 			},
@@ -60,8 +57,7 @@ ITEM.pacData = {
 	},
 	["self"] = {
 		["ClassName"] = "group",
-		["UniqueID"] = "2784946348",
-		["EditorExpand"] = true,
+		["UniqueID"] = "1133541521",
 	},
 },
 }

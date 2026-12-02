@@ -44,6 +44,7 @@ return function(weapon, config)
 	weapon.AimViewModelFOV = config.fov
 	weapon.ViewModelFlip = false
 	weapon.UseHands = true
+	weapon.CotzFixedScope = config.scope
 	if config.ironsBodygroup then
 		-- 3DSS iron sights: CW switches the bodygroup to 1 (folded or no sights) while an optic is attached.
 		weapon.SightBGs = {main = config.ironsBodygroup, none = 1}
@@ -208,7 +209,7 @@ return function(weapon, config)
 		end
 	end
 
-	-- Tube, break-action, revolver, launcher and integrated-optic ports (gamma-remaining-guns).
+	-- Tube, break-action, revolver and launcher ports (gamma-remaining-guns).
 	if config.action then
 		applyAction(weapon, config)
 	end

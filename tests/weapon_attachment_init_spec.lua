@@ -18,8 +18,6 @@ timer = {
 }
 
 local cases = {
-	{class = "cw_m1911chic", attachments = {"md_foregrip"}},
-	{class = "cw_toz34special", attachments = {"md_nightforce_nxs"}},
 	{class = "cw_obrezmalfunction", attachments = {"md_nightforce_nxs", "md_pbs1", "md_saker"}},
 }
 

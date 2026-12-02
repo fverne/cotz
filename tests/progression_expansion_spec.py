@@ -11,6 +11,13 @@ import fts_delivery_balance as supply
 import progression_rewards as rewards
 
 
+MERGED_FIREARM_STOCK_STEPS = {
+    ("haggler", "v3/pact-cqb/toz66short/stock"),
+    ("smartass", "v3/nato-cqb/m3super90/stock"),
+    ("vesper", "v3/pact-rifles/ak74/stock"),
+}
+
+
 class ProgressionExpansionTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -27,7 +34,7 @@ class ProgressionExpansionTests(unittest.TestCase):
         # Definitions and pools have been hand-tuned since generation, so the files are the source of truth.
         # Do not regenerate them with expand_progression.py; it would revert those edits.
         _, count = expansion.outputs()
-        self.assertEqual(count, 231)
+        self.assertEqual(count, 228)
 
     def test_ammunition_unlocks_survive_regeneration(self):
         contacts = deepcopy(self.data["contacts"])
@@ -56,7 +63,9 @@ class ProgressionExpansionTests(unittest.TestCase):
         actual = {(slug, step["id"]): (step["briefing"], step["completion"])
                   for slug, contact in contacts.items() for step in contact["progression"]
                   if step.get("intermissionFor")}
-        self.assertEqual(actual, expected)
+        self.assertEqual(set(expected) - set(actual), MERGED_FIREARM_STOCK_STEPS)
+        self.assertEqual(actual, {key: value for key, value in expected.items()
+                                  if key not in MERGED_FIREARM_STOCK_STEPS})
 
     def test_technut_suit_route_survives_regeneration_without_intermissions(self):
         contacts = deepcopy(self.data["contacts"])

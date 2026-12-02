@@ -19,7 +19,7 @@ ENT.WeaponProps = {
 		hold = "rifle",
 		hand = RIFLE_HAND,
 	},
-	beretta92 = {
+	beretta_m9a3 = {
 		model = "models/flaymi/anomaly/weapons/w_models/wpn_beretta92fs.mdl",
 		hold = "pistol",
 		hand = PISTOL_HAND,
@@ -29,17 +29,17 @@ ENT.WeaponProps = {
 		hold = "pistol",
 		hand = PISTOL_HAND,
 	},
-	fort12 = {
+	fort17 = {
 		model = "models/flaymi/anomaly/weapons/w_models/wpn_fort_w.mdl",
 		hold = "pistol",
 		hand = PISTOL_HAND,
 	},
-	ij600 = {
+	toz106_m1 = {
 		model = "models/flaymi/anomaly/weapons/w_models/wpn_toz34_w.mdl",
 		hold = "rifle",
 		hand = RIFLE_HAND,
 	},
-	lax410s = {
+	mts255 = {
 		model = "models/flaymi/anomaly/weapons/w_models/wpn_winchester1300_w.mdl",
 		hold = "rifle",
 		hand = RIFLE_HAND,
@@ -70,11 +70,6 @@ ENT.WeaponProps = {
 		hand = RIFLE_HAND,
 	},
 	mp18 = {
-		model = "models/flaymi/anomaly/weapons/w_models/wpn_toz34_w.mdl",
-		hold = "rifle",
-		hand = RIFLE_HAND,
-	},
-	mp27 = {
 		model = "models/flaymi/anomaly/weapons/w_models/wpn_toz34_w.mdl",
 		hold = "rifle",
 		hand = RIFLE_HAND,
@@ -114,7 +109,7 @@ ENT.WeaponProps = {
 		hold = "rifle",
 		hand = RIFLE_HAND,
 	},
-	saigasemi545 = {
+	sks_545 = {
 		model = "models/flaymi/anomaly/weapons/w_models/wpn_vepr_w.mdl",
 		hold = "rifle",
 		hand = RIFLE_HAND,
@@ -154,7 +149,7 @@ ENT.WeaponProps = {
 		hold = "rifle",
 		hand = RIFLE_HAND,
 	},
-	toz194 = {
+	winchester1300 = {
 		model = "models/flaymi/anomaly/weapons/w_models/wpn_winchester1300_w.mdl",
 		hold = "rifle",
 		hand = RIFLE_HAND,

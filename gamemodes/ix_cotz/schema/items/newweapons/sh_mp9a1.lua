@@ -1,13 +1,13 @@
 ITEM.name = "MP9a1"
 ITEM.description= "A compact machine pistol. Fires 9x19mm."
 ITEM.longdesc = "The Machine Pistol 9 is a Swiss-made submachinegun from the early 2000s, it is light and compact.\nIt features a drop, trigger and ambidextrious safety switch alongside a rapid automatic action."
-ITEM.model = ("models/weapons/w_smg_mp9a1.mdl")
+ITEM.model = "models/cotz/gamma/world/mp9.mdl"
+ITEM.exRender = true
 ITEM.class = "cw_mp9a1"
 ITEM.weaponCategory = "primary"
 ITEM.price = 11100
 ITEM.width = 2
 ITEM.height = 2
-ITEM.validAttachments = {"md_microt1","md_eotech","md_aimpoint","md_cmore","md_reflex","md_tundra9mm"}
 
 ITEM.bulletweight = 0.008
 ITEM.unloadedweight = 1.4
@@ -20,9 +20,9 @@ function ITEM:GetWeight()
 end
 
 ITEM.iconCam = {
-	pos = Vector(-4, -205, -4),
+	pos = Vector(-3.16198, -244.9223, -0.30752),
 	ang = Angle(0, 90, 0),
-	fov = 4.6,
+	fov = 6.102,
 }
 
 ITEM.pacData = {
@@ -34,25 +34,22 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(0, 180, 180),
-						["Position"] = Vector(1.7, -5.3, -7.2),
-						["Model"] = "models/weapons/w_smg_mp9a1.mdl",
+						["Angles"] = Angle(4.247, -179.51, -179.139),
+						["Model"] = "models/cotz/gamma/world/mp9.mdl",
 						["ClassName"] = "model",
-						["Translucent"] = true,
-						["EditorExpand"] = true,
-						["UniqueID"] = "79898994673",
+						["Position"] = Vector(1.701, -5.338, -4.925),
+						["UniqueID"] = "1969083513",
 						["Bone"] = "spine 2",
-						["Name"] = "mp9a1",
+						["Name"] = "mp9",
 					},
 				},
 			},
 			["self"] = {
 				["AffectChildrenOnly"] = true,
 				["ClassName"] = "event",
-				["UniqueID"] = "1238978922",
+				["UniqueID"] = "39511279",
 				["Event"] = "weapon_class",
 				["Invert"] = false,
-				["EditorExpand"] = true,
 				["Name"] = "weapon class find simple\"@@1\"",
 				["Arguments"] = "cw_mp9a1@@0",
 			},
@@ -60,8 +57,7 @@ ITEM.pacData = {
 	},
 	["self"] = {
 		["ClassName"] = "group",
-		["UniqueID"] = "2786496348",
-		["EditorExpand"] = true,
+		["UniqueID"] = "2605954389",
 	},
 },
 }

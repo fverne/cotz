@@ -70,7 +70,7 @@ PLUGIN:Register("smartass", {
 			step = "v3/nato-cqb/stoegerddshort",
 			terms = {nil, 1, "SELLONLY", 1, 48, 1},
 		},
-		sten = {
+		uzi_micro = {
 			step = "v3/nato-cqb/sten",
 			terms = {nil, 1, "SELLONLY", 1, 48, 1},
 		},
@@ -78,7 +78,7 @@ PLUGIN:Register("smartass", {
 			step = "v3/nato-cqb/stoegerdd",
 			terms = {nil, 1, "SELLONLY", 1, 48, 1},
 		},
-		mac11 = {
+		mac10 = {
 			step = "v3/nato-cqb/mac11",
 			terms = {nil, 1, "SELLONLY", 1, 48, 1},
 		},
@@ -98,11 +98,11 @@ PLUGIN:Register("smartass", {
 			step = "v3/nato-cqb/kp31",
 			terms = {nil, 1, "SELLONLY", 1, 48, 1},
 		},
-		mossberg500 = {
+		remington870 = {
 			step = "v3/nato-cqb/mossberg500",
 			terms = {nil, 1, "SELLONLY", 1, 48, 1},
 		},
-		ar159mm = {
+		udp9 = {
 			step = "v3/nato-cqb/ar159mm",
 			terms = {nil, 1, "SELLONLY", 1, 48, 1},
 		},
@@ -118,11 +118,11 @@ PLUGIN:Register("smartass", {
 			step = "v3/nato-cqb/ithaca37",
 			terms = {nil, 1, "SELLONLY", 1, 48, 1},
 		},
-		sterling = {
+		uzi_mini = {
 			step = "v3/nato-cqb/sterling",
 			terms = {nil, 1, "SELLONLY", 1, 48, 1},
 		},
-		mp5 = {
+		mp5a3 = {
 			step = "v3/nato-cqb/mp5",
 			terms = {nil, 1, "SELLONLY", 1, 48, 1},
 		},
@@ -134,11 +134,7 @@ PLUGIN:Register("smartass", {
 			step = "v3/nato-cqb/ump45",
 			terms = {nil, 1, "SELLONLY", 1, 48, 1},
 		},
-		rem870ae = {
-			step = "v3/nato-cqb/rem870ae",
-			terms = {nil, 1, "SELLONLY", 1, 48, 1},
-		},
-		m3super90 = {
+		mp133 = {
 			step = "v3/nato-cqb/m3super90",
 			terms = {nil, 1, "SELLONLY", 1, 48, 1},
 		},
@@ -146,7 +142,7 @@ PLUGIN:Register("smartass", {
 			step = "v3/nato-cqb/mp9a1",
 			terms = {nil, 1, "SELLONLY", 1, 48, 1},
 		},
-		m1928 = {
+		thompson1921 = {
 			step = "v3/nato-cqb/m1928",
 			terms = {nil, 1, "SELLONLY", 1, 48, 1},
 		},
@@ -154,7 +150,7 @@ PLUGIN:Register("smartass", {
 			step = "v3/nato-cqb/p90",
 			terms = {nil, 1, "SELLONLY", 1, 48, 1},
 		},
-		striker = {
+		protecta = {
 			step = "v3/nato-cqb/striker",
 			terms = {nil, 1, "SELLONLY", 1, 48, 1},
 		},
@@ -283,7 +279,7 @@ PLUGIN:Register("smartass", {
 			name = "Stoeger Double Defense Short stock increase",
 			kind = "delivery",
 			requires = {"v3/nato-cqb/stoegerddshort"},
-			briefing = "Before the Sten, let's enlarge the short-Stoeger reserve. This order raises stock capacity. It doesn't make a gun appear. If I had that button, you would be looking at a considerably more interesting problem.",
+			briefing = "Before the Micro Uzi, let's enlarge the short-Stoeger reserve. This order raises stock capacity. It doesn't make a gun appear. If I had that button, you would be looking at a considerably more interesting problem.",
 			completion = "Short-Stoeger allowance increased. The appearance of actual stock still depends on refill.",
 			requirements = {
 				{pool = "town_expansion_99e7f327cb08", quantity = 1, mode = "any"},
@@ -302,11 +298,11 @@ PLUGIN:Register("smartass", {
 		{
 			id = "v3/nato-cqb/sten",
 			branch = "nato-cqb",
-			name = "Sten Gun MKII",
+			name = "IMI Micro Uzi",
 			kind = "delivery",
 			requires = {"v3/nato-cqb/stoegerddshort", "v3/nato-cqb/sten/stock"},
-			briefing = "The Sten comes through this delivery. Read the computer-supply request before inventing a connection between the gun and every object I want. Sometimes I need parts, and you want access, and the arrangement can stop there.",
-			completion = "Sten purchase access is ready. A complete transaction without an unnecessary origin story.",
+			briefing = "The Micro Uzi comes through this delivery. Read the computer-supply request before inventing a connection between the gun and every object I want. Sometimes I need parts, and you want access, and the arrangement can stop there.",
+			completion = "Micro Uzi purchase access is ready. A complete transaction without an unnecessary origin story.",
 			requirements = {
 				{pool = "town_expansion_99e7f327cb08", quantity = 1, mode = "any"},
 			},
@@ -322,8 +318,8 @@ PLUGIN:Register("smartass", {
 			name = "9x19mm",
 			kind = "delivery",
 			requires = {"v3/nato-cqb/sten"},
-			briefing = "Congratulations on the Sten. It will fire almost anything that fits, which isn't an endorsement of 'almost anything'. Bring this order and I'll stock 9x19, so you don't have to improvise.",
-			completion = "The 9x19 is stocked. Honest rounds for a dishonest-looking gun. Buy them from me and the Sten stays a sensible decision for at least the week.",
+			briefing = "Congratulations on the Micro Uzi. It will fire almost anything that fits, which isn't an endorsement of 'almost anything'. Bring this order and I'll stock 9x19, so you don't have to improvise.",
+			completion = "The 9x19 is stocked. Honest rounds for a dishonest-looking gun. Buy them from me and the Micro Uzi stays a sensible decision for at least the week.",
 			requirements = {
 				{pool = "town_expansion_99e7f327cb08", quantity = 1, mode = "any"},
 			},
@@ -337,16 +333,16 @@ PLUGIN:Register("smartass", {
 		{
 			id = "v3/nato-cqb/stoegerdd/stock",
 			branch = "nato-cqb",
-			name = "Sten Gun MKII stock increase",
+			name = "IMI Micro Uzi stock increase",
 			kind = "delivery",
 			requires = {"v3/nato-cqb/sten"},
-			briefing = "This order expands your Sten reserve before the full Stoeger. Capacity, normal refill, no mysterious reserve hidden under the keyboard. I'd call it simple if that didn't encourage somebody to stop reading.",
-			completion = "Your Sten capacity is larger. The keyboard continues to conceal no spare gun.",
+			briefing = "This order expands your Micro Uzi reserve before the full Stoeger. Capacity, normal refill, no mysterious reserve hidden under the keyboard. I'd call it simple if that didn't encourage somebody to stop reading.",
+			completion = "Your Micro Uzi capacity is larger. The keyboard continues to conceal no spare gun.",
 			requirements = {
 				{pool = "town_expansion_99e7f327cb08", quantity = 1, mode = "any"},
 			},
 			stock = {
-				items = {"sten"},
+				items = {"uzi_micro"},
 				bonus = 1,
 			},
 			intermissionFor = "v3/nato-cqb/stoegerdd",
@@ -398,11 +394,11 @@ PLUGIN:Register("smartass", {
 		{
 			id = "v3/nato-cqb/mac11",
 			branch = "nato-cqb",
-			name = "Mac-11",
+			name = "MAC-10",
 			kind = "delivery",
 			requires = {"v3/nato-cqb/stoegerdd", "v3/nato-cqb/mac11/stock"},
-			briefing = "The Mac-11 purchase route needs this delivery. People tell me what they expect from it with remarkable certainty. You can spare me the performance, bring the requested supplies, and decide what you think when you can actually buy one.",
-			completion = "Mac-11 access is ready. Your delivery contained supplies rather than expectations.",
+			briefing = "The MAC-10 purchase route needs this delivery. People tell me what they expect from it with remarkable certainty. You can spare me the performance, bring the requested supplies, and decide what you think when you can actually buy one.",
+			completion = "MAC-10 access is ready. Your delivery contained supplies rather than expectations.",
 			requirements = {
 				{pool = "town_expansion_99e7f327cb08", quantity = 1, mode = "any"},
 			},
@@ -415,16 +411,16 @@ PLUGIN:Register("smartass", {
 		{
 			id = "v3/nato-cqb/mp34/stock",
 			branch = "nato-cqb",
-			name = "Mac-11 stock increase",
+			name = "MAC-10 stock increase",
 			kind = "delivery",
 			requires = {"v3/nato-cqb/mac11"},
 			briefing = "This raises the Mac reserve before the MP34. Bring the smaller computer-supply order. It adds capacity to an existing line, which is apparently less exciting than asking whether I've got anything new every afternoon.",
-			completion = "Your Mac-11 stock allowance is larger. Something useful has happened to the old line.",
+			completion = "Your MAC-10 stock allowance is larger. Something useful has happened to the old line.",
 			requirements = {
 				{pool = "town_expansion_b57268c761ed", quantity = 1, mode = "any"},
 			},
 			stock = {
-				items = {"mac11"},
+				items = {"mac10"},
 				bonus = 1,
 			},
 			intermissionFor = "v3/nato-cqb/mp34",
@@ -573,10 +569,10 @@ PLUGIN:Register("smartass", {
 		{
 			id = "v3/nato-cqb/mossberg500",
 			branch = "nato-cqb",
-			name = "Mossberg 500",
+			name = "Remington 870",
 			kind = "delivery",
 			requires = {"v3/nato-cqb/kp31", "v3/nato-cqb/mossberg500/stock"},
-			briefing = "For the Mossberg 500, use this order. Bring all the listed materials. A number in a name does not make every request interchangeable, however confidently somebody remembers what the previous shotgun needed.",
+			briefing = "For the Remington 870, use this order. Bring all the listed materials. A number in a name does not make every request interchangeable, however confidently somebody remembers what the previous shotgun needed.",
 			completion = "Mossberg purchase access is complete. The return agrees with the current request.",
 			requirements = {
 				{pool = "town_expansion_3a3ab44e09e5", quantity = 2, mode = "any"},
@@ -591,7 +587,7 @@ PLUGIN:Register("smartass", {
 		{
 			id = "v3/nato-cqb/ar159mm/stock",
 			branch = "nato-cqb",
-			name = "Mossberg 500 stock increase",
+			name = "Remington 870 stock increase",
 			kind = "delivery",
 			requires = {"v3/nato-cqb/mossberg500"},
 			briefing = "This delivery increases the Mossberg reserve. It doesn't open the AR15 by itself or refill anything immediately. A modest amount of attention to the heading will spare us both a very dull argument.",
@@ -601,7 +597,7 @@ PLUGIN:Register("smartass", {
 				{pool = "town_expansion_8c8654a6c624", quantity = 1, mode = "any"},
 			},
 			stock = {
-				items = {"mossberg500"},
+				items = {"remington870"},
 				bonus = 1,
 			},
 			intermissionFor = "v3/nato-cqb/ar159mm",
@@ -642,7 +638,7 @@ PLUGIN:Register("smartass", {
 				{pool = "town_expansion_8c8654a6c624", quantity = 1, mode = "any"},
 			},
 			stock = {
-				items = {"ar159mm"},
+				items = {"udp9"},
 				bonus = 1,
 			},
 			intermissionFor = "v3/nato-cqb/mp5k",
@@ -758,7 +754,7 @@ PLUGIN:Register("smartass", {
 			name = "Ithaca 37 stock increase",
 			kind = "delivery",
 			requires = {"v3/nato-cqb/ithaca37"},
-			briefing = "The Ithaca reserve needs these materials before the Sterling. It raises the stock allowance. An allowance is a quantity on a sheet, incidentally, not something you can take outside and point at a problem.",
+			briefing = "The Ithaca reserve needs these materials before the Mini Uzi. It raises the stock allowance. An allowance is a quantity on a sheet, incidentally, not something you can take outside and point at a problem.",
 			completion = "Your Ithaca capacity is increased. Fresh guns remain the refill's responsibility.",
 			requirements = {
 				{pool = "town_expansion_3a3ab44e09e5", quantity = 1, mode = "any"},
@@ -778,11 +774,11 @@ PLUGIN:Register("smartass", {
 		{
 			id = "v3/nato-cqb/sterling",
 			branch = "nato-cqb",
-			name = "Sterling",
+			name = "Mini Uzi",
 			kind = "delivery",
 			requires = {"v3/nato-cqb/ithaca37", "v3/nato-cqb/sterling/stock"},
-			briefing = "The Sterling purchase request is here. Read it before leaving. Confident recollection is wonderful until somebody opens a pack and discovers they've spent half a day collecting the request they thought I ought to have made.",
-			completion = "Sterling access is open. You've returned with my actual request, an underrated achievement.",
+			briefing = "The Mini Uzi purchase request is here. Read it before leaving. Confident recollection is wonderful until somebody opens a pack and discovers they've spent half a day collecting the request they thought I ought to have made.",
+			completion = "Mini Uzi access is open. You've returned with my actual request, an underrated achievement.",
 			requirements = {
 				{pool = "town_expansion_3a3ab44e09e5", quantity = 2, mode = "any"},
 				{pool = "town_expansion_af44d6118fd8", quantity = 1, mode = "random"},
@@ -796,17 +792,17 @@ PLUGIN:Register("smartass", {
 		{
 			id = "v3/nato-cqb/mp5/stock",
 			branch = "nato-cqb",
-			name = "Sterling stock increase",
+			name = "Mini Uzi stock increase",
 			kind = "delivery",
 			requires = {"v3/nato-cqb/sterling"},
-			briefing = "This delivery expands the Sterling reserve. Capacity increases for the existing gun. You may continue looking at the next one without accusing the reserve arrangement of being boring; it knows.",
-			completion = "Your Sterling stock allowance is larger. The unglamorous arrangement is complete.",
+			briefing = "This delivery expands the Mini Uzi reserve. Capacity increases for the existing gun. You may continue looking at the next one without accusing the reserve arrangement of being boring; it knows.",
+			completion = "Your Mini Uzi stock allowance is larger. The unglamorous arrangement is complete.",
 			requirements = {
 				{pool = "town_expansion_3a3ab44e09e5", quantity = 1, mode = "any"},
 				{pool = "town_expansion_8c8654a6c624", quantity = 1, mode = "any"},
 			},
 			stock = {
-				items = {"sterling"},
+				items = {"uzi_mini"},
 				bonus = 1,
 			},
 			intermissionFor = "v3/nato-cqb/mp5",
@@ -819,7 +815,7 @@ PLUGIN:Register("smartass", {
 		{
 			id = "v3/nato-cqb/mp5",
 			branch = "nato-cqb",
-			name = "HK MP5",
+			name = "MP5A3",
 			kind = "delivery",
 			requires = {"v3/nato-cqb/sterling", "v3/nato-cqb/mp5/stock"},
 			briefing = "For the full MP5, bring the listed computer materials. It is a separate purchase order from the MP5k. The extra letter's absence has not erased the supplies, even if someone at the counter sincerely hopes it did.",
@@ -837,7 +833,7 @@ PLUGIN:Register("smartass", {
 		{
 			id = "v3/nato-cqb/m1887/stock",
 			branch = "nato-cqb",
-			name = "HK MP5 stock increase",
+			name = "MP5A3 stock increase",
 			kind = "delivery",
 			requires = {"v3/nato-cqb/mp5"},
 			briefing = "Before the M1887, increase the MP5 reserve with this order. Normal refill still applies. If I repeat the word capacity one more time I may start dreaming about stock sheets, so let's get it finished.",
@@ -848,7 +844,7 @@ PLUGIN:Register("smartass", {
 				{pool = "town_expansion_fb1365f60b12", quantity = 1, mode = "any"},
 			},
 			stock = {
-				items = {"mp5"},
+				items = {"mp5a3"},
 				bonus = 1,
 			},
 			intermissionFor = "v3/nato-cqb/m1887",
@@ -970,11 +966,11 @@ PLUGIN:Register("smartass", {
 		{
 			id = "v3/nato-cqb/rem870ae",
 			branch = "nato-cqb",
-			name = "Remington 870 AE",
+			name = "Remington 870 supply order",
 			kind = "delivery",
 			requires = {"v3/nato-cqb/ump45", "v3/nato-cqb/rem870ae/stock"},
-			briefing = "The Remington 870 AE has this purchase request. Bring the full delivery. I'd rather look at the computer materials than hear someone explain why computer materials shouldn't be on a gun arrangement; I have considered that fascinating objection already.",
-			completion = "Remington purchase access is ready. The material contribution has defeated the objection through sheer usefulness.",
+			briefing = "This order comes before the next increase to the Remington 870 reserve. Bring the full delivery. I'd rather look at the computer materials than hear someone explain why computer materials shouldn't be on a gun arrangement; I have considered that fascinating objection already.",
+			completion = "The Remington supply order is complete. The material contribution has defeated the objection through sheer usefulness.",
 			requirements = {
 				{pool = "town_expansion_3a3ab44e09e5", quantity = 3, mode = "any"},
 				{pool = "town_expansion_80c787521d7d", quantity = 2, mode = "any"},
@@ -994,7 +990,7 @@ PLUGIN:Register("smartass", {
 		{
 			id = "v3/nato-cqb/m3super90/stock",
 			branch = "nato-cqb",
-			name = "Remington 870 AE stock increase",
+			name = "Remington 870 stock increase",
 			kind = "delivery",
 			requires = {"v3/nato-cqb/rem870ae"},
 			briefing = "Before the M3, I'd like the Remington reserve supported. These supplies increase its stock allowance. You don't have to buy every gun I've made available to demonstrate you remember the conversation.",
@@ -1005,7 +1001,7 @@ PLUGIN:Register("smartass", {
 				{pool = "town_expansion_15df9e09224f", quantity = 1, mode = "any"},
 			},
 			stock = {
-				items = {"rem870ae"},
+				items = {"remington870"},
 				bonus = 1,
 			},
 			intermissionFor = "v3/nato-cqb/m3super90",
@@ -1058,7 +1054,7 @@ PLUGIN:Register("smartass", {
 				{pool = "town_expansion_15df9e09224f", quantity = 1, mode = "any"},
 			},
 			stock = {
-				items = {"m3super90"},
+				items = {"mp133"},
 				bonus = 1,
 			},
 			intermissionFor = "v3/nato-cqb/mp9a1",
@@ -1129,7 +1125,7 @@ PLUGIN:Register("smartass", {
 		{
 			id = "v3/nato-cqb/m1928",
 			branch = "nato-cqb",
-			name = "M1928A1 'Thompson'",
+			name = "Thompson Model 1921",
 			kind = "delivery",
 			requires = {"v3/nato-cqb/mp9a1", "v3/nato-cqb/m1928/stock"},
 			briefing = "For the Thompson, bring the listed data and computer materials. The name is familiar enough that I'll spare you an introduction. It hasn't made the supply request optional, though; that seems to be the part people remember less readily.",
@@ -1153,7 +1149,7 @@ PLUGIN:Register("smartass", {
 		{
 			id = "v3/nato-cqb/p90/stock",
 			branch = "nato-cqb",
-			name = "M1928A1 'Thompson' stock increase",
+			name = "Thompson Model 1921 stock increase",
 			kind = "delivery",
 			requires = {"v3/nato-cqb/m1928"},
 			briefing = "The Thompson reserve needs this smaller order before the P90. It raises your stock capacity. Let me finish that transaction before the conversation becomes a comparison of every gun you've ever considered.",
@@ -1164,7 +1160,7 @@ PLUGIN:Register("smartass", {
 				{pool = "town_expansion_15df9e09224f", quantity = 1, mode = "any"},
 			},
 			stock = {
-				items = {"m1928"},
+				items = {"thompson1921"},
 				bonus = 1,
 			},
 			intermissionFor = "v3/nato-cqb/p90",
@@ -1232,7 +1228,7 @@ PLUGIN:Register("smartass", {
 			name = "FN P90 stock increase",
 			kind = "delivery",
 			requires = {"v3/nato-cqb/p90"},
-			briefing = "One final gun-reserve request before the Striker. This increases P90 capacity, with ordinary refill. You don't need to make finishing it sound like the climax of an engineering career.",
+			briefing = "One final gun-reserve request before the Protecta. This increases P90 capacity, with ordinary refill. You don't need to make finishing it sound like the climax of an engineering career.",
 			completion = "Your P90 allowance is increased. An ordinary useful result has been achieved.",
 			requirements = {
 				{pool = "town_expansion_3a3ab44e09e5", quantity = 2, mode = "any"},
@@ -1259,11 +1255,11 @@ PLUGIN:Register("smartass", {
 		{
 			id = "v3/nato-cqb/striker",
 			branch = "nato-cqb",
-			name = "Striker",
+			name = "Protecta",
 			kind = "delivery",
 			requires = {"v3/nato-cqb/p90", "v3/nato-cqb/striker/stock"},
-			briefing = "The Striker closes this gun line. Bring the computer and data supplies listed here. I can recognise the end of a long arrangement without inventing a final examination of your character. You've kept bringing the requests back, which is considerably more practical.",
-			completion = "Striker purchase access is open. That's the gun line finished. No examination concealed beneath the last item.",
+			briefing = "The Protecta closes this gun line. Bring the computer and data supplies listed here. I can recognise the end of a long arrangement without inventing a final examination of your character. You've kept bringing the requests back, which is considerably more practical.",
+			completion = "Protecta purchase access is open. That's the gun line finished. No examination concealed beneath the last item.",
 			requirements = {
 				{pool = "town_expansion_3a3ab44e09e5", quantity = 4, mode = "any"},
 				{pool = "town_expansion_39e0202598f4", quantity = 3, mode = "any"},

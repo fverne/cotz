@@ -51,6 +51,7 @@ assert(load(read("lua/weapons/cw_base/cl_cotzintegratedscope.lua"), nil, "t", {
 	CreateMaterial = function() return lens end,
 	IsValid = function(entity) return entity ~= nil end,
 	ipairs = ipairs,
+	util = {CRC = function(path) return path end},
 }))()
 
 local function checkLensSlot(materialPath, expectedSlot)
@@ -66,3 +67,25 @@ end
 
 checkLensSlot(nil, 0)
 checkLensSlot("models/cotz/gamma/vityaz/acog/lense_rt", 1)
+
+material.GetTexture = function()
+	return {GetName = function() return "reticle" end, IsError = function() return false end}
+end
+scope.CotzFixedScope = {zoom = 5, reticle = "models/cotz/gamma/k98_mod/cotz/reticle"}
+scope.CW_VM = {GetMaterials = function() error("A magnified GAMMA overlay must not depend on the lens.") end}
+scope.canUseComplexTelescopics = function() return true end
+scope.CurIronsightPos = {}
+scope.AimPos = scope.CurIronsightPos
+scope:SetupCotzIntegratedScope()
+local fixed = assert(scope:GetCotzIntegratedScope())
+assert(fixed.simpleZoom == 72 and fixed.reticle == lens and scope:UsesCotzIntegratedScopeOverlay(fixed))
+scope.AimPos = {}
+assert(not scope:GetCotzIntegratedScope(), "Switching aim positions disables the fixed scope.")
+
+scope.cotzIntegratedScope = nil
+scope.CotzFixedScope = {zoom = 1}
+scope.AimPos = scope.CurIronsightPos
+scope.CW_VM.GetMaterials = function() return {"models/cotz/gamma/fnx45_custom/cotz/lense_rt"} end
+scope:SetupCotzIntegratedScope()
+fixed = assert(scope:GetCotzIntegratedScope())
+assert(fixed.slot == 0 and not scope:UsesCotzIntegratedScopeOverlay(fixed), "A 1x fixed sight uses the lens.")

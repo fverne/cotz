@@ -1,13 +1,13 @@
 ITEM.name = "Saiga-12"
-ITEM.description= "A semi-automatic shotgun. Fires 12 gauge."
-ITEM.longdesc = "The Saiga-12 is a 12-gauge shotgun available in a wide range of configurations, patterned after the Kalashnikov series of assault rifles and named for the Saiga antelope.\nLike the Kalashnikov rifle variants, it is a rotating bolt, gas-operated gun that feeds from a box magazine.\nAll Saiga-12 configurations are recognizable as Kalashnikov-pattern guns by the large lever-safety on the right side of the receiver, the optic mounting rail on the left side of the receiver and the large top-mounted dust cover held in place by the rear of the recoil spring assembly."
-ITEM.model = "models/cw2/weapons/w_saiga_chan.mdl"
+ITEM.description = "Saiga-12 (SAIGA12S Mk 1), chambered for 12 Gauge."
+ITEM.longdesc = "A 12-gauge combat shotgun recognizable by its Kalashnikov design, intended for engaging targets at short range or in confined spaces. Known for its effectiveness and lethality, it has replaced the Armsel Protecta for Russian riot control and infantry combat."
+ITEM.model = "models/cotz/gamma/world/saiga12s_m1.mdl"
+ITEM.exRender = true
 ITEM.class = "cw_saiga12"
 ITEM.weaponCategory = "primary"
 ITEM.price = 20600
 ITEM.width = 5
 ITEM.height = 2
-ITEM.canAttach = false
 
 ITEM.bulletweight = 0.031
 ITEM.unloadedweight = 3.6
@@ -20,9 +20,9 @@ function ITEM:GetWeight()
 end
 
 ITEM.iconCam = {
-	pos = Vector(7, -205, 1.6000000238419),
+	pos = Vector(5.87584, -213.81172, -1.43255),
 	ang = Angle(0, 90, 0),
-	fov = 11,
+	fov = 10.395,
 }
 
 ITEM.pacData = {
@@ -34,25 +34,22 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Model"] = "models/cw2/weapons/w_saiga_chan.mdl",
+						["Angles"] = Angle(4.247, -179.51, -179.139),
+						["Model"] = "models/cotz/gamma/world/saiga12s_m1.mdl",
 						["ClassName"] = "model",
-						["Translucent"] = true,
-						["Position"] = Vector(12.524, -4.693, -1.228),
-						["EditorExpand"] = true,
-						["UniqueID"] = "3547633835",
+						["Position"] = Vector(10.795, -4.985, -5.382),
+						["UniqueID"] = "4041433949",
 						["Bone"] = "spine 2",
-						["Name"] = "saiga12",
-						["Angles"] = Angle(0, 180, 180),
+						["Name"] = "saiga12s_m1",
 					},
 				},
 			},
 			["self"] = {
 				["AffectChildrenOnly"] = true,
 				["ClassName"] = "event",
-				["UniqueID"] = "1640766402",
+				["UniqueID"] = "2279887819",
 				["Event"] = "weapon_class",
 				["Invert"] = false,
-				["EditorExpand"] = true,
 				["Name"] = "weapon class find simple\"@@1\"",
 				["Arguments"] = "cw_saiga12@@0",
 			},
@@ -60,8 +57,7 @@ ITEM.pacData = {
 	},
 	["self"] = {
 		["ClassName"] = "group",
-		["UniqueID"] = "1980487467",
-		["EditorExpand"] = true,
+		["UniqueID"] = "518849137",
 	},
 },
 }

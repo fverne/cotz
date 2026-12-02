@@ -5,8 +5,8 @@
 			{"npc_mutant_dog", 2},
 		},
 		items = {
-			{"mp5", {["durability"] = 15}}, -- {nut_item uniqueID, data}
-			{"mp5", {["durability"] = 60}},
+			{"mp5a3", {["durability"] = 15}}, -- {nut_item uniqueID, data}
+			{"mp5a3", {["durability"] = 60}},
 		},
 		props = {
 			{"models/props_c17/oildrum001.mdl", 5}, -- {propmodel, amount}
