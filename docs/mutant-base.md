@@ -348,13 +348,18 @@ flames keep their own short ground lead.
 
 ## New mutant checklist
 
+Every implemented mutant NPC ships with its harvest items. Provide a hide for every skinned creature
+and a part, raw meat, and cooked meal where appropriate. Where an applicable item design is unfinished,
+give the placeholder a real name, descriptions, and model, with no meaningful combat stats. Record its
+placeholder status only in a Lua comment.
+
 1. Entity folder inheriting `stalker_ai` (or a shared base), with `PrintName` and `Information`.
 2. `lua/autorun/snpcmutants.lua`: spawn menu entry, death-notice name, sounds and any particles.
    Set `ENT.FootstepProfile` in `shared.lua`, adding a profile to `foley.json` in `cotz_assets` if needed.
-3. Items, using placeholders where unfinished: part, hide, raw meat and meal (variants may share their
-   family's meat). Hides need an `ix.armortables.attachments` entry; placeholder entries have no resistances.
-4. Poaching: a `MutantParts` entry, reached through `MutantTable` when the corpse model is unique or through
-   `ENT.PoachingType` when it is shared.
+3. Register the harvest items. Variants may share their family's meat. Hides need an
+   `ix.armortables.attachments` entry. Placeholder entries have no resistances.
+4. Make the harvest items obtainable by poaching the mutant. Register a `MutantParts` entry reached
+   through `MutantTable` for a unique corpse model or through `ENT.PoachingType` for a shared model.
 5. Vendor `BUYONLY` rows for parts and hides, and the matching `disabledItems` entries in
    `townnpcs/definitions/sh_the_original.lua`.
 6. Kill credit, reputation, and a `SPECIES_ALIASES` entry in `eventcontroller/sv_combat.lua` for variants.
