@@ -48,8 +48,8 @@ The USP-1 "Tulip" (`cw_anomaly_1p29`) and PU scope (`cw_anomaly_mosin`) on COTZ 
 their attachment models' `lense_rt` slots, configured by `lensZoom` in `SCOPES` (`sh_cotzattachments.lua`). They
 switch to the full-screen reticle with simple telescopics or the gun's backup iron sights.
 
-The Tulip and PU scope inventory items use the PSO-1 model, the same dropped model as the ACOG item. For Anomaly attachment world models
-without a collision mesh, dropped items use the model's compiled hull for collision (`ix_item.lua`).
+The Tulip and PU scope inventory items use the PSO-1 model. Dropped items without a compiled collision mesh use
+a box fitted to the model's bounds (`ix_item.lua`).
 
 ```sh
 python3 docs/anomaly/reskin_weapons.py --dry-run

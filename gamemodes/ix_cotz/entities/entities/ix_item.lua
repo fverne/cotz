@@ -81,7 +81,7 @@ if (SERVER) then
 				self:SetColor(color)
 			end
 
-			self:PhysicsInit(SOLID_VPHYSICS)
+			local initializedPhysics = self:PhysicsInit(SOLID_VPHYSICS)
 			self:SetSolid(SOLID_VPHYSICS)
 			self:SetItemID(itemTable.uniqueID)
 			self.ixItemID = itemID
@@ -92,9 +92,8 @@ if (SERVER) then
 
 			local physObj = self:GetPhysicsObject()
 
-			if (!IsValid(physObj)) then
-				-- Models without a collision mesh, such as the Anomaly attachment world models, collide as their
-				-- compiled hull. The hull can sit far from the model origin, so a fixed box would float the mesh.
+			if initializedPhysics == false or IsValid(physObj) == false then
+				-- Failed initialization can leave the placeholder model's physics object valid.
 				local mins, maxs = self:GetModelBounds()
 
 				if (!mins or (maxs - mins):LengthSqr() < 1) then

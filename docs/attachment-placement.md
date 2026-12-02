@@ -59,6 +59,13 @@ inventory ID with a GAMMA model on that weapon. GAMMA-specific attachments use
 `md_gamma_*` CW IDs and `gamma_optic_*` Helix item IDs. The item model comes from a fitted
 GAMMA variant.
 
+## Dropped attachment items
+
+The Helix item's `ITEM.model` selects its dropped model. The legacy CW catalogue uses matching
+models with compiled collision where available in `cotz_general`. Fitted GAMMA optic variants
+ship without compiled collision. When physics initialization fails, `ix_item` builds box
+collision from the selected model's bounds.
+
 ## Batch generation
 
 Run `cotz_attachment_batch all`, or name classes such as `cotz_attachment_batch cw_9a91 cw_gepardpdw`.
