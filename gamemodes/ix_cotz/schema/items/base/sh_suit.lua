@@ -207,6 +207,8 @@ if (CLIENT) then
 						local attachment = ix.armortables.GetAttachment(attachmentdata[i])
 						if not attachment then continue end
 						attachmentstr = attachmentstr .. attachment.name
+						attachmenttitle.cotzDetail = false
+						attachmenttmp.cotzDetail = false
 						attachmenttmp:SetTextColor(Color(255,255,255))
 					end
 
@@ -237,6 +239,8 @@ if (CLIENT) then
 						local attachment = ix.armortables.GetAttachment(attachmentdata[i])
 						if not attachment then continue end
 						attachmentstr = attachmentstr .. attachment.name
+						attachmenttitle.cotzDetail = false
+						attachmenttmp.cotzDetail = false
 						attachmenttmp:SetTextColor(Color(255,255,255))
 					end
 
@@ -267,6 +271,8 @@ if (CLIENT) then
 						local attachment = ix.armortables.GetAttachment(attachmentdata[i])
 						if not attachment then continue end
 						attachmentstr = attachmentstr .. attachment.name
+						attachmenttitle.cotzDetail = false
+						attachmenttmp.cotzDetail = false
 						attachmenttmp:SetTextColor(Color(255,255,255))
 					end
 

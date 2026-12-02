@@ -66,11 +66,12 @@ option (`itemVerboseTooltips`, off by default, STALKER Settings) keeps it on.
 The detailed view adds:
 
 - all protection readings, including those on suit attachments and hides;
-- a firearm's compatible ammunition, magazine capacity, cyclic rate, and installed and compatible attachments;
-- a suit's attachment slots and current skin;
+- a firearm's compatible ammunition, magazine capacity, cyclic rate and compatible attachments;
+- a suit's empty attachment slots and current skin;
 - the item's `longdesc` background text.
 
-Everything else, including condition, weight, effects, filter state, tiers and requirement contacts, shows in
+Installed firearm and suit attachments appear one per line in both views. Compatible firearm attachments
+also appear one per line in the detailed view. Everything else, including condition, weight, effects, filter state, tiers and requirement contacts, shows in
 both views. A "Hold Shift for details" line appears when a tooltip is hiding something. To make another row
 detail-only, set `row.cotzDetail = true`, or `detail = true` on a `GetRows` entry, before
 `ix.itemTooltips.Finish` runs. `Finish` is called from `Schema:PopulateItemTooltip`, after the plugin hooks.

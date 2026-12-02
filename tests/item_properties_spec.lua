@@ -215,10 +215,14 @@ check(rowsById(gun).attachments == "Compatible attachments: None" and rowsById(g
 gun.canAttach, gun.validAttachments = true, {"md_kobra", "md_pbs1", "md_unknown"}
 gun.data.attachments = {"md_pbs1"}
 rows = rowsById(gun)
-check(rows.attachments == "Compatible attachments: Kobra Sight, PBS Supressor", "compatible attachments by name")
-check(rows.installedAttachments == "Installed attachments: PBS Supressor", "installed attachments by name")
+check(rows.attachments == "Compatible attachments:\n  Kobra Sight\n  PBS Supressor", "compatible attachments by name")
+check(rows.installedAttachments == "Installed attachments:\n  PBS Supressor", "installed attachments by name")
 positions = {}
-for index, row in ipairs(ix.itemProperties.GetRows(gun)) do positions[row.id] = index end
+for index, row in ipairs(ix.itemProperties.GetRows(gun)) do
+	positions[row.id] = index
+	if row.id == "installedAttachments" then check(not row.detail, "installed attachments show without Shift") end
+	if row.id == "attachments" then check(row.detail, "compatible attachments remain detailed") end
+end
 check(positions.cartridge < positions.installedAttachments and positions.attachments < positions.cleanliness,
 	"attachments follow ammunition readings and precede condition")
 gun.canAttach, gun.validAttachments, gun.data.attachments = nil, nil, nil
@@ -408,6 +412,9 @@ check(wrappedRow:GetTall() == wrappedHeight, "repeated property updates do not a
 ix.itemProperties.AddRow(wrappedPanel, "cartridge", "Short")
 check(wrappedRow:GetTall() == 20, "shortened properties reset their wrapped row height")
 check(not wrappedRow.propertyLabel.text:find("\n", 1, true), "short properties have no added newline")
+ix.itemProperties.AddRow(wrappedPanel, "cartridge", "Attachments:\n  Sight\n  Suppressor")
+check(wrappedRow.propertyLabel.text == "  Attachments:\n  Sight\n  Suppressor",
+	"explicit attachment lines and indentation survive property sizing")
 local artifactPanel = tooltip()
 local legacyMaterial = {}
 local artifactRow = ix.util.PropertyDesc(artifactPanel, "Artifact", color_white, legacyMaterial)

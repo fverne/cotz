@@ -267,12 +267,12 @@ function ix.itemProperties.GetAttachmentRows(item)
 	local rows = {}
 	local installed = attachmentNames(item:GetData("attachments", {}))
 	if #installed > 0 then
-		local text = "Installed attachments: " .. table.concat(installed, ", ")
-		addText(rows, "installedAttachments", text).detail = true
+		local text = "Installed attachments:\n  " .. table.concat(installed, "\n  ")
+		addText(rows, "installedAttachments", text)
 	end
 	local compatible = item.canAttach and attachmentNames(item.validAttachments or {}) or {}
-	local text = #compatible > 0 and table.concat(compatible, ", ") or "None"
-	addText(rows, "attachments", "Compatible attachments: " .. text).detail = true
+	local text = #compatible > 0 and "\n  " .. table.concat(compatible, "\n  ") or " None"
+	addText(rows, "attachments", "Compatible attachments:" .. text).detail = true
 
 	return rows
 end

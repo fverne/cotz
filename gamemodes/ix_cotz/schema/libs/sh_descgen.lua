@@ -32,7 +32,12 @@ function ix.util.SizePropertyRow(row, text)
 	local label = row.propertyLabel
 	local spacing = 15
 	local labelWidth = math.max(1, (row.maxWidth or ScrW() * 0.2) - marker:GetWide() - spacing)
-	local lines = ix.util.WrapText("  " .. text, labelWidth, "ixSmallFont")
+	local lines = {}
+	for line in ("  " .. text .. "\n"):gmatch("(.-)\n") do
+		for _, wrapped in ipairs(ix.util.WrapText(line, labelWidth, "ixSmallFont")) do
+			lines[#lines + 1] = wrapped
+		end
+	end
 	-- Explicit lines avoid measuring DLabel's cached automatic wrapping before its layout pass.
 	label:SetWrap(false)
 	label:SetText(table.concat(lines, "\n"))
