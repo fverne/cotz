@@ -84,15 +84,15 @@ if (CLIENT) then
 		end
 	end)
 
-	function PLUGIN:PlayerButtonDown(ply, but)
-		if ( IsFirstTimePredicted() and but == 15 and !LocalPlayer():Alive()) then
-			timer.Simple(2.5, function()
-				if( input.IsButtonDown(15)) then
-					net.Start("ix_PleaseKillMe")
-					net.SendToServer()
-				end
-			end)
-		end
+	function PLUGIN:PlayerBindPress(client, bind, pressed)
+		if bind:lower() ~= "+use" or not pressed or client:Alive() then return end
+
+		timer.Create("cotz/revive/give-up", 2.5, 1, function()
+			if IsValid(client) and not client:Alive() and client:KeyDown(IN_USE) then
+				net.Start("ix_PleaseKillMe")
+				net.SendToServer()
+			end
+		end)
 	end
 else
 	function PLUGIN:PlayerDisconnected(ply)
