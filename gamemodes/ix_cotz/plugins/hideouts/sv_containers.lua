@@ -231,10 +231,12 @@ function PLUGIN:ContainerAccepts(record, slotID, item)
 		return item.base == "base_consumables" or item.base == "base_cooked" or item.base == "base_cookable"
 	end
 	if recipe.filter == "medical" then return item.base == "base_aid" end
-	if recipe.filter == "weapon" then return item.isWeapon == true end
+	if recipe.filter == "weapon" then 
+		return item.isWeapon == true or item.base == "base_attachments" end
 	if recipe.filter == "gear" then
 		return item.isBodyArmor == true or item.base == "base_gear" or item.isHelmet == true
-			or item.isGasmask == true or item.isBackpack == true or item.isExoskeleton == true
+			or item.isGasmask == true or item.isBackpack == true or item.isExoskeleton == true 
+			or item.base == "base_suitattachments"
 	end
 
 	return recipe.filter == "general"
