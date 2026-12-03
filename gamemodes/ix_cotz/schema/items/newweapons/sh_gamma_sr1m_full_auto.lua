@@ -3,7 +3,7 @@ ITEM.description = "Serdyukov SR-1MP Gyurza 9x21 pistol fitted with a full-auto 
 ITEM.longdesc = "The modified Serdyukov SR-1MP Gyurza 9x21 pistol can fire a continuous string while the trigger is held. The selector retains the single-shot setting."
 ITEM.category = "GAMMA Weapons (9x21mm)"
 
-ITEM.model = "models/cotz/gamma/world/sr1m.mdl"
+ITEM.model = "models/cotz/gamma/world/w_sr1m.mdl"
 
 ITEM.price = 3400
 ITEM.width = 2
@@ -35,7 +35,7 @@ ITEM.pacData = {
 					},
 					["self"] = {
 						["Angles"] = Angle(-16.447, -95.444, -31.473),
-						["Model"] = "models/cotz/gamma/world/sr1m.mdl",
+						["Model"] = "models/cotz/gamma/world/w_sr1m.mdl",
 						["ClassName"] = "model",
 						["Position"] = Vector(-8.093, 5.387, 2.164),
 						["UniqueID"] = "3067737424",

@@ -3,7 +3,7 @@ ITEM.description = "Saiga-12 \"Nerd\", chambered for 12 Gauge."
 ITEM.longdesc = "Conceived for the Russian military and law enforcement market, with civilian applications ranging from hunting to self-defense and competition, the Vepr-12 is a multi-purpose, semi-automatic shotgun patterned after Kalashnikov rifles and built on the heavy RPK light machine gun receiver. With its fixed open port gas system, the Vepr-12 can effectively cycle a multitude of 12-gauge loads, making it a highly versatile semi-automatic shotgun."
 ITEM.category = "GAMMA Weapons (12 Gauge)"
 
-ITEM.model = "models/cotz/gamma/world/vepr.mdl"
+ITEM.model = "models/cotz/gamma/world/w_vepr.mdl"
 
 ITEM.price = 23500
 ITEM.width = 5
@@ -34,10 +34,10 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/vepr.mdl",
+						["Angles"] = Angle(6.329, -179.248, -178.796),
+						["Model"] = "models/cotz/gamma/world/w_vepr.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(12.74, -4.942, -2.833),
+						["Position"] = Vector(12.688, -4.872, -3.02),
 						["UniqueID"] = "2052982263",
 						["Bone"] = "spine 2",
 						["Name"] = "vepr",

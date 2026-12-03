@@ -3,7 +3,7 @@ ITEM.description = "HK417, chambered for 7.62x51mm."
 ITEM.longdesc = "A reliable, gas-operated, selective-fire rifle with a rotating bolt, intended for use in roles where the greater penetrative power, stopping power and range of the 7.62x51mm cartridge are required. It has been adopted for service by a number of armed forces, special forces and police organizations."
 ITEM.category = "GAMMA Weapons (7.62x51mm)"
 
-ITEM.model = "models/cotz/gamma/world/hk417.mdl"
+ITEM.model = "models/cotz/gamma/world/w_hk417.mdl"
 
 ITEM.price = 40000
 ITEM.width = 6
@@ -34,10 +34,10 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/hk417.mdl",
+						["Angles"] = Angle(6.329, -179.248, -178.796),
+						["Model"] = "models/cotz/gamma/world/w_hk417.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(14.85, -5.163, -1.594),
+						["Position"] = Vector(14.752, -5.078, -1.704),
 						["UniqueID"] = "1413422288",
 						["Bone"] = "spine 2",
 						["Name"] = "hk417",

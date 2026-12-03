@@ -3,7 +3,7 @@ ITEM.description = "Remington 700 \"Magpul PRO\", chambered for 7.62x51mm."
 ITEM.longdesc = "The Remington Model 700 is a series of bolt-action centerfire rifles manufactured by Remington Arms since 1962. It is a development of the Remington 721 and 722 series of rifles, which were introduced in 1948. This model has been extensively modified."
 ITEM.category = "GAMMA Weapons (7.62x51mm)"
 
-ITEM.model = "models/cotz/gamma/world/remington700_magpul_pro.mdl"
+ITEM.model = "models/cotz/gamma/world/w_remington700_magpul_pro.mdl"
 
 ITEM.price = 36000
 ITEM.width = 6
@@ -34,10 +34,10 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/remington700_magpul_pro.mdl",
+						["Angles"] = Angle(6.329, -179.248, -178.796),
+						["Model"] = "models/cotz/gamma/world/w_remington700_magpul_pro.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(11.383, -4.855, -1.071),
+						["Position"] = Vector(11.267, -4.781, -1.309),
 						["UniqueID"] = "2938592626",
 						["Bone"] = "spine 2",
 						["Name"] = "remington700_magpul_pro",

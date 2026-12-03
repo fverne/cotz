@@ -3,7 +3,7 @@ ITEM.description = "Desert Eagle, chambered for .357 Magnum."
 ITEM.longdesc = "Gas tapped from the barrel cycles the Desert Eagle's rotating bolt. This .357 Magnum version shares the broad slide and heavy frame of the other variants."
 ITEM.category = "GAMMA Weapons (.357 Magnum)"
 
-ITEM.model = "models/cotz/gamma/world/desert_eagle.mdl"
+ITEM.model = "models/cotz/gamma/world/w_desert_eagle.mdl"
 
 ITEM.price = 14000
 ITEM.width = 2
@@ -34,10 +34,10 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(-16.447, -95.444, -31.473),
-						["Model"] = "models/cotz/gamma/world/desert_eagle.mdl",
+						["Angles"] = Angle(-21.645, -95.326, -30.628),
+						["Model"] = "models/cotz/gamma/world/w_desert_eagle.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(-8.276, 6.577, 1.809),
+						["Position"] = Vector(-8.089, 6.645, 1.921),
 						["UniqueID"] = "1715419221",
 						["Bone"] = "pelvis",
 						["Name"] = "desert_eagle",

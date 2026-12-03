@@ -3,7 +3,7 @@ ITEM.description = "TOZ-34, chambered for 12 Gauge."
 ITEM.longdesc = "A double barrel hunting shotgun, a classic Russian design popular with hunters and loners alike.\nThe cheap price and long barrel makes it useful for engaging animals and unarmed targets at ranges up to fifty meters.\nThe over-and-under barrel placement helps to place shots in the center, but makes the gun more mechanically complex."
 ITEM.category = "GAMMA Weapons (12 Gauge)"
 
-ITEM.model = "models/cotz/gamma/world/toz34.mdl"
+ITEM.model = "models/cotz/gamma/world/w_toz34.mdl"
 
 ITEM.price = 7500
 ITEM.width = 6
@@ -34,10 +34,10 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/toz34.mdl",
+						["Angles"] = Angle(6.329, -179.248, -178.796),
+						["Model"] = "models/cotz/gamma/world/w_toz34.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(14.272, -5.687, -4.886),
+						["Position"] = Vector(14.296, -5.622, -5.012),
 						["UniqueID"] = "4493749203",
 						["Bone"] = "spine 2",
 						["Name"] = "toz34",

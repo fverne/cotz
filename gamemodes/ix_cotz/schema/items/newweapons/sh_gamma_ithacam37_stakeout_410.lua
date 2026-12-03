@@ -3,7 +3,7 @@ ITEM.description = "Ithaca M37 Stakeout, chambered for .410 buckshot."
 ITEM.longdesc = "A cut-down Ithaca with a pistol grip, its tube shortened to fit a narrower 20-gauge shell."
 ITEM.category = "GAMMA Weapons (.410 Bore)"
 
-ITEM.model = "models/cotz/gamma/world/ithacam37_stakeout_20x70.mdl"
+ITEM.model = "models/cotz/gamma/world/w_ithacam37_stakeout_20x70.mdl"
 
 ITEM.price = 13500
 ITEM.width = 6
@@ -35,10 +35,10 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/ithacam37_stakeout_20x70.mdl",
+						["Angles"] = Angle(6.329, -179.248, -178.796),
+						["Model"] = "models/cotz/gamma/world/w_ithacam37_stakeout_20x70.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(15.294, -5.803, -2.575),
+						["Position"] = Vector(15.234, -5.722, -2.665),
 						["UniqueID"] = "2042403341",
 						["Bone"] = "spine 2",
 						["Name"] = "ithacam37_stakeout_20x70",

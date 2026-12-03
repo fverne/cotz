@@ -3,7 +3,7 @@ ITEM.description = "OC-14 Groza, chambered for 9x39mm."
 ITEM.longdesc = "The Groza \"Thunder\" modular assault rifle was intended for various special forces in the Russian Army and Internal Affairs Ministry as a dedicated urban warfare weapon. It features a bullpup design with a 40mm grenade launcher located in place of the removable foregrip."
 ITEM.category = "GAMMA Weapons (9x39mm)"
 
-ITEM.model = "models/cotz/gamma/world/groza.mdl"
+ITEM.model = "models/cotz/gamma/world/w_groza.mdl"
 
 ITEM.price = 38000
 ITEM.width = 4
@@ -34,10 +34,10 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/groza.mdl",
+						["Angles"] = Angle(6.329, -179.248, -178.796),
+						["Model"] = "models/cotz/gamma/world/w_groza.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(3.33, -5.626, -2.889),
+						["Position"] = Vector(3.288, -5.595, -3.414),
 						["UniqueID"] = "3484261289",
 						["Bone"] = "spine 2",
 						["Name"] = "groza",

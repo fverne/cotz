@@ -3,7 +3,7 @@ ITEM.description = "SVT-40 converted to fire 7.62x39mm ammunition."
 ITEM.longdesc = "The conversion takes 7.62x39mm ammunition. Check the chambering before loading rounds intended for a standard SVT-40."
 ITEM.category = "GAMMA Weapons (7.62x39mm)"
 
-ITEM.model = "models/cotz/gamma/world/svt40.mdl"
+ITEM.model = "models/cotz/gamma/world/w_svt40.mdl"
 
 ITEM.price = 33000
 ITEM.width = 6
@@ -35,7 +35,7 @@ ITEM.pacData = {
 					},
 					["self"] = {
 						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/svt40.mdl",
+						["Model"] = "models/cotz/gamma/world/w_svt40.mdl",
 						["ClassName"] = "model",
 						["Position"] = Vector(17.674, -4.612, -2.568),
 						["UniqueID"] = "2207132078",

@@ -3,7 +3,7 @@ ITEM.description = "Upgraded OTs-02 Kiparis, chambered for 9x18mm."
 ITEM.longdesc = "Based on the Czechoslovak Skorpion vz.61, the OTs-02 is a blowback operated submachine gun used by the Russian Internal Affairs Ministry as a special purpose police weapon. Powered by free bolt recoil with shots fired from a closed bolt, the weapon's accuracy is surprisingly good, even under fully automatic fire. To further increase weapon stability, a folding stock is included that folds up on top of the receiver."
 ITEM.category = "GAMMA Weapons (9x18mm)"
 
-ITEM.model = "models/cotz/gamma/world/kiparis_ots2_upgr_kit.mdl"
+ITEM.model = "models/cotz/gamma/world/w_kiparis_ots2_upgr_kit.mdl"
 
 ITEM.price = 6300
 ITEM.width = 3
@@ -34,10 +34,10 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/kiparis_ots2_upgr_kit.mdl",
+						["Angles"] = Angle(6.329, -179.248, -178.796),
+						["Model"] = "models/cotz/gamma/world/w_kiparis_ots2_upgr_kit.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(5.014, -5.001, -3.322),
+						["Position"] = Vector(4.984, -4.966, -3.79),
 						["UniqueID"] = "3183808748",
 						["Bone"] = "spine 2",
 						["Name"] = "kiparis_ots2_upgr_kit",

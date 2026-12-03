@@ -3,7 +3,7 @@ ITEM.description = "AKS-74U \"Tactician\" converted to fire 5.56x45mm ammunition
 ITEM.longdesc = "The conversion takes 5.56x45mm ammunition. Check the chambering before loading rounds intended for a standard AKS-74U \"Tactician\"."
 ITEM.category = "GAMMA Weapons (5.56x45mm)"
 
-ITEM.model = "models/cotz/gamma/world/ak74u_tac.mdl"
+ITEM.model = "models/cotz/gamma/world/w_ak74u_tac.mdl"
 
 ITEM.price = 12750
 ITEM.width = 4
@@ -35,7 +35,7 @@ ITEM.pacData = {
 					},
 					["self"] = {
 						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/ak74u_tac.mdl",
+						["Model"] = "models/cotz/gamma/world/w_ak74u_tac.mdl",
 						["ClassName"] = "model",
 						["Position"] = Vector(8.039, -5.286, -4.781),
 						["UniqueID"] = "2435821716",

@@ -3,7 +3,7 @@ ITEM.description = "VSS Vintorez (N1) fitted with a full-auto selector."
 ITEM.longdesc = "The modified VSS Vintorez (N1) can fire a continuous string while the trigger is held. The selector retains the single-shot setting."
 ITEM.category = "GAMMA Weapons (9x39mm)"
 
-ITEM.model = "models/cotz/gamma/world/vintorez_n1.mdl"
+ITEM.model = "models/cotz/gamma/world/w_vintorez.mdl"
 
 ITEM.price = 45000
 ITEM.width = 5
@@ -35,7 +35,7 @@ ITEM.pacData = {
 					},
 					["self"] = {
 						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/vintorez_n1.mdl",
+						["Model"] = "models/cotz/gamma/world/w_vintorez.mdl",
 						["ClassName"] = "model",
 						["Position"] = Vector(10.064, -4.765, -3.085),
 						["UniqueID"] = "1300532508",

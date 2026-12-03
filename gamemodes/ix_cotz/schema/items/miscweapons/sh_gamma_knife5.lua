@@ -3,7 +3,7 @@ ITEM.description = "M9 Bayonet, a melee weapon."
 ITEM.longdesc = "The M9 bayonet has a saw back and a hole in the blade that pairs with its scabbard to cut wire."
 ITEM.category = "GAMMA Weapons (Melee)"
 
-ITEM.model = "models/cotz/gamma/world/knife5.mdl"
+ITEM.model = "models/cotz/gamma/world/w_knife5.mdl"
 
 ITEM.price = 53950
 ITEM.width = 2
@@ -36,7 +36,7 @@ ITEM.pacData = {
 					},
 					["self"] = {
 						["Angles"] = Angle(6.663, 15.271, -7.918),
-						["Model"] = "models/cotz/gamma/world/knife5.mdl",
+						["Model"] = "models/cotz/gamma/world/w_knife5.mdl",
 						["ClassName"] = "model",
 						["Position"] = Vector(11.675, -1.018, -4.744),
 						["UniqueID"] = "3803987150",

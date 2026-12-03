@@ -3,7 +3,7 @@ ITEM.description = "FN Five-seveN, chambered for 5.7x28mm."
 ITEM.longdesc = "A delayed blowback, semi-automatic pistol designed as a complimentary sidearm for the FN P90 submachine gun as they both share the same 5.7x28mm cartridge. This allows the Five-seveN to provide good penetration against targets protected by body armor while keeping the weapon's weight, dimensions and recoil reasonable."
 ITEM.category = "GAMMA Weapons (5.7x28mm)"
 
-ITEM.model = "models/cotz/gamma/world/fn57.mdl"
+ITEM.model = "models/cotz/gamma/world/w_fn57.mdl"
 
 ITEM.price = 17500
 ITEM.width = 2
@@ -34,10 +34,10 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(-16.447, -95.444, -31.473),
-						["Model"] = "models/cotz/gamma/world/fn57.mdl",
+						["Angles"] = Angle(-21.645, -95.326, -30.628),
+						["Model"] = "models/cotz/gamma/world/w_fn57.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(-8.414, 5.761, 1.89),
+						["Position"] = Vector(-8.222, 5.838, 2.077),
 						["UniqueID"] = "4967201941",
 						["Bone"] = "pelvis",
 						["Name"] = "fn57",

@@ -118,7 +118,7 @@ end
 
 function SWEP:ApplyCotzSightView(attachment)
 	if not CLIENT or not self.cotzAttachmentDefinitions then return end
-	if not table.HasValue(PROFILES.sights, attachment.name) then return end
+	if not attachment.isCotzGammaOptic and not table.HasValue(PROFILES.sights, attachment.name) then return end
 
 	local native = self.AnomalyAttachmentOrder and table.HasValue(self.AnomalyAttachmentOrder, attachment.name)
 	if native then return end
@@ -168,7 +168,7 @@ function SWEP:ResetCotzSightView(attachment)
 end
 
 local function addModels(weapon, class)
-	local layout = poses.weapons[class]
+	local layout = poses.weapons[class] or {}
 	weapon.AttachmentModelsVM = table.Copy(weapon.AttachmentModelsVM or {})
 	for id, values in pairs(layout) do
 		if id ~= "bone" then
@@ -194,13 +194,58 @@ local function addModels(weapon, class)
 	end
 end
 
-local function applyAnomalyAdapters(weapon, suppressor)
+local function addMountedModel(weapon, kind, mount, definition)
+	weapon.AttachmentModelsVM[mount.id] = {
+		model = mount.model,
+		bone = mount.bone or "muzzle_mount",
+		pos = Vector(unpack(mount.pos)),
+		angle = Angle(unpack(mount.angle)),
+		size = mount.scale and Vector(mount.scale, mount.scale, mount.scale),
+		lensMaterial = mount.lensMaterial,
+		worldShift = mount.worldShift and Vector(unpack(mount.worldShift)),
+		backupPos = kind == "canted" and Vector(unpack(mount.aimPos)),
+		backupAng = kind == "canted" and Vector(unpack(mount.aimAng)),
+	}
+	if kind ~= "optics" then return end
+
+	weapon[definition.aimPos[1]] = Vector(unpack(mount.aimPos))
+	weapon[definition.aimPos[2]] = Vector(unpack(mount.aimAng))
+	if mount.align then
+		weapon[mount.align] = {right = 0, up = 0, forward = 0}
+	end
+end
+
+local function addMountedModels(weapon, mounts)
+	for _, kind in ipairs({"optics", "suppressors", "launchers", "canted"}) do
+		for _, mount in ipairs(mounts[kind] or {}) do
+			local definition = weapon:GetCotzAttachment(CustomizableWeaponry:findAttachment(mount.id))
+			if definition then
+				addMountedModel(weapon, kind, mount, definition)
+			end
+		end
+	end
+end
+
+local function setAdditionalSlot(weapon, mounts, header)
+	if not mounts then return end
+
+	local choices = {}
+	for _, mount in ipairs(mounts) do
+		choices[#choices + 1] = mount.id
+	end
+	setSlot(weapon, function(id) return table.HasValue(choices, id) end, header, choices)
+end
+
+local function applyAnomalyAdapters(weapon, suppressors)
 	local applyAnomalyAttachments = weapon.ApplyAnomalyAttachments
 	weapon.ApplyAnomalyAttachments = function(self, ...)
 		local zoom = self.ZoomAmount
 		applyAnomalyAttachments(self, ...)
-		if suppressor and self.ActiveAttachments[suppressor] then
-			self.dt.Suppressed = true
+		for _, id in ipairs(suppressors) do
+			if self.ActiveAttachments[id] then
+				self.dt.Suppressed = true
+				break
+			end
 		end
 		if CLIENT and self.cotzSight then
 			self.ZoomAmount = zoom
@@ -242,7 +287,8 @@ function SWEP:ApplyCotzAttachmentProfile()
 		return
 	end
 
-	local suppressor = profile.suppressor
+	local suppressors = PROFILES.GetSuppressors(class, self.ViewModel)
+	local mounts = PROFILES.GetExtraMounts(class, self.ViewModel)
 	self.cotzAttachmentDefinitions = {}
 	local choices = {}
 	for _, id in ipairs(PROFILES.GetSights(class, self.ViewModel)) do
@@ -262,20 +308,31 @@ function SWEP:ApplyCotzAttachmentProfile()
 			or string.StartWith(id, "cw_anomaly_") and CustomizableWeaponry.sights[id] ~= nil
 	end, "Sight", choices)
 	-- Some legacy integrally suppressed variants use CW slots for their fixed muzzle models.
-	if suppressor or not self.SuppressedOnEquip then
-		setSlot(self, isSuppressor, "Suppressor", suppressor and {suppressor} or {})
+	if #suppressors > 0 or not self.SuppressedOnEquip then
+		setSlot(self, isSuppressor, "Suppressor", suppressors)
+	end
+	if mounts then
+		setAdditionalSlot(self, mounts.launchers, "Launcher")
+		setAdditionalSlot(self, mounts.canted, "Backup sight")
 	end
 	if isAnomalyWeapon then
 		setSlot(self, isAnomalyAttachment, nil, {})
 	end
-	if suppressor and (not self.FireSoundSuppressed or self.FireSoundSuppressed == self.FireSound) then
-		self.FireSoundSuppressed = FALLBACK_SOUNDS[suppressor]
+	if mounts and mounts.suppressedSound then
+		local soundName = "CW_COTZ_GAMMA_" .. class
+		CustomizableWeaponry:addFireSound(soundName, mounts.suppressedSound, 1, 95)
+		self.FireSoundSuppressed = soundName
+	elseif #suppressors > 0 and (not self.FireSoundSuppressed or self.FireSoundSuppressed == self.FireSound) then
+		self.FireSoundSuppressed = FALLBACK_SOUNDS[suppressors[1]] or FALLBACK_SOUNDS.md_saker
 	end
 
 	if CLIENT then
 		addModels(self, PROFILES.GetSourceClass(class, self.ViewModel))
+		if mounts then
+			addMountedModels(self, mounts)
+		end
 	end
 	if self.ApplyAnomalyAttachments then
-		applyAnomalyAdapters(self, suppressor)
+		applyAnomalyAdapters(self, suppressors)
 	end
 end

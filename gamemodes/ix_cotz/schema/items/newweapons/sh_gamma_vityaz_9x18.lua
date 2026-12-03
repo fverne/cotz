@@ -3,7 +3,7 @@ ITEM.description = "PP-19-01 Vityaz converted to fire 9x18mm ammunition."
 ITEM.longdesc = "The conversion takes 9x18mm ammunition. Check the chambering before loading rounds intended for a standard PP-19-01 Vityaz."
 ITEM.category = "GAMMA Weapons (9x18mm)"
 
-ITEM.model = "models/cotz/gamma/world/vityaz.mdl"
+ITEM.model = "models/cotz/gamma/world/w_vityaz.mdl"
 
 ITEM.price = 17500
 ITEM.width = 3
@@ -35,7 +35,7 @@ ITEM.pacData = {
 					},
 					["self"] = {
 						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/vityaz.mdl",
+						["Model"] = "models/cotz/gamma/world/w_vityaz.mdl",
 						["ClassName"] = "model",
 						["Position"] = Vector(7.444, -5.419, -3.968),
 						["UniqueID"] = "3432288481",

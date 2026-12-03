@@ -3,7 +3,7 @@ ITEM.description = "AK-105, chambered for 5.45x39mm."
 ITEM.longdesc = "A carbine version of the AK-74M rifle, the AK-105, like the AK-104, features a shortened barrel and is ideal for close quarters combat. The rifle is designed with modern and composite materials to significantly reduce weight and improve accuracy."
 ITEM.category = "GAMMA Weapons (5.45x39mm)"
 
-ITEM.model = "models/cotz/gamma/world/ak105.mdl"
+ITEM.model = "models/cotz/gamma/world/w_ak105.mdl"
 
 ITEM.price = 14500
 ITEM.width = 4
@@ -20,7 +20,7 @@ ITEM.validAttachments = {}
 ITEM.anomalyInventoryAttachments = true
 
 ITEM.iconCam = {
-	pos = Vector(6.48427, -222.78828, 0.40739),
+	pos = Vector(7.61888, -261.77142, 0.47867),
 	ang = Angle(0, 90, 0),
 	fov = 8.757,
 }
@@ -34,10 +34,10 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/ak105.mdl",
+						["Angles"] = Angle(6.329, -179.248, -178.796),
+						["Model"] = "models/cotz/gamma/world/w_ak105.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(11.266, -5.112, -3.5),
+						["Position"] = Vector(10.141, -4.895, -3.564),
 						["UniqueID"] = "2917532333",
 						["Bone"] = "spine 2",
 						["Name"] = "ak105",

@@ -3,7 +3,7 @@ ITEM.description = "KS-23M Drozd, chambered for 23x75mm."
 ITEM.longdesc = "At its core, the KS-23 is a manually-actuated, pump-action \"shotgun\" that fires unique 23mm shells. Though, while displaying an appearance more akin to a shotgun, the Russians designated the KS-23 as a \"Special Carbine\" due to its large-caliber rifled 700mm barrel when compared to the standard smoothbore barrels of conventional shotguns. The Drozd is a more compact version of the KS-23, featuring both a slimmed down 510mm barrel and pistol grip in pleace of the stand buttstock."
 ITEM.category = "GAMMA Weapons (23x75mm)"
 
-ITEM.model = "models/cotz/gamma/world/ks23_kaban.mdl"
+ITEM.model = "models/cotz/gamma/world/w_ks23_kaban.mdl"
 
 ITEM.price = 8000
 ITEM.width = 4
@@ -34,10 +34,10 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/ks23_kaban.mdl",
+						["Angles"] = Angle(6.329, -179.248, -178.796),
+						["Model"] = "models/cotz/gamma/world/w_ks23_kaban.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(9.84, -5.659, -3.896),
+						["Position"] = Vector(9.831, -5.608, -4.184),
 						["UniqueID"] = "1958720917",
 						["Bone"] = "spine 2",
 						["Name"] = "ks23_kaban",

@@ -109,9 +109,10 @@ include("cotz_gamma/magazine.lua")(SWEP, {
 		},
 		{
 			id = "md_gamma_point_aimpro",
-			model = "models/cotz/gamma/attachments/gamma_point_aimpro_point_aimpro_ddbedfefc8.mdl",
+			model = "models/cotz/gamma/attachments/gamma_point_aimpro_point_aimpro_02f44fee0a.mdl",
 			pos = Vector(-3.3492, 0.0004, 5.0319),
-			angle = Angle(0, 0, -0),
+			angle = Angle(-0.0003, 0, 0),
+			size = Vector(1.25, 1.25, 1.25),
 			aimField = "GammaPointAimpro",
 			aimPos = Vector(-3.4611, -4.9249, -0.9109),
 			aimAng = Vector(-0.2692, -0.7145, -0.1701),

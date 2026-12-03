@@ -3,7 +3,7 @@ ITEM.description = "PP-2000 converted to fire 9x18mm ammunition."
 ITEM.longdesc = "The conversion takes 9x18mm ammunition. Check the chambering before loading rounds intended for a standard PP-2000."
 ITEM.category = "GAMMA Weapons (9x18mm)"
 
-ITEM.model = "models/cotz/gamma/world/pp2000.mdl"
+ITEM.model = "models/cotz/gamma/world/w_pp2000.mdl"
 
 ITEM.price = 14000
 ITEM.width = 3
@@ -35,7 +35,7 @@ ITEM.pacData = {
 					},
 					["self"] = {
 						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/pp2000.mdl",
+						["Model"] = "models/cotz/gamma/world/w_pp2000.mdl",
 						["ClassName"] = "model",
 						["Position"] = Vector(1.827, -5.446, -4.058),
 						["UniqueID"] = "1564716169",

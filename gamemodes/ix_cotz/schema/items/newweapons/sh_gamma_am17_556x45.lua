@@ -3,7 +3,7 @@ ITEM.description = "AM-17 converted to fire 5.56x45mm ammunition."
 ITEM.longdesc = "The conversion takes 5.56x45mm ammunition. Check the chambering before loading rounds intended for a standard AM-17."
 ITEM.category = "GAMMA Weapons (5.56x45mm)"
 
-ITEM.model = "models/cotz/gamma/world/am17.mdl"
+ITEM.model = "models/cotz/gamma/world/w_am17.mdl"
 
 ITEM.price = 15000
 ITEM.width = 5
@@ -35,7 +35,7 @@ ITEM.pacData = {
 					},
 					["self"] = {
 						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/am17.mdl",
+						["Model"] = "models/cotz/gamma/world/w_am17.mdl",
 						["ClassName"] = "model",
 						["Position"] = Vector(8.503, -4.95, -3.202),
 						["UniqueID"] = "3130343414",

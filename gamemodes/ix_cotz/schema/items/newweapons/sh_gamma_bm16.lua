@@ -3,7 +3,7 @@ ITEM.description = "TOZ-66 (Sawn-off), chambered for 12 Gauge."
 ITEM.longdesc = "A break-action, double barrel shotgun intended for amateur hunting and general civilian use. The barrels and stock have been manually shortened to make the weapon lighter and more compact. Though quick to wield, its range and accuracy suffers but it is a devastating close range weapon, nonetheless."
 ITEM.category = "GAMMA Weapons (12 Gauge)"
 
-ITEM.model = "models/cotz/gamma/world/bm16.mdl"
+ITEM.model = "models/cotz/gamma/world/w_bm16.mdl"
 
 ITEM.price = 4400
 ITEM.width = 3
@@ -34,10 +34,10 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/bm16.mdl",
+						["Angles"] = Angle(6.329, -179.248, -178.796),
+						["Model"] = "models/cotz/gamma/world/w_bm16.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(10.929, -5.57, -3.495),
+						["Position"] = Vector(10.904, -5.512, -3.744),
 						["UniqueID"] = "5264373092",
 						["Bone"] = "spine 2",
 						["Name"] = "bm16",

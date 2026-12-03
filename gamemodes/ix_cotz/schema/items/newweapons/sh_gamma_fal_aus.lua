@@ -3,7 +3,7 @@ ITEM.description = "SA-58 AUS, chambered for 7.62x51mm."
 ITEM.longdesc = "A assault-carbine variant of the paratrooper model FAL able to use any metric-measurement FAL magazines. Notable changes are the 21 inch barrel, Austrian foregrip and Nylon furniture. While civilians are limited to semi-automatic, military and law enforcement variants are equipped with a full-auto option."
 ITEM.category = "GAMMA Weapons (7.62x51mm)"
 
-ITEM.model = "models/cotz/gamma/world/fal_aus.mdl"
+ITEM.model = "models/cotz/gamma/world/w_fal_aus.mdl"
 
 ITEM.price = 36000
 ITEM.width = 6
@@ -20,7 +20,7 @@ ITEM.validAttachments = {}
 ITEM.anomalyInventoryAttachments = true
 
 ITEM.iconCam = {
-	pos = Vector(11.06437, -163.61686, 0.71759),
+	pos = Vector(12.01683, -177.70156, 0.77936),
 	ang = Angle(0, 90, 0),
 	fov = 17.380,
 }
@@ -34,10 +34,10 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/fal_aus.mdl",
+						["Angles"] = Angle(6.329, -179.248, -178.796),
+						["Model"] = "models/cotz/gamma/world/w_fal_aus.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(15.814, -5.626, -2.843),
+						["Position"] = Vector(15.046, -5.601, -2.71),
 						["UniqueID"] = "3501986526",
 						["Bone"] = "spine 2",
 						["Name"] = "fal_aus",

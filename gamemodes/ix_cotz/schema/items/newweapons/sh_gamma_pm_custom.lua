@@ -3,7 +3,7 @@ ITEM.description = "Makarov PM (Custom), chambered for 9x18mm."
 ITEM.longdesc = "This Soviet legacy is one of the best compact self-defence handguns available. Small, highly reliable, easy to use and easy to maintain, the Pistol Makarova was selected because of its simplicity, easy manufacturing, accuracy and reasonable stopping power. Unfortunately though, it loses out to modern pistols in its class in terms of weight, magazine size and general performance."
 ITEM.category = "GAMMA Weapons (9x18mm)"
 
-ITEM.model = "models/cotz/gamma/world/pm_custom.mdl"
+ITEM.model = "models/cotz/gamma/world/w_pm_actor.mdl"
 
 ITEM.price = 900
 ITEM.width = 2
@@ -34,10 +34,10 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(-16.447, -95.444, -31.473),
-						["Model"] = "models/cotz/gamma/world/pm_custom.mdl",
+						["Angles"] = Angle(-21.645, -95.326, -30.628),
+						["Model"] = "models/cotz/gamma/world/w_pm_actor.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(-7.976, 4.713, 2.66),
+						["Position"] = Vector(-7.782, 4.868, 2.941),
 						["UniqueID"] = "3688386403",
 						["Bone"] = "pelvis",
 						["Name"] = "pm_custom",

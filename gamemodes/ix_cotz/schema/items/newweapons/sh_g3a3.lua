@@ -1,7 +1,7 @@
 ITEM.name = "G3A3"
 ITEM.description= "A battle rifle that fires 7.62x51mm rounds."
 ITEM.longdesc = "The G3 was Germany's response to the more expensive FAL rifle, based on the CETME design.\nWhile made out of mostly plastic furniture, the rifle remains a heavy but reliable choice."
-ITEM.model = "models/cotz/gamma/world/g3.mdl"
+ITEM.model = "models/cotz/gamma/world/w_g3.mdl"
 ITEM.exRender = true
 ITEM.class = "cw_g3a3"
 ITEM.weaponCategory = "primary"
@@ -35,7 +35,7 @@ ITEM.pacData = {
 					},
 					["self"] = {
 						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/g3.mdl",
+						["Model"] = "models/cotz/gamma/world/w_g3.mdl",
 						["ClassName"] = "model",
 						["Position"] = Vector(12.016, -4.998, -1.844),
 						["UniqueID"] = "3832904045",

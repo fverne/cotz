@@ -3,7 +3,7 @@ ITEM.description = "FN FAL, chambered for 7.62x51mm."
 ITEM.longdesc = "One of the most widely used, recognized and popular automatic rifles in history, the FN FAL has seen use by more than 90 countries. Because of its prevalence and widespread usage among the military of many NATO and first world countries during the Cold War, it was given the title \"The right arm of the Free World\"."
 ITEM.category = "GAMMA Weapons (7.62x51mm)"
 
-ITEM.model = "models/cotz/gamma/world/fal.mdl"
+ITEM.model = "models/cotz/gamma/world/w_fal.mdl"
 
 ITEM.price = 36000
 ITEM.width = 6
@@ -34,10 +34,10 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/fal.mdl",
+						["Angles"] = Angle(6.329, -179.248, -178.796),
+						["Model"] = "models/cotz/gamma/world/w_fal.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(11.544, -6.058, -1.024),
+						["Position"] = Vector(11.431, -5.983, -1.25),
 						["UniqueID"] = "3120898579",
 						["Bone"] = "spine 2",
 						["Name"] = "fal",

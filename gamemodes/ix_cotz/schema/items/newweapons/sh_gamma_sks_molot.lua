@@ -3,7 +3,7 @@ ITEM.description = "SKS Molot, chambered for 7.62x39mm."
 ITEM.longdesc = "A semi-automatic, gas-operated, self-loading carbine used primarily during the Cold War, the SKS still sees service today with second-line and reserve army units. As it lacked a fire select and was limited to 10 rounds, it was made obsolete by the AK-47. This model has been modified to use 7.62x39mm."
 ITEM.category = "GAMMA Weapons (7.62x39mm)"
 
-ITEM.model = "models/cotz/gamma/world/sks_molot.mdl"
+ITEM.model = "models/cotz/gamma/world/w_sks_molot.mdl"
 
 ITEM.price = 13500
 ITEM.width = 5
@@ -34,13 +34,13 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/sks_molot.mdl",
+						["Angles"] = Angle(6.329, -179.248, -178.796),
+						["Model"] = "models/cotz/gamma/world/w_sks_molot.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(13.389, -5.059, -3.209),
+						["Position"] = Vector(13.35, -4.989, -3.372),
 						["UniqueID"] = "4181138107",
 						["Bone"] = "spine 2",
-						["Name"] = "sks",
+						["Name"] = "sks_molot",
 					},
 				},
 			},

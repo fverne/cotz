@@ -3,7 +3,7 @@ ITEM.description = "Spetsnaz Switchblade, a melee weapon."
 ITEM.longdesc = "A spring-assisted folding blade that locks open with a click."
 ITEM.category = "GAMMA Weapons (Melee)"
 
-ITEM.model = "models/cotz/gamma/world/knife4.mdl"
+ITEM.model = "models/cotz/gamma/world/w_knife4.mdl"
 
 ITEM.price = 4250
 ITEM.width = 2
@@ -36,7 +36,7 @@ ITEM.pacData = {
 					},
 					["self"] = {
 						["Angles"] = Angle(6.663, 15.271, -7.918),
-						["Model"] = "models/cotz/gamma/world/knife4.mdl",
+						["Model"] = "models/cotz/gamma/world/w_knife4.mdl",
 						["ClassName"] = "model",
 						["Position"] = Vector(11.321, -1.098, -4.597),
 						["UniqueID"] = "1022444410",

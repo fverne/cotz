@@ -3,7 +3,7 @@ ITEM.description = "MP-133, chambered for 12 Gauge."
 ITEM.longdesc = "An evolution of the earlier IZh-81 pump action shotgun, the MP-133 was intended for civilian and security markets as a reliable and practical hunting and self-defence weapon."
 ITEM.category = "GAMMA Weapons (12 Gauge)"
 
-ITEM.model = "models/cotz/gamma/world/mp133.mdl"
+ITEM.model = "models/cotz/gamma/world/w_mp133.mdl"
 
 ITEM.price = 9500
 ITEM.width = 5
@@ -34,10 +34,10 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/mp133.mdl",
+						["Angles"] = Angle(6.329, -179.248, -178.796),
+						["Model"] = "models/cotz/gamma/world/w_mp133.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(12.502, -5.252, -4.38),
+						["Position"] = Vector(12.507, -5.192, -4.573),
 						["UniqueID"] = "2245766316",
 						["Bone"] = "spine 2",
 						["Name"] = "mp133",

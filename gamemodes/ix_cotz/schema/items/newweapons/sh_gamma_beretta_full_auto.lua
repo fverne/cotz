@@ -3,7 +3,7 @@ ITEM.description = "Beretta M9A3 fitted with a full-auto selector."
 ITEM.longdesc = "The modified Beretta M9A3 can fire a continuous string while the trigger is held. The selector retains the single-shot setting."
 ITEM.category = "GAMMA Weapons (9x19mm)"
 
-ITEM.model = "models/cotz/gamma/world/beretta.mdl"
+ITEM.model = "models/cotz/gamma/world/w_beretta.mdl"
 
 ITEM.price = 3000
 ITEM.width = 2
@@ -35,7 +35,7 @@ ITEM.pacData = {
 					},
 					["self"] = {
 						["Angles"] = Angle(-16.447, -95.444, -31.473),
-						["Model"] = "models/cotz/gamma/world/beretta.mdl",
+						["Model"] = "models/cotz/gamma/world/w_beretta.mdl",
 						["ClassName"] = "model",
 						["Position"] = Vector(-8.363, 6.425, 1.745),
 						["UniqueID"] = "2831199276",

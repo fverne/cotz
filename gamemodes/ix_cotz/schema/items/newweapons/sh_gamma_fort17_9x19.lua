@@ -3,7 +3,7 @@ ITEM.description = "Fort-17 (FORT17) converted to fire 9x19mm ammunition."
 ITEM.longdesc = "The conversion takes 9x19mm ammunition. Check the chambering before loading rounds intended for a standard Fort-17 (FORT17)."
 ITEM.category = "GAMMA Weapons (9x19mm)"
 
-ITEM.model = "models/cotz/gamma/world/fort17.mdl"
+ITEM.model = "models/cotz/gamma/world/w_fort.mdl"
 
 ITEM.price = 1500
 ITEM.width = 2
@@ -35,7 +35,7 @@ ITEM.pacData = {
 					},
 					["self"] = {
 						["Angles"] = Angle(-16.447, -95.444, -31.473),
-						["Model"] = "models/cotz/gamma/world/fort17.mdl",
+						["Model"] = "models/cotz/gamma/world/w_fort.mdl",
 						["ClassName"] = "model",
 						["Position"] = Vector(-8.255, 5.537, 2.335),
 						["UniqueID"] = "3814239240",

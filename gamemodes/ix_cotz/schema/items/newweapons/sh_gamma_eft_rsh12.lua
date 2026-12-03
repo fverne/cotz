@@ -3,7 +3,7 @@ ITEM.description = "RSh-12 Shorty, chambered for 12.7x55mm."
 ITEM.longdesc = "A very heavy short-barrelled revolver with an oversized cylinder."
 ITEM.category = "GAMMA Weapons (12.7x55mm)"
 
-ITEM.model = "models/cotz/gamma/world/eft_rsh12.mdl"
+ITEM.model = "models/cotz/gamma/world/w_eft_rsh12.mdl"
 
 ITEM.price = 19000
 ITEM.width = 3
@@ -34,10 +34,10 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(-16.447, -95.444, -31.473),
-						["Model"] = "models/cotz/gamma/world/eft_rsh12.mdl",
+						["Angles"] = Angle(-21.645, -95.326, -30.628),
+						["Model"] = "models/cotz/gamma/world/w_eft_rsh12.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(-7.752, 7.56, 0.531),
+						["Position"] = Vector(-7.565, 7.51, 0.562),
 						["UniqueID"] = "1730516693",
 						["Bone"] = "pelvis",
 						["Name"] = "eft_rsh12",

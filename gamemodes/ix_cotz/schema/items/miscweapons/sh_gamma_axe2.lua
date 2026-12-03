@@ -3,7 +3,7 @@ ITEM.description = "Sledgehammer, a melee weapon."
 ITEM.longdesc = "A heavy sledgehammer whose long handle lets both hands put weight behind the head."
 ITEM.category = "GAMMA Weapons (Melee)"
 
-ITEM.model = "models/cotz/gamma/world/axe3.mdl"
+ITEM.model = "models/cotz/gamma/world/w_axe3.mdl"
 
 ITEM.price = 700
 ITEM.width = 4
@@ -32,7 +32,7 @@ ITEM.pacData = {
 					},
 					["self"] = {
 						["Angles"] = Angle(-84.228, -1.288, -85.743),
-						["Model"] = "models/cotz/gamma/world/axe3.mdl",
+						["Model"] = "models/cotz/gamma/world/w_axe3.mdl",
 						["ClassName"] = "model",
 						["Position"] = Vector(-6.308, 6.745, 6.635),
 						["UniqueID"] = "2880704450",

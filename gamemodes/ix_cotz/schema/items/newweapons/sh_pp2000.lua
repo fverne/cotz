@@ -1,7 +1,7 @@
 ITEM.name = "PP-2000"
 ITEM.description= "A folding-stock submachine gun chambered for 9x19mm."
 ITEM.longdesc = "The PP-2000 is a conventional blowback-operated weapon.\nThe PP-2000 is designed as a close-quarter combat weapon, intended for riot police and special operations forces.\nIn 2008, it was adopted as a standard SMG in the Russian police.\nIts high rate of fire makes it perfect for defending yourself against smaller mutants and bandits."
-ITEM.model = "models/cotz/gamma/world/pp2000.mdl"
+ITEM.model = "models/cotz/gamma/world/w_pp2000.mdl"
 ITEM.exRender = true
 ITEM.class = "cw_pp2000"
 ITEM.weaponCategory = "primary"
@@ -35,7 +35,7 @@ ITEM.pacData = {
 					},
 					["self"] = {
 						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/pp2000.mdl",
+						["Model"] = "models/cotz/gamma/world/w_pp2000.mdl",
 						["ClassName"] = "model",
 						["Position"] = Vector(1.827, -5.446, -4.058),
 						["UniqueID"] = "448361238",

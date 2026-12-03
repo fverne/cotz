@@ -3,7 +3,7 @@ ITEM.description = "RPK, chambered for 7.62x39mm."
 ITEM.longdesc = "A light machine gun developed by Mikhail Kalashnikov as part of Soviet efforts to standardize the armory of the Red Army, the RPK replaced the RPD and is still in use as of present day. Featuring a similar design layout to the Kalashnikov series of rifles, it boasts modifications to increase its effective range and accuracy. It is also equipped with an improved barrel to improve sustained fire capability; a common issue with the RPD."
 ITEM.category = "GAMMA Weapons (7.62x39mm)"
 
-ITEM.model = "models/cotz/gamma/world/rpk.mdl"
+ITEM.model = "models/cotz/gamma/world/w_rpk.mdl"
 
 ITEM.price = 35000
 ITEM.width = 6
@@ -34,13 +34,13 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/rpk.mdl",
+						["Angles"] = Angle(6.329, -179.248, -178.796),
+						["Model"] = "models/cotz/gamma/world/w_rpk.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(15.35, -5.535, -3.946),
+						["Position"] = Vector(15.338, -5.461, -4.034),
 						["UniqueID"] = "5210050133",
 						["Bone"] = "spine 2",
-						["Name"] = "rpk16",
+						["Name"] = "rpk",
 					},
 				},
 			},

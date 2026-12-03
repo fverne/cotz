@@ -3,7 +3,7 @@ ITEM.description = "Beretta Px4 Storm, chambered for 9x19mm."
 ITEM.longdesc = "The Beretta is perhaps best known as the standard pistol of the US Military that replaced the legendary M1911. Known for being accurate, durable and reliable, it's been adopted by several countries and has been setting the standards for military, police and tactical pistols for over a quarter century."
 ITEM.category = "GAMMA Weapons (9x19mm)"
 
-ITEM.model = "models/cotz/gamma/world/beretta_camo.mdl"
+ITEM.model = "models/cotz/gamma/world/w_beretta_camo.mdl"
 
 ITEM.price = 3000
 ITEM.width = 2
@@ -34,10 +34,10 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(-16.447, -95.444, -31.473),
-						["Model"] = "models/cotz/gamma/world/beretta_camo.mdl",
+						["Angles"] = Angle(-21.645, -95.326, -30.628),
+						["Model"] = "models/cotz/gamma/world/w_beretta_camo.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(-8.565, 5.86, 2.161),
+						["Position"] = Vector(-8.375, 5.96, 2.337),
 						["UniqueID"] = "2520044050",
 						["Bone"] = "pelvis",
 						["Name"] = "beretta_camo",

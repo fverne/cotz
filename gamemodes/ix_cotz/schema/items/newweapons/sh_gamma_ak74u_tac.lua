@@ -3,7 +3,7 @@ ITEM.description = "AKS-74U \"Tactician\", chambered for 5.45x39mm."
 ITEM.longdesc = "The AKS-74U bridges the tactical deployment gap between a submachine gun and an assault rifle and was intended as a compact but relatively powerful automatic alternative to the AKS-74. It is significantly lighter and more maneuverable in tight quarters while still boasting the reliability of a Kalashnikov. This model has been extensively modified, including but not limited to a vertical foregrip extended magazine and laser designator. It's performance is exceptional."
 ITEM.category = "GAMMA Weapons (5.45x39mm)"
 
-ITEM.model = "models/cotz/gamma/world/ak74u_tac.mdl"
+ITEM.model = "models/cotz/gamma/world/w_ak74u_tac.mdl"
 
 ITEM.price = 12750
 ITEM.width = 4
@@ -34,10 +34,10 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/ak74u_tac.mdl",
+						["Angles"] = Angle(6.329, -179.248, -178.796),
+						["Model"] = "models/cotz/gamma/world/w_ak74u_tac.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(8.039, -5.286, -4.781),
+						["Position"] = Vector(8.062, -5.247, -5.136),
 						["UniqueID"] = "3845948659",
 						["Bone"] = "spine 2",
 						["Name"] = "ak74u_tac",

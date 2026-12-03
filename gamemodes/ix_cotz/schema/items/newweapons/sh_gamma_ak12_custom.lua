@@ -3,7 +3,7 @@ ITEM.description = "AK-12 \"Monolith\", chambered for 5.45x39mm."
 ITEM.longdesc = "The standard service assault rifle of the Russian army, designed to replace older AK-74M and AK-100 series rifles. This model is the pinnacle of AK system development, different from the previous generations by its elaborate ergonomics, all-day usability and increased accuracy and precision. Capable of a hyperburst fire mode. This model is rarely encountered and is often found in the hands of the Monolith. It features an extended magazine and vertical foregrip for increased stability."
 ITEM.category = "GAMMA Weapons (5.45x39mm)"
 
-ITEM.model = "models/cotz/gamma/world/ak12_custom.mdl"
+ITEM.model = "models/cotz/gamma/world/w_ak12_custom.mdl"
 
 ITEM.price = 29600
 ITEM.width = 5
@@ -20,7 +20,7 @@ ITEM.validAttachments = {}
 ITEM.anomalyInventoryAttachments = true
 
 ITEM.iconCam = {
-	pos = Vector(10.14489, -252.36017, 1.46877),
+	pos = Vector(11.19386, -278.45386, 1.62064),
 	ang = Angle(0, 90, 0),
 	fov = 10.752,
 }
@@ -34,10 +34,10 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/ak12_custom.mdl",
+						["Angles"] = Angle(6.329, -179.248, -178.796),
+						["Model"] = "models/cotz/gamma/world/w_ak12_custom.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(14.842, -5.651, -2.162),
+						["Position"] = Vector(12.555, -5.31, -4.589),
 						["UniqueID"] = "1726110896",
 						["Bone"] = "spine 2",
 						["Name"] = "ak12_custom",

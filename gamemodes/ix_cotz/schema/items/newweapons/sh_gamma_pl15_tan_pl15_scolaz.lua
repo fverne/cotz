@@ -3,7 +3,7 @@ ITEM.description = "Lebedev PL-15 \"Bearcat\" [Kit #2], chambered for 9x19mm."
 ITEM.longdesc = "A Russian recoil-operated, locked-breech, semi-automatic pistol, using a modified Browning cam-lock system adapted from the Browning Hi-Power pistol. Built for police and military use, the PL-15's key focus was on ergonomics and safety."
 ITEM.category = "GAMMA Weapons (9x19mm)"
 
-ITEM.model = "models/cotz/gamma/world/pl15_tan_pl15_scolaz.mdl"
+ITEM.model = "models/cotz/gamma/world/w_pl15_tan_pl15_scolaz.mdl"
 
 ITEM.price = 4800
 ITEM.width = 2
@@ -20,7 +20,7 @@ ITEM.validAttachments = {}
 ITEM.anomalyInventoryAttachments = true
 
 ITEM.iconCam = {
-	pos = Vector(3.00902, -200.79552, 0.01985),
+	pos = Vector(2.96416, -197.802, 0.01955),
 	ang = Angle(0, 90, 0),
 	fov = 2.473,
 }
@@ -34,10 +34,10 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(-16.447, -95.444, -31.473),
-						["Model"] = "models/cotz/gamma/world/pl15_tan_pl15_scolaz.mdl",
+						["Angles"] = Angle(-21.645, -95.326, -30.628),
+						["Model"] = "models/cotz/gamma/world/w_pl15_tan_pl15_scolaz.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(-7.805, 6.518, 2.321),
+						["Position"] = Vector(-7.815, 5.527, 2.53),
 						["UniqueID"] = "2706650260",
 						["Bone"] = "pelvis",
 						["Name"] = "pl15_tan_pl15_scolaz",

@@ -167,6 +167,8 @@ end
 local Vec50 = Vector(-50, 0, 0)
 
 function SWEP:offsetM203ArmBone(restore)
+	if self.cotzLauncher then return end
+
 	if not self.M203ArmBone then
 		self.M203ArmBone = self.AttachmentModelsVM.md_m203.ent:LookupBone("Bip01 L Clavicle")
 	end
@@ -223,6 +225,8 @@ function SWEP:setupBoltBone(boltName)
 end
 
 function SWEP:resetM203Anim()
+	if self.cotzLauncher then return end
+
 	local vm = self.AttachmentModelsVM.md_m203.ent
 	vm:ResetSequence(self.M203Anims.ready_to_idle)
 	vm:SetCycle(0)
@@ -667,6 +671,9 @@ end
 
 function SWEP:createCustomVM(mdl)
 	self.CW_VM = self:createManagedCModel(mdl, RENDERGROUP_BOTH)
+	if self.CotzViewModelSkin then
+		self.CW_VM:SetSkin(self.CotzViewModelSkin)
+	end
 	self.CW_VM:SetNoDraw(true)
 	self.CW_VM:SetupBones()
 
@@ -772,14 +779,16 @@ function SWEP:applyOffsetToVM()
 		ang = EyeAngles()
 	end
 
-	if self.InstantDissapearOnAim and self.dt.State == CW_AIMING then
+	local usingBackup = self:IsUsingCotzBackupAim()
+	if self.InstantDissapearOnAim and self.dt.State == CW_AIMING and not usingBackup then
 		self.ViewModelFOV = 90
 		pos = pos - ang:Forward() * 100
 		--return pos, ang
 	end
 
 	local hideModel = self.MoveWepAwayWhenAiming and not self:GetCotzIntegratedScope()
-	if CT > self.AimTime and self.dt.State == CW_AIMING and (hideModel or self:canUseSimpleTelescopics()) then
+	if CT > self.AimTime and self.dt.State == CW_AIMING and not usingBackup
+		and (hideModel or self:canUseSimpleTelescopics()) then
 		if not self.dt.M203Active or not self.M203Chamber
 			or CustomizableWeaponry.grenadeTypes:canUseProperSights(self.Grenade40MM) then
 			self.ViewModelFOV = 90
@@ -875,7 +884,7 @@ function SWEP:_drawViewModel()
 	self:drawInteractionMenu()
 
 	-- draw the unique scope behavior if it is defined
-	if self.reticleFunc then
+	if self.reticleFunc and not self:IsUsingCotzBackupAim() then
 		self.reticleFunc(self)
 	end
 end
@@ -985,13 +994,13 @@ function SWEP:draw3D2DHUD()
 	if self.dt.M203Active then
 		-- display the text when we either have a round in, or have no rounds but aren't aiming
 		if (not self.M203Chamber and self.dt.State ~= CW_AIMING) or self.M203Chamber then
-			if not self.M203Chamber then
-				draw.ShadowText("M203 EMPTY", "CW_HUD24", x, y + -70, self.HUDColors.red, self.HUDColors.black, 1, TEXT_ALIGN_RIGHT, TEXT_ALIGN_CENTER)
-			else
-				draw.ShadowText("M203 READY", "CW_HUD24", x, y + -70, self.HUDColors.white, self.HUDColors.black, 1, TEXT_ALIGN_RIGHT, TEXT_ALIGN_CENTER)
-			end
+			local name = self.cotzLauncher and self.cotzLauncher.displayNameShort or "M203"
+			local status = self.M203Chamber and " READY" or " EMPTY"
+			local color = self.M203Chamber and self.HUDColors.white or self.HUDColors.red
+			draw.ShadowText(name .. status, "CW_HUD24", x, y - 70,
+				color, self.HUDColors.black, 1, TEXT_ALIGN_RIGHT, TEXT_ALIGN_CENTER)
 
-			local curGrenade = CustomizableWeaponry.grenadeTypes.getGrenadeText(self)
+			local curGrenade = self.cotzLauncher and " - HE" or CustomizableWeaponry.grenadeTypes.getGrenadeText(self)
 
 			draw.ShadowText(self.Owner:GetAmmoCount("40MM") .. "x RESERVE", "CW_HUD20", x, y + -40, self.HUDColors.white, self.HUDColors.black, 1, TEXT_ALIGN_RIGHT, TEXT_ALIGN_CENTER)
 			draw.ShadowText("TYPE" .. curGrenade, "CW_HUD20", x, y + -10, self.HUDColors.white, self.HUDColors.black, 1, TEXT_ALIGN_RIGHT, TEXT_ALIGN_CENTER)
@@ -1220,6 +1229,28 @@ local function attachmentOrientation(weapon, data, offset)
 	return offsetAttachment(pos, ang, offset or data.pos, data.angle)
 end
 
+function SWEP:GetCotzOpticSideExtent()
+	local data = self.cotzAimModel
+	local vm = self.CW_VM
+	if not data or not data.active or not IsValid(data.ent) or not IsValid(vm) then return end
+
+	local pos, ang = attachmentOrientation(self, data)
+	if not pos then return end
+
+	local mins, maxs = data.ent:GetModelBounds()
+	local side = self.ViewModelFlip and -vm:GetRight() or vm:GetRight()
+	local projection = Vector(ang:Forward():Dot(side), -ang:Right():Dot(side), ang:Up():Dot(side))
+	if data.size then
+		projection = projection * data.size
+	end
+
+	-- Project the furthest edge of the mounted model onto the backup aim's translation axis.
+	return (pos - vm:GetPos()):Dot(side)
+		+ math.max(mins.x * projection.x, maxs.x * projection.x)
+		+ math.max(mins.y * projection.y, maxs.y * projection.y)
+		+ math.max(mins.z * projection.z, maxs.z * projection.z)
+end
+
 local ADS_CENTER_BLEND_START = 0.5
 local ADS_CENTER_BLEND_END = 0.05
 local ADS_CENTER_EPSILON = 0.0001
@@ -1228,6 +1259,7 @@ function SWEP:CenterCotzOptic()
 	local model = self.cotzAimModel
 	local aperture = model and OPTIC_APERTURES[model.model]
 	if not aperture or not model.active or not self:isAiming() or self.freeAimOn then return end
+	if self:IsUsingCotzBackupAim() then return end
 	if not self.ActualSightPos or self.AimPos ~= self.ActualSightPos then return end
 
 	local offset = (self.BlendPos - self.ActualSightPos):Length()
@@ -1460,7 +1492,8 @@ function SWEP:performViewmodelMovement()
 		self.properM203Sights = CustomizableWeaponry.grenadeTypes:canUseProperSights(self.Grenade40MM)
 
 		if self.dt.M203Active and not self.properM203Sights and self.M203Chamber then
-			TargetPos, TargetAng = self.M203Pos * 1, self.M203Ang * 1
+			TargetPos = (self.M203Pos or self.CurIronsightPos) * 1
+			TargetAng = (self.M203Ang or self.CurIronsightAng) * 1
 		else
 			TargetPos, TargetAng = self.AimPos * 1, self.AimAng * 1
 		end
@@ -1957,6 +1990,9 @@ function SWEP:DrawWorldModel()
 
 			if IsValid(wm) then
 				wm:SetNoDraw(true)
+				if self.CotzWorldModelSkin then
+					wm:SetSkin(self.CotzWorldModelSkin)
+				end
 				CustomizableWeaponry.cmodels:add(wm, self)
 				self.WMEnt = wm
 			end

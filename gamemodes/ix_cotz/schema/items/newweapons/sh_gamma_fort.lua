@@ -3,7 +3,7 @@ ITEM.description = "Fort-17, chambered for 9x18mm."
 ITEM.longdesc = "The Fort-17 is an improvement of the Fort-12 by replacing the frame from steel to polymer, which decreases weight, although the recoil might be just a little bit worse. Comes with magazines size 13 by default instead of 12 or 13. It also has a removable grip backstrap, which can improve ergonomics."
 ITEM.category = "GAMMA Weapons (9x18mm)"
 
-ITEM.model = "models/cotz/gamma/world/fort.mdl"
+ITEM.model = "models/cotz/gamma/world/w_fort.mdl"
 
 ITEM.price = 1500
 ITEM.width = 2
@@ -34,10 +34,10 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(-16.447, -95.444, -31.473),
-						["Model"] = "models/cotz/gamma/world/fort.mdl",
+						["Angles"] = Angle(-21.645, -95.326, -30.628),
+						["Model"] = "models/cotz/gamma/world/w_fort.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(-8.255, 5.537, 2.335),
+						["Position"] = Vector(-8.064, 5.657, 2.541),
 						["UniqueID"] = "3914386630",
 						["Bone"] = "pelvis",
 						["Name"] = "fort",

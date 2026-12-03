@@ -1,7 +1,7 @@
 ITEM.name = "Five-seveN"
 ITEM.description= "A polymer-framed pistol chambered for 5.7x28mm."
 ITEM.longdesc = "The Five-seveN and its iconic cartridge, the FN 5.7x28mm, was designed to replace the aging 9x19mm cartridge.\nThe cartridge sports excellent penetration power and impressively tight groupings.\nAcquiring the FiveseveN in the Zone is fairly tough and will cost you dearly, as will supplying the pistol with ammunition."
-ITEM.model = "models/cotz/gamma/world/fn57.mdl"
+ITEM.model = "models/cotz/gamma/world/w_fn57.mdl"
 ITEM.exRender = true
 ITEM.class = "cw_fiveseven"
 ITEM.weaponCategory = "secondary"
@@ -35,7 +35,7 @@ ITEM.pacData = {
 					},
 					["self"] = {
 						["Angles"] = Angle(-16.447, -95.444, -31.473),
-						["Model"] = "models/cotz/gamma/world/fn57.mdl",
+						["Model"] = "models/cotz/gamma/world/w_fn57.mdl",
 						["ClassName"] = "model",
 						["Position"] = Vector(-8.414, 5.761, 1.89),
 						["UniqueID"] = "1531746387",

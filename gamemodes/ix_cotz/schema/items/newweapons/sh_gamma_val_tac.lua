@@ -3,7 +3,7 @@ ITEM.description = "AS Val (Tactical), chambered for 9x39mm."
 ITEM.longdesc = "Engineered for Soviet special operations units, the AS Val is a gas operated, integrally suppressed weapon that was set to supersede the AK-47 and AKM rifles. It is easily disassembled and concealed, lightweight and comfortable to fire with the suppressor reducing bullet velocity to below subsonic levels. Today, the AS VAL sees widespread use among Russian special forces."
 ITEM.category = "GAMMA Weapons (9x39mm)"
 
-ITEM.model = "models/cotz/gamma/world/val_tac.mdl"
+ITEM.model = "models/cotz/gamma/world/w_val_tac.mdl"
 
 ITEM.price = 39500
 ITEM.width = 5
@@ -34,10 +34,10 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/val_tac.mdl",
+						["Angles"] = Angle(6.329, -179.248, -178.796),
+						["Model"] = "models/cotz/gamma/world/w_val_tac.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(11.174, -5.58, -3.442),
+						["Position"] = Vector(11.148, -5.521, -3.683),
 						["UniqueID"] = "2482574373",
 						["Bone"] = "spine 2",
 						["Name"] = "val_tac",

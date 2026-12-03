@@ -3,7 +3,7 @@ ITEM.description = "Colt M1911A1 .45 ACP (Duty) fitted with a full-auto selector
 ITEM.longdesc = "The modified Colt M1911A1 .45 ACP (Duty) can fire a continuous string while the trigger is held. The selector retains the single-shot setting."
 ITEM.category = "GAMMA Weapons (.45 ACP)"
 
-ITEM.model = "models/cotz/gamma/world/colt1911_duty.mdl"
+ITEM.model = "models/cotz/gamma/world/w_colt1911_n.mdl"
 
 ITEM.price = 6600
 ITEM.width = 2
@@ -35,7 +35,7 @@ ITEM.pacData = {
 					},
 					["self"] = {
 						["Angles"] = Angle(-16.447, -95.444, -31.473),
-						["Model"] = "models/cotz/gamma/world/colt1911_duty.mdl",
+						["Model"] = "models/cotz/gamma/world/w_colt1911_n.mdl",
 						["ClassName"] = "model",
 						["Position"] = Vector(-8.108, 6.115, 1.893),
 						["UniqueID"] = "3434178170",

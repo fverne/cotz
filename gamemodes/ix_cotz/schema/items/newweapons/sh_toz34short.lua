@@ -1,7 +1,7 @@
 ITEM.name = "TOZ-34 Sawnoff"
 ITEM.description= "A sawnoff break-action hunting shotgun firing 12 gauge shells."
 ITEM.longdesc = "A double barrel hunting shotgun, a classic Russian design popular with hunters and loners alike.\nThis one has had its barrel cut, sacrificing accuracy for portability.\nThe over-and-under barrel placement helps to place shots in the center, but makes the gun more mechanically complex."
-ITEM.model = "models/cotz/gamma/world/toz34_obrez.mdl"
+ITEM.model = "models/cotz/gamma/world/w_toz34_obrez.mdl"
 ITEM.exRender = true
 ITEM.class = "cw_toz34short"
 ITEM.weaponCategory = "primary"
@@ -35,7 +35,7 @@ ITEM.pacData = {
 					},
 					["self"] = {
 						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/toz34_obrez.mdl",
+						["Model"] = "models/cotz/gamma/world/w_toz34_obrez.mdl",
 						["ClassName"] = "model",
 						["Position"] = Vector(11.455, -5.403, -3.957),
 						["UniqueID"] = "3676195720",

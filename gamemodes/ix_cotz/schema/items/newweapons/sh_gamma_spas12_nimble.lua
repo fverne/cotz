@@ -3,7 +3,7 @@ ITEM.description = "SPAS-12 [nimble], chambered for 12 Gauge."
 ITEM.longdesc = "The modern fittings sit around the broad heat shield and heavy action of a SPAS-12."
 ITEM.category = "GAMMA Weapons (12 Gauge)"
 
-ITEM.model = "models/cotz/gamma/world/spas12_nimble.mdl"
+ITEM.model = "models/cotz/gamma/world/w_spas12.mdl"
 
 ITEM.price = 15500
 ITEM.width = 5
@@ -34,10 +34,10 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/spas12_nimble.mdl",
+						["Angles"] = Angle(6.329, -179.248, -178.796),
+						["Model"] = "models/cotz/gamma/world/w_spas12.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(17.361, -5.126, -2.233),
+						["Position"] = Vector(17.285, -5.035, -2.251),
 						["UniqueID"] = "4740937378",
 						["Bone"] = "spine 2",
 						["Name"] = "spas12_nimble",

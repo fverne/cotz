@@ -1,7 +1,7 @@
 ITEM.name = "TOZ-34 Special"
 ITEM.description = "A scoped break-action shotgun chambered for 12-gauge shells."
 ITEM.longdesc = "A special edition double barrel shotgun, customized for the long-range hunting. Modified barrel and integrated scope increase the overall damage and effective range."
-ITEM.model = "models/cotz/gamma/world/toz34_mark4_23.mdl"
+ITEM.model = "models/cotz/gamma/world/w_toz34_mark4_23.mdl"
 ITEM.exRender = true
 ITEM.class = "cw_toz34special"
 ITEM.weaponCategory = "primary"
@@ -32,7 +32,7 @@ ITEM.pacData = {
 					},
 					["self"] = {
 						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/toz34_mark4_23.mdl",
+						["Model"] = "models/cotz/gamma/world/w_toz34_mark4_23.mdl",
 						["ClassName"] = "model",
 						["Position"] = Vector(14.005, -5.671, -4.137),
 						["UniqueID"] = "1921189317",

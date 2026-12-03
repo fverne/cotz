@@ -1,7 +1,7 @@
 ITEM.name = "SR-2 Veresk"
 ITEM.description= "A russian submachinegun that fires an uncommon cartridge. Fires 9x21mm."
 ITEM.longdesc = "The SR-2 'Veresk' is a Russian submachine gun designed to fire the 9x21mm Gyurza pistol cartridge. This weapon and its round were created as a compact weapon capable of engaging enemies wearing Russian class-II body armor (able to stop ordinary pistol bullets, such as 9x19mm Parabellum and 7.62x25mm Tokarev), and soft-skinned vehicles, at distances up to 200 metres."
-ITEM.model = "models/cotz/gamma/world/sr2_veresk.mdl"
+ITEM.model = "models/cotz/gamma/world/w_sr2_veresk.mdl"
 ITEM.exRender = true
 ITEM.class = "cw_veresk"
 ITEM.weaponCategory = "primary"
@@ -35,7 +35,7 @@ ITEM.pacData = {
 					},
 					["self"] = {
 						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/sr2_veresk.mdl",
+						["Model"] = "models/cotz/gamma/world/w_sr2_veresk.mdl",
 						["ClassName"] = "model",
 						["Position"] = Vector(1.729, -5.34, -4.322),
 						["UniqueID"] = "2650397246",

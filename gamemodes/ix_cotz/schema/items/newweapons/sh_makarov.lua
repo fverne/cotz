@@ -1,7 +1,7 @@
 ITEM.name = "Makarov"
 ITEM.description= "A Russian steel-framed police pistol that fires 9x18 rounds."
 ITEM.longdesc = "The Makarov is the replacement for the Tokarev pistol.\nIt's a cheap, compact and reliable choice, but it's not very comfortable and has a smaller magazine than other handguns of same weight category."
-ITEM.model = "models/cotz/gamma/world/pm.mdl"
+ITEM.model = "models/cotz/gamma/world/w_pm.mdl"
 ITEM.exRender = true
 ITEM.class = "cw_makarov"
 ITEM.weaponCategory = "secondary"
@@ -35,7 +35,7 @@ ITEM.pacData = {
 					},
 					["self"] = {
 						["Angles"] = Angle(-16.447, -95.444, -31.473),
-						["Model"] = "models/cotz/gamma/world/pm.mdl",
+						["Model"] = "models/cotz/gamma/world/w_pm.mdl",
 						["ClassName"] = "model",
 						["Position"] = Vector(-7.927, 4.717, 2.511),
 						["UniqueID"] = "2921773141",

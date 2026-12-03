@@ -3,7 +3,7 @@ ITEM.description = "AMB-17, chambered for 9x39mm."
 ITEM.longdesc = "A compact carbine built around the heavy subsonic 9x39mm cartridge."
 ITEM.category = "GAMMA Weapons (9x39mm)"
 
-ITEM.model = "models/cotz/gamma/world/amb17.mdl"
+ITEM.model = "models/cotz/gamma/world/w_amb17.mdl"
 
 ITEM.price = 39500
 ITEM.width = 5
@@ -34,10 +34,10 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/amb17.mdl",
+						["Angles"] = Angle(6.329, -179.248, -178.796),
+						["Model"] = "models/cotz/gamma/world/w_amb17.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(10.691, -4.884, -3.333),
+						["Position"] = Vector(10.658, -4.826, -3.595),
 						["UniqueID"] = "2874797806",
 						["Bone"] = "spine 2",
 						["Name"] = "amb17",

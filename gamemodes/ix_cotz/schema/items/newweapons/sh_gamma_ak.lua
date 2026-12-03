@@ -3,7 +3,7 @@ ITEM.description = "AK-47, chambered for 7.62x39mm."
 ITEM.longdesc = "The Avtomat Kalashnikova, is a gas-operated assault rifle developed by Russian small-arms designer Mikhail Kalashnikov. After more than seven decades since its creation, the AK-47 and its variants remain one of the most popular and widely used firearms in the world due to their reliability under harsh conditions, low production cost, and ease of use."
 ITEM.category = "GAMMA Weapons (7.62x39mm)"
 
-ITEM.model = "models/cotz/gamma/world/ak.mdl"
+ITEM.model = "models/cotz/gamma/world/w_ak.mdl"
 
 ITEM.price = 17000
 ITEM.width = 5
@@ -34,10 +34,10 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/ak.mdl",
+						["Angles"] = Angle(6.329, -179.248, -178.796),
+						["Model"] = "models/cotz/gamma/world/w_ak.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(10.544, -5.05, -3.443),
+						["Position"] = Vector(10.515, -4.993, -3.709),
 						["UniqueID"] = "1396318068",
 						["Bone"] = "spine 2",
 						["Name"] = "ak",

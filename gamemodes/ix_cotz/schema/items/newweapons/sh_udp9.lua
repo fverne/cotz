@@ -1,7 +1,7 @@
 ITEM.name = "UDP-9 Carbine"
 ITEM.description = "UDP-9 Carbine, chambered for 9x19mm."
 ITEM.longdesc = "A straight-pull charging handle and an AR-style lower turn this carbine into a pistol-calibre rifle."
-ITEM.model = "models/cotz/gamma/world/udp9.mdl"
+ITEM.model = "models/cotz/gamma/world/w_udp9.mdl"
 ITEM.exRender = true
 ITEM.class = "cw_cotz_gamma_udp9"
 ITEM.weaponCategory = "primary"
@@ -35,7 +35,7 @@ ITEM.pacData = {
 					},
 					["self"] = {
 						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/udp9.mdl",
+						["Model"] = "models/cotz/gamma/world/w_udp9.mdl",
 						["ClassName"] = "model",
 						["Position"] = Vector(9.149, -5.405, -3.621),
 						["UniqueID"] = "1069903059",

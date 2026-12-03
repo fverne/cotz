@@ -1,7 +1,7 @@
 ITEM.name = "SR-3M 'Vikhr'"
 ITEM.description= "A special forces assault rifle chambered for 9x39mm."
 ITEM.longdesc = "The SR-3M 'Vikhr' is based on the AS 'Val' silenced assault rifle but lacks an integral suppressor and has a newly-designed folding stock and cocking handle for ease of concealed carry.\nThe iron sights have also been relocated to the upper front handguard as opposed to being located on the suppressor, apparently for when the gun is used without the suppressor attached."
-ITEM.model = "models/cotz/gamma/world/vihr.mdl"
+ITEM.model = "models/cotz/gamma/world/w_vihr.mdl"
 ITEM.exRender = true
 ITEM.class = "cw_sr3m"
 ITEM.weaponCategory = "primary"
@@ -35,7 +35,7 @@ ITEM.pacData = {
 					},
 					["self"] = {
 						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/vihr.mdl",
+						["Model"] = "models/cotz/gamma/world/w_vihr.mdl",
 						["ClassName"] = "model",
 						["Position"] = Vector(6.554, -4.672, -4.783),
 						["UniqueID"] = "512199818",

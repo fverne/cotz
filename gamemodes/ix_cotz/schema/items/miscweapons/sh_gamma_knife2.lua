@@ -3,7 +3,7 @@ ITEM.description = "6h4 Bayonet, a melee weapon."
 ITEM.longdesc = "The 6Kh4 bayonet's scabbard can be locked to the blade to form a wire cutter."
 ITEM.category = "GAMMA Weapons (Melee)"
 
-ITEM.model = "models/cotz/gamma/world/knife.mdl"
+ITEM.model = "models/cotz/gamma/world/w_knife.mdl"
 
 ITEM.price = 4250
 ITEM.width = 2
@@ -36,7 +36,7 @@ ITEM.pacData = {
 					},
 					["self"] = {
 						["Angles"] = Angle(6.663, 15.271, -7.918),
-						["Model"] = "models/cotz/gamma/world/knife.mdl",
+						["Model"] = "models/cotz/gamma/world/w_knife.mdl",
 						["ClassName"] = "model",
 						["Position"] = Vector(11.486, -0.83, -4.342),
 						["UniqueID"] = "1266034165",

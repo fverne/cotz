@@ -1,7 +1,7 @@
 ITEM.name = "MTS-255"
 ITEM.description = "A revolving shotgun chambered for .410 buckshot with a five-shell cylinder."
 ITEM.longdesc = "The MTS-255 loads from the side through a swing-out cylinder. Loading each chamber by hand takes longer than changing a detachable magazine."
-ITEM.model = "models/cotz/gamma/world/eft_mts_255.mdl"
+ITEM.model = "models/cotz/gamma/world/w_eft_mts_255.mdl"
 ITEM.exRender = true
 ITEM.previousAmmo = ".45 ACP"
 ITEM.class = "cw_cotz_gamma_eft_mts_255"
@@ -37,7 +37,7 @@ ITEM.pacData = {
 					},
 					["self"] = {
 						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/eft_mts_255.mdl",
+						["Model"] = "models/cotz/gamma/world/w_eft_mts_255.mdl",
 						["ClassName"] = "model",
 						["Position"] = Vector(12.069, -5.275, -3.777),
 						["UniqueID"] = "970869895",

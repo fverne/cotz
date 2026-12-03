@@ -78,10 +78,10 @@ include("cotz_gamma/magazine.lua")(SWEP, {
 		},
 		{
 			id = "md_cmore",
-			model = "models/cotz/gamma/attachments/cmore_cmore_0460b7e2e1.mdl",
+			model = "models/cotz/gamma/attachments/c_cmore_cmore_6dfc77dd5a.mdl",
 			pos = Vector(-10.051, 0.1446, 3.4162),
 			angle = Angle(0, 0, 0),
-			size = Vector(1.0413, 1.0413, 1.0413),
+			size = Vector(1.0224, 1.0224, 1.0224),
 			aimField = "Cmore",
 			aimPos = Vector(-2.0901, -3.3898, 1.5701),
 			aimAng = Vector(0.0033, 0.0041, -6.9431),

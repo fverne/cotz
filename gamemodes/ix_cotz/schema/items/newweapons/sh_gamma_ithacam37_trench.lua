@@ -3,7 +3,7 @@ ITEM.description = "Ithaca M37 Trenchgun, chambered for 12 Gauge."
 ITEM.longdesc = "The trench version of the Ithaca pump, which ejects its empty hulls downward through the receiver floor."
 ITEM.category = "GAMMA Weapons (12 Gauge)"
 
-ITEM.model = "models/cotz/gamma/world/ithacam37_trench.mdl"
+ITEM.model = "models/cotz/gamma/world/w_ithacam37_trench.mdl"
 
 ITEM.price = 13500
 ITEM.width = 6
@@ -34,10 +34,10 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/ithacam37_trench.mdl",
+						["Angles"] = Angle(6.329, -179.248, -178.796),
+						["Model"] = "models/cotz/gamma/world/w_ithacam37_trench.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(14.076, -5.809, -3.619),
+						["Position"] = Vector(14.055, -5.738, -3.752),
 						["UniqueID"] = "3805322478",
 						["Bone"] = "spine 2",
 						["Name"] = "ithacam37_trench",

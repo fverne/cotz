@@ -26,6 +26,8 @@ function CustomizableWeaponry.grenadeTypes:createGrenadeEntity(name)
 	local offset = forward * 30 + eyeAng:Right() * 4 - eyeAng:Up() * 3
 	
 	local nade = ents.Create(name)
+	if not IsValid(nade) then return end
+
 	nade:SetPos(pos + offset)
 	nade:SetAngles(eyeAng)
 	nade:Spawn()
@@ -36,6 +38,8 @@ function CustomizableWeaponry.grenadeTypes:createGrenadeEntity(name)
 	if IsValid(phys) then
 		phys:SetVelocity(forward * 2996)
 	end
+
+	return nade
 end
 
 function CustomizableWeaponry.grenadeTypes:defaultFireFunc()

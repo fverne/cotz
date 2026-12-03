@@ -3,7 +3,7 @@ ITEM.description = "Steyr AUG A3 (BAS), chambered for 5.56x45mm."
 ITEM.longdesc = "The AUG (Armee-Universal-Gewehr) is the standard small arm of many Armed Forces and Special Units all over the world since 1977. It is famous for its modular concept 'Bullpup' design making it a short, well-balanced rifle with high accuracy and reliability. The A3 variant is fitted with four Picatinny slats."
 ITEM.category = "GAMMA Weapons (5.56x45mm)"
 
-ITEM.model = "models/cotz/gamma/world/aug_a3_bas.mdl"
+ITEM.model = "models/cotz/gamma/world/w_aug_a3_bas.mdl"
 
 ITEM.price = 33000
 ITEM.width = 5
@@ -34,10 +34,10 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/aug_a3_bas.mdl",
+						["Angles"] = Angle(6.329, -179.248, -178.796),
+						["Model"] = "models/cotz/gamma/world/w_aug_a3_bas.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(4.918, -5.819, -3.879),
+						["Position"] = Vector(4.912, -5.787, -4.345),
 						["UniqueID"] = "3547701216",
 						["Bone"] = "spine 2",
 						["Name"] = "aug_a3_bas",

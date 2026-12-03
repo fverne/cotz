@@ -3,7 +3,7 @@ ITEM.description = "UDP-9 Carbine, chambered for 9x19mm."
 ITEM.longdesc = "A straight-pull charging handle and an AR-style lower turn this carbine into a pistol-calibre rifle."
 ITEM.category = "GAMMA Weapons (9x19mm)"
 
-ITEM.model = "models/cotz/gamma/world/udp9.mdl"
+ITEM.model = "models/cotz/gamma/world/w_udp9.mdl"
 
 ITEM.price = 12750
 ITEM.width = 3
@@ -20,7 +20,7 @@ ITEM.validAttachments = {}
 ITEM.anomalyInventoryAttachments = true
 
 ITEM.iconCam = {
-	pos = Vector(4.362, -220.26584, 0.43917),
+	pos = Vector(4.362, -220.26574, 0.43917),
 	ang = Angle(0, 90, 0),
 	fov = 7.552,
 }
@@ -34,10 +34,10 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/udp9.mdl",
+						["Angles"] = Angle(6.329, -179.248, -178.796),
+						["Model"] = "models/cotz/gamma/world/w_udp9.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(9.149, -5.405, -3.621),
+						["Position"] = Vector(6.086, -5.394, -4.274),
 						["UniqueID"] = "3223224116",
 						["Bone"] = "spine 2",
 						["Name"] = "udp9",

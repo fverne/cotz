@@ -3,7 +3,7 @@ ITEM.description = "ShAK-12 (Suppressed), chambered for 12.7x55mm."
 ITEM.longdesc = "A dedicated CQB/Urban Operations rifle, developed by request of the Russian FSB for special units that operate in urban environments against heavily armed and organized targets that need to be killed in one shot. Therefore, the ShAK-12 is designed with extreme short-range stopping power in mind."
 ITEM.category = "GAMMA Weapons (12.7x55mm)"
 
-ITEM.model = "models/cotz/gamma/world/ash12_sup.mdl"
+ITEM.model = "models/cotz/gamma/world/w_ash12_sup.mdl"
 
 ITEM.price = 48000
 ITEM.width = 5
@@ -20,7 +20,7 @@ ITEM.validAttachments = {}
 ITEM.anomalyInventoryAttachments = true
 
 ITEM.iconCam = {
-	pos = Vector(1.18955, -230.65326, 0.25873),
+	pos = Vector(1.81116, -351.18398, 0.39393),
 	ang = Angle(0, 90, 0),
 	fov = 9.565,
 }
@@ -34,10 +34,10 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/ash12_sup.mdl",
+						["Angles"] = Angle(6.329, -179.248, -178.796),
+						["Model"] = "models/cotz/gamma/world/w_ash12_sup.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(5.999, -5.489, -4.035),
+						["Position"] = Vector(3.525, -5.22, -4.262),
 						["UniqueID"] = "3143737306",
 						["Bone"] = "spine 2",
 						["Name"] = "ash12_sup",

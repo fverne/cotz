@@ -3,7 +3,7 @@ ITEM.description = "A compact submachine gun converted to fire 9x19mm ammunition
 ITEM.longdesc = "Based on the Czechoslovak Skorpion vz.61, the OTs-02 is a blowback operated submachine gun used by the Russian Internal Affairs Ministry as a special purpose police weapon. This example has been converted from 9x18mm to 9x19mm. A folding stock folds up on top of the receiver."
 ITEM.category = "GAMMA Weapons (9x19mm)"
 
-ITEM.model = "models/cotz/gamma/world/kiparis.mdl"
+ITEM.model = "models/cotz/gamma/world/w_kiparis.mdl"
 
 ITEM.price = 6300
 ITEM.width = 3
@@ -35,7 +35,7 @@ ITEM.pacData = {
 					},
 					["self"] = {
 						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/kiparis.mdl",
+						["Model"] = "models/cotz/gamma/world/w_kiparis.mdl",
 						["ClassName"] = "model",
 						["Position"] = Vector(3.787, -4.879, -4.293),
 						["UniqueID"] = "4096371209",

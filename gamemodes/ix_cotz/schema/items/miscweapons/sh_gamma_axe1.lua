@@ -3,7 +3,7 @@ ITEM.description = "Hunting Axe, a melee weapon."
 ITEM.longdesc = "A hatchet with a broad steel head, short enough to swing in a cramped corridor."
 ITEM.category = "GAMMA Weapons (Melee)"
 
-ITEM.model = "models/cotz/gamma/world/axe.mdl"
+ITEM.model = "models/cotz/gamma/world/w_axe.mdl"
 
 ITEM.price = 550
 ITEM.width = 2
@@ -32,7 +32,7 @@ ITEM.pacData = {
 					},
 					["self"] = {
 						["Angles"] = Angle(-84.228, -1.288, -85.743),
-						["Model"] = "models/cotz/gamma/world/axe.mdl",
+						["Model"] = "models/cotz/gamma/world/w_axe.mdl",
 						["ClassName"] = "model",
 						["Position"] = Vector(-7.981, 7.207, 4.971),
 						["UniqueID"] = "4966196233",

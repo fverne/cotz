@@ -3,7 +3,7 @@ ITEM.description = "M4A1 (Camo), chambered for 5.56x45mm."
 ITEM.longdesc = "Based on the AR-15, the LR-300 is an excellent weapon system suitable for military use in close quarters battle. Its folding skeletal stock makes it ideal for aggressive and rapid building entries that require a compact yet powerful selective fire weapon. Ergonomic and lightweight, it is highly accurate but is sensitive to dirt and therefore, not ideal for tough field conditions. The ML variant has a Picatinny rail for accessory attachment."
 ITEM.category = "GAMMA Weapons (5.56x45mm)"
 
-ITEM.model = "models/cotz/gamma/world/lr300_camo.mdl"
+ITEM.model = "models/cotz/gamma/world/w_lr300.mdl"
 
 ITEM.price = 23100
 ITEM.width = 5
@@ -34,10 +34,10 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/lr300_camo.mdl",
+						["Angles"] = Angle(6.329, -179.248, -178.796),
+						["Model"] = "models/cotz/gamma/world/w_lr300.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(9.815, -4.908, -2.556),
+						["Position"] = Vector(9.755, -4.849, -2.85),
 						["UniqueID"] = "2396079700",
 						["Bone"] = "spine 2",
 						["Name"] = "lr300_camo",

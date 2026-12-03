@@ -3,7 +3,7 @@ ITEM.description = "CMMG Mk47 Mutant (Suppressed), chambered for 7.62x39mm."
 ITEM.longdesc = "An AR-style rifle built to take curved AK magazines."
 ITEM.category = "GAMMA Weapons (7.62x39mm)"
 
-ITEM.model = "models/cotz/gamma/world/mk47_sup.mdl"
+ITEM.model = "models/cotz/gamma/world/w_mk47_sup.mdl"
 
 ITEM.price = 21000
 ITEM.width = 5
@@ -34,10 +34,10 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/mk47_sup.mdl",
+						["Angles"] = Angle(6.329, -179.248, -178.796),
+						["Model"] = "models/cotz/gamma/world/w_mk47_sup.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(10.463, -5.319, -2.335),
+						["Position"] = Vector(10.395, -5.257, -2.604),
 						["UniqueID"] = "3071785345",
 						["Bone"] = "spine 2",
 						["Name"] = "mk47_sup",

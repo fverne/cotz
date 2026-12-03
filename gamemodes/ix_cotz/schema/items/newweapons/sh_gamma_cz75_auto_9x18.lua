@@ -3,7 +3,7 @@ ITEM.description = "CZ-75 Automatic converted to fire 9x18mm ammunition."
 ITEM.longdesc = "The conversion takes 9x18mm ammunition. Check the chambering before loading rounds intended for a standard CZ-75 Automatic."
 ITEM.category = "GAMMA Weapons (9x18mm)"
 
-ITEM.model = "models/cotz/gamma/world/cz75_auto.mdl"
+ITEM.model = "models/cotz/gamma/world/w_cz75_auto.mdl"
 
 ITEM.price = 7500
 ITEM.width = 2
@@ -35,7 +35,7 @@ ITEM.pacData = {
 					},
 					["self"] = {
 						["Angles"] = Angle(-16.447, -95.444, -31.473),
-						["Model"] = "models/cotz/gamma/world/cz75_auto.mdl",
+						["Model"] = "models/cotz/gamma/world/w_cz75_auto.mdl",
 						["ClassName"] = "model",
 						["Position"] = Vector(-7.968, 6.335, 2.216),
 						["UniqueID"] = "3153751082",

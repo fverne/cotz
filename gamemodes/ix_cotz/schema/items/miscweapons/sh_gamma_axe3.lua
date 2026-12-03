@@ -3,7 +3,7 @@ ITEM.description = "Gerber Tomahawk, a melee weapon."
 ITEM.longdesc = "A tactical tomahawk with a narrow cutting head and a spike on the back."
 ITEM.category = "GAMMA Weapons (Melee)"
 
-ITEM.model = "models/cotz/gamma/world/knife9.mdl"
+ITEM.model = "models/cotz/gamma/world/w_knife9.mdl"
 
 ITEM.price = 550
 ITEM.width = 2
@@ -35,7 +35,7 @@ ITEM.pacData = {
 					},
 					["self"] = {
 						["Angles"] = Angle(-84.228, -1.288, -85.743),
-						["Model"] = "models/cotz/gamma/world/knife9.mdl",
+						["Model"] = "models/cotz/gamma/world/w_knife9.mdl",
 						["ClassName"] = "model",
 						["Position"] = Vector(-8.212, 8.063, 3.499),
 						["UniqueID"] = "2619073210",

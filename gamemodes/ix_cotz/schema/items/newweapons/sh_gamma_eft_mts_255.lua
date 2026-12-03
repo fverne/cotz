@@ -3,7 +3,7 @@ ITEM.description = "MTS-255, chambered for .410 buckshot."
 ITEM.longdesc = "Shells sit in a five-round revolving cylinder behind the barrel, rotated by a hammer the shooter cocks."
 ITEM.category = "GAMMA Weapons (.410 Bore)"
 
-ITEM.model = "models/cotz/gamma/world/eft_mts_255.mdl"
+ITEM.model = "models/cotz/gamma/world/w_eft_mts_255.mdl"
 
 ITEM.price = 8000
 ITEM.width = 4
@@ -35,10 +35,10 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/eft_mts_255.mdl",
+						["Angles"] = Angle(6.329, -179.248, -178.796),
+						["Model"] = "models/cotz/gamma/world/w_eft_mts_255.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(12.069, -5.275, -3.777),
+						["Position"] = Vector(12.052, -5.214, -3.986),
 						["UniqueID"] = "2216056059",
 						["Bone"] = "spine 2",
 						["Name"] = "eft_mts_255",

@@ -3,7 +3,7 @@ ITEM.description = "PB, chambered for 9x18mm."
 ITEM.longdesc = "The PB (Pistolet Besshumnyj or Silent Pistol) was developed in 1967 for Spetsnaz units of the Soviet Army and KGB operatives. The pistol is based on a modified Makarov PM and features a unique integrated two-part suppressor that reduces bullet velocity to below subsonic levels."
 ITEM.category = "GAMMA Weapons (9x18mm)"
 
-ITEM.model = "models/cotz/gamma/world/pb.mdl"
+ITEM.model = "models/cotz/gamma/world/w_pb.mdl"
 
 ITEM.price = 1500
 ITEM.width = 2
@@ -34,10 +34,10 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(-16.447, -95.444, -31.473),
-						["Model"] = "models/cotz/gamma/world/pb.mdl",
+						["Angles"] = Angle(-21.645, -95.326, -30.628),
+						["Model"] = "models/cotz/gamma/world/w_pb.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(-8.1, 7.481, 1.714),
+						["Position"] = Vector(-7.918, 7.537, 1.746),
 						["UniqueID"] = "1840311058",
 						["Bone"] = "pelvis",
 						["Name"] = "pb",

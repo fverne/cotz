@@ -1,7 +1,7 @@
 ITEM.name = "Ingram MAC-10"
 ITEM.description = "A compact .45 ACP machine pistol with a telescoping wire stock."
 ITEM.longdesc = "The magazine feeds through the grip. The short receiver and close-set controls make the gun compact with the stock retracted."
-ITEM.model = "models/cotz/gamma/world/mac10.mdl"
+ITEM.model = "models/cotz/gamma/world/w_mac10.mdl"
 ITEM.exRender = true
 ITEM.class = "cw_cotz_gamma_mac10"
 ITEM.weaponCategory = "primary"
@@ -35,7 +35,7 @@ ITEM.pacData = {
 					},
 					["self"] = {
 						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/mac10.mdl",
+						["Model"] = "models/cotz/gamma/world/w_mac10.mdl",
 						["ClassName"] = "model",
 						["Position"] = Vector(5.859, -4.862, -3.577),
 						["UniqueID"] = "75095439",

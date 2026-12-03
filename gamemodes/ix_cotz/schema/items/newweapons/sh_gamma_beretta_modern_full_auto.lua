@@ -3,7 +3,7 @@ ITEM.description = "Beretta 92F (Modern) fitted with a full-auto selector."
 ITEM.longdesc = "The modified Beretta 92F (Modern) can fire a continuous string while the trigger is held. The selector retains the single-shot setting."
 ITEM.category = "GAMMA Weapons (9x19mm)"
 
-ITEM.model = "models/cotz/gamma/world/beretta_modern.mdl"
+ITEM.model = "models/cotz/gamma/world/w_beretta_modern.mdl"
 
 ITEM.price = 3000
 ITEM.width = 2
@@ -35,7 +35,7 @@ ITEM.pacData = {
 					},
 					["self"] = {
 						["Angles"] = Angle(-16.447, -95.444, -31.473),
-						["Model"] = "models/cotz/gamma/world/beretta_modern.mdl",
+						["Model"] = "models/cotz/gamma/world/w_beretta_modern.mdl",
 						["ClassName"] = "model",
 						["Position"] = Vector(-8.366, 6.172, 1.871),
 						["UniqueID"] = "77152578",

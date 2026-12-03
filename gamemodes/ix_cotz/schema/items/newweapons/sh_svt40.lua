@@ -1,7 +1,7 @@
 ITEM.name = "SVT 40"
 ITEM.description= "A semi-automatic battle rifle that fires 7.62x54mm rounds."
 ITEM.longdesc = "The SVT-40 is a Soviet semi-automatic battle rifle.\nThe SVT-40 saw widespread service during and after World War II.\nAfter the war, SVTs were mostly withdrawn from service and refurbished in arsenals, then stored.\nMany of these storages have since then been found, and black market operatives have ensured a steady influx of SVT-40's to the zone."
-ITEM.model = "models/cotz/gamma/world/svt40.mdl"
+ITEM.model = "models/cotz/gamma/world/w_svt40.mdl"
 ITEM.exRender = true
 ITEM.class = "cw_svt40"
 ITEM.weaponCategory = "primary"
@@ -35,7 +35,7 @@ ITEM.pacData = {
 					},
 					["self"] = {
 						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/svt40.mdl",
+						["Model"] = "models/cotz/gamma/world/w_svt40.mdl",
 						["ClassName"] = "model",
 						["Position"] = Vector(17.674, -4.612, -2.568),
 						["UniqueID"] = "3382172072",

@@ -3,7 +3,7 @@ ITEM.description = "L.A.R. Grizzly Win Mag, chambered for .357 Magnum."
 ITEM.longdesc = "Designed by John Browning, the M1911 is an extremely reliable and robust pistol that remained the standard-issue side arm of the US military from 1911 to 1985. To this day, it remains very popular for military, police and civilian use around the world."
 ITEM.category = "GAMMA Weapons (.357 Magnum)"
 
-ITEM.model = "models/cotz/gamma/world/colt1911_camo.mdl"
+ITEM.model = "models/cotz/gamma/world/w_colt1911_camo.mdl"
 
 ITEM.price = 14000
 ITEM.width = 2
@@ -34,10 +34,10 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(-16.447, -95.444, -31.473),
-						["Model"] = "models/cotz/gamma/world/colt1911_camo.mdl",
+						["Angles"] = Angle(-21.645, -95.326, -30.628),
+						["Model"] = "models/cotz/gamma/world/w_colt1911_camo.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(-8.514, 6.309, 1.766),
+						["Position"] = Vector(-8.325, 6.372, 1.902),
 						["UniqueID"] = "3157989432",
 						["Bone"] = "pelvis",
 						["Name"] = "colt1911_camo",

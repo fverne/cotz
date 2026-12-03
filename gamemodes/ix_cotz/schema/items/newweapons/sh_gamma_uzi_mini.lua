@@ -3,7 +3,7 @@ ITEM.description = "IMI Mini Uzi, chambered for 9x19mm."
 ITEM.longdesc = "A boxy open-bolt design that feeds its magazine through the pistol grip."
 ITEM.category = "GAMMA Weapons (9x19mm)"
 
-ITEM.model = "models/cotz/gamma/world/uzi_mini.mdl"
+ITEM.model = "models/cotz/gamma/world/w_uzi_mini.mdl"
 
 ITEM.price = 7500
 ITEM.width = 3
@@ -34,10 +34,10 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/uzi_mini.mdl",
+						["Angles"] = Angle(6.329, -179.248, -178.796),
+						["Model"] = "models/cotz/gamma/world/w_uzi_mini.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(6.934, -5.013, -3.602),
+						["Position"] = Vector(6.914, -4.971, -3.999),
 						["UniqueID"] = "3310729873",
 						["Bone"] = "spine 2",
 						["Name"] = "uzi_mini",

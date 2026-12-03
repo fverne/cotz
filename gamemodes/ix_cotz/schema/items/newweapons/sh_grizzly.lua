@@ -1,7 +1,7 @@
 ITEM.name = "L.A.R. Grizzly Win Mag"
 ITEM.description = "A semiautomatic L.A.R. Grizzly pistol chambered in .357 Magnum."
 ITEM.longdesc = "The Grizzly follows the 1911 layout with a longer slide and a substantial frame."
-ITEM.model = "models/cotz/gamma/world/colt1911_camo.mdl"
+ITEM.model = "models/cotz/gamma/world/w_colt1911_camo.mdl"
 ITEM.exRender = true
 ITEM.class = "cw_cotz_gamma_colt1911_camo"
 ITEM.weaponCategory = "secondary"
@@ -36,7 +36,7 @@ ITEM.pacData = {
 					},
 					["self"] = {
 						["Angles"] = Angle(-16.447, -95.444, -31.473),
-						["Model"] = "models/cotz/gamma/world/colt1911_camo.mdl",
+						["Model"] = "models/cotz/gamma/world/w_colt1911_camo.mdl",
 						["ClassName"] = "model",
 						["Position"] = Vector(-8.514, 6.309, 1.766),
 						["UniqueID"] = "2600102404",

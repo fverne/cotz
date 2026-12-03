@@ -3,7 +3,7 @@ ITEM.description = "TOZ-106 converted to fire 12x76mm ammunition."
 ITEM.longdesc = "The conversion takes 12x76mm ammunition. Check the chambering before loading rounds intended for a standard TOZ-106."
 ITEM.category = "GAMMA Weapons (12 Gauge)"
 
-ITEM.model = "models/cotz/gamma/world/toz106.mdl"
+ITEM.model = "models/cotz/gamma/world/w_toz106.mdl"
 
 ITEM.price = 4000
 ITEM.width = 4
@@ -35,7 +35,7 @@ ITEM.pacData = {
 					},
 					["self"] = {
 						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/toz106.mdl",
+						["Model"] = "models/cotz/gamma/world/w_toz106.mdl",
 						["ClassName"] = "model",
 						["Position"] = Vector(8.739, -5.319, -2.47),
 						["UniqueID"] = "1506844300",

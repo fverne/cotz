@@ -3,7 +3,7 @@ ITEM.description = "Glock 19 converted to fire 9x18mm ammunition."
 ITEM.longdesc = "The conversion takes 9x18mm ammunition. Check the chambering before loading rounds intended for a standard Glock 19."
 ITEM.category = "GAMMA Weapons (9x18mm)"
 
-ITEM.model = "models/cotz/gamma/world/glock.mdl"
+ITEM.model = "models/cotz/gamma/world/w_glock.mdl"
 
 ITEM.price = 4800
 ITEM.width = 2
@@ -35,7 +35,7 @@ ITEM.pacData = {
 					},
 					["self"] = {
 						["Angles"] = Angle(-16.447, -95.444, -31.473),
-						["Model"] = "models/cotz/gamma/world/glock.mdl",
+						["Model"] = "models/cotz/gamma/world/w_glock.mdl",
 						["ClassName"] = "model",
 						["Position"] = Vector(-7.49, 5.119, 2.161),
 						["UniqueID"] = "2987533567",

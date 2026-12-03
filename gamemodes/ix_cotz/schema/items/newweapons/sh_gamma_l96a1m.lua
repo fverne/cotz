@@ -3,7 +3,7 @@ ITEM.description = "AWSM, chambered for .338 Lapua."
 ITEM.longdesc = "The L115, also known as the Artic Warfare Magnum is one of the most desirable sniper rifles in the Zone.\nIt fires the .338 Lapua bullet, boasting immense damage against even the most armored targets and effective ranges of up to 1500 meters."
 ITEM.category = "GAMMA Weapons (.338 Lapua)"
 
-ITEM.model = "models/cotz/gamma/world/l96a1m.mdl"
+ITEM.model = "models/cotz/gamma/world/w_l96a1m.mdl"
 
 ITEM.price = 65000
 ITEM.width = 6
@@ -34,10 +34,10 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/l96a1m.mdl",
+						["Angles"] = Angle(6.329, -179.248, -178.796),
+						["Model"] = "models/cotz/gamma/world/w_l96a1m.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(14.885, -4.606, -0.039),
+						["Position"] = Vector(14.728, -4.512, -0.151),
 						["UniqueID"] = "2863629062",
 						["Bone"] = "spine 2",
 						["Name"] = "l96a1m",

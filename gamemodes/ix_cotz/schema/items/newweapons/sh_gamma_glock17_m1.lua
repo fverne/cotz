@@ -3,7 +3,7 @@ ITEM.description = "Glock 17 \"Bruder\", chambered for 9x19mm."
 ITEM.longdesc = "A classic polymer-framed, short recoil-operated pistol trusted by law enforcement officers and military personnel around the globe because of its unsurpassed reliability, optimal magazine capacity and low weight. The Glock 17 is easy to operate and maintain and is a versatile weapon that can be used for self-defense, target shooting, or combat situations. The \"Bruder\" has been equipped with an integrated base for sight installation, a tactical rubber grip and a threaded barrel among various intermal modifications."
 ITEM.category = "GAMMA Weapons (9x19mm)"
 
-ITEM.model = "models/cotz/gamma/world/glock17_m1.mdl"
+ITEM.model = "models/cotz/gamma/world/w_glock17_m1.mdl"
 
 ITEM.price = 4800
 ITEM.width = 2
@@ -34,10 +34,10 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(-16.447, -95.444, -31.473),
-						["Model"] = "models/cotz/gamma/world/glock17_m1.mdl",
+						["Angles"] = Angle(-21.645, -95.326, -30.628),
+						["Model"] = "models/cotz/gamma/world/w_glock17_m1.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(-7.997, 5.106, 2.432),
+						["Position"] = Vector(-7.804, 5.238, 2.678),
 						["UniqueID"] = "2945058680",
 						["Bone"] = "pelvis",
 						["Name"] = "glock17_m1",

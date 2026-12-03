@@ -3,7 +3,7 @@ ITEM.description = "SVT-40, chambered for 7.62x54mmR."
 ITEM.longdesc = "A semi-automatic rifle that saw widespread service during and after World War II. Originally intended to be the Soviet Army's new service rifle, its production was disrupted by the German invasion in 1941, resulting in a change back to the Mosin-Nagant for the duration of World War II. After the war, the Soviet Union adopted new rifles, such as the SKS and AK-47."
 ITEM.category = "GAMMA Weapons (7.62x54mmR)"
 
-ITEM.model = "models/cotz/gamma/world/svt40.mdl"
+ITEM.model = "models/cotz/gamma/world/w_svt40.mdl"
 
 ITEM.price = 33000
 ITEM.width = 6
@@ -34,10 +34,10 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/svt40.mdl",
+						["Angles"] = Angle(6.329, -179.248, -178.796),
+						["Model"] = "models/cotz/gamma/world/w_svt40.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(17.674, -4.612, -2.568),
+						["Position"] = Vector(17.607, -4.521, -2.578),
 						["UniqueID"] = "1351676650",
 						["Bone"] = "spine 2",
 						["Name"] = "svt40",

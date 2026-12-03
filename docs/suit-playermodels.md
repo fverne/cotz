@@ -88,7 +88,7 @@ hands model ships twice, with the same name, skins and materials:
 
 Hand rigs with the same mesh share one model, with each texture set as a skin (46 models, 102 rigs, plus the
 sweater arms in `hands_standard`). All of them and their materials under `materials/models/cotz/gamma/hands/`
-ship in `cotz_playermodels`. Only the GAMMA-rig `pm_no_outfit.mdl` ships with the guns, in `cotz_gamma_models`,
+ship in `cotz_playermodels`. Only the GAMMA-rig `pm_no_outfit.mdl` ships with the guns, in `cotz_gamma_shared`,
 because the GAMMA weapon installer expects it there. Servers and clients need the same content build.
 
 The standard-rig models are the GAMMA meshes moved bone by bone onto the older skeleton. The per-bone

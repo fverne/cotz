@@ -3,7 +3,7 @@ ITEM.description = "G3A3, chambered for 7.62x51mm."
 ITEM.longdesc = "In the world of battle rifles, the Heckler and Koch G3 is an important part of firearms history, known for being incredibly durable, reliable and decently accurate. The A3 varient features a retractable stock."
 ITEM.category = "GAMMA Weapons (7.62x51mm)"
 
-ITEM.model = "models/cotz/gamma/world/g3.mdl"
+ITEM.model = "models/cotz/gamma/world/w_g3.mdl"
 
 ITEM.price = 34250
 ITEM.width = 6
@@ -34,10 +34,10 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/g3.mdl",
+						["Angles"] = Angle(6.329, -179.248, -178.796),
+						["Model"] = "models/cotz/gamma/world/w_g3.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(12.016, -4.998, -1.844),
+						["Position"] = Vector(11.928, -4.926, -2.058),
 						["UniqueID"] = "4251305251",
 						["Bone"] = "spine 2",
 						["Name"] = "g3",

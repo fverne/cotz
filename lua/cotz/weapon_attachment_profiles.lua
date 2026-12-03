@@ -1,4 +1,6 @@
 local POLICY = include("cotz/attachment_policy.lua")
+local GAMMA_MOUNTS = include("cotz_gamma/attachment_mounts.lua")
+local GAMMA_MODEL_VARIANTS = include("cotz_gamma/model_variants.lua")
 local ANOMALY_MODEL_PREFIX = "models/flaymi/anomaly/"
 local RESKIN_CLASS_PREFIX = "cw_cotz_anomaly_"
 local VMRECOIL_SUFFIX = "_vmrecoil"
@@ -2785,9 +2787,13 @@ local PROFILES = {
 }
 
 function PROFILES.GetSourceClass(class, model)
+	local source = GAMMA_MODEL_VARIANTS.attachmentSources[class]
+	if source then return source end
+
 	local gammaSlug = (model or ""):match("^models/cotz/gamma/view/([%w_]+)%.mdl$")
 		or (model or ""):match("^models/cotz/gamma/world/([%w_]+)%.mdl$")
 	if gammaSlug then
+		gammaSlug = gammaSlug:gsub("^[cw]_", "")
 		local gammaClass = "cw_cotz_gamma_" .. gammaSlug
 		if PROFILES.weapons[gammaClass] then return gammaClass end
 	end
@@ -2814,6 +2820,28 @@ function PROFILES.GetForModel(class, model)
 	return profile
 end
 
+function PROFILES.GetExtraMounts(class, model)
+	local source = PROFILES.GetSourceClass(class, model)
+	return GAMMA_MOUNTS[source]
+end
+
+function PROFILES.GetSuppressors(class, model)
+	local profile = PROFILES.GetForModel(class, model)
+	local mounts = PROFILES.GetExtraMounts(class, model)
+	local result = {}
+
+	if profile and profile.suppressor then
+		result[1] = profile.suppressor
+	end
+	for _, mount in ipairs(mounts and mounts.suppressors or {}) do
+		if not table.HasValue(result, mount.id) then
+			result[#result + 1] = mount.id
+		end
+	end
+
+	return result
+end
+
 function PROFILES.GetSights(class, model)
 	class = PROFILES.GetSourceClass(class, model)
 	local profile = PROFILES.weapons[class]
@@ -2834,6 +2862,12 @@ function PROFILES.GetSights(class, model)
 	for _, id in ipairs(profile.optics or {}) do
 		if not table.HasValue(sights, id) then
 			sights[#sights + 1] = id
+		end
+	end
+	local mounts = GAMMA_MOUNTS[class]
+	for _, mount in ipairs(mounts and mounts.optics or {}) do
+		if not table.HasValue(sights, mount.id) then
+			sights[#sights + 1] = mount.id
 		end
 	end
 

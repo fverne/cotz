@@ -3,7 +3,7 @@ ITEM.description = "Lebedev PL-15 fitted with a full-auto selector."
 ITEM.longdesc = "The modified Lebedev PL-15 can fire a continuous string while the trigger is held. The selector retains the single-shot setting."
 ITEM.category = "GAMMA Weapons (9x19mm)"
 
-ITEM.model = "models/cotz/gamma/world/pl15.mdl"
+ITEM.model = "models/cotz/gamma/world/w_pl15.mdl"
 
 ITEM.price = 3400
 ITEM.width = 2
@@ -35,7 +35,7 @@ ITEM.pacData = {
 					},
 					["self"] = {
 						["Angles"] = Angle(-16.447, -95.444, -31.473),
-						["Model"] = "models/cotz/gamma/world/pl15.mdl",
+						["Model"] = "models/cotz/gamma/world/w_pl15.mdl",
 						["ClassName"] = "model",
 						["Position"] = Vector(-7.864, 6.152, 2.267),
 						["UniqueID"] = "1592054788",

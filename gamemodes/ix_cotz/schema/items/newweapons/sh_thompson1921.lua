@@ -1,7 +1,7 @@
 ITEM.name = "Thompson Model 1921"
 ITEM.description = "Thompson Model 1921, chambered for .45 ACP."
 ITEM.longdesc = "A heavy steel Thompson with a wooden stock and a straight sighting line."
-ITEM.model = "models/cotz/gamma/world/thompson_1921.mdl"
+ITEM.model = "models/cotz/gamma/world/w_thompson_1921.mdl"
 ITEM.exRender = true
 ITEM.class = "cw_cotz_gamma_thompson_1921"
 ITEM.weaponCategory = "primary"
@@ -35,7 +35,7 @@ ITEM.pacData = {
 					},
 					["self"] = {
 						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/thompson_1921.mdl",
+						["Model"] = "models/cotz/gamma/world/w_thompson_1921.mdl",
 						["ClassName"] = "model",
 						["Position"] = Vector(6.54, -5.38, -3.779),
 						["UniqueID"] = "1731237491",

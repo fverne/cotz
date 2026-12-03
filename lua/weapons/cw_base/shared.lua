@@ -86,10 +86,14 @@ AddCSLuaFile("sh_move.lua")
 AddCSLuaFile("sh_sounds.lua")
 AddCSLuaFile("sh_anims.lua")
 AddCSLuaFile("cl_playerbindpress.lua")
+AddCSLuaFile("cl_cotzbackupaim.lua")
 AddCSLuaFile("sh_attachments.lua")
 AddCSLuaFile("sh_cotzattachments.lua")
+AddCSLuaFile("sh_cotzlauncher.lua")
 AddCSLuaFile("cotz/attachment_policy.lua")
 AddCSLuaFile("cotz/weapon_attachment_profiles.lua")
+AddCSLuaFile("cotz_gamma/attachment_mounts.lua")
+AddCSLuaFile("cotz_gamma/model_variants.lua")
 AddCSLuaFile("cotz/weapon_attachment_poses.lua")
 AddCSLuaFile("cotz/optic_apertures.lua")
 AddCSLuaFile("sh_general.lua")
@@ -107,6 +111,7 @@ include("sh_sounds.lua")
 include("sh_anims.lua")
 include("sh_attachments.lua")
 include("sh_cotzattachments.lua")
+include("sh_cotzlauncher.lua")
 include("sh_general.lua")
 include("sh_mixins.lua")
 include("sh_stats.lua")
@@ -116,6 +121,7 @@ include("sh_hooks.lua")
 if CLIENT then
 	include("cl_cvars.lua")
 	include("cl_calcview.lua")
+	include("cl_cotzbackupaim.lua")
 	include("cl_playerbindpress.lua")
 	include("cl_model.lua")
 	include("cl_cotzintegratedscope.lua")
@@ -395,6 +401,9 @@ end
 
 function SWEP:Initialize()
 	self:ApplyCotzAttachmentProfile()
+	if self.CotzWorldModelSkin then
+		self:SetSkin(self.CotzWorldModelSkin)
+	end
 	self:SetHoldType(self.NormalHoldType)
 	self:setupBallisticsInformation()
 	self:CalculateEffectiveRange()
@@ -474,6 +483,9 @@ function SWEP:Initialize()
 
 		if self.WM then
 			self.WMEnt = self:createManagedCModel(self.WM, RENDERGROUP_BOTH)
+			if self.CotzWorldModelSkin then
+				self.WMEnt:SetSkin(self.CotzWorldModelSkin)
+			end
 			self.WMEnt:SetNoDraw(true)
 		end
 
@@ -746,6 +758,7 @@ function SWEP:Reload()
 			self.dt.State = CW_IDLE
 			return
 		end
+		if self.cotzLauncher then return end
 	end
 
 	local mag = self:Clip1()
@@ -1581,12 +1594,14 @@ function SWEP:PrimaryAttack()
 	end
 
 	if self.dt.State == CW_AIMING and self.dt.M203Active then
+		if self.cotzLauncher and (not self:canFireWeapon(2) or not self:canFireWeapon(3)) then return end
 		if self.M203Chamber then
 			self:fireM203(IsFirstTimePredicted())
 
 			return
 		end
 	end
+	if self.cotzLauncher and self.dt.M203Active then return end
 
 	if not self:canFireWeapon(2) then
 		return
@@ -1718,7 +1733,14 @@ function SWEP:fireM203(firstTimePrediction)
 		net.Send(self.Owner)
 	end
 
-	CustomizableWeaponry.grenadeTypes.selectFireFunc(self, IsFirstTimePredicted())
+	if self.cotzLauncher then
+		if firstTimePrediction and not self:FireCotzLauncher() then
+			self.M203Chamber = false
+			return
+		end
+	else
+		CustomizableWeaponry.grenadeTypes.selectFireFunc(self, IsFirstTimePredicted())
+	end
 
 	self.Owner:ViewPunch(Angle(math.Rand(-5, -4), math.Rand(-2, 2), math.Rand(-1, 1)))
 
@@ -1745,7 +1767,7 @@ function SWEP:reloadM203()
 		self:setCurSoundTable(self.M203ReloadSounds, 1, 0)
 	end
 
-	if CLIENT then
+	if CLIENT and not self.cotzLauncher then
 		self:setM203Anim(self.M203Anims.reload)
 	end
 
@@ -1760,7 +1782,8 @@ function SWEP:FinishM203Reload()
 	if SERVER then
 		local owner = self:GetOwner()
 		local hasAmmo = owner:GetAmmoCount("40MM") > 0
-		if hasAmmo then
+		-- COTZ launchers reserve their round until firing, so removing the SWEP never loses it.
+		if hasAmmo and not self.cotzLauncher then
 			owner:RemoveAmmo(1, "40MM")
 		end
 
@@ -1914,7 +1937,7 @@ function SWEP:SecondaryAttack()
 	local IFTP = IsFirstTimePredicted()
 
 	if self.Owner:KeyDown(IN_USE) then
-		if self.ActiveAttachments.md_m203 then
+		if self.ActiveAttachments.md_m203 or self.cotzLauncher then
 			if self.ToggleM203States[self.dt.State] then
 				if self.dt.M203Active then
 					self.dt.M203Active = false
@@ -1985,12 +2008,16 @@ function SWEP:SecondaryAttack()
 end
 
 function SWEP:enableM203()
+	if self.cotzLauncher then return end
+
 	self:resetM203Anim()
 	self:setM203Anim(self.M203Anims.idle_to_ready, 0.1)
 	self:offsetM203ArmBone(false) -- move the arm bone away
 end
 
 function SWEP:disableM203(firstTimePrediction)
+	if self.cotzLauncher then return end
+
 	self:resetM203Anim()
 	self:offsetM203ArmBone(true) -- restore it
 

@@ -137,6 +137,8 @@ for file in lfs.dir(PREFIX .. "items/newweapons") do
 		local isStandalone = not isReskin and file:match("^sh_anomaly_")
 		local profile = PROFILES.GetForModel(firearm.class, firearm.model)
 		local suppressor = profile and profile.suppressor
+		-- GAMMA guns also take the suppressors GAMMA unlocks through technicians.
+		local suppressors = PROFILES.GetSuppressors(firearm.class, firearm.model)
 		classes[firearm.class] = true
 		classes[sourceClass] = true
 		local declaredAttachments, declaredCanAttach = firearm.validAttachments, firearm.canAttach
@@ -168,7 +170,7 @@ for file in lfs.dir(PREFIX .. "items/newweapons") do
 			assert(firearm.canAttach and #firearm.validAttachments == 1 and suppressor == "md_tundra9mm", file)
 		elseif firearm.uniqueID == "gamma_vityaz" then
 			assert(firearm.category == "GAMMA Weapons" and firearm.weaponCategory == "primary", file)
-			assert(firearm.canAttach and firearm.anomalyInventoryAttachments and #firearm.validAttachments == 3, file)
+			assert(firearm.canAttach and firearm.anomalyInventoryAttachments and #firearm.validAttachments >= 3, file)
 			assert(table.HasValue(firearm.validAttachments, "md_eotech"), file)
 			assert(table.HasValue(firearm.validAttachments, "md_acog"), file)
 			assert(suppressor == "md_tundra9mm", file)
@@ -187,12 +189,12 @@ for file in lfs.dir(PREFIX .. "items/newweapons") do
 			local hardware = loadItem("attachments", "sh_" .. definition.uID .. ".lua")
 			assert(hardware.attachName == id and hardware.attachSlot == definition.slot, file)
 			if profile and definition.slot == 2 then
-				assert(id == suppressor, file)
+				assert(table.HasValue(suppressors, id), file)
 				muzzleCount = muzzleCount + 1
 			end
 		end
 		if profile then
-			assert(muzzleCount == (suppressor and 1 or 0), file)
+			assert(muzzleCount == #suppressors, file)
 			for _, id in ipairs(PROFILES.GetSights(firearm.class, firearm.model)) do
 				assert(table.HasValue(firearm.validAttachments, id), file .. " missing " .. id)
 			end
@@ -213,8 +215,8 @@ end
 
 assert(not PROFILES.GetForModel("cw_mp5", "models/srp/weapons/w_mp5.mdl"))
 assert(PROFILES.GetForModel("cw_mp5", "models/flaymi/anomaly/weapons/w_models/wpn_mp5.mdl"))
-assert(PROFILES.GetSourceClass("cw_mp5", "models/cotz/gamma/view/mp5.mdl") == "cw_cotz_gamma_mp5")
-assert(PROFILES.GetSourceClass("cw_mp5", "models/cotz/gamma/world/mp5.mdl") == "cw_cotz_gamma_mp5")
+assert(PROFILES.GetSourceClass("cw_mp5", "models/cotz/gamma/view/c_mp5.mdl") == "cw_cotz_gamma_mp5")
+assert(PROFILES.GetSourceClass("cw_mp5", "models/cotz/gamma/world/w_mp5.mdl") == "cw_cotz_gamma_mp5")
 assert(PROFILES.GetForModel("cw_cotz_anomaly_mp5", "models/flaymi/anomaly/weapons/w_models/wpn_mp5.mdl"))
 assert(not PROFILES.GetForModel("cw_cotz_anomaly_mp5", "models/srp/weapons/w_mp5.mdl"))
 
@@ -463,7 +465,7 @@ local function configure(isClient)
 	local gammaSuppressor = "models/cotz/gamma/silencer/pm.mdl"
 	local gammaPM = setmetatable({
 		GetClass = function() return "cw_cotz_gamma_pm" end,
-		ViewModel = "models/cotz/gamma/view/pm.mdl",
+		ViewModel = "models/cotz/gamma/view/c_pm.mdl",
 		Attachments = {{atts = {"md_tundra9mm"}}},
 		AttachmentModelsVM = {md_tundra9mm = {model = gammaSuppressor, bone = "muzzle_mount"}},
 	}, {__index = SWEP})

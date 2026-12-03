@@ -3,7 +3,7 @@ ITEM.description = "CAR-15 \"Blood Diamond\", chambered for 5.56x45mm."
 ITEM.longdesc = "A short CAR-15 carbine with a reflex sight fixed on its flat-top upper."
 ITEM.category = "GAMMA Weapons (5.56x45mm)"
 
-ITEM.model = "models/cotz/gamma/world/xm4_bd.mdl"
+ITEM.model = "models/cotz/gamma/world/w_xm4_bd.mdl"
 
 ITEM.price = 31500
 ITEM.width = 5
@@ -34,10 +34,10 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/xm4_bd.mdl",
+						["Angles"] = Angle(6.329, -179.248, -178.796),
+						["Model"] = "models/cotz/gamma/world/w_xm4_bd.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(8.731, -4.844, -1.828),
+						["Position"] = Vector(8.644, -4.785, -2.162),
 						["UniqueID"] = "1073055144",
 						["Bone"] = "spine 2",
 						["Name"] = "xm4_bd",

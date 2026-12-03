@@ -3,7 +3,7 @@ ITEM.description = "SR-2M Veresk \"Tactical\", chambered for 9x21mm."
 ITEM.longdesc = "A Russian submachine gun created as a compact weapon capable of engaging enemies wearing Russian class-II body armor and soft-skinned vehicles at distances up to 200 meters. The SR-2M is a modified version with a forward pistol grip under the handguard and a fully-foldable stock. This model has been extensively modified."
 ITEM.category = "GAMMA Weapons (9x21mm)"
 
-ITEM.model = "models/cotz/gamma/world/sr2_veresk_sr2_upkit.mdl"
+ITEM.model = "models/cotz/gamma/world/w_sr2_veresk_sr2_upkit.mdl"
 
 ITEM.price = 18000
 ITEM.width = 3
@@ -34,10 +34,10 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/sr2_veresk_sr2_upkit.mdl",
+						["Angles"] = Angle(6.329, -179.248, -178.796),
+						["Model"] = "models/cotz/gamma/world/w_sr2_veresk_sr2_upkit.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(1.728, -4.904, -4.315),
+						["Position"] = Vector(1.736, -4.888, -4.902),
 						["UniqueID"] = "2935773930",
 						["Bone"] = "spine 2",
 						["Name"] = "sr2_veresk_sr2_upkit",

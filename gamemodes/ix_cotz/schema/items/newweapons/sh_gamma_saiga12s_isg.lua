@@ -3,7 +3,7 @@ ITEM.description = "KS-12, chambered for 12 Gauge."
 ITEM.longdesc = "A semi-automatic shotgun made in the U.S.A. but based on Russia's popular line of Saiga hunting shotguns. The long stroke gas system of the legendary AK-47 is carried over to the KS-12 and provides reliable operation under extreme environmental conditions. This model includes a trigger mechanism which allows for two-round bursts."
 ITEM.category = "GAMMA Weapons (12 Gauge)"
 
-ITEM.model = "models/cotz/gamma/world/saiga12s_isg.mdl"
+ITEM.model = "models/cotz/gamma/world/w_saiga12s_isg.mdl"
 
 ITEM.price = 20600
 ITEM.width = 5
@@ -34,10 +34,10 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/saiga12s_isg.mdl",
+						["Angles"] = Angle(6.329, -179.248, -178.796),
+						["Model"] = "models/cotz/gamma/world/w_saiga12s_isg.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(10.118, -5.3, -4.117),
+						["Position"] = Vector(10.115, -5.248, -4.397),
 						["UniqueID"] = "4925879059",
 						["Bone"] = "spine 2",
 						["Name"] = "saiga12s_isg",

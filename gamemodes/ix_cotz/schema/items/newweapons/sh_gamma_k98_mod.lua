@@ -3,7 +3,7 @@ ITEM.description = "Mauser 98k Forester mk.1, chambered for 7.92x33mm."
 ITEM.longdesc = "A directly-modified version of the WWII German sniper rifle Mauser Karabiner 98k. The wooden stock was replaced with a more ergonomic polymer one. The rifle is equipped with an excellent sniper scope manufactured by MARCH, Japan."
 ITEM.category = "GAMMA Weapons (7.92x33mm)"
 
-ITEM.model = "models/cotz/gamma/world/k98_mod.mdl"
+ITEM.model = "models/cotz/gamma/world/w_k98_mod.mdl"
 
 ITEM.price = 19000
 ITEM.width = 6
@@ -34,10 +34,10 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/k98_mod.mdl",
+						["Angles"] = Angle(6.329, -179.248, -178.796),
+						["Model"] = "models/cotz/gamma/world/w_k98_mod.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(15.033, -5.022, -1.508),
+						["Position"] = Vector(14.931, -4.936, -1.612),
 						["UniqueID"] = "3301351491",
 						["Bone"] = "spine 2",
 						["Name"] = "k98_mod",

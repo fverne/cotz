@@ -1,7 +1,7 @@
 ITEM.name = "TOZ-66"
 ITEM.description= "A break-action hunting shotgun firing 12 gauge shells."
 ITEM.longdesc = "A double barrel hunting shotgun, a classic Russian design popular with hunters and loners alike.\nThe cheap price and long barrel makes it useful for engaging animals and unarmed targets at ranges up to fifty meters.\nThe side-by-side barrels makes the weapon simpler built compared to the TOZ, but the sights are not aligned to both barrels."
-ITEM.model = "models/cotz/gamma/world/bm16_full.mdl"
+ITEM.model = "models/cotz/gamma/world/w_bm16_full.mdl"
 
 ITEM.width = 5
 ITEM.height = 1
@@ -38,7 +38,7 @@ ITEM.pacData = {
 					},
 					["self"] = {
 						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/bm16_full.mdl",
+						["Model"] = "models/cotz/gamma/world/w_bm16_full.mdl",
 						["ClassName"] = "model",
 						["Position"] = Vector(14.616, -5.503, -4.625),
 						["UniqueID"] = "962444845",

@@ -3,7 +3,7 @@ ITEM.description = "MP5A3, chambered for 9x19mm."
 ITEM.longdesc = "One of the most famous and widespread firearms of its class, the MP5's compactness, accuracy and reliability have made it a favorite of numerous military, law enforcement, intelligence and security organizations the world over. The A3 variant is fitted with a retractable metal stock further increasing the weapon's CQB capabilities."
 ITEM.category = "GAMMA Weapons (9x19mm)"
 
-ITEM.model = "models/cotz/gamma/world/mp5.mdl"
+ITEM.model = "models/cotz/gamma/world/w_mp5.mdl"
 
 ITEM.price = 12750
 ITEM.width = 3
@@ -34,13 +34,13 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/mp5.mdl",
+						["Angles"] = Angle(6.329, -179.248, -178.796),
+						["Model"] = "models/cotz/gamma/world/w_mp5.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(6.115, -5.534, -2.837),
+						["Position"] = Vector(6.069, -5.492, -3.262),
 						["UniqueID"] = "5200815391",
 						["Bone"] = "spine 2",
-						["Name"] = "mp5a3",
+						["Name"] = "mp5",
 					},
 				},
 			},

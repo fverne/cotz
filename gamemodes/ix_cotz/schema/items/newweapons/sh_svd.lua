@@ -1,7 +1,7 @@
 ITEM.name = "Dragunov SVD"
 ITEM.description= "A sharpshooter rifle based on the AK. Fires 7.62x54mm."
 ITEM.longdesc = "The SVD is a marksman's rifle designed to fill the gap between assault and sniper rifle for infantry squads. It was designed from the AK rifle. \nThe SVD is able to deliver accurate shots in rapid succession, but it is not as precise as a sniper rifle."
-ITEM.model = "models/cotz/gamma/world/svd_m1.mdl"
+ITEM.model = "models/cotz/gamma/world/w_svd_m1.mdl"
 ITEM.exRender = true
 ITEM.class = "cw_dragunov"
 ITEM.weaponCategory = "primary"
@@ -35,7 +35,7 @@ ITEM.pacData = {
 					},
 					["self"] = {
 						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/svd_m1.mdl",
+						["Model"] = "models/cotz/gamma/world/w_svd_m1.mdl",
 						["ClassName"] = "model",
 						["Position"] = Vector(17.702, -5.116, -0.896),
 						["UniqueID"] = "2057969515",

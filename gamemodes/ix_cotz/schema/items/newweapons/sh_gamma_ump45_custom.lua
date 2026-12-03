@@ -3,7 +3,7 @@ ITEM.description = "UMP45 (Custom), chambered for .45 ACP."
 ITEM.longdesc = "Developed as a more powerful, lighter and cheaper successor to the MP5, the UMP45 provides greater stopping power but also produces more recoil. To mitigate this issue, the UMP's cyclic rate of fire was lowered significantly. Though created to replace the MP5, both submachine guns still see production to this day with the UMP being used in more than 20 countries, worldwide."
 ITEM.category = "GAMMA Weapons (.45 ACP)"
 
-ITEM.model = "models/cotz/gamma/world/ump45_custom.mdl"
+ITEM.model = "models/cotz/gamma/world/w_ump45_custom.mdl"
 
 ITEM.price = 14700
 ITEM.width = 3
@@ -34,10 +34,10 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/ump45_custom.mdl",
+						["Angles"] = Angle(6.329, -179.248, -178.796),
+						["Model"] = "models/cotz/gamma/world/w_ump45_custom.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(6.063, -6.193, -4.18),
+						["Position"] = Vector(6.069, -6.159, -4.602),
 						["UniqueID"] = "4616485590",
 						["Bone"] = "spine 2",
 						["Name"] = "ump45_custom",

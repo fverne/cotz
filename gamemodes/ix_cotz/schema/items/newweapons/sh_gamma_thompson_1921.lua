@@ -3,7 +3,7 @@ ITEM.description = "Thompson Model 1921, chambered for .45 ACP."
 ITEM.longdesc = "A heavy steel Thompson with a wooden stock and a straight sighting line."
 ITEM.category = "GAMMA Weapons (.45 ACP)"
 
-ITEM.model = "models/cotz/gamma/world/thompson_1921.mdl"
+ITEM.model = "models/cotz/gamma/world/w_thompson_1921.mdl"
 
 ITEM.price = 18000
 ITEM.width = 4
@@ -34,10 +34,10 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/thompson_1921.mdl",
+						["Angles"] = Angle(6.329, -179.248, -178.796),
+						["Model"] = "models/cotz/gamma/world/w_thompson_1921.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(6.54, -5.38, -3.779),
+						["Position"] = Vector(6.528, -5.341, -4.189),
 						["UniqueID"] = "3260609537",
 						["Bone"] = "spine 2",
 						["Name"] = "thompson_1921",

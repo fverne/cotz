@@ -3,7 +3,7 @@ ITEM.description = "Walther P99, chambered for 9x19mm."
 ITEM.longdesc = "Legacy and innovation collide to create one of the most iconic and influential pistols in Walther's history.  High-performance and feature-rich, the P99 quickly became one of the most trusted pistols of Law Enforcement officers around the world."
 ITEM.category = "GAMMA Weapons (9x19mm)"
 
-ITEM.model = "models/cotz/gamma/world/walther.mdl"
+ITEM.model = "models/cotz/gamma/world/w_walther.mdl"
 
 ITEM.price = 4250
 ITEM.width = 2
@@ -34,10 +34,10 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(-16.447, -95.444, -31.473),
-						["Model"] = "models/cotz/gamma/world/walther.mdl",
+						["Angles"] = Angle(-21.645, -95.326, -30.628),
+						["Model"] = "models/cotz/gamma/world/w_walther.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(-8.176, 5.135, 2.392),
+						["Position"] = Vector(-7.983, 5.262, 2.635),
 						["UniqueID"] = "2029849954",
 						["Bone"] = "pelvis",
 						["Name"] = "walther",

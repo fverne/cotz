@@ -18,8 +18,8 @@ SWEP.Author = table.concat({
 SWEP.Spawnable = true
 SWEP.AdminOnly = true
 
-SWEP.ViewModel = "models/cotz/gamma/view/pm.mdl"
-SWEP.WorldModel = "models/cotz/gamma/world/pm.mdl"
+SWEP.ViewModel = "models/cotz/gamma/view/c_pm.mdl"
+SWEP.WorldModel = "models/cotz/gamma/world/w_pm.mdl"
 SWEP.ViewModelFOV = 58
 SWEP.AimViewModelFOV = 58
 SWEP.ViewModelFlip = false

@@ -3,7 +3,7 @@ ITEM.description = "M1911 fitted with a full-auto selector."
 ITEM.longdesc = "The modified M1911 can fire a continuous string while the trigger is held. The selector retains the single-shot setting."
 ITEM.category = "GAMMA Weapons (.45 ACP)"
 
-ITEM.model = "models/cotz/gamma/world/colt1911.mdl"
+ITEM.model = "models/cotz/gamma/world/w_colt1911.mdl"
 
 ITEM.price = 6600
 ITEM.width = 2
@@ -35,7 +35,7 @@ ITEM.pacData = {
 					},
 					["self"] = {
 						["Angles"] = Angle(-16.447, -95.444, -31.473),
-						["Model"] = "models/cotz/gamma/world/colt1911.mdl",
+						["Model"] = "models/cotz/gamma/world/w_colt1911.mdl",
 						["ClassName"] = "model",
 						["Position"] = Vector(-8.163, 6.146, 1.955),
 						["UniqueID"] = "2116374942",

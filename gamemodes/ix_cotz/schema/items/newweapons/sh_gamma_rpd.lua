@@ -3,7 +3,7 @@ ITEM.description = "RPD, chambered for 7.62x39mm."
 ITEM.longdesc = "A light machine gun developed in the Soviet Union by Vasily Degtyaryov, created as a replacement for the DPM light machine gun. The new open bolt, gas operated, striker fired RPD was, at the time, 10 pounds lighter than any other weapon of its kind in service and used a cartridge that produced significantly less recoil under automatic fire."
 ITEM.category = "GAMMA Weapons (7.62x39mm)"
 
-ITEM.model = "models/cotz/gamma/world/rpd.mdl"
+ITEM.model = "models/cotz/gamma/world/w_rpd.mdl"
 
 ITEM.price = 37000
 ITEM.width = 6
@@ -34,10 +34,10 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/rpd.mdl",
+						["Angles"] = Angle(6.329, -179.248, -178.796),
+						["Model"] = "models/cotz/gamma/world/w_rpd.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(12.84, -5.909, -3.071),
+						["Position"] = Vector(12.8, -5.841, -3.249),
 						["UniqueID"] = "1213398716",
 						["Bone"] = "spine 2",
 						["Name"] = "rpd",

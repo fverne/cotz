@@ -3,7 +3,7 @@ ITEM.description = "MP5K, chambered for 9x19mm."
 ITEM.longdesc = "A shorter version of the German MP5 submachinegun, mostly identical to the original. It lacks the stock and thus suffers from higher recoil.\nHowever, the gun is very compact and can be easily hidden under most jackets, making it a formidable backup solution.\nThe shorter design means that the bolt is lighter, leading to a higher rate of fire."
 ITEM.category = "GAMMA Weapons (9x19mm)"
 
-ITEM.model = "models/cotz/gamma/world/mp5_kurtz.mdl"
+ITEM.model = "models/cotz/gamma/world/w_mp5_kurtz.mdl"
 
 ITEM.price = 9500
 ITEM.width = 2
@@ -34,10 +34,10 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/mp5_kurtz.mdl",
+						["Angles"] = Angle(6.329, -179.248, -178.796),
+						["Model"] = "models/cotz/gamma/world/w_mp5_kurtz.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(8.836, -5.778, -2.287),
+						["Position"] = Vector(8.77, -5.721, -2.612),
 						["UniqueID"] = "4988425431",
 						["Bone"] = "spine 2",
 						["Name"] = "mp5_kurtz",

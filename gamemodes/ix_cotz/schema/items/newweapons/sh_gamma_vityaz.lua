@@ -3,7 +3,7 @@ ITEM.description = "A folding-stock submachine gun chambered for 9x19mm."
 ITEM.longdesc = "A 9x19mm Parabellum submachine gun developed from the PP-19 Bizon. Based on the AK-74 and even sharing most of its parts, it is considered to be the \"MP5 of the Russian Federation\"."
 ITEM.category = "GAMMA Weapons (9x19mm)"
 
-ITEM.model = "models/cotz/gamma/world/vityaz.mdl"
+ITEM.model = "models/cotz/gamma/world/w_vityaz.mdl"
 
 ITEM.price = 17500
 ITEM.width = 3
@@ -34,10 +34,10 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/vityaz.mdl",
+						["Angles"] = Angle(6.329, -179.248, -178.796),
+						["Model"] = "models/cotz/gamma/world/w_vityaz.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(7.444, -5.419, -3.968),
+						["Position"] = Vector(7.438, -5.378, -4.344),
 						["UniqueID"] = "3341275597",
 						["Bone"] = "spine 2",
 						["Name"] = "vityaz",

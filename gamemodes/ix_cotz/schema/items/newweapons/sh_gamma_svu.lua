@@ -3,7 +3,7 @@ ITEM.description = "OTs-03 SVU, chambered for 7.62x54mmR."
 ITEM.longdesc = "A rare, compact version of the SVD sniper rifle created for use by the airborne infantry but later employed mainly by the Russian Ministry of Internal Affairs. The main difference between it and the SVD is its compact size and thus improved handling, thanks to a bullpup configuration and shortened barrel."
 ITEM.category = "GAMMA Weapons (7.62x54mmR)"
 
-ITEM.model = "models/cotz/gamma/world/svu.mdl"
+ITEM.model = "models/cotz/gamma/world/w_svu.mdl"
 
 ITEM.price = 76000
 ITEM.width = 5
@@ -34,13 +34,13 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/svu.mdl",
+						["Angles"] = Angle(6.329, -179.248, -178.796),
+						["Model"] = "models/cotz/gamma/world/w_svu.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(5.558, -4.861, -2.346),
+						["Position"] = Vector(5.492, -4.819, -2.795),
 						["UniqueID"] = "1470138370",
 						["Bone"] = "spine 2",
-						["Name"] = "svu_a",
+						["Name"] = "svu",
 					},
 				},
 			},

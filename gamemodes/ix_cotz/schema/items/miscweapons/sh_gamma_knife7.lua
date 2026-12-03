@@ -3,7 +3,7 @@ ITEM.description = "Monolith Blade, a melee weapon."
 ITEM.longdesc = "A long single-edged blade, heavier than a utility knife and balanced for slashing."
 ITEM.category = "GAMMA Weapons (Melee)"
 
-ITEM.model = "models/cotz/gamma/world/knife7.mdl"
+ITEM.model = "models/cotz/gamma/world/w_knife7.mdl"
 
 ITEM.price = 111550
 ITEM.width = 2
@@ -36,7 +36,7 @@ ITEM.pacData = {
 					},
 					["self"] = {
 						["Angles"] = Angle(6.663, 15.271, -7.918),
-						["Model"] = "models/cotz/gamma/world/knife7.mdl",
+						["Model"] = "models/cotz/gamma/world/w_knife7.mdl",
 						["ClassName"] = "model",
 						["Position"] = Vector(13.462, -0.277, -4.691),
 						["UniqueID"] = "1817783783",

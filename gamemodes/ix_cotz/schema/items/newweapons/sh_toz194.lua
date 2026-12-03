@@ -1,7 +1,7 @@
 ITEM.name = "TOZ-194"
 ITEM.description = "A 12-gauge TOZ-194 pump-action shotgun."
 ITEM.longdesc = "Fresh shells feed into the tube below the barrel. Cycling the fore-end extracts the spent shell and brings the next one up from the tube."
-ITEM.model = "models/cotz/gamma/world/wincheaster1300.mdl"
+ITEM.model = "models/cotz/gamma/world/w_wincheaster1300.mdl"
 ITEM.exRender = true
 ITEM.class = "cw_cotz_gamma_wincheaster1300"
 ITEM.weaponCategory = "primary"
@@ -35,7 +35,7 @@ ITEM.pacData = {
 					},
 					["self"] = {
 						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/wincheaster1300.mdl",
+						["Model"] = "models/cotz/gamma/world/w_wincheaster1300.mdl",
 						["ClassName"] = "model",
 						["Position"] = Vector(21.637, -5.571, -1.769),
 						["UniqueID"] = "2869942060",

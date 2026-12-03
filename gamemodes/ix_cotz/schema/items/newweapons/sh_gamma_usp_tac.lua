@@ -3,7 +3,7 @@ ITEM.description = "HK USP Tactical .45 ACP, chambered for 9x19mm."
 ITEM.longdesc = "A semi-automatic pistol designed as an improvement of the USP featuring a weighted barrel extension, polygonal rifling and an adjustable trigger that improves weapon accuracy and performance. Used by special forces and competitive shooters worldwide, the USP Match considered a top-of-the-line weapon able to compete with the elite. The custom features a threaded barrel and extended 22-round magazine."
 ITEM.category = "GAMMA Weapons (9x19mm)"
 
-ITEM.model = "models/cotz/gamma/world/usp_tac.mdl"
+ITEM.model = "models/cotz/gamma/world/w_usp_tac.mdl"
 
 ITEM.price = 7400
 ITEM.width = 2
@@ -34,10 +34,10 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(-16.447, -95.444, -31.473),
-						["Model"] = "models/cotz/gamma/world/usp_tac.mdl",
+						["Angles"] = Angle(-21.645, -95.326, -30.628),
+						["Model"] = "models/cotz/gamma/world/w_usp_tac.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(-8.281, 6.124, 1.992),
+						["Position"] = Vector(-8.092, 6.21, 2.145),
 						["UniqueID"] = "3707096452",
 						["Bone"] = "pelvis",
 						["Name"] = "usp_tac",

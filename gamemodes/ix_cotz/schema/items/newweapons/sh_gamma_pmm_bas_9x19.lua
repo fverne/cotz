@@ -3,7 +3,7 @@ ITEM.description = "Makarov PMM converted to fire 9x19mm ammunition."
 ITEM.longdesc = "The conversion takes 9x19mm ammunition. Check the chambering before loading rounds intended for a standard Makarov PMM."
 ITEM.category = "GAMMA Weapons (9x19mm)"
 
-ITEM.model = "models/cotz/gamma/world/pmm_bas.mdl"
+ITEM.model = "models/cotz/gamma/world/w_pmm_bas.mdl"
 
 ITEM.price = 1100
 ITEM.width = 2
@@ -35,7 +35,7 @@ ITEM.pacData = {
 					},
 					["self"] = {
 						["Angles"] = Angle(-16.447, -95.444, -31.473),
-						["Model"] = "models/cotz/gamma/world/pmm_bas.mdl",
+						["Model"] = "models/cotz/gamma/world/w_pmm_bas.mdl",
 						["ClassName"] = "model",
 						["Position"] = Vector(-8.109, 5.35, 2.013),
 						["UniqueID"] = "2940470028",

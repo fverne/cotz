@@ -3,7 +3,7 @@ ITEM.description = "An American military surplus semi-automatic pistol chambered
 ITEM.longdesc = "The M1911 first came into service in the American army in 1911 and has yet to be phased out of production, this pistol is a military surplus from the Vietnam war.\nIt's very reliable even in an area as extreme as the Zone, plus the heavy round has exceptional stopping power against unarmored targets."
 ITEM.category = "GAMMA Weapons (.45 ACP)"
 
-ITEM.model = "models/cotz/gamma/world/colt1911.mdl"
+ITEM.model = "models/cotz/gamma/world/w_colt1911.mdl"
 
 ITEM.price = 6600
 ITEM.width = 2
@@ -34,10 +34,10 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(-16.447, -95.444, -31.473),
-						["Model"] = "models/cotz/gamma/world/colt1911.mdl",
+						["Angles"] = Angle(-21.645, -95.326, -30.628),
+						["Model"] = "models/cotz/gamma/world/w_colt1911.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(-8.163, 6.146, 1.955),
+						["Position"] = Vector(-7.974, 6.229, 2.107),
 						["UniqueID"] = "4468332043",
 						["Bone"] = "pelvis",
 						["Name"] = "colt1911",

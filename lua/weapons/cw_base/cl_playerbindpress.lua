@@ -45,30 +45,13 @@ function SWEP.PlayerBindPress(ply, b, p)
 						end
 					end
 
-					if wep.SightBackUpPos then
-						if b == "+use" then
-							CT = CurTime()
-
-							if CT > wep.DoubleUseKeyTime then
-								wep.DoubleUseKeyPresses = 1
-							else
-								wep.DoubleUseKeyPresses = wep.DoubleUseKeyPresses + 1
-							end
-
-							-- if we press our use key twice quickly, let us use sights
-							if wep.DoubleUseKeyPresses >= 2 then
-								if wep.AimPos == wep.SightBackUpPos then
-									-- swap back to the sights in case we were already using backup sights
-									wep.AimPos = wep.ActualSightPos
-									wep.AimAng = wep.ActualSightAng
-								else
-									-- swap to backup sights
-									wep.AimPos = wep.SightBackUpPos
-									wep.AimAng = wep.SightBackUpAng
-									wep.DoubleUseKeyPresses = 0
-								end
-							end
-
+					if b == "+use" and wep:CanUseCotzBackupAim() then
+						CT = CurTime()
+						if wep.DoubleUseKeyPresses == 1 and CT <= wep.DoubleUseKeyTime then
+							wep:ToggleCotzBackupAim()
+							wep.DoubleUseKeyPresses = 0
+						else
+							wep.DoubleUseKeyPresses = 1
 							wep.DoubleUseKeyTime = CT + 0.2
 						end
 					end

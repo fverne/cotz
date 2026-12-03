@@ -3,7 +3,7 @@ ITEM.description = "PKP Pecheneg, chambered for 7.62x54mmR."
 ITEM.longdesc = "A modernized PKM machine gun chambered for the 7.62x54mm round, said to be more accurate than all its predecessors due to a heavier, non-removable forced air cooling barrel with radial cooling ribs and a unique handle which eliminates the haze effect from hot gases. Currently in use by Russian Army Spetsnaz and, though it was developed mainly for infantry use, is often fitted to light vehicles."
 ITEM.category = "GAMMA Weapons (7.62x54mmR)"
 
-ITEM.model = "models/cotz/gamma/world/pkp.mdl"
+ITEM.model = "models/cotz/gamma/world/w_pkp.mdl"
 
 ITEM.price = 61500
 ITEM.width = 6
@@ -34,10 +34,10 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/pkp.mdl",
+						["Angles"] = Angle(6.329, -179.248, -178.796),
+						["Model"] = "models/cotz/gamma/world/w_pkp.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(13.749, -4.932, -2.925),
+						["Position"] = Vector(13.699, -4.859, -3.076),
 						["UniqueID"] = "3416871834",
 						["Bone"] = "spine 2",
 						["Name"] = "pkp",

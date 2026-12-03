@@ -3,7 +3,7 @@ ITEM.description = "HK MK23, chambered for .45 ACP."
 ITEM.longdesc = "Originally designed for the American market, the United States law enforcement and military provided much of the design criteria for the USP. Used by many police and special forces units worldwide, the Universal Self-Loading Pistol is known as an accurate and reliable handgun able to withstand extreme punishment and adverse conditions."
 ITEM.category = "GAMMA Weapons (.45 ACP)"
 
-ITEM.model = "models/cotz/gamma/world/usp.mdl"
+ITEM.model = "models/cotz/gamma/world/w_usp.mdl"
 
 ITEM.price = 7400
 ITEM.width = 2
@@ -34,10 +34,10 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(-16.447, -95.444, -31.473),
-						["Model"] = "models/cotz/gamma/world/usp.mdl",
+						["Angles"] = Angle(-21.645, -95.326, -30.628),
+						["Model"] = "models/cotz/gamma/world/w_usp.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(-8.078, 5.777, 1.843),
+						["Position"] = Vector(-7.886, 5.853, 2.029),
 						["UniqueID"] = "2976034891",
 						["Bone"] = "pelvis",
 						["Name"] = "usp",

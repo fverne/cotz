@@ -6,7 +6,7 @@ ITEM.longdesc = "Originally made for the civilian market, its gas-operated actio
 	.. "\n"
 	.. "Ammo: 12 Gauge\n"
 	.. "Magazine Capacity: 7"
-ITEM.model = "models/cotz/gamma/world/mp153.mdl"
+ITEM.model = "models/cotz/gamma/world/w_mp153.mdl"
 ITEM.exRender = true
 ITEM.class = "cw_mp153"
 ITEM.weaponCategory = "primary"
@@ -40,7 +40,7 @@ ITEM.pacData = {
 					},
 					["self"] = {
 						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/mp153.mdl",
+						["Model"] = "models/cotz/gamma/world/w_mp153.mdl",
 						["ClassName"] = "model",
 						["Position"] = Vector(15.422, -4.603, -4.35),
 						["UniqueID"] = "46584611",

@@ -3,7 +3,7 @@ ITEM.description = "AK Alfa, chambered for 7.62x39mm."
 ITEM.longdesc = "Developed by a team of engineers and hand-picked Israel Defense Force snipers, the AK Alfa was built on the foundation of the AK and redesigned with the sole purpose of providing outstanding performance on the battlefield in an attempt to improve the ergonomics of the AK rifle while maintaining its reliability and ease of maintenance."
 ITEM.category = "GAMMA Weapons (7.62x39mm)"
 
-ITEM.model = "models/cotz/gamma/world/akm_alfa.mdl"
+ITEM.model = "models/cotz/gamma/world/w_akm_alfa.mdl"
 
 ITEM.price = 19250
 ITEM.width = 5
@@ -34,10 +34,10 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/akm_alfa.mdl",
+						["Angles"] = Angle(6.329, -179.248, -178.796),
+						["Model"] = "models/cotz/gamma/world/w_akm_alfa.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(10.689, -5.523, -3.751),
+						["Position"] = Vector(10.673, -5.467, -4.009),
 						["UniqueID"] = "1747829205",
 						["Bone"] = "spine 2",
 						["Name"] = "akm_alfa",

@@ -3,7 +3,7 @@ ITEM.description = "MP-153, chambered for 12 Gauge."
 ITEM.longdesc = "The first semi-automatic shotgun designed and manufactured by the Izhevsk Mechanical Plant, the MP-153 is one of the most popular semi-automatic shotguns of Russian origin and is widely used for various game hunting. Developed alongside the pump action MP-133 shotgun, it shares many of its parts and is known for its reliability and solid, heavy construction."
 ITEM.category = "GAMMA Weapons (12 Gauge)"
 
-ITEM.model = "models/cotz/gamma/world/mp153.mdl"
+ITEM.model = "models/cotz/gamma/world/w_mp153.mdl"
 
 ITEM.price = 11000
 ITEM.width = 6
@@ -34,10 +34,10 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/mp153.mdl",
+						["Angles"] = Angle(6.329, -179.248, -178.796),
+						["Model"] = "models/cotz/gamma/world/w_mp153.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(15.422, -4.603, -4.35),
+						["Position"] = Vector(15.422, -4.531, -4.44),
 						["UniqueID"] = "3351950635",
 						["Bone"] = "spine 2",
 						["Name"] = "mp153",

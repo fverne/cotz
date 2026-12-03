@@ -3,7 +3,7 @@ ITEM.description = "SV98, chambered for 7.62x54mmR."
 ITEM.longdesc = "The SV-98 is a Russian-made sniper rifle that was based on a civillian sport shooting rifle by Izhmash.\nAccording to the manufacturer, the rifle can be used to engage targets up to 1000 meters. But that requires match ammunition, which is hard to find in the Zone.\nEven without a sight or suppressor, the rifle is a substantial load."
 ITEM.category = "GAMMA Weapons (7.62x54mmR)"
 
-ITEM.model = "models/cotz/gamma/world/sv98.mdl"
+ITEM.model = "models/cotz/gamma/world/w_sv98.mdl"
 
 ITEM.price = 38500
 ITEM.width = 6
@@ -34,10 +34,10 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/sv98.mdl",
+						["Angles"] = Angle(6.329, -179.248, -178.796),
+						["Model"] = "models/cotz/gamma/world/w_sv98.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(15.806, -5.111, -0.413),
+						["Position"] = Vector(15.663, -5.016, -0.489),
 						["UniqueID"] = "3601418230",
 						["Bone"] = "spine 2",
 						["Name"] = "sv98",

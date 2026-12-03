@@ -3,7 +3,7 @@ ITEM.description = "MP5A3 \"Frasier\", chambered for .45 ACP."
 ITEM.longdesc = "One of the most famous and widespread firearms of its class, the MP5's compactness, accuracy and reliability have made it a favorite of numerous military, law enforcement, intelligence and security organizations the world over. The A3 variant is fitted with a retractable metal stock further increasing the weapon's CQB capabilities. The \"Frasier\" features a vertical foregrip and fires the more powerful .45 ACP."
 ITEM.category = "GAMMA Weapons (.45 ACP)"
 
-ITEM.model = "models/cotz/gamma/world/mp5_nimble.mdl"
+ITEM.model = "models/cotz/gamma/world/w_mp5_nimble.mdl"
 
 ITEM.price = 16200
 ITEM.width = 3
@@ -34,10 +34,10 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/mp5_nimble.mdl",
+						["Angles"] = Angle(6.329, -179.248, -178.796),
+						["Model"] = "models/cotz/gamma/world/w_mp5_nimble.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(5.703, -5.491, -2.863),
+						["Position"] = Vector(5.659, -5.451, -3.303),
 						["UniqueID"] = "4734127458",
 						["Bone"] = "spine 2",
 						["Name"] = "mp5_nimble",

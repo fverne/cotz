@@ -3,7 +3,7 @@ ITEM.description = "G36c Spec. Op, chambered for 5.56x45mm."
 ITEM.longdesc = "A short G36C with the rifle's integrated carry-handle optic and a reflex sight above it."
 ITEM.category = "GAMMA Weapons (5.56x45mm)"
 
-ITEM.model = "models/cotz/gamma/world/g36v_rwap_cut_kit.mdl"
+ITEM.model = "models/cotz/gamma/world/w_g36v_rwap_cut_kit.mdl"
 
 ITEM.price = 24900
 ITEM.width = 4
@@ -34,10 +34,10 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/g36v_rwap_cut_kit.mdl",
+						["Angles"] = Angle(6.329, -179.248, -178.796),
+						["Model"] = "models/cotz/gamma/world/w_g36v_rwap_cut_kit.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(6.896, -4.724, -3.2),
+						["Position"] = Vector(6.86, -4.68, -3.601),
 						["UniqueID"] = "4904848743",
 						["Bone"] = "spine 2",
 						["Name"] = "g36v_rwap_cut_kit",

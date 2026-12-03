@@ -3,7 +3,7 @@ ITEM.description = "L85A2 (Modern), chambered for 5.56x45mm."
 ITEM.longdesc = "Once the standard weapon for the British armed forces, now replaced by the L85A2 and A3 respectively, the L85A1 shares the same general performance as its younger brothers but suffered numerous reliability-related issues."
 ITEM.category = "GAMMA Weapons (5.56x45mm)"
 
-ITEM.model = "models/cotz/gamma/world/l85_modern.mdl"
+ITEM.model = "models/cotz/gamma/world/w_l85.mdl"
 
 ITEM.price = 24600
 ITEM.width = 4
@@ -34,10 +34,10 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/l85_modern.mdl",
+						["Angles"] = Angle(6.329, -179.248, -178.796),
+						["Model"] = "models/cotz/gamma/world/w_l85.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(6.091, -4.773, -3.5),
+						["Position"] = Vector(6.066, -4.735, -3.93),
 						["UniqueID"] = "1434195546",
 						["Bone"] = "spine 2",
 						["Name"] = "l85_modern",

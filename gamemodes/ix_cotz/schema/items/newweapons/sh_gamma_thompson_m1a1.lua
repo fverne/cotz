@@ -3,7 +3,7 @@ ITEM.description = "Thompson M1A1, chambered for .45 ACP."
 ITEM.longdesc = "A heavy steel Thompson with a wooden stock and a straight sighting line."
 ITEM.category = "GAMMA Weapons (.45 ACP)"
 
-ITEM.model = "models/cotz/gamma/world/thompson_m1a1.mdl"
+ITEM.model = "models/cotz/gamma/world/w_thompson_m1a1.mdl"
 
 ITEM.price = 18000
 ITEM.width = 4
@@ -34,10 +34,10 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/thompson_m1a1.mdl",
+						["Angles"] = Angle(6.329, -179.248, -178.796),
+						["Model"] = "models/cotz/gamma/world/w_thompson_m1a1.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(6.545, -5.341, -4.146),
+						["Position"] = Vector(6.546, -5.304, -4.556),
 						["UniqueID"] = "2172773626",
 						["Bone"] = "spine 2",
 						["Name"] = "thompson_m1a1",

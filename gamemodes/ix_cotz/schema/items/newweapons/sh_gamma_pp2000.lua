@@ -3,7 +3,7 @@ ITEM.description = "PP-2000, chambered for 9x19mm."
 ITEM.longdesc = "The PP-2000 is a conventional blowback-operated weapon.\nThe PP-2000 is designed as a close-quarter combat weapon, intended for riot police and special operations forces.\nIn 2008, it was adopted as a standard SMG in the Russian police.\nIts high rate of fire makes it perfect for defending yourself against smaller mutants and bandits."
 ITEM.category = "GAMMA Weapons (9x19mm)"
 
-ITEM.model = "models/cotz/gamma/world/pp2000.mdl"
+ITEM.model = "models/cotz/gamma/world/w_pp2000.mdl"
 
 ITEM.price = 14000
 ITEM.width = 3
@@ -34,10 +34,10 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/pp2000.mdl",
+						["Angles"] = Angle(6.329, -179.248, -178.796),
+						["Model"] = "models/cotz/gamma/world/w_pp2000.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(1.827, -5.446, -4.058),
+						["Position"] = Vector(1.828, -5.428, -4.639),
 						["UniqueID"] = "1694764471",
 						["Bone"] = "spine 2",
 						["Name"] = "pp2000",

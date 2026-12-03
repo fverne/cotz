@@ -3,7 +3,7 @@ ITEM.description = "MSBS Grot C10A2, chambered for 5.56x45mm."
 ITEM.longdesc = "The short Grot keeps the full receiver of the Polish rifle ahead of a compact handguard."
 ITEM.category = "GAMMA Weapons (5.56x45mm)"
 
-ITEM.model = "models/cotz/gamma/world/grot_short.mdl"
+ITEM.model = "models/cotz/gamma/world/w_grot_short.mdl"
 
 ITEM.price = 29000
 ITEM.width = 5
@@ -34,10 +34,10 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/grot_short.mdl",
+						["Angles"] = Angle(6.329, -179.248, -178.796),
+						["Model"] = "models/cotz/gamma/world/w_grot_short.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(7.897, -4.68, -3.03),
+						["Position"] = Vector(7.854, -4.632, -3.395),
 						["UniqueID"] = "2594348507",
 						["Bone"] = "spine 2",
 						["Name"] = "grot_short",

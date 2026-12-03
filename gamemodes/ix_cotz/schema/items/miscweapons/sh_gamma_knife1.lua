@@ -3,7 +3,7 @@ ITEM.description = "NR-40 Scout Knife, a melee weapon."
 ITEM.longdesc = "A plain military scout knife with a clipped point and a wooden handle."
 ITEM.category = "GAMMA Weapons (Melee)"
 
-ITEM.model = "models/cotz/gamma/world/knife2.mdl"
+ITEM.model = "models/cotz/gamma/world/w_knife2.mdl"
 
 ITEM.price = 4250
 ITEM.width = 2
@@ -36,7 +36,7 @@ ITEM.pacData = {
 					},
 					["self"] = {
 						["Angles"] = Angle(6.663, 15.271, -7.918),
-						["Model"] = "models/cotz/gamma/world/knife2.mdl",
+						["Model"] = "models/cotz/gamma/world/w_knife2.mdl",
 						["ClassName"] = "model",
 						["Position"] = Vector(11.487, -1.029, -4.411),
 						["UniqueID"] = "2652968512",

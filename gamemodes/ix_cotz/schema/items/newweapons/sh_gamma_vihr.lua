@@ -3,7 +3,7 @@ ITEM.description = "SR-3M Vikhr, chambered for 9x39mm."
 ITEM.longdesc = "A very short 9x39mm rifle with a folding stock and no built-in suppressor."
 ITEM.category = "GAMMA Weapons (9x39mm)"
 
-ITEM.model = "models/cotz/gamma/world/vihr.mdl"
+ITEM.model = "models/cotz/gamma/world/w_vihr.mdl"
 
 ITEM.price = 45000
 ITEM.width = 4
@@ -34,10 +34,10 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/vihr.mdl",
+						["Angles"] = Angle(6.329, -179.248, -178.796),
+						["Model"] = "models/cotz/gamma/world/w_vihr.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(6.554, -4.672, -4.783),
+						["Position"] = Vector(6.575, -4.639, -5.195),
 						["UniqueID"] = "3007622269",
 						["Bone"] = "spine 2",
 						["Name"] = "vihr",

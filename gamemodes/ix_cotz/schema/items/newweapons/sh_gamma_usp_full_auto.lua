@@ -3,7 +3,7 @@ ITEM.description = "HK MK23 fitted with a full-auto selector."
 ITEM.longdesc = "The modified HK MK23 can fire a continuous string while the trigger is held. The selector retains the single-shot setting."
 ITEM.category = "GAMMA Weapons (.45 ACP)"
 
-ITEM.model = "models/cotz/gamma/world/usp.mdl"
+ITEM.model = "models/cotz/gamma/world/w_usp.mdl"
 
 ITEM.price = 7400
 ITEM.width = 2
@@ -35,7 +35,7 @@ ITEM.pacData = {
 					},
 					["self"] = {
 						["Angles"] = Angle(-16.447, -95.444, -31.473),
-						["Model"] = "models/cotz/gamma/world/usp.mdl",
+						["Model"] = "models/cotz/gamma/world/w_usp.mdl",
 						["ClassName"] = "model",
 						["Position"] = Vector(-8.078, 5.777, 1.843),
 						["UniqueID"] = "1281257306",

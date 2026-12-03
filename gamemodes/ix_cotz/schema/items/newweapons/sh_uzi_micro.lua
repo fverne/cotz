@@ -1,7 +1,7 @@
 ITEM.name = "IMI Micro Uzi"
 ITEM.description = "IMI Micro Uzi, chambered for 9x19mm."
 ITEM.longdesc = "A boxy open-bolt design that feeds its magazine through the pistol grip."
-ITEM.model = "models/cotz/gamma/world/uzi_micro.mdl"
+ITEM.model = "models/cotz/gamma/world/w_uzi_micro.mdl"
 ITEM.exRender = true
 ITEM.class = "cw_cotz_gamma_uzi_micro"
 ITEM.weaponCategory = "primary"
@@ -35,7 +35,7 @@ ITEM.pacData = {
 					},
 					["self"] = {
 						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/uzi_micro.mdl",
+						["Model"] = "models/cotz/gamma/world/w_uzi_micro.mdl",
 						["ClassName"] = "model",
 						["Position"] = Vector(6.388, -4.808, -3.876),
 						["UniqueID"] = "2112329485",

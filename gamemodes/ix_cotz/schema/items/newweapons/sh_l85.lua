@@ -1,7 +1,7 @@
 ITEM.name = "L85"
 ITEM.description= "A bullpup assault rifle. Fires 5.56x45mm."
 ITEM.longdesc = "The standard rifle for the British armed forces. This rifle was designed to be fitted with various attachments."
-ITEM.model = "models/cotz/gamma/world/l85_m2.mdl"
+ITEM.model = "models/cotz/gamma/world/w_l85.mdl"
 ITEM.exRender = true
 ITEM.class = "cw_l85"
 ITEM.weaponCategory = "primary"
@@ -35,7 +35,7 @@ ITEM.pacData = {
 					},
 					["self"] = {
 						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/l85_m2.mdl",
+						["Model"] = "models/cotz/gamma/world/w_l85.mdl",
 						["ClassName"] = "model",
 						["Position"] = Vector(6.091, -4.773, -3.5),
 						["UniqueID"] = "2393863345",

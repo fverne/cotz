@@ -3,7 +3,7 @@ ITEM.description = "KRISS Vector converted to fire 9x19mm ammunition."
 ITEM.longdesc = "The conversion takes 9x19mm ammunition. Check the chambering before loading rounds intended for a standard KRISS Vector."
 ITEM.category = "GAMMA Weapons (9x19mm)"
 
-ITEM.model = "models/cotz/gamma/world/kriss_vector.mdl"
+ITEM.model = "models/cotz/gamma/world/w_kriss_vector.mdl"
 
 ITEM.price = 14700
 ITEM.width = 3
@@ -35,7 +35,7 @@ ITEM.pacData = {
 					},
 					["self"] = {
 						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/kriss_vector.mdl",
+						["Model"] = "models/cotz/gamma/world/w_kriss_vector.mdl",
 						["ClassName"] = "model",
 						["Position"] = Vector(6.393, -5.502, -5.606),
 						["UniqueID"] = "3852784483",

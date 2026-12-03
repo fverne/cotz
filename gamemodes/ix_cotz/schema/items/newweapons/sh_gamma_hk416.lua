@@ -3,7 +3,7 @@ ITEM.description = "HK416, chambered for 5.56x45mm."
 ITEM.longdesc = "Developed for United States special operations forces as a major product improvement of the M4, the HK416 uses the proprietary gas piston system found on the G36 and therefore does not introduce propellant gases and carbon fouling back into the weapon's interior, making it the most reliable of any M4/M16 type weapons. The rifle has been combat-proven and has rightfully gained worldwide attention of military and law enforcement."
 ITEM.category = "GAMMA Weapons (5.56x45mm)"
 
-ITEM.model = "models/cotz/gamma/world/hk416.mdl"
+ITEM.model = "models/cotz/gamma/world/w_hk416.mdl"
 
 ITEM.price = 29000
 ITEM.width = 5
@@ -34,10 +34,10 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/hk416.mdl",
+						["Angles"] = Angle(6.329, -179.248, -178.796),
+						["Model"] = "models/cotz/gamma/world/w_hk416.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(9.321, -5.242, -2.534),
+						["Position"] = Vector(9.261, -5.185, -2.844),
 						["UniqueID"] = "4201522020",
 						["Bone"] = "spine 2",
 						["Name"] = "hk416",

@@ -3,7 +3,7 @@ ITEM.description = "CZ-75, chambered for 9x19mm."
 ITEM.longdesc = "Developed by the Koucky brothers, this semi-automatic pistol was intended for the export market. The CZ-75 accumulated the best features from many preceding designs with the resulting pistol being aesthetically attractive, comfortable, accurate and reliable in operation."
 ITEM.category = "GAMMA Weapons (9x19mm)"
 
-ITEM.model = "models/cotz/gamma/world/cz75.mdl"
+ITEM.model = "models/cotz/gamma/world/w_cz75.mdl"
 
 ITEM.price = 3600
 ITEM.width = 2
@@ -34,10 +34,10 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(-16.447, -95.444, -31.473),
-						["Model"] = "models/cotz/gamma/world/cz75.mdl",
+						["Angles"] = Angle(-21.645, -95.326, -30.628),
+						["Model"] = "models/cotz/gamma/world/w_cz75.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(-8.199, 5.313, 2.104),
+						["Position"] = Vector(-8.006, 5.413, 2.331),
 						["UniqueID"] = "1784956664",
 						["Bone"] = "pelvis",
 						["Name"] = "cz75",

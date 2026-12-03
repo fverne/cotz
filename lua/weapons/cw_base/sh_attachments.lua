@@ -88,17 +88,9 @@ function SWEP:_attach(cur, curPos, inherit)
 				self.ActualSightPos = self.AimPos
 				self.ActualSightAng = self.AimAng
 
-				if self.BackupSights then
-					local backUp = self.BackupSights[att.name]
-
-					if backUp then
-						self.SightBackUpPos = backUp[1]
-						self.SightBackUpAng = backUp[2]
-					else
-						self.SightBackUpPos = nil
-						self.SightBackUpAng = nil
-					end
-				end
+				local backup = self.BackupSights and self.BackupSights[att.name]
+				self.SightBackUpPos = backup and backup[1]
+				self.SightBackUpAng = backup and backup[2]
 
 				if self.SightWithRail then
 					-- if the attachment disallows display of a rail, turn it off, otherwise, turn it on

@@ -1,7 +1,7 @@
 ITEM.name = "Tokarev TT-33"
 ITEM.description= "An old semi-automatic handgun. Fires 7.62x25mm."
 ITEM.longdesc = "The TT-33 is a Russian semi-automatic pistol.\nIt was developed in the early 1930s by Fedor Tokarev as a service pistol for the Soviet military to replace the Nagant M1895 revolver that had been in use since Tsarist times, though it ended up being used in conjunction with rather than replacing the M1895.\nIt served until 1952, when it was replaced by the Makarov pistol."
-ITEM.model = "models/cotz/gamma/world/tt33.mdl"
+ITEM.model = "models/cotz/gamma/world/w_tt33.mdl"
 ITEM.exRender = true
 ITEM.class = "cw_tokarev"
 ITEM.weaponCategory = "secondary"
@@ -36,7 +36,7 @@ ITEM.pacData = {
 					},
 					["self"] = {
 						["Angles"] = Angle(-16.447, -95.444, -31.473),
-						["Model"] = "models/cotz/gamma/world/tt33.mdl",
+						["Model"] = "models/cotz/gamma/world/w_tt33.mdl",
 						["ClassName"] = "model",
 						["Position"] = Vector(-8.105, 5.417, 2.093),
 						["UniqueID"] = "3564289577",

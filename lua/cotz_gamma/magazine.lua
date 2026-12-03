@@ -1,10 +1,12 @@
 AddCSLuaFile("cotz_gamma/categories.lua")
 AddCSLuaFile("cotz_gamma/actions.lua")
 AddCSLuaFile("cotz_gamma/ammo.lua")
+AddCSLuaFile("cotz_gamma/model_setup.lua")
 
 local weaponCategory = include("cotz_gamma/categories.lua")
 local applyAction = include("cotz_gamma/actions.lua")
 local applyAmmoVariants = include("cotz_gamma/ammo.lua")
+local applyModels = include("cotz_gamma/model_setup.lua")
 
 local ANIMATIONS = {
 	idle = "idle",
@@ -39,8 +41,7 @@ return function(weapon, config)
 	weapon.Primary = config.primary
 	weapon.FireModes = config.fireModes
 	weapon.FireModeDelays = config.fireModeDelays
-	weapon.ViewModel = "models/cotz/gamma/view/" .. config.slug .. ".mdl"
-	weapon.WorldModel = "models/cotz/gamma/world/" .. config.slug .. ".mdl"
+	applyModels(weapon, config.slug)
 	weapon.ViewModelFOV = config.fov
 	weapon.AimViewModelFOV = config.fov
 	weapon.ViewModelFlip = false

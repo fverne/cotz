@@ -3,7 +3,7 @@ ITEM.description = "SKS converted to fire 7.62x54mmR ammunition."
 ITEM.longdesc = "The conversion takes 7.62x54mmR ammunition. Check the chambering before loading rounds intended for a standard SKS."
 ITEM.category = "GAMMA Weapons (7.62x54mmR)"
 
-ITEM.model = "models/cotz/gamma/world/sks.mdl"
+ITEM.model = "models/cotz/gamma/world/w_sks.mdl"
 
 ITEM.price = 13500
 ITEM.width = 5
@@ -35,7 +35,7 @@ ITEM.pacData = {
 					},
 					["self"] = {
 						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/sks.mdl",
+						["Model"] = "models/cotz/gamma/world/w_sks.mdl",
 						["ClassName"] = "model",
 						["Position"] = Vector(13.709, -5.043, -2.727),
 						["UniqueID"] = "1303862196",

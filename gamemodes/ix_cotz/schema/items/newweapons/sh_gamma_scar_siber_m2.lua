@@ -3,7 +3,7 @@ ITEM.description = "FN SCAR-H \"Expert Operator\", chambered for 7.62x51mm."
 ITEM.longdesc = "In early 2004, USSOCOM issued a design request for a family of assault rifles using two different calibers while keeping the parts and ergonomics nearly-identical; hence the Special Operations Forces Combat Assault Rifle \"SCAR\" was born into service. Firing the long-range, hard-hitting 7.62x51mm NATO cartridge, the selective-fire FN SCAR-H's innovative gas-operated, short-stroke piston system reduces fouling for greater reliability. This model has been modified."
 ITEM.category = "GAMMA Weapons (7.62x51mm)"
 
-ITEM.model = "models/cotz/gamma/world/scar_siber_m2.mdl"
+ITEM.model = "models/cotz/gamma/world/w_scar_siber_m2.mdl"
 
 ITEM.price = 44500
 ITEM.width = 5
@@ -34,10 +34,10 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/scar_siber_m2.mdl",
+						["Angles"] = Angle(6.329, -179.248, -178.796),
+						["Model"] = "models/cotz/gamma/world/w_scar_siber_m2.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(9.1, -6.027, -0.782),
+						["Position"] = Vector(8.98, -5.962, -1.097),
 						["UniqueID"] = "2287893163",
 						["Bone"] = "spine 2",
 						["Name"] = "scar_siber_m2",

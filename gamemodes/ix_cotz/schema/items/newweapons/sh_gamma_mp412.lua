@@ -3,7 +3,7 @@ ITEM.description = "MP-412 Rex, chambered for .357 Magnum."
 ITEM.longdesc = "A Russian .357 double-action revolver most notable for its unique break-action chamber and automatic ejector. Though it was designed for export (REvolver for eXport), it never was put into full production due to lack of a market and restrictive gun import laws in the United States."
 ITEM.category = "GAMMA Weapons (.357 Magnum)"
 
-ITEM.model = "models/cotz/gamma/world/mp412.mdl"
+ITEM.model = "models/cotz/gamma/world/w_mp412.mdl"
 
 ITEM.price = 9500
 ITEM.width = 2
@@ -34,10 +34,10 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(-16.447, -95.444, -31.473),
-						["Model"] = "models/cotz/gamma/world/mp412.mdl",
+						["Angles"] = Angle(-21.645, -95.326, -30.628),
+						["Model"] = "models/cotz/gamma/world/w_mp412.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(-8.168, 6.31, 1.552),
+						["Position"] = Vector(-7.977, 6.355, 1.691),
 						["UniqueID"] = "4833965354",
 						["Bone"] = "pelvis",
 						["Name"] = "mp412",

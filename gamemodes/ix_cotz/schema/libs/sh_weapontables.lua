@@ -32,6 +32,7 @@ ix.weapontables.ammotypes[".300 Win Mag"] = {uID = "gamma_300winmag"}
 ix.weapontables.ammotypes["23x75MM"] = {uID = "gamma_23x75"}
 ix.weapontables.ammotypes["Gauss Battery"] = {uID = "gamma_gauss"}
 ix.weapontables.ammotypes["OG-7B Rocket"] = {uID = "gamma_og7b"}
+ix.weapontables.ammotypes["40MM"] = {uID = "launcher_40mm"}
 
 ix.weapontables.attachments = {}
 
@@ -102,6 +103,179 @@ ix.weapontables.attachments["md_gamma_bravo4"] = {name = "SIG BRAVO4", slot = 1,
 ix.weapontables.attachments["md_gamma_hamr"] = {name = "Leupold Mark 4 HAMR", slot = 1, uID = "gamma_optic_hamr"}
 ix.weapontables.attachments["md_gamma_po4x34"] = {name = "PO4x34", slot = 1, uID = "gamma_optic_po4x34"}
 -- End of generated GAMMA optics.
+-- Additional fitted GAMMA attachments.
+ix.weapontables.attachments["md_gamma_1pn93"] = {
+	name = "1PN93", slot = 1, uID = "gamma_optic_1pn93",
+}
+ix.weapontables.attachments["md_gamma_1pn93n2_1gs"] = {
+	name = "1PN93-1 Thermal", slot = 1, uID = "gamma_optic_1pn93n2_1gs",
+}
+ix.weapontables.attachments["md_gamma_acog2x"] = {
+	name = "ACOG 2x", slot = 1, uID = "gamma_optic_acog2x",
+}
+ix.weapontables.attachments["md_gamma_aim_2k"] = {
+	name = "Aimpoint 2000", slot = 1, uID = "gamma_optic_aim_2k",
+}
+ix.weapontables.attachments["md_gamma_bossxe"] = {
+	name = "BOSS-Xe", slot = 1, uID = "gamma_optic_bossxe",
+}
+ix.weapontables.attachments["md_gamma_canted_deltapoint"] = {
+	name = "Canted Deltapoint Sight", slot = 5, uID = "gamma_canted_deltapoint",
+}
+ix.weapontables.attachments["md_gamma_canted_docter"] = {
+	name = "Canted Docter Sight", slot = 5, uID = "gamma_canted_docter",
+}
+ix.weapontables.attachments["md_gamma_canted_kac"] = {
+	name = "Canted Iron Sights", slot = 5, uID = "gamma_canted_kac",
+}
+ix.weapontables.attachments["md_gamma_canted_t12"] = {
+	name = "Canted T12 Sight", slot = 5, uID = "gamma_canted_t12",
+}
+ix.weapontables.attachments["md_gamma_chs"] = {
+	name = "AR-15 Carry Handle Scope", slot = 1, uID = "gamma_optic_chs",
+}
+ix.weapontables.attachments["md_gamma_echo1"] = {
+	name = "ECHO1 1-2x30mm Thermal", slot = 1, uID = "gamma_optic_echo1",
+}
+ix.weapontables.attachments["md_gamma_gauss_sight"] = {
+	name = "EOTS-62/ThermX Eliminator", slot = 1, uID = "gamma_optic_gauss_sight",
+}
+ix.weapontables.attachments["md_gamma_gl_gp25"] = {
+	name = "GP-25 Grenade Launcher", slot = 4, uID = "gamma_gl_gp25",
+}
+ix.weapontables.attachments["md_gamma_gl_l85"] = {
+	name = "M320 40mm Grenade Launcher", slot = 4, uID = "gamma_gl_l85",
+}
+ix.weapontables.attachments["md_gamma_gl_m203"] = {
+	name = "M203 Grenade Launcher", slot = 4, uID = "gamma_gl_m203",
+}
+ix.weapontables.attachments["md_gamma_gl_monolit"] = {
+	name = "\"Guard\" 30mm Grenade Launcher", slot = 4, uID = "gamma_gl_monolit",
+}
+ix.weapontables.attachments["md_gamma_gl_scar"] = {
+	name = "FN40GL 40mm Grenade Launcher", slot = 4, uID = "gamma_gl_scar",
+}
+ix.weapontables.attachments["md_gamma_monstrum"] = {
+	name = "Monstrum 2x32 Compact", slot = 1, uID = "gamma_optic_monstrum",
+}
+ix.weapontables.attachments["md_gamma_pn23"] = {
+	name = "PN-23", slot = 1, uID = "gamma_optic_pn23",
+}
+ix.weapontables.attachments["md_gamma_side"] = {
+	name = "Side-Mount Telescope", slot = 1, uID = "gamma_optic_side",
+}
+ix.weapontables.attachments["md_gamma_sil_57"] = {
+	name = "5.7x28 Suppressor", slot = 2, uID = "gamma_sil_57",
+}
+ix.weapontables.attachments["md_gamma_sil_9a91"] = {
+	name = "9A-91/VSK-94 Suppressor", slot = 2, uID = "gamma_sil_9a91",
+}
+ix.weapontables.attachments["md_gamma_sil_aac762"] = {
+	name = "AAC 7.62 SDN-6 Suppressor", slot = 2, uID = "gamma_sil_aac762",
+}
+ix.weapontables.attachments["md_gamma_sil_aps"] = {
+	name = "APS Suppressor", slot = 2, uID = "gamma_sil_aps",
+}
+ix.weapontables.attachments["md_gamma_sil_ash12"] = {
+	name = "CKIB ASH-12 Suppressor", slot = 2, uID = "gamma_sil_ash12",
+}
+ix.weapontables.attachments["md_gamma_sil_atg"] = {
+	name = "ATG Suppressor", slot = 2, uID = "gamma_sil_atg",
+}
+ix.weapontables.attachments["md_gamma_sil_auga"] = {
+	name = "Steyr UMS Suppressor", slot = 2, uID = "gamma_sil_auga",
+}
+ix.weapontables.attachments["md_gamma_sil_black_box"] = {
+	name = "AAC Black Box Suppressor", slot = 2, uID = "gamma_sil_black_box",
+}
+ix.weapontables.attachments["md_gamma_sil_daniel"] = {
+	name = "Daniel Defense Wave QD Suppressor", slot = 2, uID = "gamma_sil_daniel",
+}
+ix.weapontables.attachments["md_gamma_sil_forester"] = {
+	name = "98k Suppressor", slot = 2, uID = "gamma_sil_forester",
+}
+ix.weapontables.attachments["md_gamma_sil_geks545"] = {
+	name = "Hexagon Suppressor", slot = 2, uID = "gamma_sil_geks545",
+}
+ix.weapontables.attachments["md_gamma_sil_gemtech"] = {
+	name = "Gemtech Suppressor", slot = 2, uID = "gamma_sil_gemtech",
+}
+ix.weapontables.attachments["md_gamma_sil_grot"] = {
+	name = "Steel Pegasus L Air Suppressor", slot = 2, uID = "gamma_sil_grot",
+}
+ix.weapontables.attachments["md_gamma_sil_hex23"] = {
+	name = "Swine-23 Suppressor", slot = 2, uID = "gamma_sil_hex23",
+}
+ix.weapontables.attachments["md_gamma_sil_hexagon"] = {
+	name = "Hexagon SKS 7.62x39 Suppressor", slot = 2, uID = "gamma_sil_hexagon",
+}
+ix.weapontables.attachments["md_gamma_sil_kac4"] = {
+	name = "KAC QDSS NT-4 5.56x45 Suppressor", slot = 2, uID = "gamma_sil_kac4",
+}
+ix.weapontables.attachments["md_gamma_sil_kek12"] = {
+	name = "Hexagon 12K Suppressor", slot = 2, uID = "gamma_sil_kek12",
+}
+ix.weapontables.attachments["md_gamma_sil_kzrzp"] = {
+	name = "KZRZP Suppressor", slot = 2, uID = "gamma_sil_kzrzp",
+}
+ix.weapontables.attachments["md_gamma_sil_lapu7"] = {
+	name = "\"Deer Hunter\" Suppressor", slot = 2, uID = "gamma_sil_lapu7",
+}
+ix.weapontables.attachments["md_gamma_sil_m42k"] = {
+	name = "AAC M4-2000 Suppressor", slot = 2, uID = "gamma_sil_m42k",
+}
+ix.weapontables.attachments["md_gamma_sil_osp9"] = {
+	name = "Osprey-9 Suppressor", slot = 2, uID = "gamma_sil_osp9",
+}
+ix.weapontables.attachments["md_gamma_sil_pbs4"] = {
+	name = "PBS-4 Suppressor", slot = 2, uID = "gamma_sil_pbs4",
+}
+ix.weapontables.attachments["md_gamma_sil_pl15"] = {
+	name = "PL-15 Suppressor", slot = 2, uID = "gamma_sil_pl15",
+}
+ix.weapontables.attachments["md_gamma_sil_pmm"] = {
+	name = "PMM Suppressor", slot = 2, uID = "gamma_sil_pmm",
+}
+ix.weapontables.attachments["md_gamma_sil_rotor"] = {
+	name = "Rotor 43 7.62x54 Muzzle Brake", slot = 2, uID = "gamma_sil_rotor",
+}
+ix.weapontables.attachments["md_gamma_sil_salvo"] = {
+	name = "Salvo 12 Suppressor", slot = 2, uID = "gamma_sil_salvo",
+}
+ix.weapontables.attachments["md_gamma_sil_spec_isg"] = {
+	name = "Rifle Dynamics ISG Suppressor", slot = 2, uID = "gamma_sil_spec_isg",
+}
+ix.weapontables.attachments["md_gamma_sil_sr1m"] = {
+	name = "SR1M Gyurza Suppressor", slot = 2, uID = "gamma_sil_sr1m",
+}
+ix.weapontables.attachments["md_gamma_sil_sr25"] = {
+	name = "SR-25 Suppressor", slot = 2, uID = "gamma_sil_sr25",
+}
+ix.weapontables.attachments["md_gamma_sil_surfire"] = {
+	name = "Surefire SOCOM556-MONSTER Suppressor", slot = 2, uID = "gamma_sil_surfire",
+}
+ix.weapontables.attachments["md_gamma_sil_tgp_a"] = {
+	name = "TGP-A Suppressor", slot = 2, uID = "gamma_sil_tgp_a",
+}
+ix.weapontables.attachments["md_gamma_sil_tgpv"] = {
+	name = "TGP-V Suppressor", slot = 2, uID = "gamma_sil_tgpv",
+}
+ix.weapontables.attachments["md_gamma_sil_veresk"] = {
+	name = "GZV-SR2 Suppressor", slot = 2, uID = "gamma_sil_veresk",
+}
+ix.weapontables.attachments["md_gamma_sil_vihr"] = {
+	name = "SR-3M Suppressor", slot = 2, uID = "gamma_sil_vihr",
+}
+ix.weapontables.attachments["md_gamma_trihawk"] = {
+	name = "Trihawk 3x30", slot = 1, uID = "gamma_optic_trihawk",
+}
+ix.weapontables.attachments["md_gamma_vulcan"] = {
+	name = "Vulcan 3.5x Alpha MG Compact NV", slot = 1, uID = "gamma_optic_vulcan",
+}
+ix.weapontables.attachments["md_gamma_wpn_addon_scope_zf4"] = {
+	name = "ZF-4 Scope", slot = 1, uID = "gamma_optic_wpn_addon_scope_zf4",
+}
+-- End of additional fitted GAMMA attachments.
 
 
 ix.weapontables.ammosubtypes = {}

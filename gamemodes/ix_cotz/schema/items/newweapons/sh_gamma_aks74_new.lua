@@ -3,7 +3,7 @@ ITEM.description = "AK-74N, chambered for 5.45x39mm."
 ITEM.longdesc = "Developed in the early 1970s by Mikhail Kalashnikov to replace the AKM, the AK-74 is an adaptation of the 7.62x39mm AKM assault rifle and features several important design improvements including the use of the newer, high velocity 5.45x39mm round. Compared with the preceding AKM, it has better effective firing range, accuracy and reliability. All AKS-74 rifles came with a side-folding metal shoulder stock."
 ITEM.category = "GAMMA Weapons (5.45x39mm)"
 
-ITEM.model = "models/cotz/gamma/world/aks74_new.mdl"
+ITEM.model = "models/cotz/gamma/world/w_ak74.mdl"
 
 ITEM.price = 16000
 ITEM.width = 5
@@ -34,10 +34,10 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/aks74_new.mdl",
+						["Angles"] = Angle(6.329, -179.248, -178.796),
+						["Model"] = "models/cotz/gamma/world/w_ak74.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(12.313, -5.219, -3.421),
+						["Position"] = Vector(12.283, -5.154, -3.622),
 						["UniqueID"] = "3599955417",
 						["Bone"] = "spine 2",
 						["Name"] = "aks74_new",

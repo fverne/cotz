@@ -1,7 +1,7 @@
 ITEM.name = "AN-94"
 ITEM.description = "AN-94, chambered for 5.45x39mm."
 ITEM.longdesc = "The AN-94 offers a unique two-shot burst function with an unusually short interval between shots.\nThe Nikonov mechanism fires the second shot in the burst quickly enough to allow it to escape before the recoil of the first shot is felt, thus potentially allowing the two shots to hit extremely close together, for example to aid in piercing body armor.\nThis makes it the weapon of choice when fighting heavily armored enemies."
-ITEM.model = "models/cotz/gamma/world/abakan_n.mdl"
+ITEM.model = "models/cotz/gamma/world/w_abakan.mdl"
 ITEM.exRender = true
 ITEM.class = "cw_cotz_gamma_abakan_n"
 ITEM.weaponCategory = "primary"
@@ -35,7 +35,7 @@ ITEM.pacData = {
 					},
 					["self"] = {
 						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/abakan_n.mdl",
+						["Model"] = "models/cotz/gamma/world/w_abakan.mdl",
 						["ClassName"] = "model",
 						["Position"] = Vector(13.505, -4.757, -3.49),
 						["UniqueID"] = "383355152",

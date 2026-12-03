@@ -3,7 +3,7 @@ ITEM.description = "Kukri, a melee weapon."
 ITEM.longdesc = "The kukri's forward-curved blade puts its weight near the tip, so each cut chops like a small axe."
 ITEM.category = "GAMMA Weapons (Melee)"
 
-ITEM.model = "models/cotz/gamma/world/knife8.mdl"
+ITEM.model = "models/cotz/gamma/world/w_knife8.mdl"
 
 ITEM.price = 111550
 ITEM.width = 2
@@ -36,7 +36,7 @@ ITEM.pacData = {
 					},
 					["self"] = {
 						["Angles"] = Angle(6.663, 15.271, -7.918),
-						["Model"] = "models/cotz/gamma/world/knife8.mdl",
+						["Model"] = "models/cotz/gamma/world/w_knife8.mdl",
 						["ClassName"] = "model",
 						["Position"] = Vector(3.688, 0.342, -2.922),
 						["UniqueID"] = "4338015502",

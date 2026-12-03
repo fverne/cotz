@@ -3,7 +3,7 @@ ITEM.description = "FNX-45 [custom], chambered for .45 ACP."
 ITEM.longdesc = "Improving on the FNP-45, the FNX-45 is the latest in technological advancements in handgun engineering, offering .45 ACP performance and a host of unique features that no other handgun can match. The cold hammer-forged stainless steel barrel has a threaded muzzle for the integrated suppressor and the stainless steel slide comes with high-profile combat night sights for easier target acquisition."
 ITEM.category = "GAMMA Weapons (.45 ACP)"
 
-ITEM.model = "models/cotz/gamma/world/fnx45_custom.mdl"
+ITEM.model = "models/cotz/gamma/world/w_fnx45_custom.mdl"
 
 ITEM.price = 8000
 ITEM.width = 2
@@ -34,10 +34,10 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(-16.447, -95.444, -31.473),
-						["Model"] = "models/cotz/gamma/world/fnx45_custom.mdl",
+						["Angles"] = Angle(-21.645, -95.326, -30.628),
+						["Model"] = "models/cotz/gamma/world/w_fnx45_custom.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(-7.838, 5.498, 1.694),
+						["Position"] = Vector(-7.643, 5.562, 1.908),
 						["UniqueID"] = "1857961831",
 						["Bone"] = "pelvis",
 						["Name"] = "fnx45_custom",

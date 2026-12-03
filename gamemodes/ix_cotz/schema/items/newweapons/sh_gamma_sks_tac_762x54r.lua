@@ -3,7 +3,7 @@ ITEM.description = "SKS Tactical converted to fire 7.62x54mmR ammunition."
 ITEM.longdesc = "The conversion takes 7.62x54mmR ammunition. Check the chambering before loading rounds intended for a standard SKS Tactical."
 ITEM.category = "GAMMA Weapons (7.62x54mmR)"
 
-ITEM.model = "models/cotz/gamma/world/sks_tac.mdl"
+ITEM.model = "models/cotz/gamma/world/w_sks_tac.mdl"
 
 ITEM.price = 13500
 ITEM.width = 5
@@ -35,7 +35,7 @@ ITEM.pacData = {
 					},
 					["self"] = {
 						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/sks_tac.mdl",
+						["Model"] = "models/cotz/gamma/world/w_sks_tac.mdl",
 						["ClassName"] = "model",
 						["Position"] = Vector(13.575, -5.339, -3.207),
 						["UniqueID"] = "592296301",

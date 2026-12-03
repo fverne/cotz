@@ -3,7 +3,7 @@ ITEM.description = "MP5K converted to fire 9x18mm ammunition."
 ITEM.longdesc = "The conversion takes 9x18mm ammunition. Check the chambering before loading rounds intended for a standard MP5K."
 ITEM.category = "GAMMA Weapons (9x18mm)"
 
-ITEM.model = "models/cotz/gamma/world/mp5_kurtz.mdl"
+ITEM.model = "models/cotz/gamma/world/w_mp5_kurtz.mdl"
 
 ITEM.price = 9500
 ITEM.width = 2
@@ -35,7 +35,7 @@ ITEM.pacData = {
 					},
 					["self"] = {
 						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/mp5_kurtz.mdl",
+						["Model"] = "models/cotz/gamma/world/w_mp5_kurtz.mdl",
 						["ClassName"] = "model",
 						["Position"] = Vector(8.836, -5.778, -2.287),
 						["UniqueID"] = "3870662045",

@@ -3,7 +3,7 @@ ITEM.description = "TOZ-34 converted to fire 12x76mm ammunition."
 ITEM.longdesc = "The conversion takes 12x76mm ammunition. Check the chambering before loading rounds intended for a standard TOZ-34."
 ITEM.category = "GAMMA Weapons (12 Gauge)"
 
-ITEM.model = "models/cotz/gamma/world/toz34.mdl"
+ITEM.model = "models/cotz/gamma/world/w_toz34.mdl"
 
 ITEM.price = 7500
 ITEM.width = 6
@@ -35,7 +35,7 @@ ITEM.pacData = {
 					},
 					["self"] = {
 						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/toz34.mdl",
+						["Model"] = "models/cotz/gamma/world/w_toz34.mdl",
 						["ClassName"] = "model",
 						["Position"] = Vector(14.272, -5.687, -4.886),
 						["UniqueID"] = "492498210",

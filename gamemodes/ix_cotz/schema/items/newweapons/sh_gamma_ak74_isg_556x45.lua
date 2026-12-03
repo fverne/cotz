@@ -3,7 +3,7 @@ ITEM.description = "RD 5.45 Custom \"ISG\" converted to fire 5.56x45mm ammunitio
 ITEM.longdesc = "The conversion takes 5.56x45mm ammunition. Check the chambering before loading rounds intended for a standard RD 5.45 Custom \"ISG\"."
 ITEM.category = "GAMMA Weapons (5.56x45mm)"
 
-ITEM.model = "models/cotz/gamma/world/ak74_isg.mdl"
+ITEM.model = "models/cotz/gamma/world/w_ak74_isg.mdl"
 
 ITEM.price = 15000
 ITEM.width = 5
@@ -35,7 +35,7 @@ ITEM.pacData = {
 					},
 					["self"] = {
 						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/ak74_isg.mdl",
+						["Model"] = "models/cotz/gamma/world/w_ak74_isg.mdl",
 						["ClassName"] = "model",
 						["Position"] = Vector(9.334, -4.756, -3.731),
 						["UniqueID"] = "642039626",

@@ -3,7 +3,7 @@ ITEM.description = "M1014, chambered for 12 Gauge."
 ITEM.longdesc = "Two gas pistons cycle the M1014's bolt. A collapsible stock shortens the shotgun for carry, and the rear ghost ring gives a clear view of the front post."
 ITEM.category = "GAMMA Weapons (12 Gauge)"
 
-ITEM.model = "models/cotz/gamma/world/benelli_m1014.mdl"
+ITEM.model = "models/cotz/gamma/world/w_benelli_m1014.mdl"
 
 ITEM.price = 11500
 ITEM.width = 4
@@ -34,10 +34,10 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/benelli_m1014.mdl",
+						["Angles"] = Angle(6.329, -179.248, -178.796),
+						["Model"] = "models/cotz/gamma/world/w_benelli_m1014.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(11.251, -5.045, -3.011),
+						["Position"] = Vector(11.207, -4.983, -3.251),
 						["UniqueID"] = "1301266618",
 						["Bone"] = "spine 2",
 						["Name"] = "benelli_m1014",

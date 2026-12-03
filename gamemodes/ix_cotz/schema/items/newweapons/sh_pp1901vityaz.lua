@@ -1,7 +1,7 @@
 ITEM.name = "PP-19-01 'Vityaz'"
 ITEM.description= "A folding-stock sub machine gun chambered for 9x19mm."
 ITEM.longdesc = "The Vityaz-SN is a 9×19mm Parabellum submachine gun developed in 2004 by Izhmash (now Kalashnikov). It is based on the AK-74 and offers a high degree of parts commonality with the AK-74. The gun is directly developed from the PP-19 Bizon."
-ITEM.model = "models/cotz/gamma/world/vityaz.mdl"
+ITEM.model = "models/cotz/gamma/world/w_vityaz.mdl"
 ITEM.exRender = true
 ITEM.class = "cw_pp1901_vityaz"
 ITEM.weaponCategory = "primary"
@@ -35,7 +35,7 @@ ITEM.pacData = {
 					},
 					["self"] = {
 						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/vityaz.mdl",
+						["Model"] = "models/cotz/gamma/world/w_vityaz.mdl",
 						["ClassName"] = "model",
 						["Position"] = Vector(7.444, -5.419, -3.968),
 						["UniqueID"] = "3319668768",

@@ -3,7 +3,7 @@ ITEM.description = "Beretta M9A3, chambered for 9x19mm."
 ITEM.longdesc = "The Beretta is perhaps best known as the standard pistol of the US Military that replaced the legendary M1911. Known for being accurate, durable and reliable, it's been adopted by several countries and has been setting the standards for military, police and tactical pistols for over a quarter century."
 ITEM.category = "GAMMA Weapons (9x19mm)"
 
-ITEM.model = "models/cotz/gamma/world/beretta.mdl"
+ITEM.model = "models/cotz/gamma/world/w_beretta.mdl"
 
 ITEM.price = 3000
 ITEM.width = 2
@@ -34,10 +34,10 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(-16.447, -95.444, -31.473),
-						["Model"] = "models/cotz/gamma/world/beretta.mdl",
+						["Angles"] = Angle(-21.645, -95.326, -30.628),
+						["Model"] = "models/cotz/gamma/world/w_beretta.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(-8.363, 6.425, 1.745),
+						["Position"] = Vector(-8.174, 6.487, 1.871),
 						["UniqueID"] = "1259223116",
 						["Bone"] = "pelvis",
 						["Name"] = "beretta",

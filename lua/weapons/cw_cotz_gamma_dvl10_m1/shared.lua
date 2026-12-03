@@ -64,10 +64,10 @@ include("cotz_gamma/magazine.lua")(SWEP, {
 	optics = {
 		{
 			id = "md_acog",
-			model = "models/cotz/gamma/attachments/acog_acog_3cc58225d0.mdl",
+			model = "models/cotz/gamma/attachments/acog_acog_0f3089f19c.mdl",
 			pos = Vector(-33.3147, 0.0003, 2.6947),
 			angle = Angle(0, 0, 0),
-			size = Vector(0.9556, 0.9556, 0.9556),
+			size = Vector(1.1382, 1.1382, 1.1382),
 			aimField = "ACOG",
 			aimPos = Vector(-1.8741, -6.0146, 2.3101),
 			aimAng = Vector(-0.018, 0.0018, -6.9071),
@@ -87,9 +87,10 @@ include("cotz_gamma/magazine.lua")(SWEP, {
 		},
 		{
 			id = "md_gamma_marchf",
-			model = "models/cotz/gamma/attachments/gamma_marchf_marchf_5758b93450.mdl",
+			model = "models/cotz/gamma/attachments/c_gamma_marchf_marchf_d9cf42cbba.mdl",
 			pos = Vector(-35.5619, 0.0107, 2.7548),
 			angle = Angle(0, 0, 0),
+			size = Vector(1.1624, 1.1624, 1.1624),
 			aimField = "GammaMarchf",
 			aimPos = Vector(-1.8913, -2.7834, 2.2527),
 			aimAng = Vector(-0.018, 0.0018, -6.9071),
@@ -98,9 +99,10 @@ include("cotz_gamma/magazine.lua")(SWEP, {
 		},
 		{
 			id = "md_gamma_specter",
-			model = "models/cotz/gamma/attachments/gamma_specter_specter_b7c265722c.mdl",
-			pos = Vector(-33.692, -0.0101, 2.8043),
-			angle = Angle(0, 0, 0),
+			model = "models/cotz/gamma/attachments/c_gamma_specter_specter_b84eb30cca.mdl",
+			pos = Vector(-33.692, -0.0101, 2.8034),
+			angle = Angle(-0.0001, 0, -0.0001),
+			size = Vector(1.1542, 1.1542, 1.1542),
 			aimField = "GammaSpecter",
 			aimPos = Vector(-1.8767, -3.9923, 2.2006),
 			aimAng = Vector(-0.018, 0.0018, -6.9071),

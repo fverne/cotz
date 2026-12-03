@@ -3,7 +3,7 @@ ITEM.description = "RSh-12 Shorty (Laser), chambered for 12.7x55mm."
 ITEM.longdesc = "A very heavy short-barrelled revolver with an oversized cylinder."
 ITEM.category = "GAMMA Weapons (12.7x55mm)"
 
-ITEM.model = "models/cotz/gamma/world/eft_rsh12_lazup_pl15.mdl"
+ITEM.model = "models/cotz/gamma/world/w_eft_rsh12_lazup_pl15.mdl"
 
 ITEM.price = 19000
 ITEM.width = 3
@@ -34,10 +34,10 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(-16.447, -95.444, -31.473),
-						["Model"] = "models/cotz/gamma/world/eft_rsh12_lazup_pl15.mdl",
+						["Angles"] = Angle(-21.645, -95.326, -30.628),
+						["Model"] = "models/cotz/gamma/world/w_eft_rsh12_lazup_pl15.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(-7.755, 7.556, 0.529),
+						["Position"] = Vector(-7.567, 7.506, 0.56),
 						["UniqueID"] = "4838964428",
 						["Bone"] = "pelvis",
 						["Name"] = "eft_rsh12_lazup_pl15",

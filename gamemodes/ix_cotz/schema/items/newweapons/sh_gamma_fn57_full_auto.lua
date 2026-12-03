@@ -3,7 +3,7 @@ ITEM.description = "FN Five-seveN fitted with a full-auto selector."
 ITEM.longdesc = "The modified FN Five-seveN can fire a continuous string while the trigger is held. The selector retains the single-shot setting."
 ITEM.category = "GAMMA Weapons (5.7x28mm)"
 
-ITEM.model = "models/cotz/gamma/world/fn57.mdl"
+ITEM.model = "models/cotz/gamma/world/w_fn57.mdl"
 
 ITEM.price = 17500
 ITEM.width = 2
@@ -35,7 +35,7 @@ ITEM.pacData = {
 					},
 					["self"] = {
 						["Angles"] = Angle(-16.447, -95.444, -31.473),
-						["Model"] = "models/cotz/gamma/world/fn57.mdl",
+						["Model"] = "models/cotz/gamma/world/w_fn57.mdl",
 						["ClassName"] = "model",
 						["Position"] = Vector(-8.414, 5.761, 1.89),
 						["UniqueID"] = "3263313236",

@@ -3,7 +3,7 @@ ITEM.description = "AK-12 converted to fire 5.56x45mm ammunition."
 ITEM.longdesc = "The conversion takes 5.56x45mm ammunition. Check the chambering before loading rounds intended for a standard AK-12."
 ITEM.category = "GAMMA Weapons (5.56x45mm)"
 
-ITEM.model = "models/cotz/gamma/world/ak12_m1.mdl"
+ITEM.model = "models/cotz/gamma/world/w_ak12_m1.mdl"
 
 ITEM.price = 29600
 ITEM.width = 5
@@ -35,7 +35,7 @@ ITEM.pacData = {
 					},
 					["self"] = {
 						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/ak12_m1.mdl",
+						["Model"] = "models/cotz/gamma/world/w_ak12_m1.mdl",
 						["ClassName"] = "model",
 						["Position"] = Vector(13.519, -4.451, -3.092),
 						["UniqueID"] = "2419853813",

@@ -1,7 +1,7 @@
 ITEM.name = "SKS"
 ITEM.description = "A semiautomatic SKS adapted to fire 5.45x39mm from a ten-round magazine."
 ITEM.longdesc = "The gas-operated action and receiver sit in a long rifle stock. The stock gives the shooter more room to brace the carbine than a folding stock."
-ITEM.model = "models/cotz/gamma/world/sks_b.mdl"
+ITEM.model = "models/cotz/gamma/world/w_sks_b.mdl"
 ITEM.exRender = true
 ITEM.previousConvertedAmmo = "7.62x39MM"
 ITEM.limitStoredAmmo = true
@@ -37,7 +37,7 @@ ITEM.pacData = {
 					},
 					["self"] = {
 						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/sks_b.mdl",
+						["Model"] = "models/cotz/gamma/world/w_sks_b.mdl",
 						["ClassName"] = "model",
 						["Position"] = Vector(14.073, -5.055, -2.824),
 						["UniqueID"] = "3305563448",

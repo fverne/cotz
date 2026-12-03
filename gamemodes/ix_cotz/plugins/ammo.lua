@@ -6,15 +6,17 @@ if SERVER then
 	-- One-shot item data set by the Split action so the new stack is not merged straight back.
 	local KEEP_SEPARATE_KEY = "cotzKeepSeparate"
 
-	local function getAmmoItems(client, weapon)
+	-- ammoType defaults to the weapon's primary ammo; underbarrel launchers pass their own.
+	local function getAmmoItems(client, weapon, ammoType)
 		if not IsValid(weapon) or not weapon.CW20Weapon or not weapon.Primary then return end
 		if not client:IsPlayer() or not client:Alive() then return end
 		local character = client:GetCharacter()
 		if not character then return end
+		ammoType = ammoType or weapon.Primary.Ammo
 		local ammoItems = {}
 		local ammoCount = 0
 		for _, item in pairs(character:GetInventory():GetItems()) do
-			if item.isAmmo and item.ammo == weapon.Primary.Ammo then
+			if item.isAmmo and item.ammo == ammoType then
 				ammoItems[#ammoItems + 1] = item
 				ammoCount = ammoCount + item:GetData("quantity", item.ammoAmount or 0)
 			end
@@ -23,8 +25,8 @@ if SERVER then
 		return ammoItems, ammoCount
 	end
 
-	local function consumeAmmo(client, weapon, amount)
-		local ammoItems = getAmmoItems(client, weapon)
+	local function consumeAmmo(client, weapon, amount, ammoType)
+		local ammoItems = getAmmoItems(client, weapon, ammoType)
 		if not ammoItems then return end
 		local remaining = amount
 		for _, item in ipairs(ammoItems) do
@@ -123,5 +125,16 @@ if SERVER then
 		if client:GetAmmoCount(ammoType) ~= ammoCount then
 			client:SetAmmo(ammoCount, ammoType)
 		end
+
+		local launcher = weapon.cotzLauncher
+		if not launcher or launcher.ammo == ammoType then return end
+		local _, launcherCount = getAmmoItems(client, weapon, launcher.ammo)
+		if client:GetAmmoCount(launcher.ammo) ~= launcherCount then
+			client:SetAmmo(launcherCount, launcher.ammo)
+		end
+	end
+
+	function PLUGIN:CotzLauncherFired(client, weapon, ammoType)
+		consumeAmmo(client, weapon, 1, ammoType)
 	end
 end

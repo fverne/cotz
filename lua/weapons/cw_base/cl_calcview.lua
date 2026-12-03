@@ -236,6 +236,8 @@ function SWEP:CalcView(ply, pos, ang, fov)
 	if self.dt.State == CW_AIMING then
 		if self.dt.M203Active and self.M203Chamber and not CustomizableWeaponry.grenadeTypes:canUseProperSights(self.Grenade40MM) then
 			self.CurFOVMod = LerpCW20(FT * 10, self.CurFOVMod, 5)
+		elseif self:IsUsingCotzBackupAim() then
+			self.CurFOVMod = LerpCW20(FT * 10, self.CurFOVMod, math.min(self.ZoomAmount_Orig or 0, 10))
 		else
 			local scope = self:GetCotzIntegratedScope()
 			local zoomAmount = scope and scope.complexZoom or self.ZoomAmount
@@ -511,6 +513,10 @@ function SWEP:AdjustMouseSensitivity()
 	end
 
 	if self.dt.State == CW_AIMING then
+		if self:IsUsingCotzBackupAim() then
+			return mod * freeAimMod
+		end
+
 		-- if we're aiming and our aiming position is that of the sight we have installed - decrease our mouse sensitivity
 		local scope = self:GetCotzIntegratedScope()
 		if scope and scope.overlay and not self.dt.M203Active then

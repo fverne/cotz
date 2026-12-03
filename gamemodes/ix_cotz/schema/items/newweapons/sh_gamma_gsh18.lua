@@ -3,7 +3,7 @@ ITEM.description = "Fort-17 (GSH18), chambered for 9x18mm."
 ITEM.longdesc = "In the early 2000s, the Russian military sought a new light, effective and easily concealable sidearm to replace the Makarov. Designed by Gryazev and Shipunow, the outcome was the Gsh-18; a recoil-operated, striker-fired, locked breech pistol and, at the time of production, the lightest pistol in the world. It was immediately adopted by all branches of the Russian military."
 ITEM.category = "GAMMA Weapons (9x18mm)"
 
-ITEM.model = "models/cotz/gamma/world/gsh18.mdl"
+ITEM.model = "models/cotz/gamma/world/w_gsh18.mdl"
 
 ITEM.price = 1500
 ITEM.width = 2
@@ -34,10 +34,10 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(-16.447, -95.444, -31.473),
-						["Model"] = "models/cotz/gamma/world/gsh18.mdl",
+						["Angles"] = Angle(-21.645, -95.326, -30.628),
+						["Model"] = "models/cotz/gamma/world/w_gsh18.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(-8.239, 5.507, 2.339),
+						["Position"] = Vector(-8.048, 5.628, 2.548),
 						["UniqueID"] = "4708528001",
 						["Bone"] = "pelvis",
 						["Name"] = "gsh18",

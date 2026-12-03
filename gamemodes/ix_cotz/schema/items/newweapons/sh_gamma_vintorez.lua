@@ -3,7 +3,7 @@ ITEM.description = "VSS Vintorez, chambered for 9x39mm."
 ITEM.longdesc = "Intended for various Spetsnaz troops of the Soviet Army, KGB and MVD, the VSS is quite popular among its users for its stealthy capabilities, integral suppressor and the great lethality of the heavy 9x39mm round."
 ITEM.category = "GAMMA Weapons (9x39mm)"
 
-ITEM.model = "models/cotz/gamma/world/vintorez.mdl"
+ITEM.model = "models/cotz/gamma/world/w_vintorez.mdl"
 
 ITEM.price = 45000
 ITEM.width = 5
@@ -34,10 +34,10 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/vintorez.mdl",
+						["Angles"] = Angle(6.329, -179.248, -178.796),
+						["Model"] = "models/cotz/gamma/world/w_vintorez.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(10.064, -4.765, -3.085),
+						["Position"] = Vector(10.022, -4.708, -3.371),
 						["UniqueID"] = "1202336470",
 						["Bone"] = "spine 2",
 						["Name"] = "vintorez",

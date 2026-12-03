@@ -3,7 +3,7 @@ ITEM.description = "Glock 17 \"Bruder\" fitted with a full-auto selector."
 ITEM.longdesc = "The modified Glock 17 \"Bruder\" can fire a continuous string while the trigger is held. The selector retains the single-shot setting."
 ITEM.category = "GAMMA Weapons (9x19mm)"
 
-ITEM.model = "models/cotz/gamma/world/glock17_m1.mdl"
+ITEM.model = "models/cotz/gamma/world/w_glock17_m1.mdl"
 
 ITEM.price = 4800
 ITEM.width = 2
@@ -35,7 +35,7 @@ ITEM.pacData = {
 					},
 					["self"] = {
 						["Angles"] = Angle(-16.447, -95.444, -31.473),
-						["Model"] = "models/cotz/gamma/world/glock17_m1.mdl",
+						["Model"] = "models/cotz/gamma/world/w_glock17_m1.mdl",
 						["ClassName"] = "model",
 						["Position"] = Vector(-7.997, 5.106, 2.432),
 						["UniqueID"] = "1210714221",

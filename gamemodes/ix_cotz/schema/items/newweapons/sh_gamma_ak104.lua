@@ -3,7 +3,7 @@ ITEM.description = "AK-104 \"Alpha\", chambered for 7.62x39mm."
 ITEM.longdesc = "A compact version of the AK-103 rifle featuring a shortened barrel. The rifle is designed with modern and composite materials to significantly reduce weight and improve accuracy."
 ITEM.category = "GAMMA Weapons (7.62x39mm)"
 
-ITEM.model = "models/cotz/gamma/world/ak104.mdl"
+ITEM.model = "models/cotz/gamma/world/w_ak104.mdl"
 
 ITEM.price = 20500
 ITEM.width = 4
@@ -34,10 +34,10 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/ak104.mdl",
+						["Angles"] = Angle(6.329, -179.248, -178.796),
+						["Model"] = "models/cotz/gamma/world/w_ak104.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(9.53, -5.21, -3.956),
+						["Position"] = Vector(9.522, -5.16, -4.258),
 						["UniqueID"] = "4560715033",
 						["Bone"] = "spine 2",
 						["Name"] = "ak104",

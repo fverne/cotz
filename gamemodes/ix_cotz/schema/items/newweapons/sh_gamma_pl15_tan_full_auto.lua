@@ -3,7 +3,7 @@ ITEM.description = "Lebedev PL-15 9x19 pistol fitted with a full-auto selector."
 ITEM.longdesc = "The modified Lebedev PL-15 9x19 pistol can fire a continuous string while the trigger is held. The selector retains the single-shot setting."
 ITEM.category = "GAMMA Weapons (9x19mm)"
 
-ITEM.model = "models/cotz/gamma/world/pl15_tan.mdl"
+ITEM.model = "models/cotz/gamma/world/w_pl15_tan.mdl"
 
 ITEM.price = 3400
 ITEM.width = 2
@@ -35,7 +35,7 @@ ITEM.pacData = {
 					},
 					["self"] = {
 						["Angles"] = Angle(-16.447, -95.444, -31.473),
-						["Model"] = "models/cotz/gamma/world/pl15_tan.mdl",
+						["Model"] = "models/cotz/gamma/world/w_pl15_tan.mdl",
 						["ClassName"] = "model",
 						["Position"] = Vector(-7.899, 5.413, 2.527),
 						["UniqueID"] = "1986582359",

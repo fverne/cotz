@@ -3,7 +3,7 @@ ITEM.description = "VSSK Vykhlop, chambered for 12.7x55mm."
 ITEM.longdesc = "A integrally suppressed Russian bullpup, straight-pull bolt-action sniper rifle chambered for subsonic rounds. Intended for special stealth operations, typical targets for the VKS are combatants in heavy body armor or located behind cover."
 ITEM.category = "GAMMA Weapons (12.7x55mm)"
 
-ITEM.model = "models/cotz/gamma/world/vssk.mdl"
+ITEM.model = "models/cotz/gamma/world/w_vssk.mdl"
 
 ITEM.price = 95000
 ITEM.width = 7
@@ -34,10 +34,10 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/vssk.mdl",
+						["Angles"] = Angle(6.329, -179.248, -178.796),
+						["Model"] = "models/cotz/gamma/world/w_vssk.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(11.322, -4.868, -2.21),
+						["Position"] = Vector(11.247, -4.801, -2.45),
 						["UniqueID"] = "3647711474",
 						["Bone"] = "spine 2",
 						["Name"] = "vssk",

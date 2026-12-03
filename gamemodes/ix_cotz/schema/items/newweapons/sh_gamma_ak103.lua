@@ -3,7 +3,7 @@ ITEM.description = "AK-103, chambered for 7.62x39mm."
 ITEM.longdesc = "The AK-103 is an AK-100 derivative of the AK-74M chambered for the 7.62x39mm round. The rifle is designed with modern and composite materials to significantly reduce weight and improve accuracy."
 ITEM.category = "GAMMA Weapons (7.62x39mm)"
 
-ITEM.model = "models/cotz/gamma/world/ak103.mdl"
+ITEM.model = "models/cotz/gamma/world/w_ak103.mdl"
 
 ITEM.price = 21000
 ITEM.width = 5
@@ -34,10 +34,10 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/ak103.mdl",
+						["Angles"] = Angle(6.329, -179.248, -178.796),
+						["Model"] = "models/cotz/gamma/world/w_ak103.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(12.183, -5.105, -3.294),
+						["Position"] = Vector(12.148, -5.041, -3.5),
 						["UniqueID"] = "1295374231",
 						["Bone"] = "spine 2",
 						["Name"] = "ak103",

@@ -13,8 +13,8 @@ SWEP.Author = "Boomsticks and Sharpsticks (Mich), 3DSS for GAMMA (Redotix99, And
 SWEP.Spawnable = true
 SWEP.AdminOnly = true
 
-SWEP.ViewModel = "models/cotz/gamma/view/toz106.mdl"
-SWEP.WorldModel = "models/cotz/gamma/world/toz106.mdl"
+SWEP.ViewModel = "models/cotz/gamma/view/c_toz106.mdl"
+SWEP.WorldModel = "models/cotz/gamma/world/w_toz106.mdl"
 SWEP.ViewModelFOV = VIEWMODEL_FOV
 SWEP.AimViewModelFOV = VIEWMODEL_FOV
 SWEP.ViewModelFlip = false

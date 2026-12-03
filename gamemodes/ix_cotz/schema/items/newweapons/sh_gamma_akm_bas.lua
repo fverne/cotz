@@ -3,7 +3,7 @@ ITEM.description = "AKM, chambered for 7.62x39mm."
 ITEM.longdesc = "An improved version of the AK-47 rifle featuring detailed improvements and enhancements that optimized the rifle for mass production. Among these changes, the AKM's weight was reduced, the accuracy during automatic fire was increased and several reliability issues were addressed."
 ITEM.category = "GAMMA Weapons (7.62x39mm)"
 
-ITEM.model = "models/cotz/gamma/world/akm_bas.mdl"
+ITEM.model = "models/cotz/gamma/world/w_akm_bas.mdl"
 
 ITEM.price = 19250
 ITEM.width = 5
@@ -34,10 +34,10 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/akm_bas.mdl",
+						["Angles"] = Angle(6.329, -179.248, -178.796),
+						["Model"] = "models/cotz/gamma/world/w_akm_bas.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(10.213, -5.089, -3.377),
+						["Position"] = Vector(10.183, -5.033, -3.655),
 						["UniqueID"] = "1043481651",
 						["Bone"] = "spine 2",
 						["Name"] = "akm_bas",

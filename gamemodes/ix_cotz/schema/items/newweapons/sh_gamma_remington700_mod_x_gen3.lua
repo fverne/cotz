@@ -3,7 +3,7 @@ ITEM.description = "Remington 700 \"MOD X Gen.3\", chambered for 7.62x51mm."
 ITEM.longdesc = "The Remington Model 700 is a series of bolt-action centerfire rifles manufactured by Remington Arms since 1962. It is a development of the Remington 721 and 722 series of rifles, which were introduced in 1948. This model has been extensively modified."
 ITEM.category = "GAMMA Weapons (7.62x51mm)"
 
-ITEM.model = "models/cotz/gamma/world/remington700_mod_x_gen3.mdl"
+ITEM.model = "models/cotz/gamma/world/w_remington700_mod_x_gen3.mdl"
 
 ITEM.price = 36000
 ITEM.width = 6
@@ -34,10 +34,10 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/remington700_mod_x_gen3.mdl",
+						["Angles"] = Angle(6.329, -179.248, -178.796),
+						["Model"] = "models/cotz/gamma/world/w_remington700_mod_x_gen3.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(12.661, -4.797, -0.772),
+						["Position"] = Vector(12.533, -4.717, -0.964),
 						["UniqueID"] = "1195395258",
 						["Bone"] = "spine 2",
 						["Name"] = "remington700_mod_x_gen3",

@@ -3,7 +3,7 @@ ITEM.description = "Desert Eagle “Steppe Eagle”, chambered for .357 Magnum."
 ITEM.longdesc = "The Steppe Eagle keeps the Desert Eagle's gas-operated action but adds a two-round burst setting. Its heavier frame is fitted with a magazine that holds twelve .357 Magnum cartridges."
 ITEM.category = "GAMMA Weapons (.357 Magnum)"
 
-ITEM.model = "models/cotz/gamma/world/desert_eagle_nimble.mdl"
+ITEM.model = "models/cotz/gamma/world/w_desert_eagle_nimble.mdl"
 
 ITEM.price = 15000
 ITEM.width = 2
@@ -34,10 +34,10 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(-16.447, -95.444, -31.473),
-						["Model"] = "models/cotz/gamma/world/desert_eagle_nimble.mdl",
+						["Angles"] = Angle(-21.645, -95.326, -30.628),
+						["Model"] = "models/cotz/gamma/world/w_desert_eagle_nimble.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(-8.145, 6.404, 1.904),
+						["Position"] = Vector(-7.958, 6.481, 2.033),
 						["UniqueID"] = "1390033945",
 						["Bone"] = "pelvis",
 						["Name"] = "desert_eagle_nimble",

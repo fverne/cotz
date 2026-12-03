@@ -27,8 +27,8 @@ return function(weapon, config)
 	weapon.Category = "GAMMA Weapons (Melee)"
 	weapon.Spawnable = true
 	weapon.AdminOnly = true
-	weapon.ViewModel = "models/cotz/gamma/view/" .. config.slug .. ".mdl"
-	weapon.WorldModel = "models/cotz/gamma/world/" .. config.slug .. ".mdl"
+	weapon.ViewModel = "models/cotz/gamma/view/c_" .. config.slug .. ".mdl"
+	weapon.WorldModel = "models/cotz/gamma/world/w_" .. config.slug .. ".mdl"
 	weapon.ViewModelFOV = config.fov
 	weapon.AimViewModelFOV = config.fov
 	weapon.ViewModelFlip = false

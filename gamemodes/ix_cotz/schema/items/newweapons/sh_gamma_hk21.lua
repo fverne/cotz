@@ -3,7 +3,7 @@ ITEM.description = "HK21E, chambered for 7.62x51mm."
 ITEM.longdesc = "A belt-fed heavy machine gun built on the long roller-delayed HK receiver."
 ITEM.category = "GAMMA Weapons (7.62x51mm)"
 
-ITEM.model = "models/cotz/gamma/world/hk21.mdl"
+ITEM.model = "models/cotz/gamma/world/w_hk21.mdl"
 
 ITEM.price = 55000
 ITEM.width = 6
@@ -34,10 +34,10 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/hk21.mdl",
+						["Angles"] = Angle(6.329, -179.248, -178.796),
+						["Model"] = "models/cotz/gamma/world/w_hk21.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(11.486, -5.721, -1.681),
+						["Position"] = Vector(11.396, -5.651, -1.91),
 						["UniqueID"] = "4510500170",
 						["Bone"] = "spine 2",
 						["Name"] = "hk21",

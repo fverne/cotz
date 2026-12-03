@@ -3,7 +3,7 @@ ITEM.description = "SIG P220 (Pattern N), chambered for .45 ACP."
 ITEM.longdesc = "Often considered the best out-of-the-box .45 caliber double-action pistol available, the P220 is known for accuracy that parallels that of competition handguns. An instant success, it has been adopted by the Swiss and Japanese SDF and many European police organizations."
 ITEM.category = "GAMMA Weapons (.45 ACP)"
 
-ITEM.model = "models/cotz/gamma/world/sig220_n.mdl"
+ITEM.model = "models/cotz/gamma/world/w_sig220.mdl"
 
 ITEM.price = 6900
 ITEM.width = 2
@@ -34,10 +34,10 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(-16.447, -95.444, -31.473),
-						["Model"] = "models/cotz/gamma/world/sig220_n.mdl",
+						["Angles"] = Angle(-21.645, -95.326, -30.628),
+						["Model"] = "models/cotz/gamma/world/w_sig220.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(-8.252, 5.848, 2.056),
+						["Position"] = Vector(-8.062, 5.941, 2.235),
 						["UniqueID"] = "1283786903",
 						["Bone"] = "pelvis",
 						["Name"] = "sig220_n",

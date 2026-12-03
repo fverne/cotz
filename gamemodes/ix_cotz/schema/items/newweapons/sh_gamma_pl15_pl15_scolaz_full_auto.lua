@@ -3,7 +3,7 @@ ITEM.description = "Lebedev PL-15 \"Bearcat\" [Kit #1] fitted with a full-auto s
 ITEM.longdesc = "The modified Lebedev PL-15 \"Bearcat\" [Kit #1] can fire a continuous string while the trigger is held. The selector retains the single-shot setting."
 ITEM.category = "GAMMA Weapons (9x19mm)"
 
-ITEM.model = "models/cotz/gamma/world/pl15_pl15_scolaz.mdl"
+ITEM.model = "models/cotz/gamma/world/w_pl15_pl15_scolaz.mdl"
 
 ITEM.price = 4800
 ITEM.width = 2
@@ -35,7 +35,7 @@ ITEM.pacData = {
 					},
 					["self"] = {
 						["Angles"] = Angle(-16.447, -95.444, -31.473),
-						["Model"] = "models/cotz/gamma/world/pl15_pl15_scolaz.mdl",
+						["Model"] = "models/cotz/gamma/world/w_pl15_pl15_scolaz.mdl",
 						["ClassName"] = "model",
 						["Position"] = Vector(-7.87, 6.067, 2.291),
 						["UniqueID"] = "3837033674",

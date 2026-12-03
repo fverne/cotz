@@ -3,7 +3,7 @@ ITEM.description = "HK USP Tactical .45 ACP fitted with a full-auto selector."
 ITEM.longdesc = "The modified HK USP Tactical .45 ACP can fire a continuous string while the trigger is held. The selector retains the single-shot setting."
 ITEM.category = "GAMMA Weapons (9x19mm)"
 
-ITEM.model = "models/cotz/gamma/world/usp_tac.mdl"
+ITEM.model = "models/cotz/gamma/world/w_usp_tac.mdl"
 
 ITEM.price = 7400
 ITEM.width = 2
@@ -35,7 +35,7 @@ ITEM.pacData = {
 					},
 					["self"] = {
 						["Angles"] = Angle(-16.447, -95.444, -31.473),
-						["Model"] = "models/cotz/gamma/world/usp_tac.mdl",
+						["Model"] = "models/cotz/gamma/world/w_usp_tac.mdl",
 						["ClassName"] = "model",
 						["Position"] = Vector(-8.281, 6.124, 1.992),
 						["UniqueID"] = "2652481556",

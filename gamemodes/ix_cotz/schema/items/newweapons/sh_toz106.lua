@@ -1,7 +1,7 @@
 ITEM.name = "TOZ-106"
 ITEM.description = "A compact, magazine-fed bolt-action shotgun chambered for .410 buckshot."
 ITEM.longdesc = "The stock folds beneath the action. Its short barrel and two-round magazine make the weapon compact enough to carry folded."
-ITEM.model = "models/cotz/gamma/world/toz106.mdl"
+ITEM.model = "models/cotz/gamma/world/w_toz106.mdl"
 ITEM.exRender = true
 ITEM.previousAmmo = ".45 ACP"
 ITEM.class = "cw_cotz_gamma_toz106"
@@ -36,7 +36,7 @@ ITEM.pacData = {
 					},
 					["self"] = {
 						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/toz106.mdl",
+						["Model"] = "models/cotz/gamma/world/w_toz106.mdl",
 						["ClassName"] = "model",
 						["Position"] = Vector(8.739, -5.319, -2.47),
 						["UniqueID"] = "3582151880",

@@ -3,7 +3,7 @@ ITEM.description = "Brugger & Thomet MP9 converted to fire 9x18mm ammunition."
 ITEM.longdesc = "The conversion takes 9x18mm ammunition. Check the chambering before loading rounds intended for a standard Brugger & Thomet MP9."
 ITEM.category = "GAMMA Weapons (9x18mm)"
 
-ITEM.model = "models/cotz/gamma/world/mp9.mdl"
+ITEM.model = "models/cotz/gamma/world/w_mp9.mdl"
 
 ITEM.price = 11100
 ITEM.width = 2
@@ -35,7 +35,7 @@ ITEM.pacData = {
 					},
 					["self"] = {
 						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/mp9.mdl",
+						["Model"] = "models/cotz/gamma/world/w_mp9.mdl",
 						["ClassName"] = "model",
 						["Position"] = Vector(1.701, -5.338, -4.925),
 						["UniqueID"] = "1845432764",

@@ -3,7 +3,7 @@ ITEM.description = "MP5SD6 converted to fire 9x18mm ammunition."
 ITEM.longdesc = "The conversion takes 9x18mm ammunition. Check the chambering before loading rounds intended for a standard MP5SD6."
 ITEM.category = "GAMMA Weapons (9x18mm)"
 
-ITEM.model = "models/cotz/gamma/world/mp5sd.mdl"
+ITEM.model = "models/cotz/gamma/world/w_mp5sd.mdl"
 
 ITEM.price = 15000
 ITEM.width = 3
@@ -35,7 +35,7 @@ ITEM.pacData = {
 					},
 					["self"] = {
 						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/mp5sd.mdl",
+						["Model"] = "models/cotz/gamma/world/w_mp5sd.mdl",
 						["ClassName"] = "model",
 						["Position"] = Vector(8.203, -5.637, -1.78),
 						["UniqueID"] = "1634663770",

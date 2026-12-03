@@ -1,7 +1,7 @@
 ITEM.name = "AEK-971"
 ITEM.description= "A Russian assault rifle. Fires 5.45x39mm."
 ITEM.longdesc = "The AEK-971 is an experimental assault rifle released around the same time as the AN-94 'Abakan'.\nThe AN-94 was chosen over it, but it was still put into limited production.\nIt has a built-in recoil compensator, meaning its recoil is felt much less by the user.\nIt's a rare specimen since it was only given out to a few select groups of the military."
-ITEM.model = "models/cotz/gamma/world/aek.mdl"
+ITEM.model = "models/cotz/gamma/world/w_aek.mdl"
 ITEM.exRender = true
 ITEM.class = "cw_aek971"
 ITEM.weaponCategory = "primary"
@@ -35,7 +35,7 @@ ITEM.pacData = {
 					},
 					["self"] = {
 						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/aek.mdl",
+						["Model"] = "models/cotz/gamma/world/w_aek.mdl",
 						["ClassName"] = "model",
 						["Position"] = Vector(11.245, -4.356, -2.997),
 						["UniqueID"] = "634034186",

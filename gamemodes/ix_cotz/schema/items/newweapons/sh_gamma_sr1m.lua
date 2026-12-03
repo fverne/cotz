@@ -3,7 +3,7 @@ ITEM.description = "Serdyukov SR-1MP Gyurza 9x21 pistol, chambered for 9x21mm."
 ITEM.longdesc = "A semi-automatic pistol designed as an analogue of the famous Italian Beretta for the Russian military. However, the constructors decided to make their upcoming creation more powerful and effective in close combat. The result surpassed their greatest expectations, as the newly arrived SR-1 Gyurza was immediately adopted by the Federal Protective Services."
 ITEM.category = "GAMMA Weapons (9x21mm)"
 
-ITEM.model = "models/cotz/gamma/world/sr1m.mdl"
+ITEM.model = "models/cotz/gamma/world/w_sr1m.mdl"
 
 ITEM.price = 3400
 ITEM.width = 2
@@ -34,10 +34,10 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(-16.447, -95.444, -31.473),
-						["Model"] = "models/cotz/gamma/world/sr1m.mdl",
+						["Angles"] = Angle(-21.645, -95.326, -30.628),
+						["Model"] = "models/cotz/gamma/world/w_sr1m.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(-8.093, 5.387, 2.164),
+						["Position"] = Vector(-7.901, 5.493, 2.385),
 						["UniqueID"] = "2693118815",
 						["Bone"] = "pelvis",
 						["Name"] = "sr1m",

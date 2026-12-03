@@ -3,7 +3,7 @@ ITEM.description = "Barrett M98B, chambered for .300 Win Mag."
 ITEM.longdesc = "Barrett wanted to create a tactical firearm chambered for .338 Lapua Magnum but rather than modifying a hunting rifle, they created an original design for the M98B. Sporting a simple design, it is easy for users to disassemble and clean, and thanks to its durability, versatility, and accuracy, is popular among those who demand optimum performance with unmatched reliability."
 ITEM.category = "GAMMA Weapons (.300 Win Mag)"
 
-ITEM.model = "models/cotz/gamma/world/m98b.mdl"
+ITEM.model = "models/cotz/gamma/world/w_m98b.mdl"
 
 ITEM.price = 98000
 ITEM.width = 6
@@ -34,10 +34,10 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/m98b.mdl",
+						["Angles"] = Angle(6.329, -179.248, -178.796),
+						["Model"] = "models/cotz/gamma/world/w_m98b.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(16.624, -4.58, -0.412),
+						["Position"] = Vector(16.479, -4.482, -0.462),
 						["UniqueID"] = "4897407004",
 						["Bone"] = "spine 2",
 						["Name"] = "m98b",

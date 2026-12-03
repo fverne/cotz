@@ -3,7 +3,7 @@ ITEM.description = "Lebedev PL-15 9x19 pistol (Laser), chambered for 9x19mm."
 ITEM.longdesc = "A Russian recoil-operated, locked-breech, semi-automatic pistol, using a modified Browning cam-lock system adapted from the Browning Hi-Power pistol. Built for police and military use, the PL-15's key focus was on ergonomics and safety."
 ITEM.category = "GAMMA Weapons (9x19mm)"
 
-ITEM.model = "models/cotz/gamma/world/pl15_tan_lazup_pl15.mdl"
+ITEM.model = "models/cotz/gamma/world/w_pl15_tan_lazup_pl15.mdl"
 
 ITEM.price = 3400
 ITEM.width = 2
@@ -34,10 +34,10 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(-16.447, -95.444, -31.473),
-						["Model"] = "models/cotz/gamma/world/pl15_tan_lazup_pl15.mdl",
+						["Angles"] = Angle(-21.645, -95.326, -30.628),
+						["Model"] = "models/cotz/gamma/world/w_pl15_tan_lazup_pl15.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(-7.871, 5.477, 2.492),
+						["Position"] = Vector(-7.68, 5.614, 2.705),
 						["UniqueID"] = "4132860441",
 						["Bone"] = "pelvis",
 						["Name"] = "pl15_tan_lazup_pl15",

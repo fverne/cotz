@@ -3,7 +3,7 @@ ITEM.description = "Galil ACE-52, chambered for 7.62x51mm."
 ITEM.longdesc = "The Galil \"ACE\" series is based upon the original design of the IMI Galil, but with a modern design increasing accuracy and lowering weight while maintaining ergonomics, ease of maintenance and reliability under battle conditions. It has since been adopted as a standard service rifle in multiple countries, such as the Chilean Army and People's Army of Vietnam."
 ITEM.category = "GAMMA Weapons (7.62x51mm)"
 
-ITEM.model = "models/cotz/gamma/world/ace21.mdl"
+ITEM.model = "models/cotz/gamma/world/w_ace21.mdl"
 
 ITEM.price = 24500
 ITEM.width = 5
@@ -34,10 +34,10 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/ace21.mdl",
+						["Angles"] = Angle(6.329, -179.248, -178.796),
+						["Model"] = "models/cotz/gamma/world/w_ace21.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(11.011, -5.838, -2.428),
+						["Position"] = Vector(10.948, -5.774, -2.673),
 						["UniqueID"] = "5165487437",
 						["Bone"] = "spine 2",
 						["Name"] = "ace21",

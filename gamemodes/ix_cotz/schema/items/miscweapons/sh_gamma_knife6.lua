@@ -3,7 +3,7 @@ ITEM.description = "OTs-4 Combat Knife, a melee weapon."
 ITEM.longdesc = "A Russian combat knife with a long straight blade and a broad crossguard."
 ITEM.category = "GAMMA Weapons (Melee)"
 
-ITEM.model = "models/cotz/gamma/world/knife6.mdl"
+ITEM.model = "models/cotz/gamma/world/w_knife6.mdl"
 
 ITEM.price = 53950
 ITEM.width = 2
@@ -36,7 +36,7 @@ ITEM.pacData = {
 					},
 					["self"] = {
 						["Angles"] = Angle(6.663, 15.271, -7.918),
-						["Model"] = "models/cotz/gamma/world/knife6.mdl",
+						["Model"] = "models/cotz/gamma/world/w_knife6.mdl",
 						["ClassName"] = "model",
 						["Position"] = Vector(12.459, -0.863, -4.635),
 						["UniqueID"] = "3529781843",

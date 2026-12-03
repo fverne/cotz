@@ -3,7 +3,7 @@ ITEM.description = "Makarov PM Pistol 9x18 converted to fire 9x19mm ammunition."
 ITEM.longdesc = "The conversion takes 9x19mm ammunition. Check the chambering before loading rounds intended for a standard Makarov PM Pistol 9x18."
 ITEM.category = "GAMMA Weapons (9x19mm)"
 
-ITEM.model = "models/cotz/gamma/world/pm_custom_lazup_pl15.mdl"
+ITEM.model = "models/cotz/gamma/world/w_pm_custom_lazup_pl15.mdl"
 
 ITEM.price = 900
 ITEM.width = 2
@@ -35,7 +35,7 @@ ITEM.pacData = {
 					},
 					["self"] = {
 						["Angles"] = Angle(-16.447, -95.444, -31.473),
-						["Model"] = "models/cotz/gamma/world/pm_custom_lazup_pl15.mdl",
+						["Model"] = "models/cotz/gamma/world/w_pm_custom_lazup_pl15.mdl",
 						["ClassName"] = "model",
 						["Position"] = Vector(-7.91, 4.689, 2.683),
 						["UniqueID"] = "3554229657",

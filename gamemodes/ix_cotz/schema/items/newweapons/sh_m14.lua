@@ -1,7 +1,7 @@
 ITEM.name = "M14 EBR"
 ITEM.description = "A selective-fire M14 rifle chambered in 7.62x51mm."
 ITEM.longdesc = "The EBR chassis gives the M14 an adjustable stock and rail space for optics. Its steel action and chassis make this a substantial rifle to carry."
-ITEM.model = "models/cotz/gamma/world/mk14.mdl"
+ITEM.model = "models/cotz/gamma/world/w_mk14.mdl"
 ITEM.exRender = true
 ITEM.class = "cw_cotz_gamma_mk14"
 ITEM.weaponCategory = "primary"
@@ -35,7 +35,7 @@ ITEM.pacData = {
 					},
 					["self"] = {
 						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/mk14.mdl",
+						["Model"] = "models/cotz/gamma/world/w_mk14.mdl",
 						["ClassName"] = "model",
 						["Position"] = Vector(15.842, -5.207, -2.731),
 						["UniqueID"] = "3473242300",

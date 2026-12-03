@@ -1,7 +1,7 @@
 ITEM.name = "P99"
 ITEM.description= "A German handgun, firing the 9x19mm cartridge."
 ITEM.longdesc = "The Walther P99 is a semi-automatic pistol developed by the German company Carl Walther GmbH Sportwaffen of Ulm.\nIt is designed for law enforcement, security forces and the civilian shooting market as a replacement for the Walther P5 and the P88."
-ITEM.model = "models/cotz/gamma/world/walther_p99.mdl"
+ITEM.model = "models/cotz/gamma/world/w_walther.mdl"
 ITEM.exRender = true
 ITEM.class = "cw_p99"
 ITEM.weaponCategory = "secondary"
@@ -35,7 +35,7 @@ ITEM.pacData = {
 					},
 					["self"] = {
 						["Angles"] = Angle(-16.447, -95.444, -31.473),
-						["Model"] = "models/cotz/gamma/world/walther_p99.mdl",
+						["Model"] = "models/cotz/gamma/world/w_walther.mdl",
 						["ClassName"] = "model",
 						["Position"] = Vector(-8.176, 5.135, 2.392),
 						["UniqueID"] = "2585366579",

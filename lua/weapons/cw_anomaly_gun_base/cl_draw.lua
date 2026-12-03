@@ -133,7 +133,7 @@ end
 
 function SWEP:DrawHUD()
 	baseclass.Get("cw_base").DrawHUD(self)
-	if self.dt.State ~= CW_AIMING then return end
+	if self.dt.State ~= CW_AIMING or self:IsUsingCotzBackupAim() then return end
 	local width, height = ScrW(), ScrH()
 	local centerX, centerY = width * 0.5, height * 0.5
 

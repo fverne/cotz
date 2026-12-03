@@ -3,7 +3,7 @@ ITEM.description = "MP-443 Grach converted to fire 9x18mm ammunition."
 ITEM.longdesc = "The conversion takes 9x18mm ammunition. Check the chambering before loading rounds intended for a standard MP-443 Grach."
 ITEM.category = "GAMMA Weapons (9x18mm)"
 
-ITEM.model = "models/cotz/gamma/world/mp443.mdl"
+ITEM.model = "models/cotz/gamma/world/w_mp443.mdl"
 
 ITEM.price = 3400
 ITEM.width = 2
@@ -35,7 +35,7 @@ ITEM.pacData = {
 					},
 					["self"] = {
 						["Angles"] = Angle(-16.447, -95.444, -31.473),
-						["Model"] = "models/cotz/gamma/world/mp443.mdl",
+						["Model"] = "models/cotz/gamma/world/w_mp443.mdl",
 						["ClassName"] = "model",
 						["Position"] = Vector(-8.446, 5.879, 1.899),
 						["UniqueID"] = "3166252514",

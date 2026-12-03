@@ -3,7 +3,7 @@ ITEM.description = "KRISS Vector, chambered for .45 ACP."
 ITEM.longdesc = "A boxy .45 submachine gun whose bolt travels down into the frame behind the magazine."
 ITEM.category = "GAMMA Weapons (.45 ACP)"
 
-ITEM.model = "models/cotz/gamma/world/kriss_vector.mdl"
+ITEM.model = "models/cotz/gamma/world/w_kriss_vector.mdl"
 
 ITEM.price = 14700
 ITEM.width = 3
@@ -34,10 +34,10 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/kriss_vector.mdl",
+						["Angles"] = Angle(6.329, -179.248, -178.796),
+						["Model"] = "models/cotz/gamma/world/w_kriss_vector.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(6.393, -5.502, -5.606),
+						["Position"] = Vector(6.448, -5.474, -6.019),
 						["UniqueID"] = "2853497191",
 						["Bone"] = "spine 2",
 						["Name"] = "kriss_vector",

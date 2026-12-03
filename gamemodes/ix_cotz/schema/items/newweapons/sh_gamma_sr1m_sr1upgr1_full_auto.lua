@@ -3,7 +3,7 @@ ITEM.description = "Serdyukov SR1M Gyurza Custom fitted with a full-auto selecto
 ITEM.longdesc = "The modified Serdyukov SR1M Gyurza Custom can fire a continuous string while the trigger is held. The selector retains the single-shot setting."
 ITEM.category = "GAMMA Weapons (9x21mm)"
 
-ITEM.model = "models/cotz/gamma/world/sr1m_sr1upgr1.mdl"
+ITEM.model = "models/cotz/gamma/world/w_sr1m_sr1upgr1.mdl"
 
 ITEM.price = 3400
 ITEM.width = 2
@@ -35,7 +35,7 @@ ITEM.pacData = {
 					},
 					["self"] = {
 						["Angles"] = Angle(-16.447, -95.444, -31.473),
-						["Model"] = "models/cotz/gamma/world/sr1m_sr1upgr1.mdl",
+						["Model"] = "models/cotz/gamma/world/w_sr1m_sr1upgr1.mdl",
 						["ClassName"] = "model",
 						["Position"] = Vector(-8.751, 5.485, 2.367),
 						["UniqueID"] = "988489132",

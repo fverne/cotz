@@ -3,7 +3,7 @@ ITEM.description = "HS2000 converted to fire 9x18mm ammunition."
 ITEM.longdesc = "The conversion takes 9x18mm ammunition. Check the chambering before loading rounds intended for a standard HS2000."
 ITEM.category = "GAMMA Weapons (9x18mm)"
 
-ITEM.model = "models/cotz/gamma/world/glock_custom.mdl"
+ITEM.model = "models/cotz/gamma/world/w_glock_custom.mdl"
 
 ITEM.price = 1200
 ITEM.width = 2
@@ -35,7 +35,7 @@ ITEM.pacData = {
 					},
 					["self"] = {
 						["Angles"] = Angle(-16.447, -95.444, -31.473),
-						["Model"] = "models/cotz/gamma/world/glock_custom.mdl",
+						["Model"] = "models/cotz/gamma/world/w_glock_custom.mdl",
 						["ClassName"] = "model",
 						["Position"] = Vector(-7.581, 9.67, 1.34),
 						["UniqueID"] = "924274342",

@@ -3,7 +3,7 @@ ITEM.description = "CAR-15 \"Administrator\", chambered for 5.56x45mm."
 ITEM.longdesc = "A CAR-15 with a scope mounted on its flat-top upper and a small reflex sight beside it."
 ITEM.category = "GAMMA Weapons (5.56x45mm)"
 
-ITEM.model = "models/cotz/gamma/world/xm4_admin.mdl"
+ITEM.model = "models/cotz/gamma/world/w_xm4_admin.mdl"
 
 ITEM.price = 31500
 ITEM.width = 5
@@ -20,7 +20,7 @@ ITEM.validAttachments = {}
 ITEM.anomalyInventoryAttachments = true
 
 ITEM.iconCam = {
-	pos = Vector(4.62575, -156.16724, 2.0836),
+	pos = Vector(6.75857, -228.17207, 3.0443),
 	ang = Angle(0, 90, 0),
 	fov = 12.033,
 }
@@ -34,10 +34,10 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/xm4_admin.mdl",
+						["Angles"] = Angle(6.329, -179.248, -178.796),
+						["Model"] = "models/cotz/gamma/world/w_xm4_admin.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(9.296, -6.195, -1.95),
+						["Position"] = Vector(8.483, -6.25, -1.574),
 						["UniqueID"] = "4138690420",
 						["Bone"] = "spine 2",
 						["Name"] = "xm4_admin",

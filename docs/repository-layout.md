@@ -220,9 +220,16 @@ The 9A-91 retains its
 New GAMMA ports use `lua/cotz_gamma/actions.lua` for weapon-specific reload states and
 `lua/cotz_gamma/melee.lua` to configure melee weapons on `cw_cotz_melee_base`. CW renders a magnified
 fixed scope as a full-screen reticle using the port's magnification. Fixed 1x sights use the viewmodel
-lens. Models ship
-in `cotz_gamma_models`. Materials and sounds ship in `cotz_gamma_matsounds`. The new ammunition types are
+lens. The assets ship in four addons. `cotz_gamma_nato_models` and `cotz_gamma_pact_models` hold each side's gun
+models, and `cotz_gamma_nato_matsounds` and `cotz_gamma_pact_matsounds` their materials and sounds. Pact covers
+Soviet, Russian, Warsaw Pact and other Eastern-bloc designs. NATO also carries the shared optics, other
+attachments, hands, textures and melee weapons. The asset tool
+`tools/gamma_slim/gamma_slim_factions.py` decides each gun's side. The new ammunition types are
 available as spawnable items with provisional prices and stack sizes.
+
+GAMMA variants with matching geometry can share compiled models and select a Source skin. The
+`cotz_gamma/model_variants.lua` table selects viewmodels and worldmodels while the SWEP class retains
+its weapon-specific attachment profile. Helix item and PAC3 models use the same world skin.
 
 All melee SWEPs (the NMRiH `tfa_nmrih_*` ports, `cw_anomaly_knife*`/`cw_anomaly_axe*` and the GAMMA
 knives and axes) use `lua/weapons/cw_cotz_melee_base`, which extends Spy's "CW 2.0 - Melee" base
@@ -244,7 +251,9 @@ grip, blade out of the pinky end of the fist. Rebuilding them through the firear
 GAMMA world models are at GAMMA's authored size or, where GAMMA's mesh is off-scale, the real gun's length, with
 their origin on the firing hand's grip, so every gun with the same `holdAng` shares one `holdPos`. Optics,
 launchers and built-in suppressors that only the world model has sit in its `addons` bodygroup, blank by default;
-the MP5K and Vepr-12 world models are made from their viewmodels. Viewmodels with 3DSS iron sights carry an `irons` bodygroup: option 0 shows the
+guns whose world mesh bakes a detachable suppressor or optic into the gun (the MP5K, Vepr-12, AK-105, SVD family
+and others listed in the tool's `VIEW_WORLD`) get world models made from their viewmodels. Viewmodels that drew a
+detachable suppressor all the time have it stripped, so only fixed suppressors and fixed scopes stay on by default. Viewmodels with 3DSS iron sights carry an `irons` bodygroup: option 0 shows the
 sights, option 1 the folded sights or none. Their config's `ironsBodygroup` makes `cotz_gamma/magazine.lua` and
 `smg.lua` set `SWEP.SightBGs`, so CW switches it while an optic is attached. Each GAMMA item's `ITEM.pacData` draws
 the holstered weapon on the player at its slot's shared anchor (back, hip, thigh or chest). The asset tool

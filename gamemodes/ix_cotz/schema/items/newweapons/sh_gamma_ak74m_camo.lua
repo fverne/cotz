@@ -3,7 +3,7 @@ ITEM.description = "AK-74M (Camo), chambered for 5.45x39mm."
 ITEM.longdesc = "An improved version of the AK-74 and the service rifle of the Russian Federation, designed with modern and composite materials to significantly reduce weight and improve accuracy. Each AK-74M is fitted with a side-rail bracket for mounting optics."
 ITEM.category = "GAMMA Weapons (5.45x39mm)"
 
-ITEM.model = "models/cotz/gamma/world/ak74m_camo.mdl"
+ITEM.model = "models/cotz/gamma/world/w_ak74m.mdl"
 
 ITEM.price = 18500
 ITEM.width = 5
@@ -34,10 +34,10 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/ak74m_camo.mdl",
+						["Angles"] = Angle(6.329, -179.248, -178.796),
+						["Model"] = "models/cotz/gamma/world/w_ak74m.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(11.852, -5.1, -3.427),
+						["Position"] = Vector(11.822, -5.038, -3.646),
 						["UniqueID"] = "1330106946",
 						["Bone"] = "spine 2",
 						["Name"] = "ak74m_camo",

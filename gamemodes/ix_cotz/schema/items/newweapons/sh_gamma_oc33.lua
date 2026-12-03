@@ -3,7 +3,7 @@ ITEM.description = "OTs-33 \"Pernach\", chambered for 9x18mm."
 ITEM.longdesc = "Developed to replace the Stechkin APS in special paramilitary units, the OTs-33 is a blowback-operated pistol capable of automatic and semi-automatic fire. The Pernach was specifically tasked with resolving the difficulty of controlling recoil in full-auto mode present in the Stechkin APS pistol and simplifying it for combat deployment. It is cheaper to manufacture, more controllable and boasts improved recoil."
 ITEM.category = "GAMMA Weapons (9x18mm)"
 
-ITEM.model = "models/cotz/gamma/world/oc33.mdl"
+ITEM.model = "models/cotz/gamma/world/w_oc33.mdl"
 
 ITEM.price = 8500
 ITEM.width = 2
@@ -34,10 +34,10 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(-16.447, -95.444, -31.473),
-						["Model"] = "models/cotz/gamma/world/oc33.mdl",
+						["Angles"] = Angle(-21.645, -95.326, -30.628),
+						["Model"] = "models/cotz/gamma/world/w_oc33.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(-7.654, 6.588, 2.832),
+						["Position"] = Vector(-7.473, 6.753, 2.942),
 						["UniqueID"] = "4540800412",
 						["Bone"] = "pelvis",
 						["Name"] = "oc33",

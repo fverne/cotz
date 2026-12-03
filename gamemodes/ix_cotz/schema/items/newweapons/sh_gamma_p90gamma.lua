@@ -3,7 +3,7 @@ ITEM.description = "FN P90 (P90GAMMA), chambered for 5.7x28mm."
 ITEM.longdesc = "The FN P90 is the sister gun to the FN FiveSeven pistol, developed alongside it and its special cartridge, the 5.7x28mm.\nIntending to replace the classic 9x19mm pistol round, it hasn't quite worked out yet, making this a niche weapon.\nThe weapon is rare and so is its ammo."
 ITEM.category = "GAMMA Weapons (5.7x28mm)"
 
-ITEM.model = "models/cotz/gamma/world/p90gamma.mdl"
+ITEM.model = "models/cotz/gamma/world/w_p90gamma.mdl"
 
 ITEM.price = 19000
 ITEM.width = 3
@@ -34,10 +34,10 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/p90gamma.mdl",
+						["Angles"] = Angle(6.329, -179.248, -178.796),
+						["Model"] = "models/cotz/gamma/world/w_p90gamma.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(2.476, -5.721, -1.645),
+						["Position"] = Vector(2.39, -5.688, -2.202),
 						["UniqueID"] = "4298120027",
 						["Bone"] = "spine 2",
 						["Name"] = "p90gamma",

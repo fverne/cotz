@@ -3,7 +3,7 @@ ITEM.description = "SKS (B), chambered for 7.62x39mm."
 ITEM.longdesc = "A semi-automatic, gas-operated, self-loading carbine used primarily during the Cold War, the SKS still sees service today with second-line and reserve army units. As it lacked a fire select and was limited to 10 rounds, it was made obsolete by the AK-47."
 ITEM.category = "GAMMA Weapons (7.62x39mm)"
 
-ITEM.model = "models/cotz/gamma/world/sks_b.mdl"
+ITEM.model = "models/cotz/gamma/world/w_sks_b.mdl"
 
 ITEM.price = 13500
 ITEM.width = 5
@@ -34,10 +34,10 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/sks_b.mdl",
+						["Angles"] = Angle(6.329, -179.248, -178.796),
+						["Model"] = "models/cotz/gamma/world/w_sks_b.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(14.073, -5.055, -2.824),
+						["Position"] = Vector(14.02, -4.98, -2.962),
 						["UniqueID"] = "3601257736",
 						["Bone"] = "spine 2",
 						["Name"] = "sks_b",

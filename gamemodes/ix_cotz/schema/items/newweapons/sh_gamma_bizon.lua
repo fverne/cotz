@@ -3,7 +3,7 @@ ITEM.description = "PP-19 Bizon, chambered for 9x18mm."
 ITEM.longdesc = "Developed at the request of the Russian Ministry of Internal Affairs for counter-terrorist and law enforcement units that needed a lightweight weapon capable of fast and accurate fire at close ranges. The Bizon is most notable for it's distinctive under-barrel helical magazine."
 ITEM.category = "GAMMA Weapons (9x18mm)"
 
-ITEM.model = "models/cotz/gamma/world/bizon.mdl"
+ITEM.model = "models/cotz/gamma/world/w_bizon.mdl"
 
 ITEM.price = 16000
 ITEM.width = 3
@@ -20,7 +20,7 @@ ITEM.validAttachments = {}
 ITEM.anomalyInventoryAttachments = true
 
 ITEM.iconCam = {
-	pos = Vector(4.07399, -273.87775, 2.01049),
+	pos = Vector(5.47024, -367.74187, 2.69953),
 	ang = Angle(0, 90, 0),
 	fov = 6.111,
 }
@@ -34,10 +34,10 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/bizon.mdl",
+						["Angles"] = Angle(6.329, -179.248, -178.796),
+						["Model"] = "models/cotz/gamma/world/w_bizon.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(8.747, -5.546, -2.073),
+						["Position"] = Vector(7.201, -4.932, -2.345),
 						["UniqueID"] = "1508514156",
 						["Bone"] = "spine 2",
 						["Name"] = "bizon",

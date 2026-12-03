@@ -1,7 +1,7 @@
 ITEM.name = "TOZ-34 Hunting Shotgun"
 ITEM.description= "A break-action hunting shotgun firing 12 gauge shells."
 ITEM.longdesc = "A double barrel hunting shotgun, a classic Russian design popular with hunters and loners alike.\nThe cheap price and long barrel makes it useful for engaging animals and unarmed targets at ranges up to fifty meters.\nThe over-and-under barrel placement helps to place shots in the center, but makes the gun more mechanically complex."
-ITEM.model = "models/cotz/gamma/world/toz34.mdl"
+ITEM.model = "models/cotz/gamma/world/w_toz34.mdl"
 ITEM.exRender = true
 ITEM.class = "cw_toz34"
 ITEM.weaponCategory = "primary"
@@ -35,7 +35,7 @@ ITEM.pacData = {
 					},
 					["self"] = {
 						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/toz34.mdl",
+						["Model"] = "models/cotz/gamma/world/w_toz34.mdl",
 						["ClassName"] = "model",
 						["Position"] = Vector(14.272, -5.687, -4.886),
 						["UniqueID"] = "218602097",

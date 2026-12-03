@@ -1,7 +1,7 @@
 ITEM.name = "Accuracy International AWSM"
 ITEM.description = "A British bolt-action precision rifle chambered in .338 Lapua."
 ITEM.longdesc = "The AWSM uses a rigid chassis to support a heavy barrel. An adjustable cheekpiece aligns the shooter behind the scope."
-ITEM.model = "models/cotz/gamma/world/l96a1m.mdl"
+ITEM.model = "models/cotz/gamma/world/w_l96a1m.mdl"
 ITEM.exRender = true
 ITEM.class = "cw_cotz_gamma_l96a1m"
 ITEM.weaponCategory = "primary"
@@ -37,7 +37,7 @@ ITEM.pacData = {
 					},
 					["self"] = {
 						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/l96a1m.mdl",
+						["Model"] = "models/cotz/gamma/world/w_l96a1m.mdl",
 						["ClassName"] = "model",
 						["Position"] = Vector(14.885, -4.606, -0.039),
 						["UniqueID"] = "1005758942",

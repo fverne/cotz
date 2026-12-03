@@ -3,7 +3,7 @@ ITEM.description = "OTs-33 \"Pernach\" converted to fire 9x19mm ammunition."
 ITEM.longdesc = "The conversion takes 9x19mm ammunition. Check the chambering before loading rounds intended for a standard OTs-33 \"Pernach\"."
 ITEM.category = "GAMMA Weapons (9x19mm)"
 
-ITEM.model = "models/cotz/gamma/world/oc33.mdl"
+ITEM.model = "models/cotz/gamma/world/w_oc33.mdl"
 
 ITEM.price = 8500
 ITEM.width = 2
@@ -35,7 +35,7 @@ ITEM.pacData = {
 					},
 					["self"] = {
 						["Angles"] = Angle(-16.447, -95.444, -31.473),
-						["Model"] = "models/cotz/gamma/world/oc33.mdl",
+						["Model"] = "models/cotz/gamma/world/w_oc33.mdl",
 						["ClassName"] = "model",
 						["Position"] = Vector(-7.654, 6.588, 2.832),
 						["UniqueID"] = "2534272159",

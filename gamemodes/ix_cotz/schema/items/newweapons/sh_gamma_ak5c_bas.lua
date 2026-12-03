@@ -3,7 +3,7 @@ ITEM.description = "AK 5C, chambered for 5.56x45mm."
 ITEM.longdesc = "A version of the FN FNC assault rifle made for the Swedish Armed Forces and modified to adapt to the partially subarctic Swedish climate. The AK 5C is the modernized version of the original AK 5 with improvements including a new rail system, iron sights and bolt catch."
 ITEM.category = "GAMMA Weapons (5.56x45mm)"
 
-ITEM.model = "models/cotz/gamma/world/ak5c_bas.mdl"
+ITEM.model = "models/cotz/gamma/world/w_ak5c_bas.mdl"
 
 ITEM.price = 17000
 ITEM.width = 5
@@ -34,10 +34,10 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/ak5c_bas.mdl",
+						["Angles"] = Angle(6.329, -179.248, -178.796),
+						["Model"] = "models/cotz/gamma/world/w_ak5c_bas.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(9.719, -5.778, -2.03),
+						["Position"] = Vector(9.642, -5.717, -2.323),
 						["UniqueID"] = "2894379291",
 						["Bone"] = "spine 2",
 						["Name"] = "ak5c_bas",

@@ -204,6 +204,7 @@ weapon.ActualSightPos = Vector(1, 2, 3)
 weapon.AimPos = weapon.ActualSightPos
 weapon.BlendPos = weapon.AimPos
 weapon.freeAimOn = false
+weapon.IsUsingCotzBackupAim = function(self) return self.usingBackup == true end
 weapon.cotzAimModel = {
 	active = true, model = opticPath,
 	pos = Vector(), angle = Angle(), size = Vector(0.3, 0.3, 0.3), _staticRel = true,
@@ -218,11 +219,36 @@ close((current - origin):Dot(camera:Forward()), 0)
 assert(cached == 2, "moving the viewmodel must rebuild its mount bones before drawing")
 
 current = origin
-weapon.AimPos = Vector()
+weapon.usingBackup = true
 weapon:CenterCotzOptic()
-assert(current == origin, "backup sights must use their own aim")
-weapon.AimPos = weapon.ActualSightPos
+assert(current == origin, "backup sights can share a primary position while using their own angle")
+weapon.usingBackup = false
 weapon.freeAimOn = true
 weapon:CenterCotzOptic()
 assert(current == origin, "Free Aim must keep its weapon-relative pose")
+
+local boundsMin, boundsMax = Vector(-4, -2, -1), Vector(5, 3, 2)
+local mountPos, mountAng = origin + Vector(0, -2, 0), Angle(0, 30, 45)
+weapon.cotzAimModel.ent = {
+	GetModelBounds = function() return boundsMin, boundsMax end,
+}
+weapon.CW_VM.GetRight = function() return Angle():Right() end
+weapon.getStaticMountOrientation = function() return mountPos, mountAng end
+IsValid = function(entity) return entity ~= nil end
+
+for _, flip in ipairs({false, true}) do
+	weapon.ViewModelFlip = flip
+	local right = weapon.CW_VM:GetRight() * (flip and -1 or 1)
+	local edge = -math.huge
+	for _, x in ipairs({boundsMin.x, boundsMax.x}) do
+		for _, y in ipairs({boundsMin.y, boundsMax.y}) do
+			for _, z in ipairs({boundsMin.z, boundsMax.z}) do
+				local point = LocalToWorld(Vector(x, y, z) * weapon.cotzAimModel.size, Angle(), mountPos, mountAng)
+				edge = math.max(edge, (point - origin):Dot(right))
+			end
+		end
+	end
+	close(weapon:GetCotzOpticSideExtent(), edge)
+end
+
 print("weapon reticle spec passed")

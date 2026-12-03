@@ -3,7 +3,7 @@ ITEM.description = "KS-23M \"Vorkuta\", chambered for 23x75mm."
 ITEM.longdesc = "At its core, the KS-23 is a manually-actuated, pump-action \"shotgun\" that fires unique 23mm shells. Though, while displaying an appearance more akin to a shotgun, the Russians designated the KS-23 as a \"Special Carbine\" due to its large-caliber rifled 700mm barrel when compared to the standard smoothbore barrels of conventional shotguns."
 ITEM.category = "GAMMA Weapons (23x75mm)"
 
-ITEM.model = "models/cotz/gamma/world/ks23_vorkuta.mdl"
+ITEM.model = "models/cotz/gamma/world/w_ks23_vorkuta.mdl"
 
 ITEM.price = 8000
 ITEM.width = 4
@@ -34,10 +34,10 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/ks23_vorkuta.mdl",
+						["Angles"] = Angle(6.329, -179.248, -178.796),
+						["Model"] = "models/cotz/gamma/world/w_ks23_vorkuta.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(10.661, -5.13, -4.028),
+						["Position"] = Vector(10.654, -5.076, -4.289),
 						["UniqueID"] = "1132652500",
 						["Bone"] = "spine 2",
 						["Name"] = "ks23_vorkuta",

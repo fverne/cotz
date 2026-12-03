@@ -3,7 +3,7 @@ ITEM.description = "Mk 14 EBR, chambered for 7.62x51mm."
 ITEM.longdesc = "The Mk 14 Enhanced Battle Rifle is an American military selective-fire battle rifle and a designated marksman rifle originally built for USSOCOM. Known for it's incredible long range accuracy, modularity and controllable recoil, the EBR is a favorite among many."
 ITEM.category = "GAMMA Weapons (7.62x51mm)"
 
-ITEM.model = "models/cotz/gamma/world/mk14.mdl"
+ITEM.model = "models/cotz/gamma/world/w_mk14.mdl"
 
 ITEM.price = 34250
 ITEM.width = 6
@@ -34,10 +34,10 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/mk14.mdl",
+						["Angles"] = Angle(6.329, -179.248, -178.796),
+						["Model"] = "models/cotz/gamma/world/w_mk14.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(15.842, -5.207, -2.731),
+						["Position"] = Vector(15.785, -5.124, -2.803),
 						["UniqueID"] = "4953334346",
 						["Bone"] = "spine 2",
 						["Name"] = "mk14",

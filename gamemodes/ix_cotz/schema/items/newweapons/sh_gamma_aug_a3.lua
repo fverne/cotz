@@ -3,7 +3,7 @@ ITEM.description = "Steyr AUG A3, chambered for 5.56x45mm."
 ITEM.longdesc = "Chambered in 5.56x45 NATO. Steyr AUG A3 is a further improvement of both the A1 and A2. Having the same Picatinny Rail integration as the A2 in full-length, as well as coming with an external bolt release located above the magwell, the rifle is easily able to fit any ironsight or reflex sight, including any scope."
 ITEM.category = "GAMMA Weapons (5.56x45mm)"
 
-ITEM.model = "models/cotz/gamma/world/aug_a3.mdl"
+ITEM.model = "models/cotz/gamma/world/w_aug_a3.mdl"
 
 ITEM.price = 33000
 ITEM.width = 5
@@ -34,10 +34,10 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/aug_a3.mdl",
+						["Angles"] = Angle(6.329, -179.248, -178.796),
+						["Model"] = "models/cotz/gamma/world/w_aug_a3.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(6.205, -5.695, -2.772),
+						["Position"] = Vector(6.157, -5.653, -3.192),
 						["UniqueID"] = "4137381594",
 						["Bone"] = "spine 2",
 						["Name"] = "aug_a3",

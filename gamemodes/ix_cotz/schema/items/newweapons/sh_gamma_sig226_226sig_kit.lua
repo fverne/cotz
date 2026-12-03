@@ -3,7 +3,7 @@ ITEM.description = "SIG P226R Custom [Kit #2], chambered for 9x19mm."
 ITEM.longdesc = "The P226 set the standard by which all other combat handguns are measured. Serving alongside the U.S. Navy SEALs for decades and seeing action around the globe, its accuracy and reliability have earned its reputation as the premiere combat pistol. The custom features a threaded barrel, ergonomic grip plates and optical sight with mounting plate."
 ITEM.category = "GAMMA Weapons (9x19mm)"
 
-ITEM.model = "models/cotz/gamma/world/sig226_226sig_kit.mdl"
+ITEM.model = "models/cotz/gamma/world/w_sig226_226sig_kit.mdl"
 
 ITEM.price = 6900
 ITEM.width = 2
@@ -34,10 +34,10 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(-16.447, -95.444, -31.473),
-						["Model"] = "models/cotz/gamma/world/sig226_226sig_kit.mdl",
+						["Angles"] = Angle(-21.645, -95.326, -30.628),
+						["Model"] = "models/cotz/gamma/world/w_sig226_226sig_kit.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(-8.896, 5.967, 1.457),
+						["Position"] = Vector(-8.703, 6, 1.624),
 						["UniqueID"] = "2218889485",
 						["Bone"] = "pelvis",
 						["Name"] = "sig226_226sig_kit",

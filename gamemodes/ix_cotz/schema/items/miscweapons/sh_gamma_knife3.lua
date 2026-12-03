@@ -3,7 +3,7 @@ ITEM.description = "Hunting Knife, a melee weapon."
 ITEM.longdesc = "A hunting knife with a deep belly for skinning and a guard that keeps fingers off the edge."
 ITEM.category = "GAMMA Weapons (Melee)"
 
-ITEM.model = "models/cotz/gamma/world/knife3.mdl"
+ITEM.model = "models/cotz/gamma/world/w_knife3.mdl"
 
 ITEM.price = 53950
 ITEM.width = 2
@@ -36,7 +36,7 @@ ITEM.pacData = {
 					},
 					["self"] = {
 						["Angles"] = Angle(6.663, 15.271, -7.918),
-						["Model"] = "models/cotz/gamma/world/knife3.mdl",
+						["Model"] = "models/cotz/gamma/world/w_knife3.mdl",
 						["ClassName"] = "model",
 						["Position"] = Vector(11.98, -0.889, -4.506),
 						["UniqueID"] = "4304146932",

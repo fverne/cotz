@@ -66,9 +66,10 @@ include("cotz_gamma/magazine.lua")(SWEP, {
 	optics = {
 		{
 			id = "md_cmore",
-			model = "models/cotz/gamma/attachments/cmore_cmore_0460b7e2e1.mdl",
+			model = "models/cotz/gamma/attachments/c_cmore_cmore_6dfc77dd5a.mdl",
 			pos = Vector(-12.2993, 0.1701, 2.5583),
-			angle = Angle(-0, -0, 0),
+			angle = Angle(0, 0, 0),
+			size = Vector(0.9818, 0.9818, 0.9818),
 			aimField = "Cmore",
 			aimPos = Vector(-1.717, -4.0565, 1.6606),
 			aimAng = Vector(0.0207, 0.0327, -6.7123),
@@ -150,10 +151,10 @@ include("cotz_gamma/magazine.lua")(SWEP, {
 		},
 		{
 			id = "md_rmr",
-			model = "models/cotz/gamma/attachments/rmr_rmr_10dd253d07.mdl",
+			model = "models/cotz/gamma/attachments/c_rmr_rmr_7df7ab2ab6.mdl",
 			pos = Vector(-13.6127, 0.1683, 2.6572),
 			angle = Angle(0, 0, 0),
-			size = Vector(1.1107, 1.1107, 1.1107),
+			size = Vector(1.1446, 1.1446, 1.1446),
 			aimField = "RMR",
 			aimPos = Vector(-1.7267, -4.0565, 1.5621),
 			aimAng = Vector(0.0207, 0.0327, -6.7123),

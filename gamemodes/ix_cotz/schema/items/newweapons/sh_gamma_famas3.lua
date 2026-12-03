@@ -3,7 +3,7 @@ ITEM.description = "FAMAS F1, chambered for 5.56x45mm."
 ITEM.longdesc = "The FAMAS is the French army's service rifle, one of the more well-known bullpup designs. It has a large carrying handle with scope attachment slots.\nThis one is the older F1 variant, denoted by the straight magazine and a lack of an extended handguard. It's a very fast rifle at 1000 RPM and has thus found it's use in close quarters faction combat."
 ITEM.category = "GAMMA Weapons (5.56x45mm)"
 
-ITEM.model = "models/cotz/gamma/world/famas3.mdl"
+ITEM.model = "models/cotz/gamma/world/w_famas3.mdl"
 
 ITEM.price = 23700
 ITEM.width = 5
@@ -34,10 +34,10 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/famas3.mdl",
+						["Angles"] = Angle(6.329, -179.248, -178.796),
+						["Model"] = "models/cotz/gamma/world/w_famas3.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(6.703, -5.002, -2.091),
+						["Position"] = Vector(6.628, -4.953, -2.498),
 						["UniqueID"] = "1519587779",
 						["Bone"] = "spine 2",
 						["Name"] = "famas3",

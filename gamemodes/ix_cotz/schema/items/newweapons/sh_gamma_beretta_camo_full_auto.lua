@@ -3,7 +3,7 @@ ITEM.description = "Beretta Px4 Storm fitted with a full-auto selector."
 ITEM.longdesc = "The modified Beretta Px4 Storm can fire a continuous string while the trigger is held. The selector retains the single-shot setting."
 ITEM.category = "GAMMA Weapons (9x19mm)"
 
-ITEM.model = "models/cotz/gamma/world/beretta_camo.mdl"
+ITEM.model = "models/cotz/gamma/world/w_beretta_camo.mdl"
 
 ITEM.price = 3000
 ITEM.width = 2
@@ -35,7 +35,7 @@ ITEM.pacData = {
 					},
 					["self"] = {
 						["Angles"] = Angle(-16.447, -95.444, -31.473),
-						["Model"] = "models/cotz/gamma/world/beretta_camo.mdl",
+						["Model"] = "models/cotz/gamma/world/w_beretta_camo.mdl",
 						["ClassName"] = "model",
 						["Position"] = Vector(-8.565, 5.86, 2.161),
 						["UniqueID"] = "3038253035",

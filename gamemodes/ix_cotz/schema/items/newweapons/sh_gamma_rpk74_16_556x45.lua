@@ -3,7 +3,7 @@ ITEM.description = "RPK-16 LMG converted to fire 5.56x45mm ammunition."
 ITEM.longdesc = "The conversion takes 5.56x45mm ammunition. Check the chambering before loading rounds intended for a standard RPK-16 LMG."
 ITEM.category = "GAMMA Weapons (5.56x45mm)"
 
-ITEM.model = "models/cotz/gamma/world/rpk74_16.mdl"
+ITEM.model = "models/cotz/gamma/world/w_rpk74_16.mdl"
 
 ITEM.price = 37500
 ITEM.width = 6
@@ -35,7 +35,7 @@ ITEM.pacData = {
 					},
 					["self"] = {
 						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/rpk74_16.mdl",
+						["Model"] = "models/cotz/gamma/world/w_rpk74_16.mdl",
 						["ClassName"] = "model",
 						["Position"] = Vector(10.425, -4.796, -3.576),
 						["UniqueID"] = "1049559542",

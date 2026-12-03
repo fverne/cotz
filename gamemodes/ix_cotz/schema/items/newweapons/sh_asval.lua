@@ -1,7 +1,7 @@
 ITEM.name = "AS Val"
 ITEM.description= "A silenced special forces assault rifle chambered for 9x39mm."
 ITEM.longdesc = "The AS 'Val' is a Soviet-designed assault rifle featuring an integrated suppressor.\nIts effective range is approximately 300 m, as it uses heavy subsonic 9x39mm SP-6 (high-performance armor-piercing) ammunition\nThe 'Val' has two modes of fire, semi-automatic and fully automatic fire at a rate of 900 RPM.\nAccording to its users, the 'Val' is reliable, accurate, and well liked.\nIt is a must have when getting the jump on your enemies is crucial."
-ITEM.model = "models/cotz/gamma/world/val.mdl"
+ITEM.model = "models/cotz/gamma/world/w_val.mdl"
 ITEM.exRender = true
 ITEM.class = "cw_asval"
 ITEM.weaponCategory = "primary"
@@ -35,7 +35,7 @@ ITEM.pacData = {
 					},
 					["self"] = {
 						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/val.mdl",
+						["Model"] = "models/cotz/gamma/world/w_val.mdl",
 						["ClassName"] = "model",
 						["Position"] = Vector(9.756, -4.677, -3.696),
 						["UniqueID"] = "2326707928",

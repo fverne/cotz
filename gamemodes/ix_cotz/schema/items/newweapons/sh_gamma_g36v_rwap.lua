@@ -3,7 +3,7 @@ ITEM.description = "G36 [v_rwap], chambered for 5.56x45mm."
 ITEM.longdesc = "The G36's carry handle houses its own optic, and a small red dot sits on top of it."
 ITEM.category = "GAMMA Weapons (5.56x45mm)"
 
-ITEM.model = "models/cotz/gamma/world/g36v_rwap.mdl"
+ITEM.model = "models/cotz/gamma/world/w_g36v_rwap.mdl"
 
 ITEM.price = 27500
 ITEM.width = 5
@@ -34,10 +34,10 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/g36v_rwap.mdl",
+						["Angles"] = Angle(6.329, -179.248, -178.796),
+						["Model"] = "models/cotz/gamma/world/w_g36v_rwap.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(10.231, -5.089, -2.087),
+						["Position"] = Vector(10.154, -5.026, -2.365),
 						["UniqueID"] = "1804040421",
 						["Bone"] = "spine 2",
 						["Name"] = "g36v_rwap",

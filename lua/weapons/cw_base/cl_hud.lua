@@ -133,6 +133,10 @@ function SWEP:DrawHUD()
 	UCT = UnPredictedCurTime()
 
 	if self.dt.State == CW_AIMING then
+		self:DrawCotzCantedReticle(x, y)
+	end
+
+	if self.dt.State == CW_AIMING and not self:IsUsingCotzBackupAim() then
 		-- if we have M203 mode enabled, but have no rounds in it, OR if we don't have M203 enabled, let us draw the overlays
 		if (self.dt.M203Active and (not self.M203Chamber or CustomizableWeaponry.grenadeTypes:canUseProperSights(self.Grenade40MM))) or not self.dt.M203Active then
 			local simpleTelescopics = not self:canUseComplexTelescopics()

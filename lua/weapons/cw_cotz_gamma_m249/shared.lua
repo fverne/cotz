@@ -65,9 +65,10 @@ include("cotz_gamma/magazine.lua")(SWEP, {
 	optics = {
 		{
 			id = "md_aimpoint",
-			model = "models/cotz/gamma/attachments/aimpoint_ac10632_2e3f22a5e1.mdl",
-			pos = Vector(-18.3539, -0.0276, 2.6056),
-			angle = Angle(0, 0, 0),
+			model = "models/cotz/gamma/attachments/aimpoint_ac10632_0982af84ed.mdl",
+			pos = Vector(-18.3536, -0.0275, 2.6054),
+			angle = Angle(-0.0053, 0.0019, 0.0119),
+			size = Vector(0.9911, 0.9911, 0.9911),
 			aimField = "Aimpoint",
 			aimPos = Vector(-2.1115, -1.7441, 1.9795),
 			aimAng = Vector(-0.1575, -0.1407, -7.1587),

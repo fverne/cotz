@@ -3,7 +3,7 @@ ITEM.description = "VSK-94, chambered for 9x39mm."
 ITEM.longdesc = "A skeleton stock and full-length suppressor extend the compact 9A-91-derived receiver at either end."
 ITEM.category = "GAMMA Weapons (9x39mm)"
 
-ITEM.model = "models/cotz/gamma/world/vsk94.mdl"
+ITEM.model = "models/cotz/gamma/world/w_vsk94.mdl"
 
 ITEM.price = 35500
 ITEM.width = 5
@@ -34,10 +34,10 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/vsk94.mdl",
+						["Angles"] = Angle(6.329, -179.248, -178.796),
+						["Model"] = "models/cotz/gamma/world/w_vsk94.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(3.625, -4.886, -3.611),
+						["Position"] = Vector(3.607, -4.859, -4.129),
 						["UniqueID"] = "3679894926",
 						["Bone"] = "spine 2",
 						["Name"] = "vsk94",

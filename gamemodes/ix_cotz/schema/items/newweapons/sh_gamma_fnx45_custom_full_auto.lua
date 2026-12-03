@@ -3,7 +3,7 @@ ITEM.description = "FNX-45 [custom] fitted with a full-auto selector."
 ITEM.longdesc = "The modified FNX-45 [custom] can fire a continuous string while the trigger is held. The selector retains the single-shot setting."
 ITEM.category = "GAMMA Weapons (.45 ACP)"
 
-ITEM.model = "models/cotz/gamma/world/fnx45_custom.mdl"
+ITEM.model = "models/cotz/gamma/world/w_fnx45_custom.mdl"
 
 ITEM.price = 8000
 ITEM.width = 2
@@ -35,7 +35,7 @@ ITEM.pacData = {
 					},
 					["self"] = {
 						["Angles"] = Angle(-16.447, -95.444, -31.473),
-						["Model"] = "models/cotz/gamma/world/fnx45_custom.mdl",
+						["Model"] = "models/cotz/gamma/world/w_fnx45_custom.mdl",
 						["ClassName"] = "model",
 						["Position"] = Vector(-7.838, 5.498, 1.694),
 						["UniqueID"] = "3631113066",

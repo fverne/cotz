@@ -3,7 +3,7 @@ ITEM.description = "AM-17, chambered for 5.45x39mm."
 ITEM.longdesc = "A short, modern Russian carbine with a railed upper and a folding stock."
 ITEM.category = "GAMMA Weapons (5.45x39mm)"
 
-ITEM.model = "models/cotz/gamma/world/am17.mdl"
+ITEM.model = "models/cotz/gamma/world/w_am17.mdl"
 
 ITEM.price = 15000
 ITEM.width = 5
@@ -34,10 +34,10 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/am17.mdl",
+						["Angles"] = Angle(6.329, -179.248, -178.796),
+						["Model"] = "models/cotz/gamma/world/w_am17.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(8.503, -4.95, -3.202),
+						["Position"] = Vector(8.467, -4.9, -3.543),
 						["UniqueID"] = "4010304979",
 						["Bone"] = "spine 2",
 						["Name"] = "am17",

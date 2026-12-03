@@ -3,7 +3,7 @@ ITEM.description = "Colt M1911A1 (Duty), chambered for .45 ACP."
 ITEM.longdesc = "Designed by John Browning, the M1911 is an extremely reliable and robust pistol that remained the standard-issue side arm of the US military from 1911 to 1985. To this day, it remains very popular for military, police and civilian use around the world. The \"Aries\" has been modified with a feather-trigger for faster firing, lightweight parts for easier concealed carry and a tritium ironsight."
 ITEM.category = "GAMMA Weapons (.45 ACP)"
 
-ITEM.model = "models/cotz/gamma/world/colt1911_duty.mdl"
+ITEM.model = "models/cotz/gamma/world/w_colt1911_n.mdl"
 
 ITEM.price = 6600
 ITEM.width = 2
@@ -34,10 +34,10 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(-16.447, -95.444, -31.473),
-						["Model"] = "models/cotz/gamma/world/colt1911_duty.mdl",
+						["Angles"] = Angle(-21.645, -95.326, -30.628),
+						["Model"] = "models/cotz/gamma/world/w_colt1911_n.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(-8.108, 6.115, 1.893),
+						["Position"] = Vector(-7.918, 6.194, 2.049),
 						["UniqueID"] = "5104832456",
 						["Bone"] = "pelvis",
 						["Name"] = "colt1911_duty",

@@ -3,7 +3,7 @@ ITEM.description = "SKS Molot converted to fire 7.62x54mmR ammunition."
 ITEM.longdesc = "The conversion takes 7.62x54mmR ammunition. Check the chambering before loading rounds intended for a standard SKS Molot."
 ITEM.category = "GAMMA Weapons (7.62x54mmR)"
 
-ITEM.model = "models/cotz/gamma/world/sks_molot.mdl"
+ITEM.model = "models/cotz/gamma/world/w_sks_molot.mdl"
 
 ITEM.price = 13500
 ITEM.width = 5
@@ -35,7 +35,7 @@ ITEM.pacData = {
 					},
 					["self"] = {
 						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/sks_molot.mdl",
+						["Model"] = "models/cotz/gamma/world/w_sks_molot.mdl",
 						["ClassName"] = "model",
 						["Position"] = Vector(13.389, -5.059, -3.209),
 						["UniqueID"] = "1935097122",

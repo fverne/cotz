@@ -3,7 +3,7 @@ ITEM.description = "Desert Tech MDR 7.62x51, chambered for 7.62x51mm."
 ITEM.longdesc = "A bullpup rifle with its magazine behind the grip and a long top rail."
 ITEM.category = "GAMMA Weapons (7.62x51mm)"
 
-ITEM.model = "models/cotz/gamma/world/dtmdr_black.mdl"
+ITEM.model = "models/cotz/gamma/world/w_dtmdr_black.mdl"
 
 ITEM.price = 40000
 ITEM.width = 6
@@ -34,10 +34,10 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/dtmdr_black.mdl",
+						["Angles"] = Angle(6.329, -179.248, -178.796),
+						["Model"] = "models/cotz/gamma/world/w_dtmdr_black.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(4.884, -5.645, -2.283),
+						["Position"] = Vector(4.82, -5.605, -2.753),
 						["UniqueID"] = "4316684301",
 						["Bone"] = "spine 2",
 						["Name"] = "dtmdr_black",

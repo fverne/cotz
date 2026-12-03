@@ -3,7 +3,7 @@ ITEM.description = "MSBS Grot C16A2 (TAN), chambered for 5.56x45mm."
 ITEM.longdesc = "A Polish modular rifle with a polymer lower receiver and a long railed handguard."
 ITEM.category = "GAMMA Weapons (5.56x45mm)"
 
-ITEM.model = "models/cotz/gamma/world/grot_tan.mdl"
+ITEM.model = "models/cotz/gamma/world/w_grot_tan.mdl"
 
 ITEM.price = 29000
 ITEM.width = 5
@@ -34,10 +34,10 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/grot_tan.mdl",
+						["Angles"] = Angle(6.329, -179.248, -178.796),
+						["Model"] = "models/cotz/gamma/world/w_grot_tan.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(9.165, -4.409, -2.951),
+						["Position"] = Vector(9.118, -4.355, -3.271),
 						["UniqueID"] = "1871083343",
 						["Bone"] = "spine 2",
 						["Name"] = "grot_tan",

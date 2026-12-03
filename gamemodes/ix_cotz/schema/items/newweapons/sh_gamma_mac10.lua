@@ -3,7 +3,7 @@ ITEM.description = "Ingram MAC-18, chambered for .45 ACP."
 ITEM.longdesc = "A boxy stamped receiver with the magazine in the grip and a telescoping wire stock along its side."
 ITEM.category = "GAMMA Weapons (.45 ACP)"
 
-ITEM.model = "models/cotz/gamma/world/mac10.mdl"
+ITEM.model = "models/cotz/gamma/world/w_mac10.mdl"
 
 ITEM.price = 6000
 ITEM.width = 2
@@ -34,10 +34,10 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/mac10.mdl",
+						["Angles"] = Angle(6.329, -179.248, -178.796),
+						["Model"] = "models/cotz/gamma/world/w_mac10.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(5.859, -4.862, -3.577),
+						["Position"] = Vector(5.838, -4.825, -4.015),
 						["UniqueID"] = "3907012202",
 						["Bone"] = "spine 2",
 						["Name"] = "mac10",

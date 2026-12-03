@@ -1,7 +1,7 @@
 ITEM.name = "RPK-16"
 ITEM.description = "RPK-16, chambered for 5.45x39mm."
 ITEM.longdesc = "Designed as a private venture by Kalashnikov Concern and intended for use by the Russian Army and special forces, the RPK-16 is based on the AK-12 assault rifle and is the proposed replacement for the venerable RPK-74. Capable of a hyperburst fire mode."
-ITEM.model = "models/cotz/gamma/world/rpk74_16.mdl"
+ITEM.model = "models/cotz/gamma/world/w_rpk74_16.mdl"
 ITEM.exRender = true
 ITEM.class = "cw_cotz_gamma_rpk74_16"
 ITEM.weaponCategory = "primary"
@@ -35,7 +35,7 @@ ITEM.pacData = {
 					},
 					["self"] = {
 						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/rpk74_16.mdl",
+						["Model"] = "models/cotz/gamma/world/w_rpk74_16.mdl",
 						["ClassName"] = "model",
 						["Position"] = Vector(10.425, -4.796, -3.576),
 						["UniqueID"] = "1778200122",

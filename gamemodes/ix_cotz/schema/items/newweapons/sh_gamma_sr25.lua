@@ -3,7 +3,7 @@ ITEM.description = "SR-25, chambered for 7.62x51mm."
 ITEM.longdesc = "An AR-15 rifle scaled up to shoot larger cartridges, 60% of the SR-25's parts are interchangeable with AR-15 components. Selling well among civilian shooters who needed an accurate semi-automatic rifle for hunting or target shooting, this rifle also found use within the United State Military. The SR-25 provides military-robust construction and efficient performance, whether engaging close or long-range targets."
 ITEM.category = "GAMMA Weapons (7.62x51mm)"
 
-ITEM.model = "models/cotz/gamma/world/sr25.mdl"
+ITEM.model = "models/cotz/gamma/world/w_sr25.mdl"
 
 ITEM.price = 42000
 ITEM.width = 6
@@ -34,13 +34,13 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/sr25.mdl",
+						["Angles"] = Angle(6.329, -179.248, -178.796),
+						["Model"] = "models/cotz/gamma/world/w_sr25.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(11.685, -5.123, -2.466),
+						["Position"] = Vector(11.621, -5.056, -2.691),
 						["UniqueID"] = "5200550764",
 						["Bone"] = "spine 2",
-						["Name"] = "m14",
+						["Name"] = "sr25",
 					},
 				},
 			},

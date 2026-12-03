@@ -3,7 +3,7 @@ ITEM.description = "Type 63, chambered for 7.62x39mm."
 ITEM.longdesc = "A fully-automatic, rotating bolt assault rifle bearing a striking resemblance to the Soviet-made SKS. The Type 63 was intended to replace the Type 56 semi-automatic carbine in Chinese service when military infantry needed a compromise between firepower and long range accuracy."
 ITEM.category = "GAMMA Weapons (7.62x39mm)"
 
-ITEM.model = "models/cotz/gamma/world/type63.mdl"
+ITEM.model = "models/cotz/gamma/world/w_type63.mdl"
 
 ITEM.price = 17800
 ITEM.width = 5
@@ -34,10 +34,10 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/type63.mdl",
+						["Angles"] = Angle(6.329, -179.248, -178.796),
+						["Model"] = "models/cotz/gamma/world/w_type63.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(12.493, -4.925, -4.144),
+						["Position"] = Vector(12.488, -4.864, -4.34),
 						["UniqueID"] = "1070223603",
 						["Bone"] = "spine 2",
 						["Name"] = "type63",

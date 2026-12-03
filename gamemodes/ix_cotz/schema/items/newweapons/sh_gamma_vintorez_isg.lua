@@ -3,7 +3,7 @@ ITEM.description = "RD-939, chambered for 9x39mm."
 ITEM.longdesc = "A custom model developed on the basis of the VSS Vintorez by the Las Vegas-based American company Rifle Dynamics. It is one of the most high-tech weapons in the Zone and is built with an unprecedented level of precision and care and is often used by ISG special units. It has been modified to allow two-round burst fire."
 ITEM.category = "GAMMA Weapons (9x39mm)"
 
-ITEM.model = "models/cotz/gamma/world/vintorez_isg.mdl"
+ITEM.model = "models/cotz/gamma/world/w_vintorez_isg.mdl"
 
 ITEM.price = 45000
 ITEM.width = 5
@@ -20,7 +20,7 @@ ITEM.validAttachments = {}
 ITEM.anomalyInventoryAttachments = true
 
 ITEM.iconCam = {
-	pos = Vector(4.44955, -223.83125, 1.57083),
+	pos = Vector(4.44955, -223.83122, 1.57083),
 	ang = Angle(0, 90, 0),
 	fov = 7.705,
 }
@@ -34,10 +34,10 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/vintorez_isg.mdl",
+						["Angles"] = Angle(6.329, -179.248, -178.796),
+						["Model"] = "models/cotz/gamma/world/w_vintorez_isg.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(9.15, -4.985, -2.492),
+						["Position"] = Vector(9.076, -4.929, -2.811),
 						["UniqueID"] = "4095277514",
 						["Bone"] = "spine 2",
 						["Name"] = "vintorez_isg",

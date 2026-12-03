@@ -3,7 +3,7 @@ ITEM.description = "Mangun's TT-33, chambered for 7.62x25mm."
 ITEM.longdesc = "A Soviet, semi-automatic pistol developed as a service pistol for the Soviet military to replace the Nagant M1895 revolver. During its lifetime, many communist or Soviet bloc countries made variations of the TT-33 pistol until it was eventually replaced by the Makarov PM in 1952."
 ITEM.category = "GAMMA Weapons (7.62x25mm)"
 
-ITEM.model = "models/cotz/gamma/world/tt33_tt_upgr_kit.mdl"
+ITEM.model = "models/cotz/gamma/world/w_tt33_tt_upgr_kit.mdl"
 
 ITEM.price = 800
 ITEM.width = 2
@@ -34,10 +34,10 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(-16.447, -95.444, -31.473),
-						["Model"] = "models/cotz/gamma/world/tt33_tt_upgr_kit.mdl",
+						["Angles"] = Angle(-21.645, -95.326, -30.628),
+						["Model"] = "models/cotz/gamma/world/w_tt33_tt_upgr_kit.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(-7.958, 5.38, 2.179),
+						["Position"] = Vector(-7.765, 5.489, 2.401),
 						["UniqueID"] = "4395883839",
 						["Bone"] = "pelvis",
 						["Name"] = "tt33_tt_upgr_kit",

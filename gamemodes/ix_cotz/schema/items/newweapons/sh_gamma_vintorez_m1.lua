@@ -3,7 +3,7 @@ ITEM.description = "VSS Vintorez \"Savant\", chambered for 9x39mm."
 ITEM.longdesc = "Intended for various Spetsnaz troops of the Soviet Army, KGB and MVD, the VSS is quite popular among its users for its stealthy capabilities, integral suppressor and the great lethality of the heavy 9x39mm round. The \"Savant\" is an early prototype including a vertical foregrip, laser designator and significantly modified internals."
 ITEM.category = "GAMMA Weapons (9x39mm)"
 
-ITEM.model = "models/cotz/gamma/world/vintorez_m1.mdl"
+ITEM.model = "models/cotz/gamma/world/w_vintorez_m1.mdl"
 
 ITEM.price = 45000
 ITEM.width = 5
@@ -34,10 +34,10 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/vintorez_m1.mdl",
+						["Angles"] = Angle(6.329, -179.248, -178.796),
+						["Model"] = "models/cotz/gamma/world/w_vintorez_m1.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(12.187, -5.488, -1.58),
+						["Position"] = Vector(12.092, -5.414, -1.785),
 						["UniqueID"] = "3627596912",
 						["Bone"] = "spine 2",
 						["Name"] = "vintorez_m1",

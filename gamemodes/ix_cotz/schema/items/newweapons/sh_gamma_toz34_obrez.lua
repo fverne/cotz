@@ -3,7 +3,7 @@ ITEM.description = "TOZ-34 (Sawn-off), chambered for 12 Gauge."
 ITEM.longdesc = "Intended for professional and amateur hunting, the TOZ-34 is an over/under double-barreled shotgun that acquired the state quality mark of the USSR. The barrels and stock have been manually shortened to make the weapon lighter and more compact. Though quick to wield, its range and accuracy suffers but it is a devastating close range weapon, nonetheless."
 ITEM.category = "GAMMA Weapons (12 Gauge)"
 
-ITEM.model = "models/cotz/gamma/world/toz34_obrez.mdl"
+ITEM.model = "models/cotz/gamma/world/w_toz34_obrez.mdl"
 
 ITEM.price = 4000
 ITEM.width = 3
@@ -34,10 +34,10 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/toz34_obrez.mdl",
+						["Angles"] = Angle(6.329, -179.248, -178.796),
+						["Model"] = "models/cotz/gamma/world/w_toz34_obrez.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(11.455, -5.403, -3.957),
+						["Position"] = Vector(11.446, -5.345, -4.187),
 						["UniqueID"] = "3835757264",
 						["Bone"] = "spine 2",
 						["Name"] = "toz34_obrez",

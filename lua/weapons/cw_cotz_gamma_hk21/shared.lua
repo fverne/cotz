@@ -86,9 +86,10 @@ include("cotz_gamma/magazine.lua")(SWEP, {
 		},
 		{
 			id = "md_acog",
-			model = "models/cotz/gamma/attachments/acog_acog_52f5860cc9.mdl",
+			model = "models/cotz/gamma/attachments/acog_acog_0f3089f19c.mdl",
 			pos = Vector(0.0036, 26.5325, 2.9924),
-			angle = Angle(0, 90, -0),
+			angle = Angle(0, 90, 0),
+			size = Vector(1.1144, 1.1144, 1.1144),
 			aimField = "ACOG",
 			aimPos = Vector(-1.8966, -6.2733, 1.2173),
 			aimAng = Vector(0.3823, -0.1924, -6.9106),

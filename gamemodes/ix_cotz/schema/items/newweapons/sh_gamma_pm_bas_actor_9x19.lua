@@ -3,7 +3,7 @@ ITEM.description = "Makarov PM \"Mythic\" converted to fire 9x19mm ammunition."
 ITEM.longdesc = "The conversion takes 9x19mm ammunition. Check the chambering before loading rounds intended for a standard Makarov PM \"Mythic\"."
 ITEM.category = "GAMMA Weapons (9x19mm)"
 
-ITEM.model = "models/cotz/gamma/world/pm_bas_actor.mdl"
+ITEM.model = "models/cotz/gamma/world/w_pm_bas_actor.mdl"
 
 ITEM.price = 900
 ITEM.width = 2
@@ -35,7 +35,7 @@ ITEM.pacData = {
 					},
 					["self"] = {
 						["Angles"] = Angle(-16.447, -95.444, -31.473),
-						["Model"] = "models/cotz/gamma/world/pm_bas_actor.mdl",
+						["Model"] = "models/cotz/gamma/world/w_pm_bas_actor.mdl",
 						["ClassName"] = "model",
 						["Position"] = Vector(-7.592, 5.104, 1.482),
 						["UniqueID"] = "2282605479",

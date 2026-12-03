@@ -1,7 +1,7 @@
 ITEM.name = "AKs-74u"
 ITEM.description= "A short folding-stock assault rifle chambered for 5.45x39mm."
 ITEM.longdesc = "The AKS-74U bridges the gap between a submachine gun and an assault rifle.\nIt was intended for use mainly with special forces, airborne infantry, rear-echelon support units and armored vehicle crews.\nIt is still used in these roles, but has been augmented by various submachine guns, and the AK-105.\nIt is a popular rifle with stalkers due to its reduced weight and slim profile allowing you to carry it with ease."
-ITEM.model = "models/cotz/gamma/world/ak74u.mdl"
+ITEM.model = "models/cotz/gamma/world/w_ak74u.mdl"
 ITEM.exRender = true
 ITEM.class = "cw_aks74u"
 ITEM.weaponCategory = "primary"
@@ -35,7 +35,7 @@ ITEM.pacData = {
 					},
 					["self"] = {
 						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/ak74u.mdl",
+						["Model"] = "models/cotz/gamma/world/w_ak74u.mdl",
 						["ClassName"] = "model",
 						["Position"] = Vector(8.315, -5.042, -3.351),
 						["UniqueID"] = "1080448818",

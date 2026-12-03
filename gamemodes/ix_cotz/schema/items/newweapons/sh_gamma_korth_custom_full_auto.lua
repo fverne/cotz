@@ -3,7 +3,7 @@ ITEM.description = "Kimber Rapide .45 ACP fitted with a full-auto selector."
 ITEM.longdesc = "The modified Kimber Rapide .45 ACP can fire a continuous string while the trigger is held. The selector retains the single-shot setting."
 ITEM.category = "GAMMA Weapons (.45 ACP)"
 
-ITEM.model = "models/cotz/gamma/world/korth_custom.mdl"
+ITEM.model = "models/cotz/gamma/world/w_korth_custom.mdl"
 
 ITEM.price = 6600
 ITEM.width = 2
@@ -35,7 +35,7 @@ ITEM.pacData = {
 					},
 					["self"] = {
 						["Angles"] = Angle(-16.447, -95.444, -31.473),
-						["Model"] = "models/cotz/gamma/world/korth_custom.mdl",
+						["Model"] = "models/cotz/gamma/world/w_korth_custom.mdl",
 						["ClassName"] = "model",
 						["Position"] = Vector(-8.155, 6.492, 2.005),
 						["UniqueID"] = "38977038",

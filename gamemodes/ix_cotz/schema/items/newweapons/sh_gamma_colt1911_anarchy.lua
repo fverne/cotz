@@ -3,7 +3,7 @@ ITEM.description = "Colt M1911A1 (ANARCHY), chambered for .45 ACP."
 ITEM.longdesc = "Designed by John Browning, the M1911 is an extremely reliable and robust pistol that remained the standard-issue side arm of the US military from 1911 to 1985. To this day, it remains very popular for military, police and civilian use around the world."
 ITEM.category = "GAMMA Weapons (.45 ACP)"
 
-ITEM.model = "models/cotz/gamma/world/colt1911_anarchy.mdl"
+ITEM.model = "models/cotz/gamma/world/w_colt1911_anarchy.mdl"
 
 ITEM.price = 6600
 ITEM.width = 2
@@ -34,10 +34,10 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(-16.447, -95.444, -31.473),
-						["Model"] = "models/cotz/gamma/world/colt1911_anarchy.mdl",
+						["Angles"] = Angle(-21.645, -95.326, -30.628),
+						["Model"] = "models/cotz/gamma/world/w_colt1911_anarchy.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(-8.199, 6.208, 2.035),
+						["Position"] = Vector(-8.011, 6.298, 2.181),
 						["UniqueID"] = "3278917650",
 						["Bone"] = "pelvis",
 						["Name"] = "colt1911_anarchy",

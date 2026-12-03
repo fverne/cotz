@@ -3,7 +3,7 @@ ITEM.description = "APS Stechkin converted to fire 9x19mm ammunition."
 ITEM.longdesc = "The conversion takes 9x19mm ammunition. Check the chambering before loading rounds intended for a standard APS Stechkin."
 ITEM.category = "GAMMA Weapons (9x19mm)"
 
-ITEM.model = "models/cotz/gamma/world/aps.mdl"
+ITEM.model = "models/cotz/gamma/world/w_aps.mdl"
 
 ITEM.price = 7500
 ITEM.width = 2
@@ -35,7 +35,7 @@ ITEM.pacData = {
 					},
 					["self"] = {
 						["Angles"] = Angle(-16.447, -95.444, -31.473),
-						["Model"] = "models/cotz/gamma/world/aps.mdl",
+						["Model"] = "models/cotz/gamma/world/w_aps.mdl",
 						["ClassName"] = "model",
 						["Position"] = Vector(-7.904, 5.99, 1.379),
 						["UniqueID"] = "575269431",

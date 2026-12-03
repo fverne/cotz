@@ -3,7 +3,7 @@ ITEM.description = "PM converted to fire 9x19mm ammunition."
 ITEM.longdesc = "The conversion takes 9x19mm ammunition. Check the chambering before loading rounds intended for a standard PM."
 ITEM.category = "GAMMA Weapons (9x19mm)"
 
-ITEM.model = "models/cotz/gamma/world/pm.mdl"
+ITEM.model = "models/cotz/gamma/world/w_pm.mdl"
 
 ITEM.price = 900
 ITEM.width = 2
@@ -35,7 +35,7 @@ ITEM.pacData = {
 					},
 					["self"] = {
 						["Angles"] = Angle(-16.447, -95.444, -31.473),
-						["Model"] = "models/cotz/gamma/world/pm.mdl",
+						["Model"] = "models/cotz/gamma/world/w_pm.mdl",
 						["ClassName"] = "model",
 						["Position"] = Vector(-7.927, 4.717, 2.511),
 						["UniqueID"] = "3246822617",

@@ -1,7 +1,7 @@
 ITEM.name = "Skorpion"
 ITEM.description= "A compact machine pistol. Fires 9x18mm."
 ITEM.longdesc = "The Škorpion vz. 61 is a Czechoslovak machine pistol developed in 1959.\nAlthough it was developed for use with security forces and special forces, the weapon was also accepted into service with the Czechoslovak Army, as a personal sidearm for lower-ranking army staff, vehicle drivers, armoured vehicle personnel and special forces.\nCurrently the weapon is in use with the armed forces of several countries as a sidearm."
-ITEM.model = "models/cotz/gamma/world/vz61.mdl"
+ITEM.model = "models/cotz/gamma/world/w_vz61.mdl"
 ITEM.exRender = true
 ITEM.class = "cw_skorpion"
 ITEM.weaponCategory = "primary"
@@ -35,7 +35,7 @@ ITEM.pacData = {
 					},
 					["self"] = {
 						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/vz61.mdl",
+						["Model"] = "models/cotz/gamma/world/w_vz61.mdl",
 						["ClassName"] = "model",
 						["Position"] = Vector(9.696, -5.238, -2.175),
 						["UniqueID"] = "4018326998",

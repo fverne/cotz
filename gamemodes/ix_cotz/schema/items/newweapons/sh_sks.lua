@@ -1,7 +1,7 @@
 ITEM.name = "SKS"
 ITEM.description= "An old Russian semi-automatic rifle chambered for 7.62x39mm."
 ITEM.longdesc = "The SKS is a Soviet semi-automatic carbine chambered for the 7.62x39mm round, designed in 1943 by Sergei Gavrilovich Simonov.\nIn the early 1950s, the Soviets took the SKS carbine out of front-line service and replaced it with the AK-47; however, the SKS remained in second-line service for decades.\nThe SKS is currently popular on the civilian surplus market as a hunting and marksmanship semi-automatic rifle in many countries, including the Zone."
-ITEM.model = "models/cotz/gamma/world/sks_b.mdl"
+ITEM.model = "models/cotz/gamma/world/w_sks_b.mdl"
 ITEM.exRender = true
 ITEM.class = "cw_cotz_gamma_sks_b"
 ITEM.limitStoredAmmo = true
@@ -36,7 +36,7 @@ ITEM.pacData = {
 					},
 					["self"] = {
 						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/sks_b.mdl",
+						["Model"] = "models/cotz/gamma/world/w_sks_b.mdl",
 						["ClassName"] = "model",
 						["Position"] = Vector(14.073, -5.055, -2.824),
 						["UniqueID"] = "3249546716",

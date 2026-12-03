@@ -1,7 +1,7 @@
 ITEM.name = "Ithaca 37"
 ITEM.description= "A 12 gauge pump-action shotgun."
 ITEM.longdesc = "As one of the only pre-World War II shotguns still being produced, the Ithaca 37 is a well designed, well tested shotgun made for both the military, police and civilian markets. The loading and ejection port is situated on the bottom, leading to both left and right handed users being able to use it equally. It gained a great reputation during the Vietnam War, where the hostile jungle environment caused many other weapon platforms to jam and misfire, however the well protected mechanism of the Ithaca 37 was more or less unaffected. This reliability makes it a sought after weapon for use in the Zone."
-ITEM.model = "models/cotz/gamma/world/ithacam37_mag.mdl"
+ITEM.model = "models/cotz/gamma/world/w_ithacam37_mag.mdl"
 ITEM.exRender = true
 ITEM.class = "cw_ithaca37"
 ITEM.weaponCategory = "primary"
@@ -36,7 +36,7 @@ ITEM.pacData = {
 					},
 					["self"] = {
 						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/ithacam37_mag.mdl",
+						["Model"] = "models/cotz/gamma/world/w_ithacam37_mag.mdl",
 						["ClassName"] = "model",
 						["Position"] = Vector(14.208, -5.803, -3.619),
 						["UniqueID"] = "2801811660",

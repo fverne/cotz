@@ -3,7 +3,7 @@ ITEM.description = "RPK-74 converted to fire 5.56x45mm ammunition."
 ITEM.longdesc = "The conversion takes 5.56x45mm ammunition. Check the chambering before loading rounds intended for a standard RPK-74."
 ITEM.category = "GAMMA Weapons (5.56x45mm)"
 
-ITEM.model = "models/cotz/gamma/world/rpk74.mdl"
+ITEM.model = "models/cotz/gamma/world/w_rpk74.mdl"
 
 ITEM.price = 37500
 ITEM.width = 6
@@ -35,7 +35,7 @@ ITEM.pacData = {
 					},
 					["self"] = {
 						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/rpk74.mdl",
+						["Model"] = "models/cotz/gamma/world/w_rpk74.mdl",
 						["ClassName"] = "model",
 						["Position"] = Vector(15.472, -5.48, -4.451),
 						["UniqueID"] = "1447577960",

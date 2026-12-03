@@ -3,7 +3,7 @@ ITEM.description = "G36C \"Merc\", chambered for 5.56x45mm."
 ITEM.longdesc = "A polymer-bodied G36 with a folding stock and a raised top rail."
 ITEM.category = "GAMMA Weapons (5.56x45mm)"
 
-ITEM.model = "models/cotz/gamma/world/g36nimble_rwap.mdl"
+ITEM.model = "models/cotz/gamma/world/w_g36nimble_rwap.mdl"
 
 ITEM.price = 24900
 ITEM.width = 4
@@ -34,10 +34,10 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/g36nimble_rwap.mdl",
+						["Angles"] = Angle(6.329, -179.248, -178.796),
+						["Model"] = "models/cotz/gamma/world/w_g36nimble_rwap.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(10.594, -5.289, -2.271),
+						["Position"] = Vector(10.524, -5.225, -2.534),
 						["UniqueID"] = "3432755324",
 						["Bone"] = "spine 2",
 						["Name"] = "g36nimble_rwap",

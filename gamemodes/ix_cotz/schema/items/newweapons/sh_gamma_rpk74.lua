@@ -3,7 +3,7 @@ ITEM.description = "RPK-74, chambered for 5.45x39mm."
 ITEM.longdesc = "A light machine gun developed by Mikhail Kalashnikov as part of Soviet efforts to standardize the armory of the Red Army, the RPK replaced the RPD and is still in use as of present day. The RPK-74 features a large amount of improvements, including but not limited to an improved barrel, a new gas block for improved muzzle velocity and a bipod."
 ITEM.category = "GAMMA Weapons (5.45x39mm)"
 
-ITEM.model = "models/cotz/gamma/world/rpk74.mdl"
+ITEM.model = "models/cotz/gamma/world/w_rpk74.mdl"
 
 ITEM.price = 37500
 ITEM.width = 6
@@ -34,10 +34,10 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/rpk74.mdl",
+						["Angles"] = Angle(6.329, -179.248, -178.796),
+						["Model"] = "models/cotz/gamma/world/w_rpk74.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(15.472, -5.48, -4.451),
+						["Position"] = Vector(15.478, -5.409, -4.535),
 						["UniqueID"] = "4521063229",
 						["Bone"] = "spine 2",
 						["Name"] = "rpk74",

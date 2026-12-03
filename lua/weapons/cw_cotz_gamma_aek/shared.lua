@@ -104,9 +104,10 @@ include("cotz_gamma/magazine.lua")(SWEP, {
 		},
 		{
 			id = "md_pso1",
-			model = "models/cotz/gamma/attachments/pso1_pso2_dc6f0111bf.mdl",
-			pos = Vector(-26.6864, -0.3085, 2.3234),
-			angle = Angle(-0, 0, 0),
+			model = "models/cotz/gamma/attachments/c_gamma_posp_pso1m21_66945cc154.mdl",
+			pos = Vector(-26.7019, -0.3095, 2.3219),
+			angle = Angle(-0.0532, 0.001, -0.082),
+			size = Vector(1.0139, 1.0139, 1.0139),
 			aimField = "PSO",
 			aimPos = Vector(-1.8245, -2.2614, 1.4872),
 			aimAng = Vector(0.0097, -0.0105, -9.0963),

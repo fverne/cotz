@@ -3,7 +3,7 @@ ITEM.description = "AK-74N converted to fire 5.56x45mm ammunition."
 ITEM.longdesc = "The conversion takes 5.56x45mm ammunition. Check the chambering before loading rounds intended for a standard AK-74N."
 ITEM.category = "GAMMA Weapons (5.56x45mm)"
 
-ITEM.model = "models/cotz/gamma/world/aks74_new.mdl"
+ITEM.model = "models/cotz/gamma/world/w_ak74.mdl"
 
 ITEM.price = 16000
 ITEM.width = 5
@@ -35,7 +35,7 @@ ITEM.pacData = {
 					},
 					["self"] = {
 						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/aks74_new.mdl",
+						["Model"] = "models/cotz/gamma/world/w_ak74.mdl",
 						["ClassName"] = "model",
 						["Position"] = Vector(12.313, -5.219, -3.421),
 						["UniqueID"] = "3418204670",

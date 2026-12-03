@@ -3,7 +3,7 @@ ITEM.description = "AKMS (BAS), chambered for 7.62x39mm."
 ITEM.longdesc = "An improved version of the AK-47 rifle featuring detailed improvements and enhancements that optimized the rifle for mass production. Among these changes, the AKM's weight was reduced, the accuracy during automatic fire was increased and several reliability issues were addressed.  All AKMS rifles came equipped with an under-folding metal shoulder stock in place of the fixed wooden stock."
 ITEM.category = "GAMMA Weapons (7.62x39mm)"
 
-ITEM.model = "models/cotz/gamma/world/akms_bas.mdl"
+ITEM.model = "models/cotz/gamma/world/w_akms_bas.mdl"
 
 ITEM.price = 20500
 ITEM.width = 5
@@ -34,10 +34,10 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/akms_bas.mdl",
+						["Angles"] = Angle(6.329, -179.248, -178.796),
+						["Model"] = "models/cotz/gamma/world/w_akms_bas.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(9.73, -4.939, -3.531),
+						["Position"] = Vector(9.705, -4.886, -3.827),
 						["UniqueID"] = "4832022818",
 						["Bone"] = "spine 2",
 						["Name"] = "akms_bas",

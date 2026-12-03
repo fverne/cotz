@@ -3,7 +3,7 @@ ITEM.description = "Howa Type 20, chambered for 5.56x45mm."
 ITEM.longdesc = "A a gas operated, select-fire assault rifle appearing to be an amalgam of many modern weapons such as the FN SCAR-16, SIG 516 and HK 416, with hardly any original features to distinguish it. However, this is not necessarily a bad thing as typical requirements for a military weapon tend to include reliability, durability, ease of maintenance and combat effectiveness; all of which the Howa Type 20 effectively check."
 ITEM.category = "GAMMA Weapons (5.56x45mm)"
 
-ITEM.model = "models/cotz/gamma/world/howa20.mdl"
+ITEM.model = "models/cotz/gamma/world/w_howa20.mdl"
 
 ITEM.price = 29000
 ITEM.width = 5
@@ -34,10 +34,10 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/howa20.mdl",
+						["Angles"] = Angle(6.329, -179.248, -178.796),
+						["Model"] = "models/cotz/gamma/world/w_howa20.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(11.578, -5.061, -2.662),
+						["Position"] = Vector(11.52, -4.996, -2.891),
 						["UniqueID"] = "2106015764",
 						["Bone"] = "spine 2",
 						["Name"] = "howa20",

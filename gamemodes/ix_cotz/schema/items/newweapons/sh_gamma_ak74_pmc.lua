@@ -3,7 +3,7 @@ ITEM.description = "AK-74 \"PMC\", chambered for 5.45x39mm."
 ITEM.longdesc = "Developed in the early 1970s by Mikhail Kalashnikov to replace the AKM, the AK-74 is an adaptation of the 7.62x39mm AKM assault rifle and features several important design improvements including the use of the newer, high velocity 5.45x39mm round. Compared with the preceding AKM, it has a better effective firing range, accuracy and reliability. The \"PMC\" includes a laser designator, vertical foregrip and buzzle break in addition to an assortment of internal modifications."
 ITEM.category = "GAMMA Weapons (5.45x39mm)"
 
-ITEM.model = "models/cotz/gamma/world/ak74_pmc.mdl"
+ITEM.model = "models/cotz/gamma/world/w_ak74_pmc.mdl"
 
 ITEM.price = 15000
 ITEM.width = 5
@@ -34,10 +34,10 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/ak74_pmc.mdl",
+						["Angles"] = Angle(6.329, -179.248, -178.796),
+						["Model"] = "models/cotz/gamma/world/w_ak74_pmc.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(11.027, -5.354, -4.242),
+						["Position"] = Vector(11.028, -5.299, -4.488),
 						["UniqueID"] = "3131778133",
 						["Bone"] = "spine 2",
 						["Name"] = "ak74_pmc",

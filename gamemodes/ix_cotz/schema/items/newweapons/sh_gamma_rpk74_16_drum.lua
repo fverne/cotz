@@ -3,7 +3,7 @@ ITEM.description = "RPK-16 LMG (Drum), chambered for 5.45x39mm."
 ITEM.longdesc = "Designed as a private venture by Kalashnikov Concern and intended for use by the Russian Army and special forces, the RPK-16 is based on the AK-12 assault rifle and is the proposed replacement for the venerable RPK-74. Capable of a hyperburst fire mode."
 ITEM.category = "GAMMA Weapons (5.45x39mm)"
 
-ITEM.model = "models/cotz/gamma/world/rpk74_16_drum.mdl"
+ITEM.model = "models/cotz/gamma/world/w_rpk74_16_drum.mdl"
 
 ITEM.price = 37500
 ITEM.width = 6
@@ -34,10 +34,10 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/rpk74_16_drum.mdl",
+						["Angles"] = Angle(6.329, -179.248, -178.796),
+						["Model"] = "models/cotz/gamma/world/w_rpk74_16_drum.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(13.393, -5.416, -3.11),
+						["Position"] = Vector(13.352, -5.346, -3.27),
 						["UniqueID"] = "4349741240",
 						["Bone"] = "spine 2",
 						["Name"] = "rpk74_16_drum",

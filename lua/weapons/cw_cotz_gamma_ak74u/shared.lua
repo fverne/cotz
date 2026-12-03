@@ -73,9 +73,10 @@ include("cotz_gamma/magazine.lua")(SWEP, {
 		},
 		{
 			id = "cw_anomaly_1p29",
-			model = "models/cotz/gamma/attachments/cw_anomaly_1p29_1p29_947a1d1d75.mdl",
+			model = "models/cotz/gamma/attachments/c_cw_anomaly_1p29_1p29_1ec367d0ca.mdl",
 			pos = Vector(-17.5772, 0.0558, 2.7559),
 			angle = Angle(0, 0, 0),
+			size = Vector(0.9661, 0.9661, 0.9661),
 			aimField = "cw_anomaly_1p29",
 			aimPos = Vector(-1.8651, -4.0092, 0.8547),
 			aimAng = Vector(0.3783, -0.1936, -6.343),

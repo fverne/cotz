@@ -3,7 +3,7 @@ ITEM.description = "UDP-9 Carbine converted to fire .45 ACP ammunition."
 ITEM.longdesc = "The conversion takes .45 ACP ammunition. Check the chambering before loading rounds intended for a standard UDP-9 Carbine."
 ITEM.category = "GAMMA Weapons (.45 ACP)"
 
-ITEM.model = "models/cotz/gamma/world/udp9.mdl"
+ITEM.model = "models/cotz/gamma/world/w_udp9.mdl"
 
 ITEM.price = 12750
 ITEM.width = 3
@@ -35,7 +35,7 @@ ITEM.pacData = {
 					},
 					["self"] = {
 						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/udp9.mdl",
+						["Model"] = "models/cotz/gamma/world/w_udp9.mdl",
 						["ClassName"] = "model",
 						["Position"] = Vector(9.149, -5.405, -3.621),
 						["UniqueID"] = "1804776640",

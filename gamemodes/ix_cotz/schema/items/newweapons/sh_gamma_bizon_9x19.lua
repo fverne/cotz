@@ -3,7 +3,7 @@ ITEM.description = "PP-19 Bizon converted to fire 9x19mm ammunition."
 ITEM.longdesc = "The conversion takes 9x19mm ammunition. Check the chambering before loading rounds intended for a standard PP-19 Bizon."
 ITEM.category = "GAMMA Weapons (9x19mm)"
 
-ITEM.model = "models/cotz/gamma/world/bizon.mdl"
+ITEM.model = "models/cotz/gamma/world/w_bizon.mdl"
 
 ITEM.price = 16000
 ITEM.width = 3
@@ -35,7 +35,7 @@ ITEM.pacData = {
 					},
 					["self"] = {
 						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/bizon.mdl",
+						["Model"] = "models/cotz/gamma/world/w_bizon.mdl",
 						["ClassName"] = "model",
 						["Position"] = Vector(8.747, -5.546, -2.073),
 						["UniqueID"] = "2453368610",

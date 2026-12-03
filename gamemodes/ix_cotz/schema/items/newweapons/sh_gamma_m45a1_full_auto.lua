@@ -3,7 +3,7 @@ ITEM.description = "Colt M45A1 .45 ACP fitted with a full-auto selector."
 ITEM.longdesc = "The modified Colt M45A1 .45 ACP can fire a continuous string while the trigger is held. The selector retains the single-shot setting."
 ITEM.category = "GAMMA Weapons (.45 ACP)"
 
-ITEM.model = "models/cotz/gamma/world/m45a1.mdl"
+ITEM.model = "models/cotz/gamma/world/w_m45a1.mdl"
 
 ITEM.price = 6600
 ITEM.width = 2
@@ -35,7 +35,7 @@ ITEM.pacData = {
 					},
 					["self"] = {
 						["Angles"] = Angle(-16.447, -95.444, -31.473),
-						["Model"] = "models/cotz/gamma/world/m45a1.mdl",
+						["Model"] = "models/cotz/gamma/world/w_m45a1.mdl",
 						["ClassName"] = "model",
 						["Position"] = Vector(-8.082, 6.188, 1.919),
 						["UniqueID"] = "928082499",

@@ -28,13 +28,21 @@ function ITEM:OnRegistered()
 	if not profile or string.StartWith(self.uniqueID, "debug_") then return end
 
 	local attachments = ATTACHMENT_PROFILES.GetSights(self.class, self.model)
-	if profile.suppressor then
-		attachments[#attachments + 1] = profile.suppressor
+	for _, id in ipairs(ATTACHMENT_PROFILES.GetSuppressors(self.class, self.model)) do
+		attachments[#attachments + 1] = id
+	end
+	local mounts = ATTACHMENT_PROFILES.GetExtraMounts(self.class, self.model)
+	if mounts then
+		for _, kind in ipairs({"launchers", "canted"}) do
+			for _, mount in ipairs(mounts[kind] or {}) do
+				attachments[#attachments + 1] = mount.id
+			end
+		end
 	end
 
 	for _, id in ipairs(self.validAttachments) do
 		local definition = ix.weapontables.attachments[id]
-		if definition and definition.slot > 2 then
+		if definition and definition.slot > 2 and not table.HasValue(attachments, id) then
 			attachments[#attachments + 1] = id
 		end
 	end

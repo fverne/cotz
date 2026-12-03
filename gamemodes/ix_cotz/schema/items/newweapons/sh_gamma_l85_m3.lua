@@ -3,7 +3,7 @@ ITEM.description = "L85A2 \"Tactical\", chambered for 5.56x45mm."
 ITEM.longdesc = "Recognized for being extremely reliable and impressively accurate, the L85A2 is the standard weapon of the British armed forces and an improvement over the L85A1, fixing many of its design flaws. Notably, the A2 is extremely reliable over a range of climates and adverse conditions allowing it to be fielded for various operational scenarios. This model has been modified."
 ITEM.category = "GAMMA Weapons (5.56x45mm)"
 
-ITEM.model = "models/cotz/gamma/world/l85_m3.mdl"
+ITEM.model = "models/cotz/gamma/world/w_l85_m3.mdl"
 
 ITEM.price = 24600
 ITEM.width = 4
@@ -20,7 +20,7 @@ ITEM.validAttachments = {}
 ITEM.anomalyInventoryAttachments = true
 
 ITEM.iconCam = {
-	pos = Vector(1.43185, -224.30329, 1.59691),
+	pos = Vector(1.88898, -295.91399, 2.10674),
 	ang = Angle(0, 90, 0),
 	fov = 7.707,
 }
@@ -34,10 +34,10 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/l85_m3.mdl",
+						["Angles"] = Angle(6.329, -179.248, -178.796),
+						["Model"] = "models/cotz/gamma/world/w_l85_m3.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(6.14, -5.212, -2.687),
+						["Position"] = Vector(5.079, -5.326, -3.56),
 						["UniqueID"] = "4527258854",
 						["Bone"] = "spine 2",
 						["Name"] = "l85_m3",

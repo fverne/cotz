@@ -3,7 +3,7 @@ ITEM.description = "A compact bolt-action shotgun chambered for .410 buckshot."
 ITEM.longdesc = "Widely known by its vernacular name, the Death of the Chairman for its compact size, the TOZ-106 is a single-barreled .410 shotgun with a sliding breech bolt."
 ITEM.category = "GAMMA Weapons (.410 Bore)"
 
-ITEM.model = "models/cotz/gamma/world/toz106.mdl"
+ITEM.model = "models/cotz/gamma/world/w_toz106.mdl"
 
 ITEM.price = 4000
 ITEM.width = 4
@@ -35,10 +35,10 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/toz106.mdl",
+						["Angles"] = Angle(6.329, -179.248, -178.796),
+						["Model"] = "models/cotz/gamma/world/w_toz106.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(8.739, -5.319, -2.47),
+						["Position"] = Vector(8.678, -5.264, -2.801),
 						["UniqueID"] = "5003933928",
 						["Bone"] = "spine 2",
 						["Name"] = "toz106",

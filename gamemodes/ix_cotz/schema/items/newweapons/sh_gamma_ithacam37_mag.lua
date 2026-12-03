@@ -3,7 +3,7 @@ ITEM.description = "Ithaca M37 Defense, chambered for 12 Gauge."
 ITEM.longdesc = "The Ithaca's bottom-ejecting receiver feeds from an extended tube under a full-length barrel."
 ITEM.category = "GAMMA Weapons (12 Gauge)"
 
-ITEM.model = "models/cotz/gamma/world/ithacam37_mag.mdl"
+ITEM.model = "models/cotz/gamma/world/w_ithacam37_mag.mdl"
 
 ITEM.price = 13500
 ITEM.width = 6
@@ -34,10 +34,10 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/ithacam37_mag.mdl",
+						["Angles"] = Angle(6.329, -179.248, -178.796),
+						["Model"] = "models/cotz/gamma/world/w_ithacam37_mag.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(14.208, -5.803, -3.619),
+						["Position"] = Vector(14.187, -5.732, -3.748),
 						["UniqueID"] = "3522715031",
 						["Bone"] = "spine 2",
 						["Name"] = "ithacam37_mag",

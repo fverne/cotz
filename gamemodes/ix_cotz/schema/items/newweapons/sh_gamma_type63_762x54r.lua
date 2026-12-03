@@ -3,7 +3,7 @@ ITEM.description = "Type 63 converted to fire 7.62x54mmR ammunition."
 ITEM.longdesc = "The conversion takes 7.62x54mmR ammunition. Check the chambering before loading rounds intended for a standard Type 63."
 ITEM.category = "GAMMA Weapons (7.62x54mmR)"
 
-ITEM.model = "models/cotz/gamma/world/type63.mdl"
+ITEM.model = "models/cotz/gamma/world/w_type63.mdl"
 
 ITEM.price = 17800
 ITEM.width = 5
@@ -35,7 +35,7 @@ ITEM.pacData = {
 					},
 					["self"] = {
 						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/type63.mdl",
+						["Model"] = "models/cotz/gamma/world/w_type63.mdl",
 						["ClassName"] = "model",
 						["Position"] = Vector(12.493, -4.925, -4.144),
 						["UniqueID"] = "2223132752",

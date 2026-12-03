@@ -3,7 +3,7 @@ ITEM.description = "Mossberg 590A1 [rail], chambered for 12 Gauge."
 ITEM.longdesc = "Developed as a modification of the Mossberg model 500 shotgun for adoption by the US Military, this was the standard shotgun of the US Armed forces until being officially replaced by the Benelli M1014. Modifications included strengthening of the receiver, installation of a vented heatshield around the barrel, a bayonet lug, extended magazine and an aluminium trigger guard. Since 1987, Mossberg 590A1 shotguns are still used by the US Navy and US Marine Corp."
 ITEM.category = "GAMMA Weapons (12 Gauge)"
 
-ITEM.model = "models/cotz/gamma/world/mossberg590_rail.mdl"
+ITEM.model = "models/cotz/gamma/world/w_mossberg590_rail.mdl"
 
 ITEM.price = 10200
 ITEM.width = 4
@@ -34,10 +34,10 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/mossberg590_rail.mdl",
+						["Angles"] = Angle(6.329, -179.248, -178.796),
+						["Model"] = "models/cotz/gamma/world/w_mossberg590_rail.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(13.975, -5.054, -4.083),
+						["Position"] = Vector(13.968, -4.987, -4.223),
 						["UniqueID"] = "4858595328",
 						["Bone"] = "spine 2",
 						["Name"] = "mossberg590_rail",

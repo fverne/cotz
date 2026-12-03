@@ -3,7 +3,7 @@ ITEM.description = "AK-74M \"Venom\" converted to fire 5.56x45mm ammunition."
 ITEM.longdesc = "The conversion takes 5.56x45mm ammunition. Check the chambering before loading rounds intended for a standard AK-74M \"Venom\"."
 ITEM.category = "GAMMA Weapons (5.56x45mm)"
 
-ITEM.model = "models/cotz/gamma/world/ak74m_beard.mdl"
+ITEM.model = "models/cotz/gamma/world/w_ak74m_beard.mdl"
 
 ITEM.price = 18500
 ITEM.width = 5
@@ -35,7 +35,7 @@ ITEM.pacData = {
 					},
 					["self"] = {
 						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/ak74m_beard.mdl",
+						["Model"] = "models/cotz/gamma/world/w_ak74m_beard.mdl",
 						["ClassName"] = "model",
 						["Position"] = Vector(10.128, -5.456, -4.288),
 						["UniqueID"] = "456554440",

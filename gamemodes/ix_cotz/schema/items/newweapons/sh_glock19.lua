@@ -1,7 +1,7 @@
 ITEM.name = "Glock 19"
 ITEM.description = "Glock 19, chambered for 9x19mm."
 ITEM.longdesc = "Reliability, durability and simplicity have made the Glock 19 one of the most widely used sidearms in law enforcement. This example fires in semi-auto or full-auto and takes a 40-round magazine."
-ITEM.model = "models/cotz/gamma/world/glock_modern.mdl"
+ITEM.model = "models/cotz/gamma/world/w_glock_modern.mdl"
 ITEM.exRender = true
 ITEM.class = "cw_cotz_gamma_glock_modern"
 ITEM.weaponCategory = "secondary"
@@ -36,7 +36,7 @@ ITEM.pacData = {
 					},
 					["self"] = {
 						["Angles"] = Angle(-16.447, -95.444, -31.473),
-						["Model"] = "models/cotz/gamma/world/glock_modern.mdl",
+						["Model"] = "models/cotz/gamma/world/w_glock_modern.mdl",
 						["ClassName"] = "model",
 						["Position"] = Vector(-8.043, 5.299, 2.127),
 						["UniqueID"] = "632065962",

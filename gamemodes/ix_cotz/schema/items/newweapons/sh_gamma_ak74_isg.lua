@@ -3,7 +3,7 @@ ITEM.description = "RD 5.45 Custom \"ISG\", chambered for 5.45x39mm."
 ITEM.longdesc = "A custom model developed on the basis of the AK-74M by the Las Vegas-based American company Rifle Dynamics. It is one of the most high-tech weapons in the Zone and is built with an unprecedented level of precision and care and is often used by ISG special units."
 ITEM.category = "GAMMA Weapons (5.45x39mm)"
 
-ITEM.model = "models/cotz/gamma/world/ak74_isg.mdl"
+ITEM.model = "models/cotz/gamma/world/w_ak74_isg.mdl"
 
 ITEM.price = 15000
 ITEM.width = 5
@@ -34,10 +34,10 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/ak74_isg.mdl",
+						["Angles"] = Angle(6.329, -179.248, -178.796),
+						["Model"] = "models/cotz/gamma/world/w_ak74_isg.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(9.334, -4.756, -3.731),
+						["Position"] = Vector(9.315, -4.706, -4.043),
 						["UniqueID"] = "4792546165",
 						["Bone"] = "spine 2",
 						["Name"] = "ak74_isg",

@@ -1,7 +1,7 @@
 ITEM.name = "IMI Desert Eagle .44"
 ITEM.description= "A large semi-automatic pistol chambered for .44 Magnum"
 ITEM.longdesc = "The IMI Desert Eagle is a semi-automatic handgun notable for chambering the largest centerfire cartridge of any magazine fed, self-loading pistol.\nThis variant is chambered in .44 Magnum.\nCompared to its larger sibling, this variant has a larger magazine and more controllable recoil.\nMore common than the .50 AE variant, but doesn't hit as hard."
-ITEM.model = "models/cotz/gamma/world/desert_eagle_nimble.mdl"
+ITEM.model = "models/cotz/gamma/world/w_desert_eagle_nimble.mdl"
 ITEM.exRender = true
 ITEM.class = "cw_deagle44"
 ITEM.weaponCategory = "secondary"
@@ -35,7 +35,7 @@ ITEM.pacData = {
 					},
 					["self"] = {
 						["Angles"] = Angle(-16.447, -95.444, -31.473),
-						["Model"] = "models/cotz/gamma/world/desert_eagle_nimble.mdl",
+						["Model"] = "models/cotz/gamma/world/w_desert_eagle_nimble.mdl",
 						["ClassName"] = "model",
 						["Position"] = Vector(-8.145, 6.404, 1.904),
 						["UniqueID"] = "245178794",

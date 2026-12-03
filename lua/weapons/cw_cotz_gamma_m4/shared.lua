@@ -72,9 +72,10 @@ include("cotz_gamma/magazine.lua")(SWEP, {
 		},
 		{
 			id = "md_eotech",
-			model = "models/cotz/gamma/attachments/eotech_eot_178577bc82.mdl",
-			pos = Vector(-23.526, -0.1914, 3.3617),
-			angle = Angle(-0.0002, 0.0199, -0),
+			model = "models/cotz/gamma/attachments/eotech_eot_042c0d810c.mdl",
+			pos = Vector(-23.526, -0.1916, 3.362),
+			angle = Angle(-0.0002, 0.0199, -0.0373),
+			size = Vector(1.2973, 1.2973, 1.2973),
 			aimField = "EoTech",
 			aimPos = Vector(-3.4856, -1.9705, 0.7733),
 			aimAng = Vector(1.0002, -0.0172, -0.1503),

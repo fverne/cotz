@@ -1,7 +1,7 @@
 ITEM.name = "VSSK 'Vykhlop'"
 ITEM.description= "A special forces silent sniper rifle. Fires 12.7x55mm."
 ITEM.longdesc = "The VSSK is a Russian bullpup, straight-pull bolt-action, magazine-fed sniper rifle chambered for the 12.7x55mm STs-130 subsonic round. It is also known as the VKS. The 12.7×55mm VKS silenced sniper rifle is intended for special operations that require silent firing and penetration much superior to that provided by 9×39mm VSS silenced sniper rifle. Typical targets for the VKS are combatants in heavy body armor or behind cover. The weapon uses an integral suppressor."
-ITEM.model = "models/cotz/gamma/world/vssk.mdl"
+ITEM.model = "models/cotz/gamma/world/w_vssk.mdl"
 ITEM.exRender = true
 ITEM.class = "cw_vssk"
 ITEM.weaponCategory = "primary"
@@ -35,7 +35,7 @@ ITEM.pacData = {
 					},
 					["self"] = {
 						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/vssk.mdl",
+						["Model"] = "models/cotz/gamma/world/w_vssk.mdl",
 						["ClassName"] = "model",
 						["Position"] = Vector(11.322, -4.868, -2.21),
 						["UniqueID"] = "2912819645",

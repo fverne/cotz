@@ -1,7 +1,7 @@
 ITEM.name = "Armsel Protecta"
 ITEM.description = "Armsel Protecta, chambered for 12 Gauge."
 ITEM.longdesc = "The uniquely designed Armsel Protecta (also known as the Striker) is a rotating cylinder-fed 12-gauge shotgun developed for riot control and infantry combat and was intended to provide extreme firepower for militarized units. Antiquated now by the Russian Saiga-12 and the American AA-12, the Protecta was a revolutionary weapon at the time benefiting from a large magazine and a high effective rate of fire, though its bulkiness, considerable weight and long reload time are the trade-offs for these advantages."
-ITEM.model = "models/cotz/gamma/world/protecta.mdl"
+ITEM.model = "models/cotz/gamma/world/w_protecta.mdl"
 ITEM.exRender = true
 ITEM.class = "cw_cotz_gamma_protecta"
 ITEM.weaponCategory = "primary"
@@ -34,7 +34,7 @@ ITEM.pacData = {
 					},
 					["self"] = {
 						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/protecta.mdl",
+						["Model"] = "models/cotz/gamma/world/w_protecta.mdl",
 						["ClassName"] = "model",
 						["Position"] = Vector(9.707, -5.674, -1.639),
 						["UniqueID"] = "3845060802",

@@ -1,7 +1,7 @@
 ITEM.name = "Fort-17"
 ITEM.description = "A polymer-frame Ukrainian pistol chambered in 9x18mm."
 ITEM.longdesc = "The Fort-17 carries over the Fort-12's layout in a lighter frame. The backstrap can be removed to adjust the grip."
-ITEM.model = "models/cotz/gamma/world/fort.mdl"
+ITEM.model = "models/cotz/gamma/world/w_fort.mdl"
 ITEM.exRender = true
 ITEM.class = "cw_cotz_gamma_fort"
 ITEM.weaponCategory = "secondary"
@@ -35,7 +35,7 @@ ITEM.pacData = {
 					},
 					["self"] = {
 						["Angles"] = Angle(-16.447, -95.444, -31.473),
-						["Model"] = "models/cotz/gamma/world/fort.mdl",
+						["Model"] = "models/cotz/gamma/world/w_fort.mdl",
 						["ClassName"] = "model",
 						["Position"] = Vector(-8.255, 5.537, 2.335),
 						["UniqueID"] = "686350451",
