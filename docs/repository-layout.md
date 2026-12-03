@@ -222,10 +222,11 @@ New GAMMA ports use `lua/cotz_gamma/actions.lua` for weapon-specific reload stat
 fixed scope as a full-screen reticle using the port's magnification. Fixed 1x sights use the viewmodel
 lens. The assets ship in four addons. `cotz_gamma_nato_models` and `cotz_gamma_pact_models` hold each side's gun
 models, and `cotz_gamma_nato_matsounds` and `cotz_gamma_pact_matsounds` their materials and sounds. Pact covers
-Soviet, Russian, Warsaw Pact and other Eastern-bloc designs. NATO also carries the shared optics, other
-attachments, hands, textures and melee weapons. The asset tool
-`tools/gamma_slim/gamma_slim_factions.py` decides each gun's side. The new ammunition types are
-available as spawnable items with provisional prices and stack sizes.
+Soviet, Russian, Warsaw Pact and other Eastern-bloc designs. Optics follow the side that designed them.
+Other attachment models, materials and reticles that both sides use are in Pact, as are those only Pact
+uses. NATO keeps Western optics, the hands and the melee weapons. The asset tools
+`tools/gamma_slim/gamma_slim_factions.py` (guns) and `gamma_slim_attachments.py` (attachments) decide each
+side. The new ammunition types are available as spawnable items with provisional prices and stack sizes.
 
 GAMMA variants with matching geometry can share compiled models and select a Source skin. The
 `cotz_gamma/model_variants.lua` table selects viewmodels and worldmodels while the SWEP class retains
