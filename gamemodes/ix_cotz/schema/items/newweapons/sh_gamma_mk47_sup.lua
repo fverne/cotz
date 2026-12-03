@@ -8,8 +8,8 @@ ITEM.model = "models/cotz/gamma/world/mk47_sup.mdl"
 ITEM.price = 21000
 ITEM.width = 5
 ITEM.height = 2
-ITEM.unloadedweight = 3.6
-ITEM.bulletweight = 0.019
+ITEM.unloadedweight = 3.26
+ITEM.bulletweight = 0.016
 
 ITEM.class = "cw_cotz_gamma_mk47_sup"
 ITEM.weaponCategory = "primary"

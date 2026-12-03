@@ -8,8 +8,8 @@ ITEM.model = "models/cotz/gamma/world/amb17.mdl"
 ITEM.price = 39500
 ITEM.width = 5
 ITEM.height = 2
-ITEM.unloadedweight = 2.75
-ITEM.bulletweight = 0.023
+ITEM.unloadedweight = 3.0
+ITEM.bulletweight = 0.026428571
 
 ITEM.class = "cw_cotz_gamma_amb17"
 ITEM.weaponCategory = "primary"

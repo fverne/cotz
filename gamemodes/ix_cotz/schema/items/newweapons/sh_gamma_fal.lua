@@ -9,7 +9,7 @@ ITEM.price = 36000
 ITEM.width = 6
 ITEM.height = 2
 ITEM.unloadedweight = 4.45
-ITEM.bulletweight = 0.026
+ITEM.bulletweight = 0.025333333
 
 ITEM.class = "cw_cotz_gamma_fal"
 ITEM.weaponCategory = "primary"

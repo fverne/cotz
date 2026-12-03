@@ -9,7 +9,7 @@ ITEM.price = 28600
 ITEM.width = 5
 ITEM.height = 2
 ITEM.unloadedweight = 3.85
-ITEM.bulletweight = 0.011
+ITEM.bulletweight = 0.010666667
 
 ITEM.class = "cw_cotz_gamma_abakan_n"
 ITEM.weaponCategory = "primary"

@@ -8,8 +8,8 @@ ITEM.model = "models/cotz/gamma/world/m45a1.mdl"
 ITEM.price = 6600
 ITEM.width = 2
 ITEM.height = 1
-ITEM.unloadedweight = 1.12
-ITEM.bulletweight = 0.02
+ITEM.unloadedweight = 1.250
+ITEM.bulletweight = 0.020714286
 
 ITEM.class = "cw_cotz_gamma_m45a1"
 ITEM.weaponCategory = "secondary"

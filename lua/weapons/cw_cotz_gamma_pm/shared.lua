@@ -25,7 +25,6 @@ SWEP.AimViewModelFOV = 58
 SWEP.ViewModelFlip = false
 SWEP.UseHands = true
 
--- Match the existing COTZ PM's gameplay tuning.
 SWEP.Slot = 2
 SWEP.HoldType = "pistol"
 SWEP.NormalHoldType = "pistol"

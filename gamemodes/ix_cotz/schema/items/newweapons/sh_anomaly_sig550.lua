@@ -8,7 +8,7 @@ ITEM.price = 27000
 ITEM.width = 5
 ITEM.height = 2
 ITEM.unloadedweight = 4.1
-ITEM.bulletweight = 0.012
+ITEM.bulletweight = 0.011333333
 
 ITEM.class = "cw_anomaly_sig550_vmrecoil"
 ITEM.weaponCategory = "primary"

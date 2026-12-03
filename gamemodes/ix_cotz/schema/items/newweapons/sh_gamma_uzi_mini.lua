@@ -8,8 +8,8 @@ ITEM.model = "models/cotz/gamma/world/uzi_mini.mdl"
 ITEM.price = 7500
 ITEM.width = 3
 ITEM.height = 2
-ITEM.unloadedweight = 3.5
-ITEM.bulletweight = 0.008
+ITEM.unloadedweight = 2.7
+ITEM.bulletweight = 0.012
 
 ITEM.class = "cw_cotz_gamma_uzi_mini"
 ITEM.weaponCategory = "primary"

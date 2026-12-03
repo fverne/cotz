@@ -9,7 +9,7 @@ ITEM.price = 6000
 ITEM.width = 2
 ITEM.height = 2
 ITEM.unloadedweight = 1.59
-ITEM.bulletweight = 0.008
+ITEM.bulletweight = 0.020714286
 
 ITEM.class = "cw_cotz_gamma_mac10"
 ITEM.weaponCategory = "primary"

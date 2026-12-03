@@ -8,7 +8,7 @@ ITEM.model = "models/cotz/gamma/world/toz106_m1.mdl"
 ITEM.price = 4000
 ITEM.width = 4
 ITEM.height = 1
-ITEM.unloadedweight = 2.4
+ITEM.unloadedweight = 2.500
 ITEM.bulletweight = 0.015
 
 ITEM.previousAmmo = "20x70MM"

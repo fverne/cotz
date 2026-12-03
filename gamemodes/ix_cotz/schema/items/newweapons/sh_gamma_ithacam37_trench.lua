@@ -8,8 +8,8 @@ ITEM.model = "models/cotz/gamma/world/ithacam37_trench.mdl"
 ITEM.price = 13500
 ITEM.width = 6
 ITEM.height = 1
-ITEM.unloadedweight = 2.26
-ITEM.bulletweight = 0.031
+ITEM.unloadedweight = 3.33
+ITEM.bulletweight = 0.045
 
 ITEM.class = "cw_cotz_gamma_ithacam37_trench"
 ITEM.weaponCategory = "primary"

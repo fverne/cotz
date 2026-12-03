@@ -12,7 +12,7 @@ ITEM.validAttachments = {"md_rmr"}
 ITEM.exRender = true
 --ITEM.img = ix.util.GetMaterial("vgui/hud/weapons/mateba.png")
 
-ITEM.bulletweight = 0.019
+ITEM.bulletweight = 0.016153846
 ITEM.unloadedweight = 1.01
 
 

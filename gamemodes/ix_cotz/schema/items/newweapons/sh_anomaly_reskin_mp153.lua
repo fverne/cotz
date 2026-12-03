@@ -16,7 +16,7 @@ ITEM.width = 6
 ITEM.height = 1
 ITEM.canAttach = false
 
-ITEM.bulletweight = 0.031
+ITEM.bulletweight = 0.045
 ITEM.unloadedweight = 3.45
 
 

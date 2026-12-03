@@ -8,8 +8,8 @@ ITEM.model = "models/cotz/gamma/world/sig226.mdl"
 ITEM.price = 1200
 ITEM.width = 2
 ITEM.height = 1
-ITEM.unloadedweight = 1.01
-ITEM.bulletweight = 0.008
+ITEM.unloadedweight = 0.802
+ITEM.bulletweight = 0.012
 
 ITEM.class = "cw_cotz_gamma_sig226"
 ITEM.weaponCategory = "secondary"

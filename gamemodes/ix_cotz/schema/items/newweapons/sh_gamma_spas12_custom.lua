@@ -8,8 +8,8 @@ ITEM.model = "models/cotz/gamma/world/spas12_custom.mdl"
 ITEM.price = 14000
 ITEM.width = 5
 ITEM.height = 1
-ITEM.unloadedweight = 4.4
-ITEM.bulletweight = 0.031
+ITEM.unloadedweight = 4.13
+ITEM.bulletweight = 0.045
 
 ITEM.class = "cw_cotz_gamma_spas12_custom"
 ITEM.weaponCategory = "primary"

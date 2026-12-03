@@ -8,8 +8,8 @@ ITEM.model = "models/cotz/gamma/world/lr300_camo.mdl"
 ITEM.price = 23100
 ITEM.width = 5
 ITEM.height = 2
-ITEM.unloadedweight = 3.1
-ITEM.bulletweight = 0.012
+ITEM.unloadedweight = 2.600
+ITEM.bulletweight = 0.011333333
 
 ITEM.class = "cw_cotz_gamma_lr300_camo"
 ITEM.weaponCategory = "primary"

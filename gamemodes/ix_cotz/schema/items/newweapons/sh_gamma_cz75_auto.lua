@@ -8,8 +8,8 @@ ITEM.model = "models/cotz/gamma/world/cz75_auto.mdl"
 ITEM.price = 7500
 ITEM.width = 2
 ITEM.height = 1
-ITEM.unloadedweight = 1.15
-ITEM.bulletweight = 0.008
+ITEM.unloadedweight = 1.12
+ITEM.bulletweight = 0.012
 
 ITEM.class = "cw_cotz_gamma_cz75_auto"
 ITEM.weaponCategory = "secondary"

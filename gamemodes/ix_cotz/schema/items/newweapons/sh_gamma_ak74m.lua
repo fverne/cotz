@@ -9,7 +9,7 @@ ITEM.price = 18500
 ITEM.width = 5
 ITEM.height = 2
 ITEM.unloadedweight = 3.4
-ITEM.bulletweight = 0.011
+ITEM.bulletweight = 0.010666667
 
 ITEM.class = "cw_cotz_gamma_ak74m"
 ITEM.weaponCategory = "primary"

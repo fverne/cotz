@@ -9,7 +9,7 @@ ITEM.width = 2
 ITEM.height = 1
 ITEM.validAttachments = {"md_rmr","md_cobram2"}
 
-ITEM.bulletweight = 0.020
+ITEM.bulletweight = 0.020714286
 ITEM.unloadedweight = 1.1
 
 

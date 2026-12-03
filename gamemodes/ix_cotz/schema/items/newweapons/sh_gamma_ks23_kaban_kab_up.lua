@@ -8,8 +8,8 @@ ITEM.model = "models/cotz/gamma/world/ks23_kaban_kab_up.mdl"
 ITEM.price = 8000
 ITEM.width = 4
 ITEM.height = 1
-ITEM.unloadedweight = 2.9
-ITEM.bulletweight = 0.031
+ITEM.unloadedweight = 3.600
+ITEM.bulletweight = 0.045
 
 ITEM.class = "cw_cotz_gamma_ks23_kaban_kab_up"
 ITEM.weaponCategory = "primary"

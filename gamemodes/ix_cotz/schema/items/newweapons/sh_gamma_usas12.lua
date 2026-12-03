@@ -8,7 +8,7 @@ ITEM.model = "models/cotz/gamma/world/usas12.mdl"
 ITEM.price = 28400
 ITEM.width = 5
 ITEM.height = 2
-ITEM.unloadedweight = 5.5
+ITEM.unloadedweight = 4.3
 ITEM.bulletweight = 0.015
 
 ITEM.previousAmmo = "20x70MM"

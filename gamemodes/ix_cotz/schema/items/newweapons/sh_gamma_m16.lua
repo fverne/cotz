@@ -8,8 +8,8 @@ ITEM.model = "models/cotz/gamma/world/m16.mdl"
 ITEM.price = 22500
 ITEM.width = 5
 ITEM.height = 2
-ITEM.unloadedweight = 2.89
-ITEM.bulletweight = 0.012
+ITEM.unloadedweight = 3.09
+ITEM.bulletweight = 0.011333333
 
 ITEM.class = "cw_cotz_gamma_m16"
 ITEM.weaponCategory = "primary"

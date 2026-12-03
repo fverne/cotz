@@ -8,8 +8,8 @@ ITEM.model = "models/cotz/gamma/world/korth.mdl"
 ITEM.price = 6600
 ITEM.width = 2
 ITEM.height = 1
-ITEM.unloadedweight = 1.12
-ITEM.bulletweight = 0.02
+ITEM.unloadedweight = 1.140
+ITEM.bulletweight = 0.020714286
 
 ITEM.class = "cw_cotz_gamma_korth"
 ITEM.weaponCategory = "secondary"

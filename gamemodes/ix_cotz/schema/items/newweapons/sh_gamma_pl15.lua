@@ -8,8 +8,8 @@ ITEM.model = "models/cotz/gamma/world/pl15.mdl"
 ITEM.price = 3400
 ITEM.width = 2
 ITEM.height = 1
-ITEM.unloadedweight = 0.95
-ITEM.bulletweight = 0.008
+ITEM.unloadedweight = 0.800
+ITEM.bulletweight = 0.012
 
 ITEM.class = "cw_cotz_gamma_pl15"
 ITEM.weaponCategory = "secondary"

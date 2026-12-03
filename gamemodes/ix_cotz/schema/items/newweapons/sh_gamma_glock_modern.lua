@@ -9,7 +9,7 @@ ITEM.price = 4800
 ITEM.width = 2
 ITEM.height = 1
 ITEM.unloadedweight = 0.625
-ITEM.bulletweight = 0.008
+ITEM.bulletweight = 0.012
 
 ITEM.class = "cw_cotz_gamma_glock_modern"
 ITEM.weaponCategory = "secondary"

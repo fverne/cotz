@@ -8,8 +8,8 @@ ITEM.model = "models/cotz/gamma/world/kiparis_ots2_upgr_kit.mdl"
 ITEM.price = 6300
 ITEM.width = 3
 ITEM.height = 1
-ITEM.unloadedweight = 1.6
-ITEM.bulletweight = 0.011
+ITEM.unloadedweight = 1.9
+ITEM.bulletweight = 0.010666667
 
 ITEM.class = "cw_cotz_gamma_kiparis_ots2_upgr_kit"
 ITEM.weaponCategory = "primary"

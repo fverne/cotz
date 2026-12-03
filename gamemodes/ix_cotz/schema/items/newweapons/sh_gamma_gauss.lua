@@ -8,8 +8,8 @@ ITEM.model = "models/cotz/gamma/world/gauss.mdl"
 ITEM.price = 110000
 ITEM.width = 7
 ITEM.height = 2
-ITEM.unloadedweight = 6.2
-ITEM.bulletweight = 0
+ITEM.unloadedweight = 12.768
+ITEM.bulletweight = 0.075
 
 ITEM.class = "cw_cotz_gamma_gauss"
 ITEM.weaponCategory = "primary"

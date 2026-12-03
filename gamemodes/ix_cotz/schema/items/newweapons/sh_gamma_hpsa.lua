@@ -8,8 +8,8 @@ ITEM.model = "models/cotz/gamma/world/hpsa.mdl"
 ITEM.price = 1200
 ITEM.width = 2
 ITEM.height = 1
-ITEM.unloadedweight = 1.01
-ITEM.bulletweight = 0.008
+ITEM.unloadedweight = 0.802
+ITEM.bulletweight = 0.012
 
 ITEM.class = "cw_cotz_gamma_hpsa"
 ITEM.weaponCategory = "secondary"

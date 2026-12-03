@@ -9,7 +9,7 @@ ITEM.price = 800
 ITEM.width = 2
 ITEM.height = 1
 ITEM.unloadedweight = 0.854
-ITEM.bulletweight = 0.01
+ITEM.bulletweight = 0.010625
 
 ITEM.class = "cw_cotz_gamma_tt33_modern_tt_upgr_kit"
 ITEM.weaponCategory = "secondary"

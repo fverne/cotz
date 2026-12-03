@@ -8,8 +8,8 @@ ITEM.model = "models/cotz/gamma/world/akm_alfa.mdl"
 ITEM.price = 19250
 ITEM.width = 5
 ITEM.height = 2
-ITEM.unloadedweight = 3.3
-ITEM.bulletweight = 0.019
+ITEM.unloadedweight = 3.5
+ITEM.bulletweight = 0.016
 
 ITEM.class = "cw_cotz_gamma_akm_alfa"
 ITEM.weaponCategory = "primary"

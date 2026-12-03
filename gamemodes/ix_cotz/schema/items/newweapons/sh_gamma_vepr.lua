@@ -8,8 +8,8 @@ ITEM.model = "models/cotz/gamma/world/vepr.mdl"
 ITEM.price = 23500
 ITEM.width = 5
 ITEM.height = 2
-ITEM.unloadedweight = 4.4
-ITEM.bulletweight = 0.031
+ITEM.unloadedweight = 3.81
+ITEM.bulletweight = 0.045
 
 ITEM.class = "cw_cotz_gamma_vepr"
 ITEM.weaponCategory = "primary"

@@ -8,8 +8,8 @@ ITEM.model = "models/cotz/gamma/world/kriss_vector.mdl"
 ITEM.price = 14700
 ITEM.width = 3
 ITEM.height = 2
-ITEM.unloadedweight = 2.65
-ITEM.bulletweight = 0.02
+ITEM.unloadedweight = 2.78
+ITEM.bulletweight = 0.020714286
 
 ITEM.class = "cw_cotz_gamma_kriss_vector"
 ITEM.weaponCategory = "primary"

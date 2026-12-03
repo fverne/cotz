@@ -21,7 +21,7 @@ include("cotz_gamma/magazine.lua")(SWEP, {
 		SpeedDec = 5,
 		Damage = 125,
 		Shots = 1,
-		FireDelay = 0.08,
+		FireDelay = 0.2666667,
 		Recoil = 2.3,
 		HipSpread = 0.07,
 		AimSpread = 0.008,
@@ -36,7 +36,7 @@ include("cotz_gamma/magazine.lua")(SWEP, {
 		AmmoPerShot = 1,
 	},
 	primary = {
-		ClipSize = 9,
+		ClipSize = 12,
 		DefaultClip = 36,
 		Automatic = false,
 		Ammo = ".357 Magnum",

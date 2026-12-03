@@ -1,7 +1,7 @@
 ITEM.name = "PBS suppressor"
 ITEM.description = " A suppressor for most AK variants and other larger caliber rifles of eastern european origin."
 ITEM.longdesc = "The PBS extends the muzzle of a compatible rifle with a substantial cylindrical assembly. Its length gives propellant gases a less direct path into the open air. The extra hardware is apparent both in the weapon's outline and in the load carried at its front end."
-ITEM.model = "models/cw2/attachments/pbs1.mdl"
+ITEM.model = "models/cw2/attachments/9mmsuppressor.mdl"
 
 ITEM.width = 2
 ITEM.height = 1

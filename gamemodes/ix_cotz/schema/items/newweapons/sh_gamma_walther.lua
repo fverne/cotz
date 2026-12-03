@@ -8,8 +8,8 @@ ITEM.model = "models/cotz/gamma/world/walther.mdl"
 ITEM.price = 4250
 ITEM.width = 2
 ITEM.height = 1
-ITEM.unloadedweight = 0.63
-ITEM.bulletweight = 0.008
+ITEM.unloadedweight = 0.694
+ITEM.bulletweight = 0.012
 
 ITEM.class = "cw_cotz_gamma_walther"
 ITEM.weaponCategory = "secondary"

@@ -11,7 +11,7 @@ ITEM.width = 5
 ITEM.height = 2
 ITEM.validAttachments = {"md_saker"}
 
-ITEM.bulletweight = 0.012
+ITEM.bulletweight = 0.011333333
 ITEM.unloadedweight = 3.6
 
 

@@ -8,8 +8,8 @@ ITEM.model = "models/cotz/gamma/world/thompson_m1a1.mdl"
 ITEM.price = 18000
 ITEM.width = 4
 ITEM.height = 2
-ITEM.unloadedweight = 4.9
-ITEM.bulletweight = 0.02
+ITEM.unloadedweight = 4.7
+ITEM.bulletweight = 0.020714286
 
 ITEM.class = "cw_cotz_gamma_thompson_m1a1"
 ITEM.weaponCategory = "primary"

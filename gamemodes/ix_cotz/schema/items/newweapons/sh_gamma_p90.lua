@@ -8,8 +8,8 @@ ITEM.model = "models/cotz/gamma/world/p90.mdl"
 ITEM.price = 19000
 ITEM.width = 3
 ITEM.height = 2
-ITEM.unloadedweight = 2.6
-ITEM.bulletweight = 0.006
+ITEM.unloadedweight = 2.78
+ITEM.bulletweight = 0.0045
 
 ITEM.class = "cw_cotz_gamma_p90"
 ITEM.weaponCategory = "primary"

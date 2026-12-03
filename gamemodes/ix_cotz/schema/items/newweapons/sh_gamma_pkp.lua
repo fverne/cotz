@@ -8,8 +8,8 @@ ITEM.model = "models/cotz/gamma/world/pkp.mdl"
 ITEM.price = 61500
 ITEM.width = 6
 ITEM.height = 2
-ITEM.unloadedweight = 8.2
-ITEM.bulletweight = 0.022
+ITEM.unloadedweight = 8.7
+ITEM.bulletweight = 0.018
 
 ITEM.class = "cw_cotz_gamma_pkp"
 ITEM.weaponCategory = "primary"

@@ -8,7 +8,7 @@ ITEM.price = 15500
 ITEM.width = 4
 ITEM.height = 2
 ITEM.unloadedweight = 2.9
-ITEM.bulletweight = 0.011
+ITEM.bulletweight = 0.010666667
 
 ITEM.class = "cw_anomaly_ak74u_snag_vmrecoil"
 ITEM.weaponCategory = "primary"

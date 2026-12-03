@@ -8,8 +8,8 @@ ITEM.model = "models/cotz/gamma/world/vz61_alt.mdl"
 ITEM.price = 6200
 ITEM.width = 3
 ITEM.height = 1
-ITEM.unloadedweight = 1.3
-ITEM.bulletweight = 0.011
+ITEM.unloadedweight = 1.44
+ITEM.bulletweight = 0.010625
 
 ITEM.class = "cw_cotz_gamma_vz61_alt"
 ITEM.weaponCategory = "primary"

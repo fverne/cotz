@@ -8,8 +8,8 @@ ITEM.model = "models/cotz/gamma/world/famas3.mdl"
 ITEM.price = 23700
 ITEM.width = 5
 ITEM.height = 2
-ITEM.unloadedweight = 3.61
-ITEM.bulletweight = 0.012
+ITEM.unloadedweight = 3.8
+ITEM.bulletweight = 0.011333333
 
 ITEM.class = "cw_cotz_gamma_famas3"
 ITEM.weaponCategory = "primary"

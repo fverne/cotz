@@ -8,8 +8,8 @@ ITEM.model = "models/cotz/gamma/world/ksg23.mdl"
 ITEM.price = 11500
 ITEM.width = 4
 ITEM.height = 1
-ITEM.unloadedweight = 3.27
-ITEM.bulletweight = 0.031
+ITEM.unloadedweight = 3.1
+ITEM.bulletweight = 0.045
 
 ITEM.class = "cw_cotz_gamma_ksg23"
 ITEM.weaponCategory = "primary"

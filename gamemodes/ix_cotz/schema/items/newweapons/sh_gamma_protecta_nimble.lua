@@ -8,8 +8,8 @@ ITEM.model = "models/cotz/gamma/world/protecta_nimble.mdl"
 ITEM.price = 25000
 ITEM.width = 3
 ITEM.height = 1
-ITEM.unloadedweight = 4.5
-ITEM.bulletweight = 0.031
+ITEM.unloadedweight = 4.8
+ITEM.bulletweight = 0.045
 
 ITEM.class = "cw_cotz_gamma_protecta_nimble"
 ITEM.weaponCategory = "primary"

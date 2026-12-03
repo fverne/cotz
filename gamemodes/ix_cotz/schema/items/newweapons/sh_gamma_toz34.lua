@@ -8,8 +8,8 @@ ITEM.model = "models/cotz/gamma/world/toz34.mdl"
 ITEM.price = 7500
 ITEM.width = 6
 ITEM.height = 1
-ITEM.unloadedweight = 3.3
-ITEM.bulletweight = 0.031
+ITEM.unloadedweight = 3.2
+ITEM.bulletweight = 0.045
 
 ITEM.class = "cw_cotz_gamma_toz34"
 ITEM.weaponCategory = "primary"

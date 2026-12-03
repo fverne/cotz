@@ -8,7 +8,7 @@ ITEM.model = "models/cotz/gamma/world/svds_pmc.mdl"
 ITEM.price = 44000
 ITEM.width = 6
 ITEM.height = 1
-ITEM.unloadedweight = 4
+ITEM.unloadedweight = 4.800
 ITEM.bulletweight = 0.022
 
 ITEM.class = "cw_cotz_gamma_svds_pmc"

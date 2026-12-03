@@ -8,8 +8,8 @@ ITEM.model = "models/cotz/gamma/world/sr1m_gurza_up.mdl"
 ITEM.price = 3400
 ITEM.width = 2
 ITEM.height = 1
-ITEM.unloadedweight = 0.95
-ITEM.bulletweight = 0.008
+ITEM.unloadedweight = 1.090
+ITEM.bulletweight = 0.010555556
 
 ITEM.class = "cw_cotz_gamma_sr1m_gurza_up"
 ITEM.weaponCategory = "secondary"

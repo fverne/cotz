@@ -8,8 +8,8 @@ ITEM.model = "models/cotz/gamma/world/ak12_custom.mdl"
 ITEM.price = 29600
 ITEM.width = 5
 ITEM.height = 2
-ITEM.unloadedweight = 3.3
-ITEM.bulletweight = 0.011
+ITEM.unloadedweight = 3.100
+ITEM.bulletweight = 0.010666667
 
 ITEM.class = "cw_cotz_gamma_ak12_custom"
 ITEM.weaponCategory = "primary"

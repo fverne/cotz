@@ -8,8 +8,8 @@ ITEM.model = "models/cotz/gamma/world/dvl10.mdl"
 ITEM.price = 38500
 ITEM.width = 6
 ITEM.height = 1
-ITEM.unloadedweight = 5.8
-ITEM.bulletweight = 0.022
+ITEM.unloadedweight = 6.0
+ITEM.bulletweight = 0.025333333
 
 ITEM.class = "cw_cotz_gamma_dvl10"
 ITEM.weaponCategory = "primary"

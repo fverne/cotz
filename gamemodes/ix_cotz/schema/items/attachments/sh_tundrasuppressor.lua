@@ -1,6 +1,6 @@
-ITEM.name = "Tundra suppressor"
-ITEM.description = "A suppressor for small arms, mostly pistols and sub machine guns."
-ITEM.longdesc = "The Tundra is proportioned for compatible pistols and compact automatic weapons. A narrow cylindrical body extends beyond the muzzle to contain its internal chambers. The attachment moderates the report, with its extra length remaining obvious even on a small firearm."
+ITEM.name = "9mm Suppressor"
+ITEM.description = "A compact suppressor for compatible 9mm firearms."
+ITEM.longdesc = "This lightweight suppressor fits compatible pistols and submachine guns. Its cylindrical body houses the chambers that moderate the report."
 ITEM.model = "models/cw2/attachments/9mmsuppressor.mdl"
 
 ITEM.width = 1
@@ -12,4 +12,4 @@ ITEM.attachName = "md_tundra9mm"
 ITEM.attachSlot = 2
 ITEM.upgradeIcon = Material("cotz/gamma_icons/silencer.png")
 
-ITEM.img = ix.util.GetMaterial("cotz/ui/icons/attachment_silencer10.png")
+ITEM.img = ix.util.GetMaterial("cotz/gamma_inventory/optics/wpn_sil_9mm.png")

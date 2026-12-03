@@ -8,8 +8,8 @@ ITEM.model = "models/cotz/gamma/world/m4_tac.mdl"
 ITEM.price = 31500
 ITEM.width = 5
 ITEM.height = 2
-ITEM.unloadedweight = 3.1
-ITEM.bulletweight = 0.012
+ITEM.unloadedweight = 3.00
+ITEM.bulletweight = 0.011333333
 
 ITEM.class = "cw_cotz_gamma_m4_tac"
 ITEM.weaponCategory = "primary"

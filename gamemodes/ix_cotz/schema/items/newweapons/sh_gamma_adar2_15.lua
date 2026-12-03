@@ -8,8 +8,8 @@ ITEM.model = "models/cotz/gamma/world/adar2_15.mdl"
 ITEM.price = 17000
 ITEM.width = 5
 ITEM.height = 2
-ITEM.unloadedweight = 3.6
-ITEM.bulletweight = 0.012
+ITEM.unloadedweight = 2.880
+ITEM.bulletweight = 0.011333333
 
 ITEM.class = "cw_cotz_gamma_adar2_15"
 ITEM.weaponCategory = "primary"

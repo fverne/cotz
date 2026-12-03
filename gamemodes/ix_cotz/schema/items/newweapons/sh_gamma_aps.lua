@@ -8,8 +8,8 @@ ITEM.model = "models/cotz/gamma/world/aps.mdl"
 ITEM.price = 7500
 ITEM.width = 2
 ITEM.height = 1
-ITEM.unloadedweight = 1.22
-ITEM.bulletweight = 0.011
+ITEM.unloadedweight = 1.02
+ITEM.bulletweight = 0.010666667
 
 ITEM.class = "cw_cotz_gamma_aps"
 ITEM.weaponCategory = "secondary"

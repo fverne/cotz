@@ -8,8 +8,8 @@ ITEM.model = "models/cotz/gamma/world/g36v_rwap.mdl"
 ITEM.price = 27500
 ITEM.width = 5
 ITEM.height = 2
-ITEM.unloadedweight = 3.6
-ITEM.bulletweight = 0.012
+ITEM.unloadedweight = 4.0
+ITEM.bulletweight = 0.011333333
 
 ITEM.class = "cw_cotz_gamma_g36v_rwap"
 ITEM.weaponCategory = "primary"

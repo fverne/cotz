@@ -53,6 +53,12 @@ HP to Hollow Point. Long ammunition lists wrap within the tooltip width. Firearm
 attachments (when any) and compatible attachments by `ix.weapontables` name, before cleanliness. Melee weapons have no cartridge, magazine capacity or cyclic-rate rows. Unsupported or missing SWEP definitions
 do not produce invented capacities.
 
+Firearm weight includes the unloaded item and a per-cartridge mass for each round in the primary
+clip. Equipped weapons use the live clip. Stored weapons use their saved rounds. The cartridge
+masses use GAMMA ammo box weight divided by rounds per box, with COTZ ammunition definitions
+supplying masses for calibres absent from GAMMA. The weapon's unloaded weight is the baseline
+for an empty clip.
+
 Hide inventory icons show effectiveness with a bar styled like the durability bar. Tooltips show the
 exact percentage, including on world drops. Inventory and vendor protection previews and the carry
 bonuses shown on Sprig and Spider legs use the same scaling as installed hides.

@@ -8,8 +8,8 @@ ITEM.model = "models/cotz/gamma/world/rpk74.mdl"
 ITEM.price = 37500
 ITEM.width = 6
 ITEM.height = 2
-ITEM.unloadedweight = 4.7
-ITEM.bulletweight = 0.011
+ITEM.unloadedweight = 4.8
+ITEM.bulletweight = 0.010666667
 
 ITEM.class = "cw_cotz_gamma_rpk74"
 ITEM.weaponCategory = "primary"

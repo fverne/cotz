@@ -8,8 +8,8 @@ ITEM.model = "models/cotz/gamma/world/ar15_freedom.mdl"
 ITEM.price = 17000
 ITEM.width = 5
 ITEM.height = 2
-ITEM.unloadedweight = 3.6
-ITEM.bulletweight = 0.012
+ITEM.unloadedweight = 3.150
+ITEM.bulletweight = 0.011333333
 
 ITEM.class = "cw_cotz_gamma_ar15_freedom"
 ITEM.weaponCategory = "primary"

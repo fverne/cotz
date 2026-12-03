@@ -8,8 +8,8 @@ ITEM.model = "models/cotz/gamma/world/pp2000.mdl"
 ITEM.price = 14000
 ITEM.width = 3
 ITEM.height = 1
-ITEM.unloadedweight = 1.4
-ITEM.bulletweight = 0.008
+ITEM.unloadedweight = 1.66
+ITEM.bulletweight = 0.012
 
 ITEM.class = "cw_cotz_gamma_pp2000"
 ITEM.weaponCategory = "primary"

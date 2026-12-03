@@ -8,8 +8,8 @@ ITEM.model = "models/cotz/gamma/world/grot_tan.mdl"
 ITEM.price = 29000
 ITEM.width = 5
 ITEM.height = 2
-ITEM.unloadedweight = 3.5
-ITEM.bulletweight = 0.012
+ITEM.unloadedweight = 4.01
+ITEM.bulletweight = 0.011333333
 
 ITEM.class = "cw_cotz_gamma_grot_tan"
 ITEM.weaponCategory = "primary"

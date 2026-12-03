@@ -8,8 +8,8 @@ ITEM.model = "models/cotz/gamma/world/vihr.mdl"
 ITEM.price = 45000
 ITEM.width = 4
 ITEM.height = 2
-ITEM.unloadedweight = 2.2
-ITEM.bulletweight = 0.023
+ITEM.unloadedweight = 2.0
+ITEM.bulletweight = 0.026428571
 
 ITEM.class = "cw_cotz_gamma_vihr"
 ITEM.weaponCategory = "primary"

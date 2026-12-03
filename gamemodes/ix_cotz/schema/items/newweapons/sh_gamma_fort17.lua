@@ -8,8 +8,8 @@ ITEM.model = "models/cotz/gamma/world/fort17.mdl"
 ITEM.price = 1500
 ITEM.width = 2
 ITEM.height = 1
-ITEM.unloadedweight = 0.83
-ITEM.bulletweight = 0.011
+ITEM.unloadedweight = 0.68
+ITEM.bulletweight = 0.010666667
 
 ITEM.class = "cw_cotz_gamma_fort17"
 ITEM.weaponCategory = "secondary"

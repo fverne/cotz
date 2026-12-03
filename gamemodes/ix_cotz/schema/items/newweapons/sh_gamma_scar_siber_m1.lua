@@ -8,8 +8,8 @@ ITEM.model = "models/cotz/gamma/world/scar_siber_m1.mdl"
 ITEM.price = 44500
 ITEM.width = 5
 ITEM.height = 2
-ITEM.unloadedweight = 3.8
-ITEM.bulletweight = 0.026
+ITEM.unloadedweight = 3.6
+ITEM.bulletweight = 0.025333333
 
 ITEM.class = "cw_cotz_gamma_scar_siber_m1"
 ITEM.weaponCategory = "primary"

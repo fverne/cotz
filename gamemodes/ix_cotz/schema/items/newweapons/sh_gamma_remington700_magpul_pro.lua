@@ -8,8 +8,8 @@ ITEM.model = "models/cotz/gamma/world/remington700_magpul_pro.mdl"
 ITEM.price = 36000
 ITEM.width = 6
 ITEM.height = 1
-ITEM.unloadedweight = 5.4
-ITEM.bulletweight = 0.017
+ITEM.unloadedweight = 3.750
+ITEM.bulletweight = 0.025333333
 
 ITEM.class = "cw_cotz_gamma_remington700_magpul_pro"
 ITEM.weaponCategory = "primary"

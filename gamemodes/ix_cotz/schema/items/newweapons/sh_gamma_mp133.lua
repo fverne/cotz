@@ -8,8 +8,8 @@ ITEM.model = "models/cotz/gamma/world/mp133.mdl"
 ITEM.price = 9500
 ITEM.width = 5
 ITEM.height = 1
-ITEM.unloadedweight = 3.3
-ITEM.bulletweight = 0.031
+ITEM.unloadedweight = 2.9
+ITEM.bulletweight = 0.045
 
 ITEM.class = "cw_cotz_gamma_mp133"
 ITEM.weaponCategory = "primary"

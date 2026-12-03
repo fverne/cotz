@@ -9,7 +9,7 @@ ITEM.width = 6
 ITEM.height = 2
 ITEM.validAttachments = {"md_microt1","md_eotech","md_aimpoint","md_cmore","md_schmidt_shortdot","md_acog","md_reflex","md_nightforce_nxs","md_saker"}
 
-ITEM.bulletweight = 0.011
+ITEM.bulletweight = 0.017
 ITEM.unloadedweight = 6.5
 
 

@@ -8,7 +8,7 @@ ITEM.price = 15500
 ITEM.width = 5
 ITEM.height = 1
 ITEM.unloadedweight = 4.5
-ITEM.bulletweight = 0.031
+ITEM.bulletweight = 0.045
 
 ITEM.class = "cw_anomaly_spas12_nimble_vmrecoil"
 ITEM.weaponCategory = "primary"

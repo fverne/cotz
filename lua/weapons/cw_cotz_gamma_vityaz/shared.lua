@@ -14,7 +14,7 @@ include("cotz_gamma/smg.lua")(SWEP, {
 	ammo = "9x19MM",
 	clip = 30,
 	damage = 53,
-	fireDelay = 0.076,
+	fireDelay = 0.075,
 	recoil = 1.25,
 	hipSpread = 0.065,
 	aimSpread = 0.015,

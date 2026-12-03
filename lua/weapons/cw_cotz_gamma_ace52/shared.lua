@@ -23,7 +23,7 @@ include("cotz_gamma/magazine.lua")(SWEP, {
 		SpeedDec = 20,
 		Damage = 82,
 		Shots = 1,
-		FireDelay = 0.0952381,
+		FireDelay = 0.0967742,
 		Recoil = 1.3,
 		HipSpread = 0.1,
 		AimSpread = 0.005,

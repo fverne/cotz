@@ -8,8 +8,8 @@ ITEM.model = "models/cotz/gamma/world/dtmdr_black.mdl"
 ITEM.price = 40000
 ITEM.width = 6
 ITEM.height = 2
-ITEM.unloadedweight = 4.4
-ITEM.bulletweight = 0.026
+ITEM.unloadedweight = 4.12
+ITEM.bulletweight = 0.025333333
 
 ITEM.class = "cw_cotz_gamma_dtmdr_black"
 ITEM.weaponCategory = "primary"

@@ -9,7 +9,7 @@ ITEM.width = 2
 ITEM.height = 1
 ITEM.validAttachments = {"md_microt1","md_eotech","md_rmr","md_tundra9mm"}
 
-ITEM.bulletweight = 0.008
+ITEM.bulletweight = 0.012
 ITEM.unloadedweight = 1.01
 
 

@@ -8,8 +8,8 @@ ITEM.model = "models/cotz/gamma/world/thompson_1921.mdl"
 ITEM.price = 18000
 ITEM.width = 4
 ITEM.height = 2
-ITEM.unloadedweight = 4.9
-ITEM.bulletweight = 0.02
+ITEM.unloadedweight = 6.1
+ITEM.bulletweight = 0.020714286
 
 ITEM.class = "cw_cotz_gamma_thompson_1921"
 ITEM.weaponCategory = "primary"

@@ -9,7 +9,7 @@ ITEM.price = 21000
 ITEM.width = 5
 ITEM.height = 2
 ITEM.unloadedweight = 3.6
-ITEM.bulletweight = 0.019
+ITEM.bulletweight = 0.016
 
 ITEM.class = "cw_cotz_gamma_ak103_camo"
 ITEM.weaponCategory = "primary"

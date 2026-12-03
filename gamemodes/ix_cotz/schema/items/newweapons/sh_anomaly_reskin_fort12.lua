@@ -11,7 +11,7 @@ ITEM.price = 1500
 ITEM.height = 1
 ITEM.validAttachments = {"md_microt1","md_eotech","md_rmr","md_tundra9mm"}
 
-ITEM.bulletweight = 0.011
+ITEM.bulletweight = 0.010666667
 ITEM.unloadedweight = 0.830
 
 

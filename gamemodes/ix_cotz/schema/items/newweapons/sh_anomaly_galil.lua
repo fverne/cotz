@@ -8,7 +8,7 @@ ITEM.price = 34000
 ITEM.width = 5
 ITEM.height = 2
 ITEM.unloadedweight = 4.3
-ITEM.bulletweight = 0.026
+ITEM.bulletweight = 0.025333333
 
 ITEM.class = "cw_anomaly_galil_vmrecoil"
 ITEM.weaponCategory = "primary"

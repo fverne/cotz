@@ -9,7 +9,7 @@ ITEM.width = 6
 ITEM.height = 2
 ITEM.validAttachments = {"md_pbs1","md_foregrip"}
 
-ITEM.bulletweight = 0.022
+ITEM.bulletweight = 0.036
 ITEM.unloadedweight = 6.0
 
 

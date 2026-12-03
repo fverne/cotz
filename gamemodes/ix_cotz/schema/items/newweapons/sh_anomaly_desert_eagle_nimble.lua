@@ -8,7 +8,7 @@ ITEM.price = 15000
 ITEM.width = 2
 ITEM.height = 1
 ITEM.unloadedweight = 1.9
-ITEM.bulletweight = 0.017
+ITEM.bulletweight = 0.016153846
 
 ITEM.class = "cw_anomaly_desert_eagle_nimble_vmrecoil"
 ITEM.weaponCategory = "secondary"

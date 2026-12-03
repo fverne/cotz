@@ -9,7 +9,7 @@ ITEM.width = 4
 ITEM.height = 2
 ITEM.validAttachments = {"md_tundra9mm"}
 
-ITEM.bulletweight = 0.011
+ITEM.bulletweight = 0.012
 ITEM.unloadedweight = 4.6
 
 

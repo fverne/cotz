@@ -9,7 +9,7 @@ ITEM.price = 28500
 ITEM.width = 5
 ITEM.height = 2
 ITEM.unloadedweight = 2.95
-ITEM.bulletweight = 0.012
+ITEM.bulletweight = 0.011333333
 
 ITEM.class = "cw_cotz_gamma_m4_ru556"
 ITEM.weaponCategory = "primary"

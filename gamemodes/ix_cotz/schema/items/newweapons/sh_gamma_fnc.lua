@@ -8,8 +8,8 @@ ITEM.model = "models/cotz/gamma/world/fnc.mdl"
 ITEM.price = 22500
 ITEM.width = 5
 ITEM.height = 2
-ITEM.unloadedweight = 3.8
-ITEM.bulletweight = 0.012
+ITEM.unloadedweight = 4.06
+ITEM.bulletweight = 0.011333333
 
 ITEM.class = "cw_cotz_gamma_fnc"
 ITEM.weaponCategory = "primary"

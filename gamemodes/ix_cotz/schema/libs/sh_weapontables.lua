@@ -49,7 +49,7 @@ ix.weapontables.attachments["md_kobra"] = {name = "Kobra Sight", slot = 1, uID =
 ix.weapontables.attachments["md_acog"] = {name = "Trijicon ACOG Sight", slot = 1, uID = "acog"}
 ix.weapontables.attachments["md_pbs1"] = {name = "PBS Supressor", slot = 2, uID = "pbssuppressor"}
 ix.weapontables.attachments["md_cobram2"] = {name = "Cobra M2 Suppressor", slot = 2, uID = "cobrasuppressor"}
-ix.weapontables.attachments["md_tundra9mm"] = {name = "Tundra Supressor", slot = 2, uID = "tundrasuppressor"}
+ix.weapontables.attachments["md_tundra9mm"] = {name = "9mm Suppressor", slot = 2, uID = "tundrasuppressor"}
 ix.weapontables.attachments["md_saker"] = {name = "SAKER Supressor", slot = 2, uID = "sakersuppressor"}
 ix.weapontables.attachments["md_foregrip"] = {name = "Foregrip", slot = 3, uID = "foregrip"}
 

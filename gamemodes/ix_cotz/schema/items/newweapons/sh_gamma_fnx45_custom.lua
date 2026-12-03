@@ -8,8 +8,8 @@ ITEM.model = "models/cotz/gamma/world/fnx45_custom.mdl"
 ITEM.price = 8000
 ITEM.width = 2
 ITEM.height = 1
-ITEM.unloadedweight = 0.95
-ITEM.bulletweight = 0.02
+ITEM.unloadedweight = 1.3
+ITEM.bulletweight = 0.020714286
 
 ITEM.class = "cw_cotz_gamma_fnx45_custom"
 ITEM.weaponCategory = "secondary"

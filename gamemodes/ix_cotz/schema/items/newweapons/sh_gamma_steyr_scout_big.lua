@@ -8,8 +8,8 @@ ITEM.model = "models/cotz/gamma/world/steyr_scout_big.mdl"
 ITEM.price = 26700
 ITEM.width = 6
 ITEM.height = 1
-ITEM.unloadedweight = 2.4
-ITEM.bulletweight = 0.026
+ITEM.unloadedweight = 4.4
+ITEM.bulletweight = 0.011333333
 
 ITEM.class = "cw_cotz_gamma_steyr_scout_big"
 ITEM.weaponCategory = "primary"

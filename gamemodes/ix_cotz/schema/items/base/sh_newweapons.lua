@@ -54,7 +54,18 @@ function ITEM:GetWeight()
 		return self:GetData("weight", self.weight)
 	end
 
-	return self:GetData("weight", self.unloadedweight) + self.bulletweight * self:GetData("ammo", 0)
+	local roundCount = self:GetData("ammo", 0)
+	if self.bulletweight > 0 and self:GetData("equip", false) then
+		local owner = self:GetOwner()
+		if IsValid(owner) then
+			local weapon = owner:GetWeapon(self.class)
+			if IsValid(weapon) and not weapon.ixAmmoRestorePending and (CLIENT or weapon.ixItem == self) then
+				roundCount = weapon:Clip1()
+			end
+		end
+	end
+
+	return self:GetData("weight", self.unloadedweight) + self.bulletweight * math.max(0, roundCount)
 end
 
 -- Inventory drawing

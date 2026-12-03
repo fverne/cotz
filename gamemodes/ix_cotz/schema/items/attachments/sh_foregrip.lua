@@ -1,4 +1,4 @@
-ITEM.name = "Foregrip"
+ITEM.name = "Foregrip (unused)"
 ITEM.description = "A stabilizing grip for the front of your weapon."
 ITEM.longdesc = "The foregrip adds a dedicated handhold beneath the front of a compatible weapon. Its short vertical body gives the supporting hand a different position from gripping the fore-end itself. The fitting is deliberately plain, with its usefulness resting in placement rather than elaborate controls."
 ITEM.category = "Attachments"

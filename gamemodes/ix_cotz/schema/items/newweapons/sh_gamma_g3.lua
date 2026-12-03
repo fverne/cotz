@@ -8,8 +8,8 @@ ITEM.model = "models/cotz/gamma/world/g3.mdl"
 ITEM.price = 34250
 ITEM.width = 6
 ITEM.height = 2
-ITEM.unloadedweight = 4.38
-ITEM.bulletweight = 0.026
+ITEM.unloadedweight = 4.63
+ITEM.bulletweight = 0.025333333
 
 ITEM.class = "cw_cotz_gamma_g3"
 ITEM.weaponCategory = "primary"

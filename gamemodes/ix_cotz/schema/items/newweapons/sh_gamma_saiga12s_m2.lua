@@ -8,8 +8,8 @@ ITEM.model = "models/cotz/gamma/world/saiga12s_m2.mdl"
 ITEM.price = 20600
 ITEM.width = 5
 ITEM.height = 2
-ITEM.unloadedweight = 3.6
-ITEM.bulletweight = 0.031
+ITEM.unloadedweight = 3.96
+ITEM.bulletweight = 0.045
 
 ITEM.class = "cw_cotz_gamma_saiga12s_m2"
 ITEM.weaponCategory = "primary"

@@ -9,7 +9,7 @@ ITEM.price = 42000
 ITEM.width = 5
 ITEM.height = 2
 
-ITEM.bulletweight = 0.023
+ITEM.bulletweight = 0.026428571
 ITEM.unloadedweight = 2.5
 
 

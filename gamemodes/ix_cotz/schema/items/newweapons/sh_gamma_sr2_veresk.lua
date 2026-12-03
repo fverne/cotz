@@ -8,8 +8,8 @@ ITEM.model = "models/cotz/gamma/world/sr2_veresk.mdl"
 ITEM.price = 18000
 ITEM.width = 3
 ITEM.height = 2
-ITEM.unloadedweight = 3.5
-ITEM.bulletweight = 0.008
+ITEM.unloadedweight = 1.65
+ITEM.bulletweight = 0.010555556
 
 ITEM.class = "cw_cotz_gamma_sr2_veresk"
 ITEM.weaponCategory = "primary"

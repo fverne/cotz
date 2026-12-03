@@ -8,8 +8,8 @@ ITEM.model = "models/cotz/gamma/world/sks.mdl"
 ITEM.price = 13500
 ITEM.width = 5
 ITEM.height = 1
-ITEM.unloadedweight = 3.85
-ITEM.bulletweight = 0.019
+ITEM.unloadedweight = 3.75
+ITEM.bulletweight = 0.016
 
 ITEM.class = "cw_cotz_gamma_sks"
 ITEM.weaponCategory = "primary"

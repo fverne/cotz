@@ -8,8 +8,8 @@ ITEM.model = "models/cotz/gamma/world/sig552.mdl"
 ITEM.price = 24000
 ITEM.width = 5
 ITEM.height = 2
-ITEM.unloadedweight = 3.2
-ITEM.bulletweight = 0.012
+ITEM.unloadedweight = 4.1
+ITEM.bulletweight = 0.011333333
 
 ITEM.class = "cw_cotz_gamma_sig552"
 ITEM.weaponCategory = "primary"

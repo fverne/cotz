@@ -8,8 +8,8 @@ ITEM.model = "models/cotz/gamma/world/eft_rsh12_lazup_pl15.mdl"
 ITEM.price = 19000
 ITEM.width = 3
 ITEM.height = 1
-ITEM.unloadedweight = 2.26
-ITEM.bulletweight = 0.04
+ITEM.unloadedweight = 2.0
+ITEM.bulletweight = 0.044
 
 ITEM.class = "cw_cotz_gamma_eft_rsh12_lazup_pl15"
 ITEM.weaponCategory = "secondary"

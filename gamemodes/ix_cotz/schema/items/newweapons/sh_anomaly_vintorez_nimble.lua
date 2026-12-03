@@ -8,7 +8,7 @@ ITEM.price = 46500
 ITEM.width = 5
 ITEM.height = 1
 ITEM.unloadedweight = 3.15
-ITEM.bulletweight = 0.023
+ITEM.bulletweight = 0.026428571
 
 ITEM.class = "cw_anomaly_vintorez_nimble_vmrecoil"
 ITEM.weaponCategory = "primary"

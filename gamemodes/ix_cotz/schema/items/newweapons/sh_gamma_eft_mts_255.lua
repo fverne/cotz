@@ -8,7 +8,7 @@ ITEM.model = "models/cotz/gamma/world/eft_mts_255.mdl"
 ITEM.price = 8000
 ITEM.width = 4
 ITEM.height = 1
-ITEM.unloadedweight = 2.9
+ITEM.unloadedweight = 3.4
 ITEM.bulletweight = 0.015
 
 ITEM.previousAmmo = "20x70MM"

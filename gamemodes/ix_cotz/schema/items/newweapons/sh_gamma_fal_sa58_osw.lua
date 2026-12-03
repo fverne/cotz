@@ -8,8 +8,8 @@ ITEM.model = "models/cotz/gamma/world/fal_sa58_osw.mdl"
 ITEM.price = 36000
 ITEM.width = 6
 ITEM.height = 2
-ITEM.unloadedweight = 4.45
-ITEM.bulletweight = 0.026
+ITEM.unloadedweight = 3.8
+ITEM.bulletweight = 0.025333333
 
 ITEM.class = "cw_cotz_gamma_fal_sa58_osw"
 ITEM.weaponCategory = "primary"

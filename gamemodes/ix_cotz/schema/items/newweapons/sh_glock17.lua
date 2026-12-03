@@ -10,7 +10,7 @@ ITEM.width = 2
 ITEM.height = 1
 
 
-ITEM.bulletweight = 0.008
+ITEM.bulletweight = 0.012
 ITEM.unloadedweight = 0.625
 
 

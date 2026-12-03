@@ -8,8 +8,8 @@ ITEM.model = "models/cotz/gamma/world/groza_nimble.mdl"
 ITEM.price = 24000
 ITEM.width = 4
 ITEM.height = 2
-ITEM.unloadedweight = 3.2
-ITEM.bulletweight = 0.019
+ITEM.unloadedweight = 4.1
+ITEM.bulletweight = 0.010666667
 
 ITEM.class = "cw_cotz_gamma_groza_nimble"
 ITEM.weaponCategory = "primary"

@@ -8,7 +8,7 @@ ITEM.price = 11000
 ITEM.width = 4
 ITEM.height = 1
 ITEM.unloadedweight = 3.8
-ITEM.bulletweight = 0.031
+ITEM.bulletweight = 0.045
 
 ITEM.class = "cw_anomaly_fort500_vmrecoil"
 ITEM.weaponCategory = "primary"

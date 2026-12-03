@@ -8,8 +8,8 @@ ITEM.model = "models/cotz/gamma/world/mp5_nimble.mdl"
 ITEM.price = 16200
 ITEM.width = 3
 ITEM.height = 2
-ITEM.unloadedweight = 2.9
-ITEM.bulletweight = 0.02
+ITEM.unloadedweight = 2.7
+ITEM.bulletweight = 0.020714286
 
 ITEM.class = "cw_cotz_gamma_mp5_nimble"
 ITEM.weaponCategory = "primary"

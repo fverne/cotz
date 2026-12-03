@@ -8,8 +8,8 @@ ITEM.model = "models/cotz/gamma/world/desert_eagle_nimble.mdl"
 ITEM.price = 15000
 ITEM.width = 2
 ITEM.height = 1
-ITEM.unloadedweight = 1.9
-ITEM.bulletweight = 0.017
+ITEM.unloadedweight = 1.995
+ITEM.bulletweight = 0.016153846
 
 ITEM.class = "cw_cotz_gamma_desert_eagle_nimble"
 ITEM.weaponCategory = "secondary"

@@ -11,7 +11,7 @@ ITEM.price = 45000
 ITEM.height = 1
 ITEM.validAttachments = {"md_kobra","md_pso1","md_microt1","md_eotech","md_aimpoint","md_cmore","md_schmidt_shortdot","md_acog","md_reflex", "md_nightforce_nxs"}
 
-ITEM.bulletweight = 0.023
+ITEM.bulletweight = 0.026428571
 ITEM.unloadedweight = 2.6
 
 

@@ -8,8 +8,8 @@ ITEM.model = "models/cotz/gamma/world/pkm_siber.mdl"
 ITEM.price = 50000
 ITEM.width = 6
 ITEM.height = 2
-ITEM.unloadedweight = 7.9
-ITEM.bulletweight = 0.022
+ITEM.unloadedweight = 7.5
+ITEM.bulletweight = 0.018
 
 ITEM.class = "cw_cotz_gamma_pkm_siber"
 ITEM.weaponCategory = "primary"

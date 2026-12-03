@@ -8,7 +8,7 @@ ITEM.price = 29500
 ITEM.width = 5
 ITEM.height = 2
 ITEM.unloadedweight = 4.2
-ITEM.bulletweight = 0.012
+ITEM.bulletweight = 0.011333333
 
 ITEM.class = "cw_anomaly_sig550_luckygun_vmrecoil"
 ITEM.weaponCategory = "primary"

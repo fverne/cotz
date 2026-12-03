@@ -8,8 +8,8 @@ ITEM.model = "models/cotz/gamma/world/xm4_admin.mdl"
 ITEM.price = 31500
 ITEM.width = 5
 ITEM.height = 2
-ITEM.unloadedweight = 3.1
-ITEM.bulletweight = 0.012
+ITEM.unloadedweight = 3.4
+ITEM.bulletweight = 0.011333333
 
 ITEM.class = "cw_cotz_gamma_xm4_admin"
 ITEM.weaponCategory = "primary"

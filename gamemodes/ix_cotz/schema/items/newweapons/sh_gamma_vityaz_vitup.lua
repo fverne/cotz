@@ -9,7 +9,7 @@ ITEM.price = 17500
 ITEM.width = 3
 ITEM.height = 2
 ITEM.unloadedweight = 2.9
-ITEM.bulletweight = 0.008
+ITEM.bulletweight = 0.012
 
 ITEM.class = "cw_cotz_gamma_vityaz_vitup"
 ITEM.weaponCategory = "primary"

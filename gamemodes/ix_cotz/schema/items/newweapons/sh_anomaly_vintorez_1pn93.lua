@@ -8,7 +8,7 @@ ITEM.price = 52750
 ITEM.width = 5
 ITEM.height = 1
 ITEM.unloadedweight = 4.0
-ITEM.bulletweight = 0.023
+ITEM.bulletweight = 0.026428571
 
 ITEM.class = "cw_anomaly_vintorez_1pn93_vmrecoil"
 ITEM.weaponCategory = "primary"

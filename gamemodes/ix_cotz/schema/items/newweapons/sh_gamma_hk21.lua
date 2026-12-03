@@ -8,8 +8,8 @@ ITEM.model = "models/cotz/gamma/world/hk21.mdl"
 ITEM.price = 55000
 ITEM.width = 6
 ITEM.height = 2
-ITEM.unloadedweight = 7.5
-ITEM.bulletweight = 0.012
+ITEM.unloadedweight = 7.68
+ITEM.bulletweight = 0.025333333
 
 ITEM.class = "cw_cotz_gamma_hk21"
 ITEM.weaponCategory = "primary"

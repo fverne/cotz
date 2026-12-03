@@ -8,8 +8,8 @@ ITEM.model = "models/cotz/gamma/world/vintorez_n1.mdl"
 ITEM.price = 45000
 ITEM.width = 5
 ITEM.height = 1
-ITEM.unloadedweight = 2.6
-ITEM.bulletweight = 0.023
+ITEM.unloadedweight = 2.59
+ITEM.bulletweight = 0.026428571
 
 ITEM.class = "cw_cotz_gamma_vintorez_n1"
 ITEM.weaponCategory = "primary"

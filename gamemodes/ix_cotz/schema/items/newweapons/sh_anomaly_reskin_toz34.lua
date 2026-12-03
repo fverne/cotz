@@ -21,7 +21,7 @@ ITEM.validAttachments = {
 	"md_acog",
 }
 
-ITEM.bulletweight = 0.031
+ITEM.bulletweight = 0.045
 ITEM.unloadedweight = 3.3
 
 

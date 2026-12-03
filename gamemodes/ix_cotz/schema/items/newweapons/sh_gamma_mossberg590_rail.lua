@@ -8,8 +8,8 @@ ITEM.model = "models/cotz/gamma/world/mossberg590_rail.mdl"
 ITEM.price = 10200
 ITEM.width = 4
 ITEM.height = 1
-ITEM.unloadedweight = 3.1
-ITEM.bulletweight = 0.031
+ITEM.unloadedweight = 3.2
+ITEM.bulletweight = 0.045
 
 ITEM.class = "cw_cotz_gamma_mossberg590_rail"
 ITEM.weaponCategory = "primary"

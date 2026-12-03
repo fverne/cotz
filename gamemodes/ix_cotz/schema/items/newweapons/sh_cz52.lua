@@ -9,7 +9,7 @@ ITEM.price = 1500
 ITEM.height = 1
 ITEM.validAttachments = {"md_tundra9mm"}
 
-ITEM.bulletweight = 0.010
+ITEM.bulletweight = 0.010625
 ITEM.unloadedweight = 0.95
 
 

@@ -8,8 +8,8 @@ ITEM.model = "models/cotz/gamma/world/ash12_sup.mdl"
 ITEM.price = 48000
 ITEM.width = 5
 ITEM.height = 2
-ITEM.unloadedweight = 5.2
-ITEM.bulletweight = 0.069
+ITEM.unloadedweight = 4.5
+ITEM.bulletweight = 0.044
 
 ITEM.class = "cw_cotz_gamma_ash12_sup"
 ITEM.weaponCategory = "primary"

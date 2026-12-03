@@ -8,8 +8,8 @@ ITEM.model = "models/cotz/gamma/world/glock_custom.mdl"
 ITEM.price = 1200
 ITEM.width = 2
 ITEM.height = 1
-ITEM.unloadedweight = 1.01
-ITEM.bulletweight = 0.008
+ITEM.unloadedweight = 0.625
+ITEM.bulletweight = 0.012
 
 ITEM.class = "cw_cotz_gamma_glock_custom"
 ITEM.weaponCategory = "secondary"

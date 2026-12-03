@@ -8,8 +8,8 @@ ITEM.model = "models/cotz/gamma/world/ace21.mdl"
 ITEM.price = 24500
 ITEM.width = 5
 ITEM.height = 2
-ITEM.unloadedweight = 3.05
-ITEM.bulletweight = 0.012
+ITEM.unloadedweight = 3.6
+ITEM.bulletweight = 0.025333333
 
 ITEM.class = "cw_cotz_gamma_ace21"
 ITEM.weaponCategory = "primary"

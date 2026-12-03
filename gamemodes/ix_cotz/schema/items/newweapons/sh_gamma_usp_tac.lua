@@ -8,8 +8,8 @@ ITEM.model = "models/cotz/gamma/world/usp_tac.mdl"
 ITEM.price = 7400
 ITEM.width = 2
 ITEM.height = 1
-ITEM.unloadedweight = 0.89
-ITEM.bulletweight = 0.02
+ITEM.unloadedweight = 0.96
+ITEM.bulletweight = 0.012
 
 ITEM.class = "cw_cotz_gamma_usp_tac"
 ITEM.weaponCategory = "secondary"

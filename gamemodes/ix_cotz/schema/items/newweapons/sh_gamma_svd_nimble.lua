@@ -8,7 +8,7 @@ ITEM.model = "models/cotz/gamma/world/svd_nimble.mdl"
 ITEM.price = 49200
 ITEM.width = 6
 ITEM.height = 1
-ITEM.unloadedweight = 4.4
+ITEM.unloadedweight = 3.91
 ITEM.bulletweight = 0.022
 
 ITEM.class = "cw_cotz_gamma_svd_nimble"

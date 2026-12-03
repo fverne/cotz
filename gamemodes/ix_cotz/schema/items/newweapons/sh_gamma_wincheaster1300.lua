@@ -9,7 +9,7 @@ ITEM.price = 8000
 ITEM.width = 4
 ITEM.height = 1
 ITEM.unloadedweight = 2.9
-ITEM.bulletweight = 0.031
+ITEM.bulletweight = 0.045
 
 ITEM.class = "cw_cotz_gamma_wincheaster1300"
 ITEM.weaponCategory = "primary"

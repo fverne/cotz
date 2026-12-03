@@ -1,7 +1,7 @@
 local att = {}
 att.name = "md_tundra9mm"
-att.displayName = "Tundra 9MM"
-att.displayNameShort = "Tundra"
+att.displayName = "9mm Suppressor"
+att.displayNameShort = "9mm Suppressor"
 att.isSuppressor = true
 
 att.statModifiers = {RecoilMult = -0.15,

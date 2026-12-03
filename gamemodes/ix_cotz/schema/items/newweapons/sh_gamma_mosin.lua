@@ -8,7 +8,7 @@ ITEM.model = "models/cotz/gamma/world/mosin.mdl"
 ITEM.price = 26000
 ITEM.width = 6
 ITEM.height = 1
-ITEM.unloadedweight = 4.1
+ITEM.unloadedweight = 3.7
 ITEM.bulletweight = 0.022
 
 ITEM.class = "cw_cotz_gamma_mosin"

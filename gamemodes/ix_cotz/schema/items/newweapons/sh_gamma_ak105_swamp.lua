@@ -8,8 +8,8 @@ ITEM.model = "models/cotz/gamma/world/ak105_swamp.mdl"
 ITEM.price = 17000
 ITEM.width = 5
 ITEM.height = 2
-ITEM.unloadedweight = 3.6
-ITEM.bulletweight = 0.012
+ITEM.unloadedweight = 4.670
+ITEM.bulletweight = 0.011333333
 
 ITEM.class = "cw_cotz_gamma_ak105_swamp"
 ITEM.weaponCategory = "primary"

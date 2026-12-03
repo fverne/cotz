@@ -8,7 +8,7 @@ ITEM.width = 2
 ITEM.price = 300
 ITEM.height = 1
 
-ITEM.bulletweight = 0.010
+ITEM.bulletweight = 0.010625
 ITEM.unloadedweight = 0.95
 
 function ITEM:GetWeight()

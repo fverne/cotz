@@ -12,7 +12,7 @@ ITEM.class = "cw_toz66"
 ITEM.weaponCategory = "primary"
 
 
-ITEM.bulletweight = 0.031
+ITEM.bulletweight = 0.045
 ITEM.unloadedweight = 3.2
 
 

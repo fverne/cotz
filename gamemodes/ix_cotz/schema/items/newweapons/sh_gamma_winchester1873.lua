@@ -8,8 +8,8 @@ ITEM.model = "models/cotz/gamma/world/winchester1873.mdl"
 ITEM.price = 21000
 ITEM.width = 6
 ITEM.height = 1
-ITEM.unloadedweight = 2.6
-ITEM.bulletweight = 0.019
+ITEM.unloadedweight = 4.3
+ITEM.bulletweight = 0.016153846
 
 ITEM.class = "cw_cotz_gamma_winchester1873"
 ITEM.weaponCategory = "primary"

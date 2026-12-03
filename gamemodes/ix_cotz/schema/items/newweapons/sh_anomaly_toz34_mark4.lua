@@ -8,7 +8,7 @@ ITEM.price = 9500
 ITEM.width = 6
 ITEM.height = 1
 ITEM.unloadedweight = 3.25
-ITEM.bulletweight = 0.031
+ITEM.bulletweight = 0.045
 
 ITEM.class = "cw_anomaly_toz34_mark4_vmrecoil"
 ITEM.weaponCategory = "primary"

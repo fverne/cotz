@@ -8,8 +8,8 @@ ITEM.model = "models/cotz/gamma/world/vintorez_nimble.mdl"
 ITEM.price = 46500
 ITEM.width = 5
 ITEM.height = 1
-ITEM.unloadedweight = 3.15
-ITEM.bulletweight = 0.023
+ITEM.unloadedweight = 2.59
+ITEM.bulletweight = 0.026428571
 
 ITEM.class = "cw_cotz_gamma_vintorez_nimble"
 ITEM.weaponCategory = "primary"

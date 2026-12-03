@@ -8,7 +8,7 @@ ITEM.price = 7500
 ITEM.width = 2
 ITEM.height = 1
 ITEM.unloadedweight = 1.15
-ITEM.bulletweight = 0.008
+ITEM.bulletweight = 0.012
 
 ITEM.class = "cw_anomaly_cz75_auto_vmrecoil"
 ITEM.weaponCategory = "secondary"

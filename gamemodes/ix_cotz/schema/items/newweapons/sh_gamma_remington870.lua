@@ -8,8 +8,8 @@ ITEM.model = "models/cotz/gamma/world/remington870.mdl"
 ITEM.price = 14000
 ITEM.width = 5
 ITEM.height = 1
-ITEM.unloadedweight = 3.6
-ITEM.bulletweight = 0.031
+ITEM.unloadedweight = 2.1
+ITEM.bulletweight = 0.045
 
 ITEM.class = "cw_cotz_gamma_remington870"
 ITEM.weaponCategory = "primary"

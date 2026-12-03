@@ -9,7 +9,7 @@ ITEM.price = 800
 ITEM.width = 2
 ITEM.height = 1
 ITEM.unloadedweight = 0.854
-ITEM.bulletweight = 0.01
+ITEM.bulletweight = 0.010625
 
 ITEM.class = "cw_cotz_gamma_tt33_lazup_pl15"
 ITEM.weaponCategory = "secondary"

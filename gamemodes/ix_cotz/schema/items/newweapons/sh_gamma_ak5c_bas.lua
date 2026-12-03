@@ -8,8 +8,8 @@ ITEM.model = "models/cotz/gamma/world/ak5c_bas.mdl"
 ITEM.price = 17000
 ITEM.width = 5
 ITEM.height = 2
-ITEM.unloadedweight = 3.6
-ITEM.bulletweight = 0.012
+ITEM.unloadedweight = 4.00
+ITEM.bulletweight = 0.011333333
 
 ITEM.class = "cw_cotz_gamma_ak5c_bas"
 ITEM.weaponCategory = "primary"

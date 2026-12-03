@@ -8,7 +8,7 @@ ITEM.price = 22500
 ITEM.width = 5
 ITEM.height = 2
 ITEM.unloadedweight = 3.8
-ITEM.bulletweight = 0.012
+ITEM.bulletweight = 0.011333333
 
 ITEM.class = "cw_anomaly_fnc_vmrecoil"
 ITEM.weaponCategory = "primary"

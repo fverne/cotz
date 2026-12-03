@@ -9,7 +9,7 @@ ITEM.price = 6300
 ITEM.width = 3
 ITEM.height = 1
 ITEM.unloadedweight = 1.6
-ITEM.bulletweight = 0.011
+ITEM.bulletweight = 0.010666667
 
 ITEM.class = "cw_cotz_gamma_kiparis"
 ITEM.weaponCategory = "primary"

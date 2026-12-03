@@ -8,8 +8,8 @@ ITEM.model = "models/cotz/gamma/world/ppsh41.mdl"
 ITEM.price = 4200
 ITEM.width = 3
 ITEM.height = 1
-ITEM.unloadedweight = 3.63
-ITEM.bulletweight = 0.01
+ITEM.unloadedweight = 3.64
+ITEM.bulletweight = 0.010625
 
 ITEM.class = "cw_cotz_gamma_ppsh41"
 ITEM.weaponCategory = "primary"

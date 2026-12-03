@@ -8,8 +8,8 @@ ITEM.model = "models/cotz/gamma/world/ak74u_tac.mdl"
 ITEM.price = 12750
 ITEM.width = 4
 ITEM.height = 2
-ITEM.unloadedweight = 2.7
-ITEM.bulletweight = 0.011
+ITEM.unloadedweight = 3.00
+ITEM.bulletweight = 0.010666667
 
 ITEM.class = "cw_cotz_gamma_ak74u_tac"
 ITEM.weaponCategory = "primary"

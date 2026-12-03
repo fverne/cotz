@@ -21,7 +21,7 @@ ITEM.validAttachments = {
 }
 ITEM.canAttach = true
 
-ITEM.bulletweight = 0.031
+ITEM.bulletweight = 0.045
 ITEM.unloadedweight = 3.6
 
 

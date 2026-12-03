@@ -8,8 +8,8 @@ ITEM.model = "models/cotz/gamma/world/bizon.mdl"
 ITEM.price = 16000
 ITEM.width = 3
 ITEM.height = 1
-ITEM.unloadedweight = 2.1
-ITEM.bulletweight = 0.011
+ITEM.unloadedweight = 2.3
+ITEM.bulletweight = 0.010666667
 
 ITEM.class = "cw_cotz_gamma_bizon"
 ITEM.weaponCategory = "primary"

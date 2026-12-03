@@ -8,8 +8,8 @@ ITEM.model = "models/cotz/gamma/world/m98b.mdl"
 ITEM.price = 98000
 ITEM.width = 6
 ITEM.height = 2
-ITEM.unloadedweight = 6.5
-ITEM.bulletweight = 0.011
+ITEM.unloadedweight = 7.5
+ITEM.bulletweight = 0.044
 
 ITEM.class = "cw_cotz_gamma_m98b"
 ITEM.weaponCategory = "primary"

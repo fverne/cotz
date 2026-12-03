@@ -8,8 +8,8 @@ ITEM.model = "models/cotz/gamma/world/vssk.mdl"
 ITEM.price = 95000
 ITEM.width = 7
 ITEM.height = 2
-ITEM.unloadedweight = 7
-ITEM.bulletweight = 0.017
+ITEM.unloadedweight = 7.5
+ITEM.bulletweight = 0.044
 
 ITEM.class = "cw_cotz_gamma_vssk"
 ITEM.weaponCategory = "primary"

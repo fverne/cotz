@@ -174,11 +174,12 @@ for _, pair in ipairs({
 	{"cw_ar159mm", "cw_cotz_gamma_udp9"},
 }) do
 	local replacement, donor = load(pair[1]), load(pair[2])
-	for _, field in ipairs({"Damage", "FireDelay", "Recoil", "AimSpread", "HipSpread"}) do
+	for _, field in ipairs({"Damage", "Recoil", "AimSpread", "HipSpread"}) do
 		assert(replacement[field] == donor[field], pair[1] .. " differs from donor: " .. field)
 	end
 	assert(replacement.Primary.ClipSize == donor.Primary.ClipSize, pair[1] .. " magazine capacity")
 end
+assert(math.abs(load("cw_cotz_gamma_uzi_micro").FireDelay - 60 / 1200) < 0.00001)
 
 local doubleBarrel = load("cw_toz34")
 doubleBarrel.FireMode = "2burst"

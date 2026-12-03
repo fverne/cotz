@@ -59,6 +59,11 @@ inventory ID with a GAMMA model on that weapon. GAMMA-specific attachments use
 `md_gamma_*` CW IDs and `gamma_optic_*` Helix item IDs. The item model comes from a fitted
 GAMMA variant.
 
+GAMMA firearm item weights and conventional magazine-fed fire rates have been aligned with the enabled
+GAMMA configuration, using the asset workspace's source resolver. The transfer logs are
+`reports/gamma_weapons_port/weight-transfer.csv` and `fire-rate-transfer.csv` in `cotz_assets`.
+Special action timings and the AN-94's separate burst rate require individual review.
+
 ## Dropped attachment items
 
 The Helix item's `ITEM.model` selects its dropped model. The legacy CW catalogue uses matching

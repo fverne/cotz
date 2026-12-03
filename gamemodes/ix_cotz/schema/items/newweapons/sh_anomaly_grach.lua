@@ -8,7 +8,7 @@ ITEM.price = 3400
 ITEM.width = 2
 ITEM.height = 1
 ITEM.unloadedweight = 0.95
-ITEM.bulletweight = 0.008
+ITEM.bulletweight = 0.012
 
 ITEM.class = "cw_anomaly_grach_vmrecoil"
 ITEM.weaponCategory = "secondary"

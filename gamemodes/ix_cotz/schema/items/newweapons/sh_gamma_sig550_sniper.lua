@@ -8,8 +8,8 @@ ITEM.model = "models/cotz/gamma/world/sig550_sniper.mdl"
 ITEM.price = 34000
 ITEM.width = 6
 ITEM.height = 2
-ITEM.unloadedweight = 7
-ITEM.bulletweight = 0.012
+ITEM.unloadedweight = 4.1
+ITEM.bulletweight = 0.011333333
 
 ITEM.class = "cw_cotz_gamma_sig550_sniper"
 ITEM.weaponCategory = "primary"
