@@ -7,7 +7,8 @@ ITEM.longdesc = "This suit is a modified version of the standard Sunrise outfit,
 
 ITEM.width = 2
 ITEM.height = 3
-ITEM.img = ix.util.GetMaterial("vgui/hud/nbc.png")
+ITEM.img = ix.util.GetMaterial("cotz/cr3pis-icons/helmetless/nbc_outfit.png")
+ITEM.helmetImg = ix.util.GetMaterial("cotz/cr3pis-icons/helm_respirator_gp5.png")
 ITEM.overlayPath = "vgui/overlays/hud_gas"
 ITEM.weight = 8.058
 ITEM.baseSuit = "suit_nbc"

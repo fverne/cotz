@@ -6,7 +6,7 @@ ITEM.longdesc = "This DIY stalker bodysuit is a combination of twin-layered rubb
 
 ITEM.width = 2
 ITEM.height = 3
-ITEM.img = ix.util.GetMaterial("vgui/hud/sunrise.png")
+ITEM.img = ix.util.GetMaterial("cotz/cr3pis-icons/stalker_outfit.png")
 ITEM.weight = 6.324
 ITEM.newSkin = 22
 ITEM.baseSuit = "suit_sunrise"

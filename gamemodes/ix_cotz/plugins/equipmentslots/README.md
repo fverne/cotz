@@ -71,6 +71,8 @@ footprint both when requested and after a delayed action; if those cells become
 occupied, the item stays equipped instead of moving to another position.
 
 Combined equipment occupies every applicable slot but remains one item instance.
+Suits with integrated helmets or backpacks display their `helmetImg` or `backpackImg`
+in the corresponding slot. A missing image uses `vgui/inspectionhud/no`.
 A swap replaces one item instance at a time. If an incoming item overlaps multiple
 occupied slots, those slots must belong to the same outgoing item. Unequipping
 requires enough space in the main backpack when the action finishes.

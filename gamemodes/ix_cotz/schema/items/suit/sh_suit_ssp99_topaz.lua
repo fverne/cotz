@@ -1,4 +1,4 @@
-ITEM.name = "SSP-99 Amethyst"
+ITEM.name = "SSP-99 Topaz"
 ITEM.model = "models/kek1ch/ecolog_outfit_orange.mdl"
 ITEM.newModel = "models/cotz/sectorfour/male_ssp99.mdl"
 ITEM.description= "An SSP-99 Suit."
@@ -6,11 +6,12 @@ ITEM.longdesc = "A SSP-99 Scientific Research suit specially designed for the Zo
 
 ITEM.width = 2
 ITEM.height = 3
-ITEM.img = ix.util.GetMaterial("vgui/hud/ssp99.png")
+ITEM.img = ix.util.GetMaterial("cotz/cr3pis-icons/helmetless/ecolog_outfit_yello.png")
+ITEM.helmetImg = ix.util.GetMaterial("cotz/cr3pis-icons/helm_protective.png")
 ITEM.overlayPath = "vgui/overlays/hud_sci"
 ITEM.weight = 2.900
 ITEM.baseSuit = "suit_ssp99"
-ITEM.suitVariant = "amethyst"
+ITEM.suitVariant = "topaz"
 ITEM.newSkin = 10
 
 ITEM.price = 157300

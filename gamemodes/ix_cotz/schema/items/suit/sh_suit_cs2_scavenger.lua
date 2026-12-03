@@ -6,7 +6,7 @@ ITEM.longdesc = "A pair of jeans, nomex jacket, with Russian class-3 vest and lo
 
 ITEM.width = 2
 ITEM.height = 3
-ITEM.img = ix.util.GetMaterial("vgui/hud/cs2.png")
+ITEM.img = ix.util.GetMaterial("cotz/cr3pis-icons/cs_light_outfit.png")
 ITEM.weight = 9.900
 ITEM.newSkin = 1
 ITEM.baseSuit = "suit_cs2"

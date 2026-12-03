@@ -6,7 +6,7 @@ ITEM.longdesc = "A dark field jacket and trousers form the base of the Expeditio
 
 ITEM.width = 2
 ITEM.height = 3
-ITEM.img = ix.util.GetMaterial("vgui/hud/io7a.png")
+ITEM.img = ix.util.GetMaterial("cotz/cr3pis-icons/light_loner_outfit.png")
 ITEM.weight = 10.605
 ITEM.newSkin = 5
 ITEM.baseSuit = "suit_expedition"

@@ -31,6 +31,11 @@ local COLORS = {
 	track = Color(41, 43, 38),
 }
 
+local INTEGRATED_SLOT_IMAGES = {
+	helmet = "helmetImg",
+	backpack = "backpackImg",
+}
+
 local function drawSegments(x, y, width, height, fraction, fillColor)
 	local segments = 12
 	local gap = 2
@@ -173,6 +178,15 @@ function PANEL:Paint(width, height)
 end
 
 function PANEL:AddEquipmentIcon(card, item, index)
+	local material
+	if item.isBodyArmor then
+		local slot = PLUGIN.slots[index]
+		local imageField = INTEGRATED_SLOT_IMAGES[slot.id]
+		if imageField and item[slot.field] then
+			material = ix.util.GetMaterial(item[imageField] or "vgui/inspectionhud/no")
+		end
+	end
+
 	local button = card:Add("DButton")
 	button:SetText("×")
 	button:SetZPos(1001)
@@ -186,6 +200,16 @@ function PANEL:AddEquipmentIcon(card, item, index)
 		if item.PaintOverlayIcons then item:PaintOverlayIcons(item, width, height) end
 	end
 	icon.ExtraPaint = function(_, width, height)
+		if material then
+			local materialWidth, materialHeight = material:Width(), material:Height()
+			local scale = math.min(width / materialWidth, height / materialHeight)
+			local iconWidth, iconHeight = materialWidth * scale, materialHeight * scale
+			surface.SetMaterial(material)
+			surface.SetDrawColor(color_white)
+			surface.DrawTexturedRect((width - iconWidth) / 2, (height - iconHeight) / 2, iconWidth, iconHeight)
+			return
+		end
+
 		local inventoryGrid = self.inventoryPanel.cotzEquipmentInventoryGrid
 		if not IsValid(inventoryGrid) then return end
 		ix.util.DrawItemIcon(item, width, height, inventoryGrid:GetIconSize())

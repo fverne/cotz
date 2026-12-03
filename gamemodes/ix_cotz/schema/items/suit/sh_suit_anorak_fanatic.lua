@@ -7,7 +7,7 @@ ITEM.longdesc = "A simple polyester-cotton mix anorak. Doesn't provide much prot
 
 ITEM.width = 2
 ITEM.height = 2
-ITEM.img = ix.util.GetMaterial("vgui/hud/outfit_anorak1.png")
+ITEM.img = ix.util.GetMaterial("cotz/cr3pis-icons/novice_outfit.png")
 ITEM.weight = 3.860
 ITEM.baseSuit = "suit_anorak"
 ITEM.suitVariant = "fanatic"

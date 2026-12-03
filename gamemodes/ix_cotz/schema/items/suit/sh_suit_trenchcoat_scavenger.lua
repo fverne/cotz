@@ -7,7 +7,7 @@ ITEM.longdesc = "A regular leather trench coat. Has no special purpose other tha
 
 ITEM.width = 2
 ITEM.height = 3
-ITEM.img = ix.util.GetMaterial("vgui/hud/trenchcoat.png")
+ITEM.img = ix.util.GetMaterial("cotz/cr3pis-icons/trenchcoat_outfit.png")
 ITEM.weight = 5.168
 ITEM.baseSuit = "suit_trenchcoat"
 ITEM.suitVariant = "scavenger"

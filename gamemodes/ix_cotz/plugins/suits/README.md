@@ -134,7 +134,7 @@ Each concrete suit declares its own protection, price, repair cost, weight, carr
 [variant plan](../../../../docs/suit-variant-plan.md) records the rules behind the values and full tables.
 
 - Every family offers Authority, Mercenary, Ecologist, Fanatic, Anarchist, Scavenger and Looted variants.
-  SSP-99 offers Ruby, Sapphire, Emerald, Amethyst and Diamond instead. SSP-99M has none.
+  SSP-99 offers Ruby, Sapphire, Emerald, Topaz and Diamond instead. SSP-99M has none.
 - Variants keep the base suit's flat protection, repair cost and slots; Anarchist adds one misc slot.
 - Base impact is the average of bullet, rupture and anomaly, where anomaly is the mean of the base suit's thermal,
   electrical and chemical values. Variants apply their type's impact boost or penalty to it; SSP-99 Diamond is

@@ -6,7 +6,7 @@ ITEM.longdesc = "This modern version of a STALKER bodysuit is better suited for 
 
 ITEM.width = 2
 ITEM.height = 3
-ITEM.img = ix.util.GetMaterial("vgui/hud/berill7.png")
+ITEM.img = ix.util.GetMaterial("cotz/cr3pis-icons/specops_outfit.png")
 ITEM.weight = 12.240
 ITEM.newSkin = 3
 ITEM.baseSuit = "suit_berill"

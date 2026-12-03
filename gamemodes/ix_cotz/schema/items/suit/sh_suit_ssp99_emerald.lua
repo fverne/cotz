@@ -6,7 +6,8 @@ ITEM.longdesc = "A SSP-99 Scientific Research suit specially designed for the Zo
 
 ITEM.width = 2
 ITEM.height = 3
-ITEM.img = ix.util.GetMaterial("vgui/hud/ssp99.png")
+ITEM.img = ix.util.GetMaterial("cotz/cr3pis-icons/helmetless/ecolog_outfit_green.png")
+ITEM.helmetImg = ix.util.GetMaterial("cotz/cr3pis-icons/helm_protective.png")
 ITEM.overlayPath = "vgui/overlays/hud_sci"
 ITEM.weight = 2.900
 ITEM.baseSuit = "suit_ssp99"

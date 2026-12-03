@@ -6,7 +6,7 @@ ITEM.longdesc = "This military armoured suit is designed for assault operations 
 
 ITEM.width = 2
 ITEM.height = 3
-ITEM.img = ix.util.GetMaterial("vgui/hud/skat.png")
+ITEM.img = ix.util.GetMaterial("cotz/cr3pis-icons/military_outfit.png")
 ITEM.weight = 21.000
 ITEM.newSkin = 28
 ITEM.baseSuit = "suit_skat9"

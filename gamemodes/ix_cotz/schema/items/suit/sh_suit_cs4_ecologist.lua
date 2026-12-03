@@ -6,7 +6,7 @@ ITEM.longdesc = "Tactical trousers and a field jacket sit under a load vest fitt
 
 ITEM.width = 2
 ITEM.height = 3
-ITEM.img = ix.util.GetMaterial("vgui/hud/cs2.png")
+ITEM.img = ix.util.GetMaterial("cotz/cr3pis-icons/cs_medium_outfit.png")
 ITEM.weight = 8.40
 ITEM.newSkin = 5
 ITEM.baseSuit = "suit_cs4"

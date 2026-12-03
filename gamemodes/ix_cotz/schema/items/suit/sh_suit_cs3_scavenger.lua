@@ -6,7 +6,7 @@ ITEM.longdesc = "Weathered olive cloth makes up most of the Sky-3, with a plain 
 
 ITEM.width = 2
 ITEM.height = 3
-ITEM.img = ix.util.GetMaterial("vgui/hud/cs1.png")
+ITEM.img = ix.util.GetMaterial("cotz/cr3pis-icons/cs_light_novice_outfit.png")
 ITEM.weight = 11.88
 ITEM.newSkin = 1
 ITEM.baseSuit = "suit_cs3"

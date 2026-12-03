@@ -83,12 +83,15 @@ check(#rectangles == 1 and rectangles[1].w == 96 and rectangles[1].h == 144,
 grid:PaintDragPreview(400, 400, 1, 1, icon)
 check(#rectangles == 1, "Out-of-bounds footprints are not painted")
 source = read("gamemodes/ix_cotz/plugins/equipmentslots/cl_plugin.lua")
+local imagesStart = assert(source:find("local INTEGRATED_SLOT_IMAGES = {", 1, true))
+local imagesEnd = assert(source:find("\n}", imagesStart, true)) + 1
 first = assert(source:find("function PANEL:AddEquipmentIcon(", 1, true))
 last = assert(source:find("\nend", first, true)) + 3
 local dragging = false
 local choices = 0
 local sent
 local imageDraws, backgroundDraws = 0, 0
+local drawnMaterial, drawnWidth, drawnHeight
 local iconMethods = {}
 local card = {}
 local function noop() end
@@ -109,32 +112,48 @@ local view = setmetatable({
 	ChooseSlotItem = function() choices = choices + 1 end,
 }, {__index = iconMethods})
 local equipped = {id = 5, width = 1, height = 1}
+local function material(width, height)
+	return {Width = function() return width end, Height = function() return height end}
+end
+local normalImage = material(64, 64)
+local helmetImage = material(48, 32)
+local backpackImage = material(32, 48)
+local fallbackImage = material(32, 32)
+local materials = {
+	["test/backpack"] = backpackImage,
+	["vgui/inspectionhud/no"] = fallbackImage,
+}
 local iconEnvironment = {
 	PANEL = iconMethods,
 	PLUGIN = {SendEquipmentAction = function(_, item, slot, equipping, x, y)
 		sent = {item = item, slot = slot, equipping = equipping, x = x, y = y}
 	end, ReceiveEquipmentDrop = function(_, target, slot, panels, dropped)
 		sent = {card = target, slot = slot, panels = panels, dropped = dropped}
-	end},
+	end, slots = {
+		{id = "suit", field = "isBodyArmor"},
+		{id = "helmet", field = "isHelmet"},
+		[4] = {id = "backpack", field = "isBackpack"},
+	}},
 	MOUSE_LEFT = 1,
 	IsValid = function(value) return type(value) == "table" end,
 	dragndrop = {IsDragging = function() return dragging end},
 	ix = {util = {}},
 	color_white = {},
 	surface = {
-		SetMaterial = noop, SetDrawColor = noop,
+		SetMaterial = function(value) drawnMaterial = value end, SetDrawColor = noop,
 		DrawRect = function() backgroundDraws = backgroundDraws + 1 end,
 		DrawTexturedRect = function(_, _, width, height)
 			imageDraws = imageDraws + 1
-			check(width == 64 and height == 64, "Equipment artwork is capped at one backpack cell per item cell")
+			drawnWidth, drawnHeight = width, height
 		end,
 	},
 }
-assert(load(source:sub(first, last), "@equipment/icon", "t",
+assert(load(source:sub(imagesStart, imagesEnd) .. "\n" .. source:sub(first, last), "@equipment/icon", "t",
 	setmetatable(iconEnvironment, {__index = _G})))()
 assert(loadfile("gamemodes/ix_cotz/schema/libs/sh_iconhelper.lua", "t",
 	setmetatable(iconEnvironment, {__index = _G})))()
-iconEnvironment.ix.util.GetItemIcon = function() return {} end
+iconEnvironment.ix.util.GetItemIcon = function() return normalImage end
+iconEnvironment.ix.util.GetMaterial = function(image) return materials[image] or image end
 view:AddEquipmentIcon(card, equipped, 2)
 card:OnMousePressed(1)
 check(card.icon.pressed == 1, "Pressing the outer card initiates the item's drag handling")
@@ -148,9 +167,33 @@ check(sent and sent.item == equipped and not sent.equipping and sent.x == 4 and 
 	"Backpack drop forwards its preview coordinates to the server")
 card.icon:Paint(100, 100)
 check(imageDraws == 1 and backgroundDraws == 0, "Equipped images render without a dark inset background")
+check(drawnWidth == 64 and drawnHeight == 64, "Equipment artwork is capped at one backpack cell per item cell")
+check(drawnMaterial == normalImage, "Standalone helmets use their normal item icon")
 card.icon:receiver({icon}, true)
 check(card.icon.receiverName == "ixInventoryItem" and sent.card == card and sent.slot == 2 and sent.dropped,
 	"dropping onto the item image delegates to the same equipment drop handler")
+
+local suit = {
+	id = 6, width = 2, height = 3, isBodyArmor = true, isHelmet = true, isBackpack = true,
+	helmetImg = helmetImage, backpackImg = "test/backpack",
+}
+local function paintSuitSlot(index)
+	view:AddEquipmentIcon(card, suit, index)
+	card.icon:Paint(96, 96)
+end
+paintSuitSlot(1)
+check(drawnMaterial == normalImage, "Integrated equipment leaves the suit card's item icon intact")
+paintSuitSlot(2)
+check(drawnMaterial == helmetImage and drawnWidth == 96 and drawnHeight == 64,
+	"The integrated helmet card uses the configured material at its own aspect ratio")
+paintSuitSlot(4)
+check(drawnMaterial == backpackImage and drawnWidth == 64 and drawnHeight == 96,
+	"The integrated backpack card resolves a material path and preserves its aspect ratio")
+suit.helmetImg, suit.backpackImg = nil, nil
+paintSuitSlot(2)
+check(drawnMaterial == fallbackImage, "A missing integrated helmet image uses the placeholder")
+paintSuitSlot(4)
+check(drawnMaterial == fallbackImage, "A missing integrated backpack image uses the placeholder")
 
 first = assert(source:find("function PLUGIN:ReceiveEquipmentDrop(", 1, true))
 last = assert(source:find("\nend", first, true)) + 3

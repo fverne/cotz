@@ -694,7 +694,7 @@ The first 20% of actual unlocks in each branch, rounded up, are category-only. S
 | suture | v3/suit-attachments/attachment_kevlar_2/stock | Stock: attachment_ceramicplate_3 +1 total | — | 60% of accepted hand-in value on completion; Sources: rp_marsh_cs, rp_garbage_cotz, rp_waystation, rp_pripyat_remaster |
 | suture | v3/suit-attachments/attachment_kevlar_2 | Purchase: attachment_kevlar_2 | — | 60% of accepted hand-in value on completion; Sources: rp_marsh_cs, rp_garbage_cotz, rp_waystation, rp_pripyat_remaster |
 | suture | v3/suit-variants/suit_anorak | Conversion: suit_anorak_anarchist; Conversion: suit_anorak_authority; Conversion: suit_anorak_ecologist; Conversion: suit_anorak_fanatic; Conversion: suit_anorak_looted; Conversion: suit_anorak_mercenary; Conversion: suit_anorak_scavenger | — | 60% of accepted hand-in value on completion; Sources: rp_waystation |
-| suture | v3/suit-variants/suit_ssp99 | Conversion: suit_ssp99_amethyst; Conversion: suit_ssp99_diamond; Conversion: suit_ssp99_emerald; Conversion: suit_ssp99_ruby; Conversion: suit_ssp99_sapphire | — | 60% of accepted hand-in value on completion; Sources: rp_waystation |
+| suture | v3/suit-variants/suit_ssp99 | Conversion: suit_ssp99_topaz; Conversion: suit_ssp99_diamond; Conversion: suit_ssp99_emerald; Conversion: suit_ssp99_ruby; Conversion: suit_ssp99_sapphire | — | 60% of accepted hand-in value on completion; Sources: rp_waystation |
 | suture | v3/suit-variants/suit_mailjacket | Conversion: suit_mailjacket_anarchist; Conversion: suit_mailjacket_authority; Conversion: suit_mailjacket_ecologist; Conversion: suit_mailjacket_fanatic; Conversion: suit_mailjacket_looted; Conversion: suit_mailjacket_mercenary; Conversion: suit_mailjacket_scavenger | — | 60% of accepted hand-in value on completion; Sources: rp_marsh_cs, rp_garbage_cotz, rp_waystation |
 | suture | v3/suit-variants/suit_trenchcoat | Conversion: suit_trenchcoat_anarchist; Conversion: suit_trenchcoat_authority; Conversion: suit_trenchcoat_ecologist; Conversion: suit_trenchcoat_fanatic; Conversion: suit_trenchcoat_looted; Conversion: suit_trenchcoat_mercenary; Conversion: suit_trenchcoat_scavenger | — | 60% of accepted hand-in value on completion; Sources: rp_waystation |
 | suture | v3/suit-variants/suit_sunrise | Conversion: suit_sunrise_anarchist; Conversion: suit_sunrise_authority; Conversion: suit_sunrise_ecologist; Conversion: suit_sunrise_fanatic; Conversion: suit_sunrise_looted; Conversion: suit_sunrise_mercenary; Conversion: suit_sunrise_scavenger | — | 60% of accepted hand-in value on completion; Sources: rp_marsh_cs, rp_garbage_cotz, rp_waystation |
@@ -1223,7 +1223,7 @@ Only the exact variant milestone is required; base-suit purchase access is not.
 | suit_skat9_looted | suture | v3/suit-variants/suit_skat9 | suit_skat9 |
 | suit_skat9_mercenary | suture | v3/suit-variants/suit_skat9 | suit_skat9 |
 | suit_skat9_scavenger | suture | v3/suit-variants/suit_skat9 | suit_skat9 |
-| suit_ssp99_amethyst | suture | v3/suit-variants/suit_ssp99 | suit_ssp99 |
+| suit_ssp99_topaz | suture | v3/suit-variants/suit_ssp99 | suit_ssp99 |
 | suit_ssp99_diamond | suture | v3/suit-variants/suit_ssp99 | suit_ssp99 |
 | suit_ssp99_emerald | suture | v3/suit-variants/suit_ssp99 | suit_ssp99 |
 | suit_ssp99_ruby | suture | v3/suit-variants/suit_ssp99 | suit_ssp99 |

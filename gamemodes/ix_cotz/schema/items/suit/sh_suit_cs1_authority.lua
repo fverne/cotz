@@ -6,7 +6,7 @@ ITEM.longdesc = "A pair of jeans, a rain jacket and a kevlar vest with lots of p
 
 ITEM.width = 2
 ITEM.height = 3
-ITEM.img = ix.util.GetMaterial("vgui/hud/cs1.png")
+ITEM.img = ix.util.GetMaterial("cotz/cr3pis-icons/cs_light_novice_outfit.png")
 ITEM.weight = 7.14
 ITEM.newSkin = 2
 ITEM.baseSuit = "suit_cs1"

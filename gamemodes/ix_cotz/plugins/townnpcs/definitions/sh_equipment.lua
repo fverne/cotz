@@ -680,7 +680,7 @@ PLUGIN.variantUnlocks = {
 		step = "v3/suit-variants/suit_ssp99",
 		base = "suit_ssp99",
 	},
-	suit_ssp99_amethyst = {
+	suit_ssp99_topaz = {
 		contact = "suture",
 		step = "v3/suit-variants/suit_ssp99",
 		base = "suit_ssp99",

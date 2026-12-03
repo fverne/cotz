@@ -6,7 +6,7 @@ ITEM.longdesc = "A light stalker suit made by craftsmen not satisfied with the S
 
 ITEM.width = 2
 ITEM.height = 3
-ITEM.img = ix.util.GetMaterial("vgui/hud/wind.png")
+ITEM.img = ix.util.GetMaterial("cotz/cr3pis-icons/svoboda_light_outfit.png")
 ITEM.weight = 5.000
 ITEM.newSkin = 41
 ITEM.baseSuit = "suit_wind"

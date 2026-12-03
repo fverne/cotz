@@ -16,7 +16,7 @@ How the implementation differs from the plan below:
   one-step branches. Looted variants are not convertible.
 - Progression step IDs were kept: Sky-5 uses the former Sky-3 steps, so no saved progress is rewritten.
 - The saved-item conversion is safe to repeat. It does not rely on running exactly once.
-- Amethyst uses a maroon finish, because the SSP-99 model has no purple one.
+- Topaz uses a yellow-ish finish.
 
 References below to *(new)* mean the variant had no item file when the plan was written.
 
@@ -254,7 +254,7 @@ its current stats, apart from base impact, and has no variants of its own.
 | Ruby | Thermal +20% |
 | Sapphire | Electrical +20% |
 | Emerald | Chemical +20% |
-| Amethyst | Psychic +20% |
+| Topaz | Psychic +20% |
 | Diamond | Impact set to 30% |
 
 - Every protection the gem does not boost gets -2%, including bullet and rupture. Radiation stays at 99%.
@@ -589,6 +589,6 @@ Protection is in percent.
 | Ruby *(new)* | 1.0 | 1.0 | 1.0 | 84.0 | 68.6 | 68.6 | 49.0 | 99.0 | 1 | 2.9 | 2.61 | 157300 |
 | Sapphire *(new)* | 1.0 | 1.0 | 1.0 | 68.6 | 84.0 | 68.6 | 49.0 | 99.0 | 1 | 2.9 | 2.61 | 157300 |
 | Emerald *(new)* | 1.0 | 1.0 | 1.0 | 68.6 | 68.6 | 84.0 | 49.0 | 99.0 | 1 | 2.9 | 2.61 | 157300 |
-| Amethyst *(new)* | 1.0 | 1.0 | 1.0 | 68.6 | 68.6 | 68.6 | 60.0 | 99.0 | 1 | 2.9 | 2.61 | 157300 |
+| Topaz *(new)* | 1.0 | 1.0 | 1.0 | 68.6 | 68.6 | 68.6 | 60.0 | 99.0 | 1 | 2.9 | 2.61 | 157300 |
 | Diamond *(new)* | 1.0 | 1.0 | 30.0 | 68.6 | 68.6 | 68.6 | 49.0 | 99.0 | 1 | 2.9 | 2.61 | 157300 |
 | SSP-99M (bullet and rupture; only impact changes) | 10.0 | 20.0 | 15.0 | 70.0 | 70.0 | 70.0 | 50.0 | 99.0 | 1 | 3.9 | 11.7 | 868000 |

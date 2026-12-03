@@ -7,7 +7,8 @@ ITEM.longdesc = "This suit was produced by one of Kiev's Defence Research instit
 
 ITEM.width = 2
 ITEM.height = 3
-ITEM.img = ix.util.GetMaterial("vgui/hud/seva.png")
+ITEM.img = ix.util.GetMaterial("cotz/cr3pis-icons/helmetless/scientific_outfit.png")
+ITEM.helmetImg = ix.util.GetMaterial("cotz/cr3pis-icons/helm_protective.png")
 ITEM.overlayPath = "vgui/overlays/hud_sci"
 ITEM.weight = 10.504
 ITEM.baseSuit = "suit_seva"

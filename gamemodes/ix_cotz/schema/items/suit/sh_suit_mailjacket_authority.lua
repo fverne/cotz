@@ -6,7 +6,7 @@ ITEM.longdesc = "A leather jacket with woven armour elements in common use among
 
 ITEM.width = 2
 ITEM.height = 2
-ITEM.img = ix.util.GetMaterial("vgui/hud/outfit_anorak1.png")
+ITEM.img = ix.util.GetMaterial("cotz/cr3pis-icons/bandit_novice_outfit.png")
 ITEM.weight = 7.058
 ITEM.newSkin = 49
 ITEM.baseSuit = "suit_mailjacket"

@@ -6,7 +6,7 @@ ITEM.longdesc = "One of the more common uniforms seen around the zone. The IO7a 
 
 ITEM.width = 2
 ITEM.height = 3
-ITEM.img = ix.util.GetMaterial("vgui/hud/io7a.png")
+ITEM.img = ix.util.GetMaterial("cotz/cr3pis-icons/merc_outfit.png")
 ITEM.weight = 8.910
 ITEM.newSkin = 2
 ITEM.baseSuit = "suit_io7a"

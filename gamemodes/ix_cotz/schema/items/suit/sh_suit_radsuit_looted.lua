@@ -6,7 +6,7 @@ ITEM.longdesc = "A competently made western entry-man suit worn for high risk as
 
 ITEM.width = 2
 ITEM.height = 3
-ITEM.img = ix.util.GetMaterial("vgui/hud/radsuit.png")
+ITEM.img = ix.util.GetMaterial("cotz/cr3pis-icons/helmetless/exolight_outfit.png")
 ITEM.weight = 22.725
 ITEM.newSkin = 8
 ITEM.baseSuit = "suit_radsuit"

@@ -6,7 +6,7 @@ ITEM.longdesc = "A pair of reinforced tactical pants, comfortable nomex jacket a
 
 ITEM.width = 2
 ITEM.height = 3
-ITEM.img = ix.util.GetMaterial("vgui/hud/cs2.png")
+ITEM.img = ix.util.GetMaterial("cotz/cr3pis-icons/cs_heavy_outfit.png")
 ITEM.weight = 16.16
 ITEM.newSkin = 4
 ITEM.baseSuit = "suit_cs5"

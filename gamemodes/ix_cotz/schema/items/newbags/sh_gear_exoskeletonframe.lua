@@ -5,8 +5,8 @@ ITEM.model = "models/shtokerbox/ground_outfit_exoskeleton.mdl"
 ITEM.skin = 11
 
 ITEM.price = 3000000 -- TODO: Put something here
-ITEM.width = 3
-ITEM.height = 3
+ITEM.width = 2
+ITEM.height = 2
 ITEM.weight = 4.820
 
 ITEM.carryinc = 50
@@ -55,7 +55,7 @@ ITEM.iconCam = {
 	fov = 11.41
 }
 
-
+ITEM.img = ix.util.GetMaterial("cotz/cr3pis-icons/cs_stalker_proto_exo_outfit.png")
 
 ITEM.pacData = {
 	[1] = {

@@ -32,7 +32,7 @@ end
 paths:close()
 
 local TYPES = {"authority", "mercenary", "ecologist", "fanatic", "anarchist", "scavenger", "looted"}
-local GEMS = {"ruby", "sapphire", "emerald", "amethyst", "diamond"}
+local GEMS = {"ruby", "sapphire", "emerald", "topaz", "diamond"}
 local SIX = {"br", "sr", "impactRes", "thermalRes", "electricalRes", "chemicalRes"}
 local FLATS = {"fbr", "fsr", "far", "flatImpactRes", "flatThermalRes", "flatElectricalRes",
 	"flatChemicalRes", "flatRadProt"}
