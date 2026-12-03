@@ -1,7 +1,7 @@
 ITEM.name = "FN FAL"
 ITEM.description = "FN FAL, chambered for 7.62x51mm."
 ITEM.longdesc = "One of the most widely used, recognized and popular automatic rifles in history, the FN FAL has seen use by more than 90 countries. Because of its prevalence and widespread usage among the military of many NATO and first world countries during the Cold War, it was given the title \"The right arm of the Free World\"."
-ITEM.category = "GAMMA Weapons (Extra Ports)"
+ITEM.category = "GAMMA Weapons (7.62x51mm)"
 
 ITEM.model = "models/cotz/gamma/world/fal.mdl"
 

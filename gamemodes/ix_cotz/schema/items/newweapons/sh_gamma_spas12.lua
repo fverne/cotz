@@ -1,7 +1,7 @@
 ITEM.name = "SPAS-12"
 ITEM.description = "SPAS-12, chambered for 12 Gauge."
 ITEM.longdesc = "The SPAS-12 can be switched between pump and gas operation with a button on its forend."
-ITEM.category = "GAMMA Weapons"
+ITEM.category = "GAMMA Weapons (12 Gauge)"
 
 ITEM.model = "models/cotz/gamma/world/spas12.mdl"
 

@@ -1,7 +1,7 @@
 ITEM.name = "OTs-14 Groza \"Storm\""
 ITEM.description = "OTs-14 Groza \"Storm\", chambered for 5.45x39mm."
 ITEM.longdesc = "The Groza \"Thunder\" modular assault rifle was intended for various special forces in the Russian Army and Internal Affairs Ministry as a dedicated urban warfare weapon. It features a bullpup design with a 40mm grenade launcher located in place of the removable foregrip."
-ITEM.category = "GAMMA Weapons"
+ITEM.category = "GAMMA Weapons (5.45x39mm)"
 
 ITEM.model = "models/cotz/gamma/world/groza_nimble.mdl"
 

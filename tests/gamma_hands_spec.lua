@@ -29,6 +29,7 @@ function hands:InvalidateBoneCache() end
 
 local networked, networkedSkin = "", 0
 local client = {
+	GetHands = function() return hands end,
 	GetNWString = function() return networked end,
 	GetNWInt = function() return networkedSkin end,
 }
@@ -87,5 +88,12 @@ check(draw(other) == "models/cotz/sleeves/c.mdl", "server hands set during a swi
 local absent = "models/cotz/gamma/hands/loner_seva.mdl"
 networked, missing[absent] = absent, true
 check(draw(gamma) == DEFAULT and drawnSkin == 0, "a client without the suit's model keeps the sweater arms")
+
+hooks.PreDrawPlayerHands(hands, nil, client, gamma)
+hooks.PreDrawViewModel(nil, client, gamma)
+check(hands.model == DEFAULT and hands.skin == 0, "the current GAMMA pass keeps its rig and skin")
+hooks.PreDrawViewModel(nil, client, weapon("ix_hands"))
+check(hands.model == "models/cotz/sleeves/c.mdl" and hands.skin == 9,
+	"the standard rig and skin are restored before the engine draws ix_hands")
 
 print("GAMMA hands: " .. checks .. " checks passed")

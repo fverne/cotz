@@ -23,19 +23,16 @@ end
 
 hook.Add("RenderScene", "CW20_RenderScene", CW20_RenderScene)
 
-local function CW20_PostDrawViewModel()
-	local ply = LocalPlayer()
-	local wep = ply:GetActiveWeapon()
-
-	if not IsValid(wep) or not wep.CW20Weapon then
+local function CW20_PostDrawViewModel(_, client, weapon)
+	if client ~= LocalPlayer() or not IsValid(weapon) or not weapon.CW20Weapon then
 		return
 	end
 
 	render.SetBlend(1)
 
-	wep:processBlur()
-	wep:performViewmodelMovement()
-	wep:drawViewModel()
+	weapon:processBlur()
+	weapon:performViewmodelMovement()
+	weapon:drawViewModel()
 end
 
 hook.Add("PostDrawViewModel", "CW20_PostDrawViewModel", CW20_PostDrawViewModel)

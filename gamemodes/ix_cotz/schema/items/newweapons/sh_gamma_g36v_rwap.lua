@@ -1,7 +1,7 @@
 ITEM.name = "G36 [v_rwap]"
 ITEM.description = "G36 [v_rwap], chambered for 5.56x45mm."
 ITEM.longdesc = "The G36's carry handle houses its own optic, and a small red dot sits on top of it."
-ITEM.category = "GAMMA Weapons"
+ITEM.category = "GAMMA Weapons (5.56x45mm)"
 
 ITEM.model = "models/cotz/gamma/world/g36v_rwap.mdl"
 

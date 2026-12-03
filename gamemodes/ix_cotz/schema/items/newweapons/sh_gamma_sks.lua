@@ -1,7 +1,7 @@
 ITEM.name = "SKS"
 ITEM.description = "SKS, chambered for 7.62x39mm."
 ITEM.longdesc = "A semi-automatic, gas-operated, self-loading carbine used primarily during the Cold War, the SKS still sees service today with second-line and reserve army units. As it lacked a fire select and was limited to 10 rounds, it was made obsolete by the AK-47."
-ITEM.category = "GAMMA Weapons (Extra Ports)"
+ITEM.category = "GAMMA Weapons (7.62x39mm)"
 
 ITEM.model = "models/cotz/gamma/world/sks.mdl"
 

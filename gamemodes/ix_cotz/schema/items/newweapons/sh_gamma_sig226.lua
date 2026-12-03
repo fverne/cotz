@@ -1,7 +1,7 @@
 ITEM.name = "SIG P226R (SIG226)"
 ITEM.description = "SIG P226R (SIG226), chambered for 9x19mm."
 ITEM.longdesc = "The P226 set the standard by which all other combat handguns are measured. Serving alongside the U.S. Navy SEALs for decades and seeing action around the globe, its accuracy and reliability have earned its reputation as the premiere combat pistol."
-ITEM.category = "GAMMA Weapons"
+ITEM.category = "GAMMA Weapons (9x19mm)"
 
 ITEM.model = "models/cotz/gamma/world/sig226.mdl"
 

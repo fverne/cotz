@@ -1,7 +1,7 @@
-ITEM.name = "GAMMA NR-40 Scout Knife"
+ITEM.name = "NR-40 Scout Knife"
 ITEM.description = "NR-40 Scout Knife, a melee weapon."
 ITEM.longdesc = "A plain military scout knife with a clipped point and a wooden handle."
-ITEM.category = "GAMMA Weapons"
+ITEM.category = "GAMMA Weapons (Melee)"
 
 ITEM.model = "models/cotz/gamma/world/knife2.mdl"
 
@@ -19,6 +19,7 @@ ITEM.canRepair = false
 ITEM.knifetier = 0
 ITEM.isPoachKnife = true
 
+ITEM.exRender = true
 ITEM.iconCam = {
 	pos = Vector(-2.31133, -203.41163, -0.50793),
 	ang = Angle(0, 90, 0),

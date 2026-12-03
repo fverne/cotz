@@ -1,7 +1,7 @@
 ITEM.name = "AK-104 \"Alpha\""
 ITEM.description = "AK-104 \"Alpha\", chambered for 7.62x39mm."
 ITEM.longdesc = "A compact version of the AK-103 rifle featuring a shortened barrel. The rifle is designed with modern and composite materials to significantly reduce weight and improve accuracy."
-ITEM.category = "GAMMA Weapons (Extra Ports)"
+ITEM.category = "GAMMA Weapons (7.62x39mm)"
 
 ITEM.model = "models/cotz/gamma/world/ak104.mdl"
 

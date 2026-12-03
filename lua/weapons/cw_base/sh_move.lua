@@ -40,18 +40,13 @@ hook.Add("Move", "CW_Move", CW_Move)
 local function CW_StartCommand(ply, ucmd)
 	local wep = GetActiveWeapon(ply)
 
-	if IsValid(wep) and wep.CW20Weapon then
-		if wep == wep.SwitchWep then
-			wep.SwitchWep = nil
-		end
+	if not IsValid(wep) or not wep.CW20Weapon or wep.dt.State ~= CW_HOLSTER_START then return end
 
-		local switchTo = wep.SwitchWep
-
-		if IsValid(switchTo) then
-			ucmd:SelectWeapon(switchTo)
-		else
-			wep.SwitchWep = nil
-		end
+	local switchTo = wep.SwitchWep
+	if IsValid(switchTo) and switchTo ~= wep then
+		ucmd:SelectWeapon(switchTo)
+	else
+		wep.SwitchWep = nil
 	end
 end
 

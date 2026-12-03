@@ -1,7 +1,7 @@
 ITEM.name = "SVDS \"Retribution\""
 ITEM.description = "SVDS \"Retribution\", chambered for 7.62x54mmR."
 ITEM.longdesc = "One of the most iconic sniper rifles despite not technically being a sniper rifle, the SVD was intended to provide precise, suppressive fire on enemy positions as well as pick off high value targets. However, this squad-level DMR was eventually pressed into service as a sniper by those with access to nothing else. Relatively light, precise and well-balanced, it unfortunately loses out to dedicated sniper rifles in performance. The SVDS is a compact version of the SVD using a foldable buttstock. This model has been extensively modified."
-ITEM.category = "GAMMA Weapons"
+ITEM.category = "GAMMA Weapons (7.62x54mmR)"
 
 ITEM.model = "models/cotz/gamma/world/svds_pmc.mdl"
 

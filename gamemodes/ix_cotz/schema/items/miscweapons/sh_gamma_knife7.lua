@@ -1,7 +1,7 @@
-ITEM.name = "GAMMA Monolith Blade"
+ITEM.name = "Monolith Blade"
 ITEM.description = "Monolith Blade, a melee weapon."
 ITEM.longdesc = "A long single-edged blade, heavier than a utility knife and balanced for slashing."
-ITEM.category = "GAMMA Weapons"
+ITEM.category = "GAMMA Weapons (Melee)"
 
 ITEM.model = "models/cotz/gamma/world/knife7.mdl"
 
@@ -19,6 +19,7 @@ ITEM.canRepair = false
 ITEM.knifetier = 4
 ITEM.isPoachKnife = true
 
+ITEM.exRender = true
 ITEM.iconCam = {
 	pos = Vector(-4.43293, -203.62032, -0.50236),
 	ang = Angle(0, 90, 0),

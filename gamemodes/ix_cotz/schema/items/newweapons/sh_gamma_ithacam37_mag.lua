@@ -1,7 +1,7 @@
 ITEM.name = "Ithaca M37 Defense"
 ITEM.description = "Ithaca M37 Defense, chambered for 12 Gauge."
 ITEM.longdesc = "The Ithaca's bottom-ejecting receiver feeds from an extended tube under a full-length barrel."
-ITEM.category = "GAMMA Weapons"
+ITEM.category = "GAMMA Weapons (12 Gauge)"
 
 ITEM.model = "models/cotz/gamma/world/ithacam37_mag.mdl"
 

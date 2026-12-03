@@ -1,7 +1,7 @@
 ITEM.name = "RAPTR (USAS-12)"
 ITEM.description = "RAPTR (USAS-12), chambered for .410 buckshot."
 ITEM.longdesc = "A gas-operated, selective fire, automatic shotgun designed to provide sustained firepower in close-combat scenarios. Although semi-automatic shotguns are common in military and law enforcement use, automatic shotguns are a niche market. Within that niche market, the USAS-12 is one of the most common and successful models available."
-ITEM.category = "GAMMA Weapons (Extra Ports)"
+ITEM.category = "GAMMA Weapons (.410 Bore)"
 
 ITEM.model = "models/cotz/gamma/world/usas12.mdl"
 

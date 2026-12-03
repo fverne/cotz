@@ -1,8 +1,6 @@
 -- Shared setup for generated GAMMA melee SWEPs on cw_cotz_melee_base. A tap of primary fire plays the "fire"
 -- attack; holding it winds up the "stab" attack, held config.charge.hold seconds into its animation.
-AddCSLuaFile("cotz_gamma/extra_ports.lua")
 
-local EXTRA_PORTS = include("cotz_gamma/extra_ports.lua")
 
 local HIT_SOUND = "weapons/flaymi/stalker/anomaly/axe/hurt4.wav"
 local WORLD_HIT_SOUND = "weapons/flaymi/stalker/anomaly/axe/impact_wpn_large_asphalt2.wav"
@@ -26,7 +24,7 @@ return function(weapon, config)
 	weapon.Base = "cw_cotz_melee_base"
 	weapon.PrintName = config.name
 	weapon.Author = config.author
-	weapon.Category = EXTRA_PORTS[config.slug] and "GAMMA Weapons (Extra Ports)" or "GAMMA Weapons"
+	weapon.Category = "GAMMA Weapons (Melee)"
 	weapon.Spawnable = true
 	weapon.AdminOnly = true
 	weapon.ViewModel = "models/cotz/gamma/view/" .. config.slug .. ".mdl"

@@ -1,7 +1,7 @@
 ITEM.name = "RD 706 \"ISG\""
 ITEM.description = "RD 706 \"ISG\", chambered for 7.62x39mm."
 ITEM.longdesc = "A custom model developed on the basis of the AKM by the Las Vegas-based Rifle Dynamics company. It is one of the most high-tech weapons in the Zone and is built with an unprecedented level of precision and care."
-ITEM.category = "GAMMA Weapons"
+ITEM.category = "GAMMA Weapons (7.62x39mm)"
 
 ITEM.model = "models/cotz/gamma/world/akm_isg.mdl"
 

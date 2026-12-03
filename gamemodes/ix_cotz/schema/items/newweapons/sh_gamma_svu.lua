@@ -1,7 +1,7 @@
 ITEM.name = "OTs-03 SVU"
 ITEM.description = "OTs-03 SVU, chambered for 7.62x54mmR."
 ITEM.longdesc = "A rare, compact version of the SVD sniper rifle created for use by the airborne infantry but later employed mainly by the Russian Ministry of Internal Affairs. The main difference between it and the SVD is its compact size and thus improved handling, thanks to a bullpup configuration and shortened barrel."
-ITEM.category = "GAMMA Weapons"
+ITEM.category = "GAMMA Weapons (7.62x54mmR)"
 
 ITEM.model = "models/cotz/gamma/world/svu.mdl"
 

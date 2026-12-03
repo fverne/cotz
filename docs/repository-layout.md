@@ -155,6 +155,8 @@ to its ready pose. Enter these values at normal playback speed. The base applies
 Draw and holster use the weapon model's sequences. The CW base suppresses its procedural lowering
 pose during these sequences. Switching cancels the pending reload and starts the holster sequence
 when the weapon has one. Completed magazine loads, shell inserts and launcher loads keep their ammo.
+The client restarts the draw if a confirmed weapon switch leaves the CW viewmodel in its holster
+pose. Check repeated hands-to-firearm switches in multiplayer with and without the physgun or toolgun.
 Clients time the third-person gesture from replicated reload start and end times. Magazine reloads
 use the ready time. Round-by-round shotguns sample `reload_shotgun` by stage, showing one insertion
 per shell and the pump when an empty shotgun plays its closing animation. A loaded shotgun returns
@@ -205,11 +207,10 @@ base relationships. Entity and weapon framework paths likewise remain stable. Ne
 folders inside `items/` cannot be assumed to load recursively.
 
 Generated GAMMA firearms and launchers load from `newweapons/`. GAMMA melee items load from
-`miscweapons/`, with knives using COTZ's knife slot and poaching system. The **GAMMA Weapons** spawn-menu
-category follows the GAMMA 0.9.5 roster (`all_weapons_gamma-0.9.5_217.csv`). Weapons outside
-that roster appear under **GAMMA Weapons (Extra Ports)** in both Items and Weapons. Match the
-GAMMA source section recorded by the port, and keep the Helix item's category aligned with
-`lua/cotz_gamma/extra_ports.lua`. The 9A-91 retains its
+`miscweapons/`, with knives using COTZ's knife slot and poaching system. Their Items and Weapons
+spawn-menu categories group firearms by ammunition, launchers by rocket type, and melee weapons together.
+Keep item categories aligned with the ammunition categories in `lua/cotz_gamma/categories.lua`.
+The 9A-91 retains its
 `gamma_wpn_9a91` item ID. Both `gamma_pm` and `gamma_pm_custom` use the roster's
 `wpn_pm_custom` source section.
 

@@ -2,34 +2,29 @@ ix.util.text = ix.util.text or {}
 
 -- returns material of the given item - either img or the exIcon
 function ix.util.GetItemIcon(item)
-	if ix.gearAppearance and item.appearanceCustomization and item:GetData("gearAppearance")
-		and not item:GetData("img", item.img) then
+	local image = item:GetData("img", item.img)
+	if image then return ix.util.GetMaterial(image) end
+	if ix.gearAppearance and item.appearanceCustomization and item:GetData("gearAppearance") then
 		return ix.gearAppearance.GetIcon(item)
 	end
-    local icon
-    local exIcon = ikon:GetIcon(item.uniqueID)
+	local icon = ikon:GetIcon(item.uniqueID)
+	if icon then return icon end
+	ikon:renderIcon(item.uniqueID, item.width, item.height, item:GetModel(), item.iconCam, true, item:GetMaterial())
 
-    if item:GetData("img", item.img) then
-        icon = ix.util.GetMaterial(item:GetData("img", item.img))
-    elseif exIcon then
-        icon = exIcon
-    else
-		ikon:renderIcon(
-			item.uniqueID,
-			item.width,
-			item.height,
-			item:GetModel(),
-			item.iconCam,
-			true,
-			item:GetMaterial()
-		)
-        -- Stays false until ikon's deferred load finishes on the next tick; callers retry on later paints.
-        icon = ikon:GetIcon(item.uniqueID)
-    end
-
-    return icon
+	-- The material loads on the next tick. Callers retry on later paints.
+	return ikon:GetIcon(item.uniqueID)
 end
 
+
+function ix.util.DrawItemIcon(item, width, height, maxScale)
+	local material = ix.util.GetItemIcon(item)
+	if not material then return end
+	local scale = math.min(width / item.width, height / item.height, maxScale or math.huge)
+	local iconWidth, iconHeight = item.width * scale, item.height * scale
+	surface.SetMaterial(material)
+	surface.SetDrawColor(color_white)
+	surface.DrawTexturedRect((width - iconWidth) / 2, (height - iconHeight) / 2, iconWidth, iconHeight)
+end
 
 -- draws status icons, such as hunger, thirst, radiation, with a coloured circle background
 function ix.util.DrawStatusIcon(iconstring, value, posX, posY, padding)

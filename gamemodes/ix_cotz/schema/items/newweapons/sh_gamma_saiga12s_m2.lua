@@ -1,7 +1,7 @@
 ITEM.name = "Saiga-12 \"Merc\""
 ITEM.description = "Saiga-12 \"Merc\", chambered for 12 Gauge."
 ITEM.longdesc = "A 12-gauge combat shotgun recognizable by its Kalashnikov design, intended for engaging targets at short range or in confined spaces. Known for its effectiveness and lethality, it has replaced the Armsel Protecta for Russian riot control and infantry combat. This model includes a compensator and was made and extensively modified on request for an unknown member of the mercenaries. The workmanship is absolutely exceptional."
-ITEM.category = "GAMMA Weapons"
+ITEM.category = "GAMMA Weapons (12 Gauge)"
 
 ITEM.model = "models/cotz/gamma/world/saiga12s_m2.mdl"
 

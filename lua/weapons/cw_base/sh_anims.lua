@@ -95,6 +95,10 @@ function SWEP:playAnim(anim, speed, cycle, ent)
 		return
 	end
 
+	if ent == self.CW_VM then
+		self.viewModelHolstered = nil
+	end
+
 	ent:ResetSequence(foundAnim)
 
 	if cycle > 0 then

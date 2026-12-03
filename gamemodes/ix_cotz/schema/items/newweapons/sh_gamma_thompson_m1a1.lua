@@ -1,7 +1,7 @@
 ITEM.name = "Thompson M1A1"
 ITEM.description = "Thompson M1A1, chambered for .45 ACP."
 ITEM.longdesc = "A heavy steel Thompson with a wooden stock and a straight sighting line."
-ITEM.category = "GAMMA Weapons"
+ITEM.category = "GAMMA Weapons (.45 ACP)"
 
 ITEM.model = "models/cotz/gamma/world/thompson_m1a1.mdl"
 

@@ -1,7 +1,7 @@
 ITEM.name = "FN Five-seveN"
 ITEM.description = "FN Five-seveN, chambered for 5.7x28mm."
 ITEM.longdesc = "A delayed blowback, semi-automatic pistol designed as a complimentary sidearm for the FN P90 submachine gun as they both share the same 5.7x28mm cartridge. This allows the Five-seveN to provide good penetration against targets protected by body armor while keeping the weapon's weight, dimensions and recoil reasonable."
-ITEM.category = "GAMMA Weapons"
+ITEM.category = "GAMMA Weapons (5.7x28mm)"
 
 ITEM.model = "models/cotz/gamma/world/fn57.mdl"
 

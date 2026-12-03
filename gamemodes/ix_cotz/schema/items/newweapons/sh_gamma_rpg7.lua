@@ -1,7 +1,7 @@
 ITEM.name = "RPG-7"
 ITEM.description = "RPG-7, chambered for OG-7B Rocket."
 ITEM.longdesc = "Considered as one of the most successful anti-tank grenade launchers ever made, the RPG-7 is a shoulder fired, single shot, smoothbore launcher. Grenades are loaded from the front with the rear of the barrel using a venturi nozzle to make the weapon nearly recoilless."
-ITEM.category = "GAMMA Weapons"
+ITEM.category = "GAMMA Weapons (Rockets)"
 
 ITEM.model = "models/cotz/gamma/world/rpg7.mdl"
 

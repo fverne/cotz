@@ -1,7 +1,7 @@
 ITEM.name = "L85A2 \"Tactical\""
 ITEM.description = "L85A2 \"Tactical\", chambered for 5.56x45mm."
 ITEM.longdesc = "Recognized for being extremely reliable and impressively accurate, the L85A2 is the standard weapon of the British armed forces and an improvement over the L85A1, fixing many of its design flaws. Notably, the A2 is extremely reliable over a range of climates and adverse conditions allowing it to be fielded for various operational scenarios. This model has been modified."
-ITEM.category = "GAMMA Weapons (Extra Ports)"
+ITEM.category = "GAMMA Weapons (5.56x45mm)"
 
 ITEM.model = "models/cotz/gamma/world/l85_m3.mdl"
 

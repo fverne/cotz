@@ -1,7 +1,7 @@
 ITEM.name = "Remington 700 \"MOD X Gen.3\""
 ITEM.description = "Remington 700 \"MOD X Gen.3\", chambered for 7.62x51mm."
 ITEM.longdesc = "The Remington Model 700 is a series of bolt-action centerfire rifles manufactured by Remington Arms since 1962. It is a development of the Remington 721 and 722 series of rifles, which were introduced in 1948. This model has been extensively modified."
-ITEM.category = "GAMMA Weapons"
+ITEM.category = "GAMMA Weapons (7.62x51mm)"
 
 ITEM.model = "models/cotz/gamma/world/remington700_mod_x_gen3.mdl"
 

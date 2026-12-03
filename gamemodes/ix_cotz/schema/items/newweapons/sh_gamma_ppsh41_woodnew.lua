@@ -1,7 +1,7 @@
 ITEM.name = "PPSh-41 (WOODNEW)"
 ITEM.description = "PPSh-41 (WOODNEW), chambered for 7.62x25mm."
 ITEM.longdesc = "A selective-fire, open bolt, blowback submachine gun known for it's high rate of fire, the PPSh saw extensive combat use during World War II, becoming one of the most common infantry weapons of the Soviet Armed Forces with about six million manufactured, making it the most-produced submachine gun of the war. A PPSh with a drum magazine has become one of the symbols of the Soviet soldier on the Eastern Front of WWII Europe."
-ITEM.category = "GAMMA Weapons (Extra Ports)"
+ITEM.category = "GAMMA Weapons (7.62x25mm)"
 
 ITEM.model = "models/cotz/gamma/world/ppsh41_woodnew.mdl"
 

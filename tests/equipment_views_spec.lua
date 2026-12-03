@@ -260,21 +260,27 @@ check(plugin:AttachInventoryEquipment(unwrappedInventory) == recoveredEquipment,
 local missingGridInventory = panel(youPage, "ixStalkerInventoryPanel")
 local missingGridEquipment = {inventoryPanel = missingGridInventory}
 local card = panel(nil)
-card.item = {width = 2, height = 1}
+card.item = {width = 2, height = 3}
 card.icon = panel(card)
 card.label = panel(card)
 card.unequip = panel(card)
 for _, control in ipairs({card.label, card.unequip}) do
 	function control:SetFont() end
 end
-local bounds = {x = 0, y = 0, w = 200, h = 160}
+local bounds = {x = 0, y = 0, w = 200, h = 165}
 methods.LayoutCard(missingGridEquipment, card, bounds, 1, 4)
 missingGridInventory.cotzEquipmentInventoryGrid = {removed = true}
 methods.LayoutCard(missingGridEquipment, card, bounds, 1, 4)
 missingGridInventory.cotzEquipmentInventoryGrid = {GetIconSize = function() return 48 end}
 methods.LayoutCard(missingGridEquipment, card, bounds, 1, 4)
-check(card.icon.width == 96 and card.icon.height == 48,
+check(card.icon.width == 96 and card.icon.height == 144,
 	"Card layout tolerates absent/removed grids and uses the restored grid's icon size")
+check(card.icon.y < card.label.y + card.label.height, "Tall item artwork can use the space behind the title")
+
+missingGridInventory.cotzEquipmentInventoryGrid = {GetIconSize = function() return 64 end}
+methods.LayoutCard(missingGridEquipment, card, bounds, 1, 4)
+check(card.icon.y == 2 and card.icon.y + card.icon.height == bounds.h - 2,
+	"Tall artwork can use the full card interior behind the title and condition bars")
 
 inventoryMethods.GetSize = function(self) return self.w, self.h end
 check(clientInventory:GetSize() == 63, "A full client refresh overwrites the logical backpack dimensions")

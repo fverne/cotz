@@ -67,6 +67,9 @@ local function paintCard(card, width, height)
 	local hovered = card:IsHovered() or (IsValid(card.icon) and card.icon:IsHovered())
 	surface.SetDrawColor(hovered and COLORS.hover or COLORS.border)
 	surface.DrawOutlinedRect(0, 0, width, height)
+end
+
+local function paintCardStatus(card, width, height)
 	local item = card.item
 	if item and (item.isGeiger or item.isAnomalydetector) then
 		local size = math.max(5, math.floor((card.scale or 1) * 7))
@@ -172,6 +175,7 @@ end
 function PANEL:AddEquipmentIcon(card, item, index)
 	local button = card:Add("DButton")
 	button:SetText("×")
+	button:SetZPos(1001)
 	button:SetTooltip("Unequip (requires backpack space)")
 	button.DoClick = function() PLUGIN:SendEquipmentAction(item, index, false) end
 	card.unequip = button
@@ -184,13 +188,7 @@ function PANEL:AddEquipmentIcon(card, item, index)
 	icon.ExtraPaint = function(_, width, height)
 		local inventoryGrid = self.inventoryPanel.cotzEquipmentInventoryGrid
 		if not IsValid(inventoryGrid) then return end
-		local material = ix.util.GetItemIcon(item)
-		if not material then return end
-		local scale = math.min(inventoryGrid:GetIconSize(), width / item.width, height / item.height)
-		local iconWidth, iconHeight = item.width * scale, item.height * scale
-		surface.SetMaterial(material)
-		surface.SetDrawColor(color_white)
-		surface.DrawTexturedRect((width - iconWidth) / 2, (height - iconHeight) / 2, iconWidth, iconHeight)
+		ix.util.DrawItemIcon(item, width, height, inventoryGrid:GetIconSize())
 	end
 	icon:SetInventoryID(self.inventoryID)
 	icon:SetItemTable(item)
@@ -306,6 +304,7 @@ function PANEL:Rebuild(inventory)
 		card.DoClick = function() self:ChooseSlotItem(index) end
 		card.item = occupied[index]
 		card.Paint = paintCard
+		card.PaintOver = paintCardStatus
 		local receiveDrop = function(_, panels, dropped)
 			PLUGIN:ReceiveEquipmentDrop(card, index, panels, dropped)
 		end
@@ -314,6 +313,10 @@ function PANEL:Rebuild(inventory)
 		card.label:SetText(card.item and card.item.isPDA and "PDA - RETURN TO BACKPACK" or string.upper(slot.name))
 		card.label:SetTextColor(COLORS.text)
 		card.label:SetWrap(true)
+		card.label:SetContentAlignment(7)
+		card.label:SetExpensiveShadow(1, color_black)
+		-- Item icons raise themselves to 999 after dragging.
+		card.label:SetZPos(1000)
 		card.label:SetMouseInputEnabled(false)
 		if card.item then
 			self:AddEquipmentIcon(card, card.item, index)
@@ -358,21 +361,16 @@ function PANEL:LayoutCard(card, bounds, scale, padding)
 	card.label:SetFont("cotzEquipmentSmall")
 	card.label:SetPos(padding, padding)
 	card.label:SetSize(bounds.w - padding * 2 - (card.item and buttonSize or 0), headerHeight)
-	local barHeight = math.max(3, math.floor(scale * 4))
-	local barGap = math.max(2, math.floor(scale * 3))
 	local iconGap = math.max(2, math.floor(scale * 2))
-	local iconTop = padding + headerHeight + iconGap
-	local iconBottom = bounds.h - padding - barHeight * 2 - barGap - iconGap
-	local iconAreaHeight = math.max(1, iconBottom - iconTop)
+	local iconAreaHeight = math.max(1, bounds.h - iconGap * 2)
 
 	if IsValid(card.icon) then
 		local item = card.item
 		local grid = self.inventoryPanel.cotzEquipmentInventoryGrid
 		if not IsValid(grid) then return end
-		local size = math.min(grid:GetIconSize(), (bounds.w - padding * 2) / item.width, iconAreaHeight / item.height)
+		local size = math.min(grid:GetIconSize(), (bounds.w - iconGap * 2) / item.width, iconAreaHeight / item.height)
 		local iconWidth, iconHeight = item.width * size, item.height * size
-		local iconY = iconTop + (iconAreaHeight - iconHeight) / 2
-		card.icon:SetPos((bounds.w - iconWidth) / 2, iconY)
+		card.icon:SetPos((bounds.w - iconWidth) / 2, (bounds.h - iconHeight) / 2)
 		card.icon:SetSize(iconWidth, iconHeight)
 		card.unequip:SetFont("cotzEquipmentSmall")
 		card.unequip:SetPos(bounds.w - buttonSize - padding, padding)

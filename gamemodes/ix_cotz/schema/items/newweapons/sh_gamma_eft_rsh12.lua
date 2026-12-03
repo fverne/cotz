@@ -1,7 +1,7 @@
 ITEM.name = "RSh-12 Shorty 12.7x55mm"
 ITEM.description = "RSh-12 Shorty, chambered for 12.7x55mm."
 ITEM.longdesc = "A very heavy short-barrelled revolver with an oversized cylinder."
-ITEM.category = "GAMMA Weapons"
+ITEM.category = "GAMMA Weapons (12.7x55mm)"
 
 ITEM.model = "models/cotz/gamma/world/eft_rsh12.mdl"
 

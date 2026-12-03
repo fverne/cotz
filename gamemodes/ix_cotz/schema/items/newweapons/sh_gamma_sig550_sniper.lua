@@ -1,7 +1,7 @@
 ITEM.name = "SIG SG 550 (SNIPER)"
 ITEM.description = "SIG SG 550 (SNIPER), chambered for 5.56x45mm."
 ITEM.longdesc = "A marksman variant of the popular SG 550 rifle, the 550-1 constitutes a perfect middle ground between a sniper and an assault rifle while retaining the strong points of both types of weaponry. Though it is somewhat lacking in stopping power and accuracy when compared to a dedicated sniper rifle, it retains the reliability and build quality of the SG 550."
-ITEM.category = "GAMMA Weapons (Extra Ports)"
+ITEM.category = "GAMMA Weapons (5.56x45mm)"
 
 ITEM.model = "models/cotz/gamma/world/sig550_sniper.mdl"
 

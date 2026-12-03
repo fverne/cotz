@@ -1,7 +1,7 @@
 ITEM.name = "G36C \"Merc\""
 ITEM.description = "G36C \"Merc\", chambered for 5.56x45mm."
 ITEM.longdesc = "A polymer-bodied G36 with a folding stock and a raised top rail."
-ITEM.category = "GAMMA Weapons"
+ITEM.category = "GAMMA Weapons (5.56x45mm)"
 
 ITEM.model = "models/cotz/gamma/world/g36nimble_rwap.mdl"
 

@@ -1,7 +1,7 @@
 ITEM.name = "HS2000"
 ITEM.description = "HS2000, chambered for 9x19mm."
 ITEM.longdesc = "Reliability, durability and simplicity have made the Glock 19 one of the most widely used sidearms in law enforcement. Due to its reduced dimensions when compared to the Glock 17, it is ideal for use as a backup weapon or for concealed carry purposes. The \"Hornet\" is equipped with a 40-round extended magazine and fully automatic fire for an unprecedented amount of firepower in a small package."
-ITEM.category = "GAMMA Weapons (Extra Ports)"
+ITEM.category = "GAMMA Weapons (9x19mm)"
 
 ITEM.model = "models/cotz/gamma/world/glock_custom.mdl"
 

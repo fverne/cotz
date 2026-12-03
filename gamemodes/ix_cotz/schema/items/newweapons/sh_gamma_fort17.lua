@@ -1,7 +1,7 @@
 ITEM.name = "Fort-17 (FORT17)"
 ITEM.description = "Fort-17 (FORT17), chambered for 9x18mm."
 ITEM.longdesc = "The Fort-17 is an improvement of the Fort-12 by replacing the frame from steel to polymer, which decreases weight, although the recoil might be just a little bit worse. Comes with magazines size 13 by default instead of 12 or 13. It also has a removable grip backstrap, which can improve ergonomics."
-ITEM.category = "GAMMA Weapons"
+ITEM.category = "GAMMA Weapons (9x18mm)"
 
 ITEM.model = "models/cotz/gamma/world/fort17.mdl"
 

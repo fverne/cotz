@@ -1,7 +1,7 @@
-ITEM.name = "GAMMA Hunting Knife"
+ITEM.name = "Hunting Knife"
 ITEM.description = "Hunting Knife, a melee weapon."
 ITEM.longdesc = "A hunting knife with a deep belly for skinning and a guard that keeps fingers off the edge."
-ITEM.category = "GAMMA Weapons"
+ITEM.category = "GAMMA Weapons (Melee)"
 
 ITEM.model = "models/cotz/gamma/world/knife3.mdl"
 
@@ -19,6 +19,7 @@ ITEM.canRepair = false
 ITEM.knifetier = 2
 ITEM.isPoachKnife = true
 
+ITEM.exRender = true
 ITEM.iconCam = {
 	pos = Vector(-2.83115, -203.42277, -0.47397),
 	ang = Angle(0, 90, 0),

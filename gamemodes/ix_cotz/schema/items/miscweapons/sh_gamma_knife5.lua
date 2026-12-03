@@ -1,7 +1,7 @@
-ITEM.name = "GAMMA M9 Bayonet"
+ITEM.name = "M9 Bayonet"
 ITEM.description = "M9 Bayonet, a melee weapon."
 ITEM.longdesc = "The M9 bayonet has a saw back and a hole in the blade that pairs with its scabbard to cut wire."
-ITEM.category = "GAMMA Weapons"
+ITEM.category = "GAMMA Weapons (Melee)"
 
 ITEM.model = "models/cotz/gamma/world/knife5.mdl"
 
@@ -19,6 +19,7 @@ ITEM.canRepair = false
 ITEM.knifetier = 3
 ITEM.isPoachKnife = true
 
+ITEM.exRender = true
 ITEM.iconCam = {
 	pos = Vector(-2.53278, -203.4168, -0.19609),
 	ang = Angle(0, 90, 0),

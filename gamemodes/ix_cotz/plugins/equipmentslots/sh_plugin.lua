@@ -77,17 +77,17 @@ function PLUGIN:ConfigureInventory(inventory, width, height)
 	inventory:SetSize(self.storageWidth, math.max(height, self.storageHeight))
 end
 
-function PLUGIN:GetUnequipPosition(item, inventory, position)
+function PLUGIN:GetUnequipPosition(item, inventory, position, incoming)
 	if not position then return inventory:FindEmptySlot(item.width, item.height, true) end
 	if not istable(position) then return end
 	local x, y = position[1], position[2]
 	if not isnumber(x) or not isnumber(y) or x % 1 ~= 0 or y % 1 ~= 0 then return end
-	if not inventory:CanItemFit(x, y, item.width, item.height) then return end
+	if not inventory:CanItemFit(x, y, item.width, item.height, incoming) then return end
 
 	return x, y
 end
 
-function PLUGIN:CheckEquipmentAction(item, client, equipping, dropping, position)
+function PLUGIN:CheckEquipmentAction(item, client, equipping, dropping, position, counterpart)
 	local character = IsValid(client) and client:GetCharacter()
 	local inventory = character and character:GetInventory()
 	if not inventory or item.invID ~= inventory:GetID() or inventory:GetItemByID(item.id, true) ~= item then
@@ -106,13 +106,13 @@ function PLUGIN:CheckEquipmentAction(item, client, equipping, dropping, position
 		local occupied = self:GetSlotItems(inventory)
 
 		for _, index in ipairs(slots) do
-			if occupied[index] and occupied[index] ~= item then
+			if occupied[index] and occupied[index] ~= item and occupied[index] ~= counterpart then
 				return false, self.slots[index].name .. " is already occupied. Unequip it first."
 			end
 		end
 	elseif self:IsEquipmentCell(item.gridX) or position then
 		if not dropping then
-			local x = self:GetUnequipPosition(item, inventory, position)
+			local x = self:GetUnequipPosition(item, inventory, position, counterpart)
 			if not x then return false, "The item does not fit in the requested backpack space." end
 		end
 		if item.GetCarryInc and item:GetCarryInc() and not character:CanRemoveCarry(item) then

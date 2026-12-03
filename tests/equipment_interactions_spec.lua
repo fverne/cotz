@@ -93,7 +93,7 @@ local iconMethods = {}
 local card = {}
 local function noop() end
 function card:Add(class)
-	if class == "DButton" then return {SetText = noop, SetTooltip = noop} end
+	if class == "DButton" then return {SetText = noop, SetTooltip = noop, SetZPos = noop} end
 	local result = {
 		Icon = {SetVisible = noop}, SetInventoryID = noop, SetItemTable = noop, SetHelixTooltip = noop,
 		Receiver = function(this, name, callback) this.receiverName, this.receiver = name, callback end,
@@ -119,16 +119,22 @@ local iconEnvironment = {
 	MOUSE_LEFT = 1,
 	IsValid = function(value) return type(value) == "table" end,
 	dragndrop = {IsDragging = function() return dragging end},
-	ix = {util = {GetItemIcon = function() return {} end}},
+	ix = {util = {}},
 	color_white = {},
 	surface = {
 		SetMaterial = noop, SetDrawColor = noop,
 		DrawRect = function() backgroundDraws = backgroundDraws + 1 end,
-		DrawTexturedRect = function() imageDraws = imageDraws + 1 end,
+		DrawTexturedRect = function(_, _, width, height)
+			imageDraws = imageDraws + 1
+			check(width == 64 and height == 64, "Equipment artwork is capped at one backpack cell per item cell")
+		end,
 	},
 }
 assert(load(source:sub(first, last), "@equipment/icon", "t",
 	setmetatable(iconEnvironment, {__index = _G})))()
+assert(loadfile("gamemodes/ix_cotz/schema/libs/sh_iconhelper.lua", "t",
+	setmetatable(iconEnvironment, {__index = _G})))()
+iconEnvironment.ix.util.GetItemIcon = function() return {} end
 view:AddEquipmentIcon(card, equipped, 2)
 card:OnMousePressed(1)
 check(card.icon.pressed == 1, "Pressing the outer card initiates the item's drag handling")
@@ -140,7 +146,7 @@ check(choices == 1, "Completing a drag does not open the item picker")
 card.icon:OnDrop(true, {}, {GetID = function() return 1 end}, 4, 5)
 check(sent and sent.item == equipped and not sent.equipping and sent.x == 4 and sent.y == 5,
 	"Backpack drop forwards its preview coordinates to the server")
-card.icon:Paint(64, 64)
+card.icon:Paint(100, 100)
 check(imageDraws == 1 and backgroundDraws == 0, "Equipped images render without a dark inset background")
 card.icon:receiver({icon}, true)
 check(card.icon.receiverName == "ixInventoryItem" and sent.card == card and sent.slot == 2 and sent.dropped,

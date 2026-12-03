@@ -35,8 +35,19 @@ function PLUGIN:QueueRefresh(inventory)
 	end)
 end
 
+local function clearItemFootprint(item, inventory)
+	for column = item.gridX, item.gridX + item.width - 1 do
+		local slots = inventory.slots[column]
+		if slots then
+			for row = item.gridY, item.gridY + item.height - 1 do
+				if slots[row] == item then slots[row] = nil end
+			end
+		end
+	end
+end
+
 function PLUGIN:RelocateItem(item, inventory, x, y)
-	inventory:Remove(item.id, true, true, true)
+	clearItemFootprint(item, inventory)
 	item.gridX = x
 	item.gridY = y
 
@@ -91,15 +102,184 @@ function PLUGIN:ValidateContext(context)
 	return not callback.OnCanRun or callback.OnCanRun(context.item) ~= false
 end
 
+function PLUGIN:GetSwapReturnPosition(swap)
+	local inventory, incoming, outgoing = swap.inventory, swap.incoming, swap.outgoing
+	local x, y = swap.sourceX, swap.sourceY
+	if inventory:CanItemFit(x, y, outgoing.width, outgoing.height, incoming) then return x, y end
+	-- A wider or taller item may fit over the freed cells at a nearby anchor.
+	for row = math.max(1, y - outgoing.height + 1), y + incoming.height - 1 do
+		for column = math.max(1, x - outgoing.width + 1), x + incoming.width - 1 do
+			if inventory:CanItemFit(column, row, outgoing.width, outgoing.height, incoming) then
+				return column, row
+			end
+		end
+	end
+
+	return self:GetUnequipPosition(outgoing, inventory)
+end
+
+function PLUGIN:ValidateSwap(swap)
+	local client, inventory = swap.client, swap.inventory
+	local incoming, outgoing = swap.incoming, swap.outgoing
+	if not IsValid(client) or client:GetCharacter() ~= swap.character
+		or swap.character:GetInventory() ~= inventory or not inventory.vars.cotzEquipmentWidth
+		or not inventory:OnCheckAccess(client) then return end
+	if incoming.gridX ~= swap.sourceX or incoming.gridY ~= swap.sourceY
+		or inventory:GetItemAt(swap.sourceX, swap.sourceY) ~= incoming or incoming:GetData("equip")
+		or self:GetSlotItems(inventory)[swap.index] ~= outgoing
+		or (outgoing:GetData("equip") == true) ~= swap.wasEquipped then return end
+
+	local allowed, reason = self:CheckEquipmentAction(incoming, client, true, false, nil, outgoing)
+	if not allowed then return nil, reason end
+	local x, y = self:GetSwapReturnPosition(swap)
+	if not x then return nil, "The equipped item does not fit in your backpack." end
+	allowed, reason = self:CheckEquipmentAction(outgoing, client, false, false, {x, y}, incoming)
+	if not allowed then return nil, reason end
+	local slotX, slotY = self:GetStoragePosition(self:GetItemSlots(incoming)[1])
+	if not self.inventoryOriginals.CanItemFit(inventory, slotX, slotY, incoming.width, incoming.height, outgoing) then
+		return nil, "The equipment slot is occupied."
+	end
+
+	for _, item in ipairs({incoming, outgoing}) do
+		local action = item == incoming and "Equip" or "EquipUn"
+		local callback = item.functions[action]
+		if ix.item.instances[item.id] ~= item or IsValid(item.entity) then return end
+		if not item.bAllowMultiCharacterInteraction and item:GetPlayerID() == client:SteamID64()
+			and item:GetCharacterID() and item:GetCharacterID() ~= swap.character:GetID() then return end
+		if hook.Run("CanPlayerInteractItem", client, action, item) == false then return end
+		if item == incoming or swap.wasEquipped then
+			if not callback then return end
+			if callback.OnCanRun and not self:RunWithContext({item = item, client = client}, function()
+				return callback.OnCanRun(item) ~= false
+			end) then return end
+		end
+	end
+
+	return {x, y}
+end
+
+function PLUGIN:RunSwapAction(swap, item, action)
+	local context = {item = item, client = swap.client, swap = swap}
+	self:RunWithContext(context, function()
+		self.serverOriginals.PerformInventoryAction(swap.client, action, item, swap.inventory:GetID())
+		if context.finish then
+			-- The dispatcher releases item.player before the scheduled callback would normally run.
+			item.player = swap.client
+			context.finish(swap.client)
+		end
+	end)
+end
+
+local function saveSwap(swap)
+	if swap.inventory.noSave then return end
+	local incoming, outgoing = swap.incoming, swap.outgoing
+	-- Update both rows in one statement so a reload cannot observe half of a swap.
+	mysql:RawQuery(string.format(
+		"UPDATE ix_items SET x = CASE item_id WHEN %d THEN %d ELSE %d END, "
+		.. "y = CASE item_id WHEN %d THEN %d ELSE %d END, "
+		.. "data = CASE item_id WHEN %d THEN '%s' ELSE '%s' END WHERE item_id IN (%d, %d)",
+		incoming.id, incoming.gridX, outgoing.gridX,
+		incoming.id, incoming.gridY, outgoing.gridY,
+		incoming.id, mysql:Escape(util.TableToJSON(incoming.data)),
+		mysql:Escape(util.TableToJSON(outgoing.data)),
+		incoming.id, outgoing.id
+	))
+end
+
+local function reserveReturnSpace(swap)
+	local reserved = {}
+	local inventory = swap.inventory
+	local x, y = swap.position[1], swap.position[2]
+	-- Equip callbacks can return excess ammo to the backpack before setting equip.
+	for column = x, x + swap.outgoing.width - 1 do
+		inventory.slots[column] = inventory.slots[column] or {}
+		local slots = inventory.slots[column]
+		for row = y, y + swap.outgoing.height - 1 do
+			if not slots[row] then
+				slots[row] = swap.incoming
+				reserved[#reserved + 1] = {slots, row}
+			end
+		end
+	end
+
+	return reserved
+end
+
+local function releaseReturnSpace(swap)
+	for _, cell in ipairs(swap.reserved or {}) do
+		if cell[1][cell[2]] == swap.incoming then cell[1][cell[2]] = nil end
+	end
+	swap.reserved = nil
+end
+
+function PLUGIN:FinishSwap(swap)
+	local position, reason = self:ValidateSwap(swap)
+	if not position then
+		if reason then swap.client:Notify(reason) end
+		return
+	end
+	swap.position = position
+	swap.reserved = reserveReturnSpace(swap)
+	local incoming, outgoing = swap.incoming, swap.outgoing
+	local success, failure = xpcall(function()
+		if swap.wasEquipped then self:RunSwapAction(swap, outgoing, "EquipUn") end
+		if not outgoing:GetData("equip") then self:RunSwapAction(swap, incoming, "Equip") end
+	end, debug.traceback)
+	releaseReturnSpace(swap)
+	if not swap.moved then
+		if swap.wasEquipped and not outgoing:GetData("equip") then
+			local restored, restoreFailure = xpcall(function()
+				self:RunSwapAction(swap, outgoing, "Equip")
+			end, debug.traceback)
+			if not restored then ErrorNoHalt(restoreFailure .. "\n") end
+		end
+		swap.client:Notify("Could not swap equipment.")
+	end
+	saveSwap(swap)
+	self:QueueRefresh(swap.inventory)
+	if not success then ErrorNoHalt(failure .. "\n") end
+end
+
+function PLUGIN:StartSwap(client, inventory, index, incoming, outgoing)
+	if self:GetPending(client) or client:GetNetVar("ix_noMenuAllowed") then return end
+	if (client.cotzEquipmentNextAction or 0) > CurTime() then return end
+	client.cotzEquipmentNextAction = CurTime() + 0.25
+	if not incoming.gridX or not incoming.gridY or self:IsEquipmentCell(incoming.gridX) then return end
+	local swap = {
+		client = client, character = client:GetCharacter(), inventory = inventory, index = index,
+		incoming = incoming, outgoing = outgoing, sourceX = incoming.gridX, sourceY = incoming.gridY,
+		wasEquipped = outgoing:GetData("equip") == true, delayed = true,
+	}
+	local position, reason = self:ValidateSwap(swap)
+	if not position then
+		if reason then client:Notify(reason) end
+		return
+	end
+	local duration = (incoming.isBodyArmor or outgoing.isBodyArmor) and 6 or 4
+	swap.expires = CurTime() + duration + 1
+	self.pending[client] = swap
+	timer.Simple(duration + 1, function()
+		if self.pending[client] == swap then self.pending[client] = nil end
+	end)
+	ix.util.PlayerPerformBlackScreenAction(client, "Swapping equipment...", duration, function(player)
+		if self.pending[player] ~= swap then return end
+		swap.delayed = false
+		self:FinishSwap(swap)
+		self.pending[player] = nil
+	end)
+end
+
 function PLUGIN:InstallServerCompatibility()
-	if self.serverOriginals then return end
-	local originals = {
+	if self.serverInstaller == self.InstallServerCompatibility then return end
+	local originals = self.serverOriginals or {
 		Restore = ix.inventory.Restore,
 		SetData = ix.meta.item.SetData,
 		PerformInventoryAction = ix.item.PerformInventoryAction,
 		BlackScreenAction = ix.util.PlayerPerformBlackScreenAction,
 	}
+	originals.ItemAction = originals.ItemAction or ix.util.PlayerPerformItemAction
 	self.serverOriginals = originals
+	self.serverInstaller = self.InstallServerCompatibility
 
 	function ix.inventory.Restore(ids, width, height, callback)
 		if not istable(ids) then return originals.Restore(ids, width, height, callback) end
@@ -124,6 +304,20 @@ function PLUGIN:InstallServerCompatibility()
 
 	function ix.meta.item:SetData(key, value, receivers, noSave, noCheckEntity)
 		local inventory = ix.item.inventories[self.invID]
+		local context = PLUGIN.actionContext
+		local swap = context and context.swap
+		if swap and (self == swap.incoming or self == swap.outgoing) then
+			if self == swap.incoming and key == "equip" and value == true and not swap.moved then
+				local x, y = swap.position[1], swap.position[2]
+				local slotX, slotY = PLUGIN:GetStoragePosition(PLUGIN:GetItemSlots(self)[1])
+				releaseReturnSpace(swap)
+				PLUGIN:RelocateItem(self, inventory, slotX, slotY)
+				PLUGIN:RelocateItem(swap.outgoing, inventory, x, y)
+				swap.moved = true
+			end
+
+			return originals.SetData(self, key, value, receivers, true, noCheckEntity)
+		end
 		local slots = key == "equip" and PLUGIN:GetItemSlots(self) or {}
 		if #slots == 0 or not inventory or not inventory.vars.cotzEquipmentWidth
 			or (self:GetData("equip") == true) == (value == true) then
@@ -199,10 +393,24 @@ function PLUGIN:InstallServerCompatibility()
 		return result
 	end
 
+	function ix.util.PlayerPerformItemAction(client, item, text, duration, callback)
+		local context = PLUGIN.actionContext
+		if context and context.swap and context.client == client and context.item == item then
+			context.finish = callback
+			return true
+		end
+
+		return originals.ItemAction(client, item, text, duration, callback)
+	end
+
 	function ix.util.PlayerPerformBlackScreenAction(client, text, duration, callback)
 		local context = PLUGIN.actionContext
 		if not context or context.client ~= client or context.dropping then
 			return originals.BlackScreenAction(client, text, duration, callback)
+		end
+		if context.swap then
+			context.finish = callback
+			return true
 		end
 		context.delayed = true
 		context.expires = CurTime() + duration + 1
@@ -236,6 +444,15 @@ net.Receive("cotz/equipment/action", function(_, client)
 	end
 
 	if not matches then return end
+	if equipping then
+		local character = client:GetCharacter()
+		local inventory = character and character:GetInventory()
+		local outgoing = inventory and PLUGIN:GetSlotItems(inventory)[index]
+		if outgoing and outgoing ~= item then
+			PLUGIN:StartSwap(client, inventory, index, item, outgoing)
+			return
+		end
+	end
 	-- A third-party drop veto can leave an already unequipped item in its reserved cells.
 	if not equipping and not item:GetData("equip") and PLUGIN:IsEquipmentCell(item.gridX) then
 		if PLUGIN:GetPending(client) then return end

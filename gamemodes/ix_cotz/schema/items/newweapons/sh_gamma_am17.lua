@@ -1,7 +1,7 @@
 ITEM.name = "AM-17"
 ITEM.description = "AM-17, chambered for 5.45x39mm."
 ITEM.longdesc = "A short, modern Russian carbine with a railed upper and a folding stock."
-ITEM.category = "GAMMA Weapons (Extra Ports)"
+ITEM.category = "GAMMA Weapons (5.45x39mm)"
 
 ITEM.model = "models/cotz/gamma/world/am17.mdl"
 

@@ -1,7 +1,7 @@
 ITEM.name = "SIG P226R"
 ITEM.description = "SIG P226R, chambered for 9x19mm."
 ITEM.longdesc = "A single-action, semi-automatic pistol based on the ideas of American firearms inventor John Browning. Browning died in 1926 before finishing a production version, but FN arms designer Dieudonne Saive completed the pistol's development. The Hi-Power pistol was noted for its 13-round magazine, twice that of contemporary designs such as the Luger or Mauser 1910. Despite its venerable age, the Browning HP enjoys popularity around the world."
-ITEM.category = "GAMMA Weapons (Extra Ports)"
+ITEM.category = "GAMMA Weapons (9x19mm)"
 
 ITEM.model = "models/cotz/gamma/world/hpsa.mdl"
 

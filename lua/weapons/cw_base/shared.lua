@@ -571,6 +571,23 @@ function SWEP:RefreshInventoryAmmo()
 	hook.Run("AmmoCheck", owner, self)
 end
 
+function SWEP:PlayDrawAnimation()
+	if CLIENT then
+		self.viewModelHolstered = nil
+		self.CurSoundTable = nil
+		self.CurSoundEntry = nil
+		self.SoundTime = nil
+		self.SoundSpeed = 1
+		self.drawEndsAt = UnPredictedCurTime() + self:GetDeployTime() / self.DrawSpeed
+	end
+
+	if self.drawAnimFunc then
+		self:drawAnimFunc()
+	else
+		self:sendWeaponAnim("draw", self.DrawSpeed)
+	end
+end
+
 function SWEP:Deploy()
 	self:CancelReload()
 	self:RefreshInventoryAmmo()
@@ -587,18 +604,7 @@ function SWEP:Deploy()
 	self.HolsterWait = deployTime
 
 	if IsFirstTimePredicted() then
-		if CLIENT then
-			self.CurSoundTable = nil
-			self.CurSoundEntry = nil
-			self.SoundTime = nil
-			self.SoundSpeed = 1
-		end
-
-		if self.drawAnimFunc then
-			self:drawAnimFunc()
-		else
-			self:sendWeaponAnim("draw", self.DrawSpeed)
-		end
+		self:PlayDrawAnimation()
 	end
 
 	if (SP and SERVER) then
@@ -618,7 +624,6 @@ function SWEP:Deploy()
 	end
 
 	if CLIENT then
-		self.drawEndsAt = deployTime
 		self.lastEyeAngle = self.Owner:EyeAngles()
 	end
 
@@ -652,6 +657,8 @@ function SWEP:CancelReload()
 end
 
 function SWEP:Holster(wep)
+	-- The engine can issue an extra client holster callback with this weapon as the target.
+	if wep == self then return true end
 	if not IsValid(wep) and not IsValid(self.SwitchWep) then return false end
 	if self.dt.State == CW_HOLSTER_END then return true end
 	if #self._activeSequences > 0 then return false end
@@ -681,6 +688,10 @@ function SWEP:Holster(wep)
 			self:holsterAnimFunc()
 		elseif hasAnimation then
 			self:sendWeaponAnim("holster")
+		end
+
+		if CLIENT and hasAnimation then
+			self.viewModelHolstered = true
 		end
 	end
 

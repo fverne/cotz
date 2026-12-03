@@ -1,7 +1,7 @@
 ITEM.name = "Winchester Model 1873"
 ITEM.description = "Winchester Model 1873, chambered for .357 Magnum."
 ITEM.longdesc = "The lever closes a toggle-link action whose tube magazine is loaded through a gate in the receiver."
-ITEM.category = "GAMMA Weapons"
+ITEM.category = "GAMMA Weapons (.357 Magnum)"
 
 ITEM.model = "models/cotz/gamma/world/winchester1873.mdl"
 

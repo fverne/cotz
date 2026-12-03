@@ -1,7 +1,7 @@
 ITEM.name = "G36K (G36KA4)"
 ITEM.description = "G36K (G36KA4), chambered for 5.56x45mm."
 ITEM.longdesc = "A polymer-bodied G36 with a folding stock and a raised top rail."
-ITEM.category = "GAMMA Weapons"
+ITEM.category = "GAMMA Weapons (5.56x45mm)"
 
 ITEM.model = "models/cotz/gamma/world/g36ka4_rwap.mdl"
 

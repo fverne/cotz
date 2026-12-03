@@ -1,7 +1,7 @@
 ITEM.name = "M249 SAW"
 ITEM.description = "M249 SAW, chambered for 5.56x45mm."
 ITEM.longdesc = "The M249 is a belt fed, American adaptation of the Belgian FN Minimi machine gun that has seen action in every major conflict involving the United States since the U.S. invasion of Panama in 1989. The M249 SAW provides infantry squads with a high rate of machine gun fire, combined with the accuracy and portability of a rifle."
-ITEM.category = "GAMMA Weapons"
+ITEM.category = "GAMMA Weapons (5.56x45mm)"
 
 ITEM.model = "models/cotz/gamma/world/m249.mdl"
 

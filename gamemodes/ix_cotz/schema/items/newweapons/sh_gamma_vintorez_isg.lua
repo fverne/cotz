@@ -1,7 +1,7 @@
 ITEM.name = "RD-939"
 ITEM.description = "RD-939, chambered for 9x39mm."
 ITEM.longdesc = "A custom model developed on the basis of the VSS Vintorez by the Las Vegas-based American company Rifle Dynamics. It is one of the most high-tech weapons in the Zone and is built with an unprecedented level of precision and care and is often used by ISG special units. It has been modified to allow two-round burst fire."
-ITEM.category = "GAMMA Weapons"
+ITEM.category = "GAMMA Weapons (9x39mm)"
 
 ITEM.model = "models/cotz/gamma/world/vintorez_isg.mdl"
 

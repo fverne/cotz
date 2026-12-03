@@ -1,7 +1,7 @@
 ITEM.name = "CMMG Mk47 Mutant"
 ITEM.description = "CMMG Mk47 Mutant, chambered for 7.62x39mm."
 ITEM.longdesc = "An AR-style rifle built to take curved AK magazines."
-ITEM.category = "GAMMA Weapons"
+ITEM.category = "GAMMA Weapons (7.62x39mm)"
 
 ITEM.model = "models/cotz/gamma/world/mk47.mdl"
 

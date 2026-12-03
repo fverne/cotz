@@ -1,7 +1,7 @@
 ITEM.name = "APS Stechkin (BAS)"
 ITEM.description = "APS Stechkin (BAS), chambered for 9x18mm."
 ITEM.longdesc = "The Stechkin APS is a Russian selective fire machine pistol, bearing the name of its designer Igor Stechkin. Originally chambered for 7.62x25mm Tokarev, the pistol was changed to use 9x18mm as it became clear that this cartridge was set to become the new service ammunition for handguns in the Soviet Army. In 1951, the Stechkin was introduced into the Soviet military arsenal, replacing the aging TT-33."
-ITEM.category = "GAMMA Weapons (Extra Ports)"
+ITEM.category = "GAMMA Weapons (9x18mm)"
 
 ITEM.model = "models/cotz/gamma/world/aps_bas.mdl"
 

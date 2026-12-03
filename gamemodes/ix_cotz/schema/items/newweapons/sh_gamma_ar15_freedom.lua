@@ -1,7 +1,7 @@
 ITEM.name = "AR-15 HERA"
 ITEM.description = "AR-15 HERA, chambered for 5.56x45mm."
 ITEM.longdesc = "After most of Colt's patents for the Colt AR-15 expired in 1977, many firearm manufacturers began to produce copies of the Colt AR-15 under various names. Despite the patents expiring, Colt retained the trademark of the AR-15 and is the sole manufacturer able to label their firearms as so. The HERA is a deeply modernized variant created by Hera Arms."
-ITEM.category = "GAMMA Weapons (Extra Ports)"
+ITEM.category = "GAMMA Weapons (5.56x45mm)"
 
 ITEM.model = "models/cotz/gamma/world/ar15_freedom.mdl"
 

@@ -1,7 +1,7 @@
 ITEM.name = "Lebedev PL-15"
 ITEM.description = "Lebedev PL-15, chambered for 9x19mm."
 ITEM.longdesc = "A Russian recoil-operated, locked-breech, semi-automatic pistol, using a modified Browning cam-lock system adapted from the Browning Hi-Power pistol. Built for police and military use, the PL-15's key focus was on ergonomics and safety."
-ITEM.category = "GAMMA Weapons"
+ITEM.category = "GAMMA Weapons (9x19mm)"
 
 ITEM.model = "models/cotz/gamma/world/pl15.mdl"
 

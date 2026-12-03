@@ -1,7 +1,7 @@
 ITEM.name = "SPAS-12 [nimble]"
 ITEM.description = "SPAS-12 [nimble], chambered for 12 Gauge."
 ITEM.longdesc = "The modern fittings sit around the broad heat shield and heavy action of a SPAS-12."
-ITEM.category = "GAMMA Weapons"
+ITEM.category = "GAMMA Weapons (12 Gauge)"
 
 ITEM.model = "models/cotz/gamma/world/spas12_nimble.mdl"
 

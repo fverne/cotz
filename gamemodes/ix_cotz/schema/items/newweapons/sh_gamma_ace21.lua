@@ -1,7 +1,7 @@
 ITEM.name = "Galil ACE-52"
 ITEM.description = "Galil ACE-52, chambered for 7.62x51mm."
 ITEM.longdesc = "The Galil \"ACE\" series is based upon the original design of the IMI Galil, but with a modern design increasing accuracy and lowering weight while maintaining ergonomics, ease of maintenance and reliability under battle conditions. It has since been adopted as a standard service rifle in multiple countries, such as the Chilean Army and People's Army of Vietnam."
-ITEM.category = "GAMMA Weapons (Extra Ports)"
+ITEM.category = "GAMMA Weapons (7.62x51mm)"
 
 ITEM.model = "models/cotz/gamma/world/ace21.mdl"
 

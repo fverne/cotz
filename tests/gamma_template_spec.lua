@@ -107,7 +107,7 @@ assert(noVariants.Primary.Ammo == ".45 ACP -41-" and not noVariants.Attachments[
 
 local classDirectory = "lua/weapons/"
 local replacementModels = {}
-local extraPorts = 0
+local weaponCategories = {}
 for class in lfs.dir(classDirectory) do
 	local file = io.open(classDirectory .. class .. "/shared.lua")
 	if file then
@@ -116,9 +116,7 @@ for class in lfs.dir(classDirectory) do
 		if class:match("^cw_cotz_gamma_") then
 			local weapon = load(class)
 			checkAmmo(class, weapon)
-			if weapon.Base == "cw_base" and weapon.Category == "GAMMA Weapons (Extra Ports)" then
-				extraPorts = extraPorts + 1
-			end
+			weaponCategories[class] = weapon.Category
 		end
 		local donorClass = source:match('include%("weapons/(cw_cotz_gamma_[%w_]+)/shared%.lua"%)')
 		if donorClass then
@@ -137,7 +135,21 @@ for class in lfs.dir(classDirectory) do
 		end
 	end
 end
-assert(extraPorts > 0, "the catalogue audit includes Extra Ports")
+for _, folder in ipairs({"newweapons", "miscweapons"}) do
+	local directory = "gamemodes/ix_cotz/schema/items/" .. folder .. "/"
+	for name in lfs.dir(directory) do
+		if name:match("^sh_gamma_.*%.lua$") then
+			local file = assert(io.open(directory .. name))
+			local source = file:read("*a")
+			file:close()
+			local class = assert(source:match('ITEM%.class%s*=%s*"([^"]+)"'))
+			local category = assert(source:match('ITEM%.category%s*=%s*"([^"]+)"'))
+			assert(category == weaponCategories[class], name .. " category differs from " .. class)
+		end
+	end
+end
+assert(load("cw_cotz_gamma_mp5").Category == "GAMMA Weapons (9x19mm)")
+assert(load("cw_cotz_gamma_toz106").Category == "GAMMA Weapons (.410 Bore)")
 
 local k98 = load("cw_cotz_gamma_k98_mod")
 assert(k98.CotzFixedScope.zoom == 5 and k98.CotzFixedScope.reticle:find("/k98_mod/", 1, true))

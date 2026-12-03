@@ -1,7 +1,7 @@
 ITEM.name = "Galil ACE-52 (ACE52)"
 ITEM.description = "Galil ACE-52 (ACE52), chambered for 7.62x51mm."
 ITEM.longdesc = "Built to meet the needs of the modern battlefield, the ACE-52 is a convenient choice for armies and agents seeking an advanced rifle. Heralded as the ultimate assault weapon, it has been battle-proven under the most adverse and extreme conditions. Although based upon the IMI Galils of old, advanced design and performance mechanisms have transformed the ACE-52 into a more reliable and highly accurate weapon for combat warfare."
-ITEM.category = "GAMMA Weapons"
+ITEM.category = "GAMMA Weapons (7.62x51mm)"
 
 ITEM.model = "models/cotz/gamma/world/ace52.mdl"
 

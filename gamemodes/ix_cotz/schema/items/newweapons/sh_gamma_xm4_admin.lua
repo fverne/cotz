@@ -1,7 +1,7 @@
 ITEM.name = "CAR-15 \"Administrator\""
 ITEM.description = "CAR-15 \"Administrator\", chambered for 5.56x45mm."
 ITEM.longdesc = "A CAR-15 with a scope mounted on its flat-top upper and a small reflex sight beside it."
-ITEM.category = "GAMMA Weapons"
+ITEM.category = "GAMMA Weapons (5.56x45mm)"
 
 ITEM.model = "models/cotz/gamma/world/xm4_admin.mdl"
 

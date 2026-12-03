@@ -1,7 +1,7 @@
 ITEM.name = "Ithaca M37 Stakeout"
 ITEM.description = "Ithaca M37 Stakeout, chambered for .410 buckshot."
 ITEM.longdesc = "A cut-down Ithaca with a pistol grip, its tube shortened to fit a narrower 20-gauge shell."
-ITEM.category = "GAMMA Weapons"
+ITEM.category = "GAMMA Weapons (.410 Bore)"
 
 ITEM.model = "models/cotz/gamma/world/ithacam37_stakeout_20x70.mdl"
 

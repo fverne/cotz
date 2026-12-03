@@ -1,7 +1,7 @@
 ITEM.name = "Barrett M98B"
 ITEM.description = "Barrett M98B, chambered for .300 Win Mag."
 ITEM.longdesc = "Barrett wanted to create a tactical firearm chambered for .338 Lapua Magnum but rather than modifying a hunting rifle, they created an original design for the M98B. Sporting a simple design, it is easy for users to disassemble and clean, and thanks to its durability, versatility, and accuracy, is popular among those who demand optimum performance with unmatched reliability."
-ITEM.category = "GAMMA Weapons"
+ITEM.category = "GAMMA Weapons (.300 Win Mag)"
 
 ITEM.model = "models/cotz/gamma/world/m98b.mdl"
 

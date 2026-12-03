@@ -1,7 +1,7 @@
 ITEM.name = "Steyr Scout 7.62"
 ITEM.description = "Steyr Scout 7.62, chambered for 5.56x45mm."
 ITEM.longdesc = "A light bolt-action carbine with a long-eye-relief scope mounted forward of the receiver."
-ITEM.category = "GAMMA Weapons"
+ITEM.category = "GAMMA Weapons (5.56x45mm)"
 
 ITEM.model = "models/cotz/gamma/world/steyr_scout_big.mdl"
 

@@ -1,7 +1,7 @@
 ITEM.name = "MTS-255"
 ITEM.description = "MTS-255, chambered for .410 buckshot."
 ITEM.longdesc = "Shells sit in a five-round revolving cylinder behind the barrel, rotated by a hammer the shooter cocks."
-ITEM.category = "GAMMA Weapons"
+ITEM.category = "GAMMA Weapons (.410 Bore)"
 
 ITEM.model = "models/cotz/gamma/world/eft_mts_255.mdl"
 

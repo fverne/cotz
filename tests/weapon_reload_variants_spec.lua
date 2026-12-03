@@ -367,3 +367,69 @@ observer.lacksShotgunSequence = true
 weapon:PlayReloadGesture(504, 506, "insert")
 updateGesture(observer)
 assert(observer.sequence == 5 and observer.cycle == 0.5)
+
+-- A confirmed switch can leave the client with the old holster animation on its custom viewmodel.
+for _, method in ipairs({"GetDeployTime", "PlayDrawAnimation", "Deploy"}) do
+	local definition = assert(source:match("(function SWEP:" .. method .. "%([^)]*%)\n.-\nend)"))
+	assert(load(definition, nil, "t", environment))()
+end
+local recoverDraw = assert(modelSource:match("(function SWEP:RecoverViewModelFromHolster%(%)\n.-\nend)"))
+assert(load(recoverDraw, nil, "t", environment))()
+environment.SERVER = false
+environment.CLIENT = true
+environment.UnPredictedCurTime = environment.CurTime
+weapon.Owner.EyeAngles = function() return "angles" end
+weapon.DeployTime = 0.5
+weapon.DrawSpeed = 1
+weapon.CW20Weapon = true
+weapon.dt.State = environment.CW_IDLE
+weapon.Animations.holster = "put_away"
+weapon.holsterSound = false
+weapon.HolsterWait = 0
+weapon.GlobalDelay = 0
+local drawCalls = 0
+weapon.drawAnimFunc = function(self)
+	drawCalls = drawCalls + 1
+	self:sendWeaponAnim("draw_variant", self.DrawSpeed)
+end
+assert(weapon:Holster(weapon) and weapon.dt.State == environment.CW_IDLE and not weapon.viewModelHolstered)
+assert(not weapon:Holster(nextWeapon) and weapon.viewModelHolstered)
+weapon:RecoverViewModelFromHolster()
+assert(drawCalls == 0 and weapon.animation == "holster")
+
+local startCommand
+assert(loadfile("lua/weapons/cw_base/sh_move.lua", "t", {
+	debug = {getregistry = function() return {Player = {GetActiveWeapon = function() return weapon end}} end},
+	hook = {Add = function(event, _, callback)
+		if event == "StartCommand" then
+			startCommand = callback
+		end
+	end},
+	IsValid = environment.IsValid,
+	CW_HOLSTER_START = environment.CW_HOLSTER_START,
+}))()
+local command = {SelectWeapon = function(self, target) self.target = target end}
+startCommand(weapon.Owner, command)
+assert(command.target == nextWeapon)
+
+-- Apply the server's state without a predicted client Deploy and retain the stale client target.
+weapon.dt.State = environment.CW_IDLE
+command.target = nil
+startCommand(weapon.Owner, command)
+assert(command.target == nil)
+weapon:RecoverViewModelFromHolster()
+weapon:RecoverViewModelFromHolster()
+assert(drawCalls == 1 and weapon.animation == "draw_variant" and not weapon.viewModelHolstered)
+assert(weapon.drawEndsAt == now + 0.5 and weapon.lastEyeAngle == "angles")
+
+weapon.viewModelHolstered = true
+weapon:Deploy()
+weapon:RecoverViewModelFromHolster()
+assert(drawCalls == 2, "a predicted Deploy plays the draw once")
+
+environment.IsFirstTimePredicted = function() return false end
+weapon.viewModelHolstered = true
+weapon:Deploy()
+assert(drawCalls == 2 and weapon.viewModelHolstered)
+weapon:RecoverViewModelFromHolster()
+assert(drawCalls == 3, "a replayed Deploy still recovers the holstered viewmodel")

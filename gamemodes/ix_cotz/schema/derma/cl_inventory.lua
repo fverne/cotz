@@ -1,26 +1,5 @@
 local RECEIVER_NAME = "ixInventoryItem"
 
--- The queue for the rendered icons.
-ICON_RENDER_QUEUE = ICON_RENDER_QUEUE or {}
-
--- To make making inventory variant, This must be followed up.
-local function renderNewIcon(panel, itemTable)
-	local model = itemTable:GetModel()
-
-	-- re-render icons
-	if (itemTable.iconCam and not ICON_RENDER_QUEUE[string.lower(model)]) or itemTable.forceRender then
-		local iconCam = itemTable.iconCam
-		iconCam = {
-			cam_pos = iconCam.pos,
-			cam_ang = iconCam.ang,
-			cam_fov = iconCam.fov,
-		}
-		ICON_RENDER_QUEUE[string.lower(model)] = true
-
-		panel.Icon:RebuildSpawnIconEx(iconCam)
-	end
-end
-
 local function inventoryAction(action, itemID, invID, data)
 	net.Start("ixInventoryAction")
 	net.WriteString(action)
@@ -895,7 +874,6 @@ function PANEL:AddIcon(model, x, y, w, h, skin)
 		panel:SetSize(w * iconSize, h * iconSize)
 		panel:SetZPos(999)
 		panel:InvalidateLayout(true)
-		panel:SetModel(model, skin)
 		panel:SetPos(self.slots[x][y]:GetPos())
 		panel.gridX = x
 		panel.gridY = y
@@ -917,29 +895,9 @@ function PANEL:AddIcon(model, x, y, w, h, skin)
 			self.panels[itemTable:GetID()]:Remove()
 		end
 
-		if itemTable.exRender then
-			panel.Icon:SetVisible(false)
-			panel.ExtraPaint = function(this, panelX, panelY)
-				local exIcon = ix.util.GetItemIcon(itemTable)
-				if exIcon then
-					surface.SetMaterial(exIcon)
-					surface.SetDrawColor(color_white)
-					surface.DrawTexturedRect(0, 0, panelX, panelY)
-				end
-			end
-		elseif itemTable:GetData("img", itemTable.img) then
-			panel.Icon:SetVisible(false)
-			panel.ExtraPaint = function(this, panelX, panelY)
-				local icon = ix.util.GetMaterial(itemTable:GetData("img", itemTable.img))
-				if icon then
-					surface.SetMaterial(icon)
-					surface.SetDrawColor(color_white)
-					surface.DrawTexturedRect(0, 0, panelX, panelY)
-				end
-			end
-		else
-			-- yeah..
-			renderNewIcon(panel, itemTable)
+		panel.Icon:SetVisible(false)
+		panel.ExtraPaint = function(_, width, height)
+			ix.util.DrawItemIcon(itemTable, width, height)
 		end
 
 		panel.slots = {}

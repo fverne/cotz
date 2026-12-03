@@ -67,7 +67,14 @@ assert(sent["cotz_weapon_chands/sh_rigged_models.lua"], "Clients need the same f
 
 SERVER, CLIENT = false, true
 include("autorun/cotz_weapon_chands.lua")
-local fit = hooks["cotz/weapon-hands/fit"]
+CustomizableWeaponry = {}
+include("cw/client/cw_hooks.lua")
+
+local function prepareHands(hands, viewModel, client, weapon)
+	hooks["cotz/weapon-hands/fit"](hands, viewModel, client, weapon)
+	hooks["CustomizableWeaponry.PreDrawPlayerHands"](hands, viewModel, client, weapon)
+end
+
 local conversions = include("cotz_weapon_chands/sh_definitions.lua")
 local gripData = include("cotz_weapon_chands/cl_grips.lua")
 local hands = {model = "stock", writes = {}, invalidations = 0, installs = 0}
@@ -120,7 +127,7 @@ local function near(a, b)
 end
 
 local dp28 = weapon("cw_dp28")
-fit(hands, engineViewModel, nil, dp28)
+prepareHands(hands, engineViewModel, nil, dp28)
 assert(hands.parent == dp28.CW_VM)
 hands.callback(hands, 4)
 local left = gripData[dp28.ViewModel].left
@@ -132,7 +139,7 @@ near(hands.writes[2].pos.x, 12)
 near(hands.writes[0].scale.x, conversions.cw_dp28.left.x)
 
 local beretta = weapon("cw_beretta92", {"Right_Bone44", "Right_Bone49"})
-fit(hands, engineViewModel, nil, beretta)
+prepareHands(hands, engineViewModel, nil, beretta)
 hands.callback(hands, 4)
 assert(hands.writes[0].pos.x == 40, "Thumb must follow the source thumb at bone index zero")
 assert(hands.writes[2].pos.x == 41, "Forearm must follow the source elbow")
@@ -141,11 +148,11 @@ assert(hands.installs == 1, "Switching fitted weapons must reuse the callback")
 
 -- Older copies of the Beretta model leave the elbow chain unflagged, so the engine never poses it.
 local staleBeretta = weapon("cw_beretta92", {"Right_Bone44", "Right_Bone49"}, {Right_Bone49 = true})
-fit(hands, engineViewModel, nil, staleBeretta)
+prepareHands(hands, engineViewModel, nil, staleBeretta)
 hands.callback(hands, 4)
 assert(hands.writes[0].pos.x == 40, "Flagged source bones must still be used")
 assert(hands.writes[2].pos.x == 12, "Unevaluated source bones must fall back to the bonemerged pose")
-fit(hands, engineViewModel, nil, beretta)
+prepareHands(hands, engineViewModel, nil, beretta)
 
 -- A suit can change the order and number of hand bones.
 hands.model = "different suit"
@@ -174,7 +181,7 @@ boneNames[#boneNames + 1] = "ValveBiped.Bip01_L_Finger0"
 
 for _, class in ipairs({"cw_contender", "cw_contender500"}) do
 	local contender = weapon(class, contenderSources)
-	fit(hands, engineViewModel, nil, contender)
+	prepareHands(hands, engineViewModel, nil, contender)
 	hands.callback(hands, #boneNames)
 	local pose = gripData[contender.ViewModel].pose.left
 	for index, part in ipairs(contenderParts) do
@@ -186,16 +193,16 @@ for _, class in ipairs({"cw_contender", "cw_contender500"}) do
 	assert(conversions[class].right.x == 0.8)
 end
 
-local native = {GetClass = function() return "native" end}
-fit(hands, engineViewModel, nil, native)
+local native = {GetClass = function() return "ix_hands" end}
+prepareHands(hands, engineViewModel, nil, native)
 assert(hands.parent == engineViewModel)
 hands.writes = {}
 hands.callback(hands, 2)
 assert(not next(hands.writes), "Fitting leaked into a native viewmodel")
 
-fit(hands, engineViewModel, nil, dp28)
+prepareHands(hands, engineViewModel, nil, dp28)
 dp28.CW_VM.GetModel = function() return "models/other.mdl" end
-fit(hands, engineViewModel, nil, dp28)
+prepareHands(hands, engineViewModel, nil, dp28)
 hands.callback(hands, 2)
 assert(not next(hands.writes), "A stale or substituted viewmodel received another model's fit")
 
@@ -242,16 +249,33 @@ local baked = {
 	CW20Weapon = true,
 }
 
-fit = hooks["cotz/weapon-hands/fit"]
-fit(hands, engineViewModel, nil, baked)
+local client = {GetHands = function() return hands end, GetActiveWeapon = function() return native end}
+hooks["cotz/cw/repair-hands-parent"](engineViewModel, client, baked)
+local invalidations = hands.invalidations
+prepareHands(hands, engineViewModel, client, baked)
 assert(not hands.callback, "The compiled grip must use normal c_hands with no Lua pose callback")
+assert(hands:GetParent() == baked.CW_VM and hands.invalidations == invalidations + 1)
+hooks["cotz/cw/restore-hands-parent"](hands, engineViewModel, client, baked)
+assert(hands:GetParent() == engineViewModel and hands.invalidations == invalidations + 2,
+	"The CW pass must leave the hands on the engine viewmodel")
 
-CustomizableWeaponry = {}
-include("cw/client/cw_hooks.lua")
-local drawHands = hooks["CustomizableWeaponry.PreDrawPlayerHands"]
-drawHands(hands, engineViewModel, nil, baked)
-assert(hands:GetParent() == baked.CW_VM)
-drawHands(hands, engineViewModel, nil, native)
-assert(hands:GetParent() == engineViewModel, "Returning to a stock viewmodel must restore the normal parent")
+-- A missed cleanup followed by removal of the CW model used to skip the entire hands pass.
+prepareHands(hands, engineViewModel, client, baked)
+baked.CW_VM.valid = false
+assert(not IsValid(hands:GetParent()))
+hooks["cotz/cw/repair-hands-parent"](engineViewModel, client, native)
+assert(hands:GetParent() == engineViewModel, "Fix the parent before the engine checks whether ix_hands can draw")
+prepareHands(hands, engineViewModel, client, native)
+assert(hands:GetParent() == engineViewModel)
+baked.CW_VM.valid = true
+
+function LocalPlayer() return client end
+render = {SetBlend = function() end}
+baked.processBlur = function() end
+baked.performViewmodelMovement = function(self) self.posed = true end
+baked.drawViewModel = function(self) assert(self.posed) end
+include("weapons/cw_base/cl_hooks.lua")
+hooks.CW20_PostDrawViewModel(engineViewModel, client, baked)
+assert(baked.posed, "Draw the CW weapon from the render pass even if the active weapon has changed")
 
 print("Compiled grips use named conversions and preserve native viewmodel paths.")

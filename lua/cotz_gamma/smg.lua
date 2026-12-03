@@ -1,5 +1,7 @@
+AddCSLuaFile("cotz_gamma/categories.lua")
 AddCSLuaFile("cotz_gamma/ammo.lua")
 
+local weaponCategory = include("cotz_gamma/categories.lua")
 local applyAmmoVariants = include("cotz_gamma/ammo.lua")
 
 -- Sound levels (dB) of COTZ's other CW weapons, so GAMMA shots carry as far; suppressed shots carry less far.
@@ -15,7 +17,7 @@ return function(weapon, config)
 	weapon.Base = "cw_base"
 	weapon.PrintName = config.name
 	weapon.Author = config.author
-	weapon.Category = "GAMMA Weapons"
+	weapon.Category = weaponCategory(config.ammo)
 	weapon.Spawnable = true
 	weapon.AdminOnly = true
 

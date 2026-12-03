@@ -1392,6 +1392,17 @@ function SWEP:suppressIdleSwayWhileAiming(vm)
 	end
 end
 
+function SWEP:RecoverViewModelFromHolster()
+	if not self.viewModelHolstered then return end
+
+	local state = self.dt.State
+	if state == CW_HOLSTER_START or state == CW_HOLSTER_END then return end
+
+	-- A confirmed switch can make this weapon active without a first-time predicted Deploy.
+	self.lastEyeAngle = self:GetOwner():EyeAngles()
+	self:PlayDrawAnimation()
+end
+
 function SWEP:performViewmodelMovement()
 	CT = UnPredictedCurTime()
 	vm = self.CW_VM
@@ -1402,6 +1413,7 @@ function SWEP:performViewmodelMovement()
 		return
 	end
 
+	self:RecoverViewModelFromHolster()
 	self:suppressIdleSwayWhileAiming(vm)
 
 	self.Cycle = vm:GetCycle()

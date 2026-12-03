@@ -1,7 +1,7 @@
-ITEM.name = "GAMMA 6h4 Bayonet"
+ITEM.name = "6h4 Bayonet"
 ITEM.description = "6h4 Bayonet, a melee weapon."
 ITEM.longdesc = "The 6Kh4 bayonet's scabbard can be locked to the blade to form a wire cutter."
-ITEM.category = "GAMMA Weapons"
+ITEM.category = "GAMMA Weapons (Melee)"
 
 ITEM.model = "models/cotz/gamma/world/knife.mdl"
 
@@ -19,6 +19,7 @@ ITEM.canRepair = false
 ITEM.knifetier = 1
 ITEM.isPoachKnife = true
 
+ITEM.exRender = true
 ITEM.iconCam = {
 	pos = Vector(-2.35393, -183.60398, -0.60767),
 	ang = Angle(0, 90, 0),

@@ -1,7 +1,7 @@
 ITEM.name = "DVL-10 M1 Saboteur"
 ITEM.description = "DVL-10 M1 Saboteur, chambered for .338 Lapua."
 ITEM.longdesc = "A modular, lightweight and compact rifle developed for special service and combat missions where exceptional accuracy and range are needed. The Urbana comes equipped with a special carbon fiber tube barrel and proprietary titanium suppressor to provide increased strength and survivability of the weapons system, as well as reduced muzzle flash and sound propagation."
-ITEM.category = "GAMMA Weapons"
+ITEM.category = "GAMMA Weapons (.338 Lapua)"
 
 ITEM.model = "models/cotz/gamma/world/dvl10_m1.mdl"
 

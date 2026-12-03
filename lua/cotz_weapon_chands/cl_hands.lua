@@ -106,11 +106,6 @@ hook.Add("PreDrawPlayerHands", "cotz/weapon-hands/fit", function(hands, viewMode
 		hands.cotzWeaponHandsCallback = hands:AddCallback("BuildBonePositions", fitHands)
 	end
 
-	if IsValid(parent) and (active or (state and state.data)) and hands:GetParent() ~= parent then
-		hands:SetParent(parent)
-		hands:AddEffects(EF_BONEMERGE)
-	end
-
 	if not state then return end
 
 	if active then

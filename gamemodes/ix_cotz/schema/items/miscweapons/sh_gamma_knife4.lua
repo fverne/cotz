@@ -1,7 +1,7 @@
-ITEM.name = "GAMMA Spetsnaz Switchblade"
+ITEM.name = "Spetsnaz Switchblade"
 ITEM.description = "Spetsnaz Switchblade, a melee weapon."
 ITEM.longdesc = "A spring-assisted folding blade that locks open with a click."
-ITEM.category = "GAMMA Weapons"
+ITEM.category = "GAMMA Weapons (Melee)"
 
 ITEM.model = "models/cotz/gamma/world/knife4.mdl"
 
@@ -19,6 +19,7 @@ ITEM.canRepair = false
 ITEM.knifetier = 3
 ITEM.isPoachKnife = true
 
+ITEM.exRender = true
 ITEM.iconCam = {
 	pos = Vector(-2.15624, -203.41733, -0.30152),
 	ang = Angle(0, 90, 0),

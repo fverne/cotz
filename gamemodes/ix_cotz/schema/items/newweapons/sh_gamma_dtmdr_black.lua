@@ -1,7 +1,7 @@
 ITEM.name = "Desert Tech MDR 7.62x51"
 ITEM.description = "Desert Tech MDR 7.62x51, chambered for 7.62x51mm."
 ITEM.longdesc = "A bullpup rifle with its magazine behind the grip and a long top rail."
-ITEM.category = "GAMMA Weapons"
+ITEM.category = "GAMMA Weapons (7.62x51mm)"
 
 ITEM.model = "models/cotz/gamma/world/dtmdr_black.mdl"
 

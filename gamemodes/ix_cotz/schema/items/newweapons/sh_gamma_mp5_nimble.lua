@@ -1,7 +1,7 @@
 ITEM.name = "MP5A3 \"Frasier\""
 ITEM.description = "MP5A3 \"Frasier\", chambered for .45 ACP."
 ITEM.longdesc = "One of the most famous and widespread firearms of its class, the MP5's compactness, accuracy and reliability have made it a favorite of numerous military, law enforcement, intelligence and security organizations the world over. The A3 variant is fitted with a retractable metal stock further increasing the weapon's CQB capabilities. The \"Frasier\" features a vertical foregrip and fires the more powerful .45 ACP."
-ITEM.category = "GAMMA Weapons"
+ITEM.category = "GAMMA Weapons (.45 ACP)"
 
 ITEM.model = "models/cotz/gamma/world/mp5_nimble.mdl"
 

@@ -1,7 +1,7 @@
-ITEM.name = "GAMMA Sledgehammer"
+ITEM.name = "Sledgehammer"
 ITEM.description = "Sledgehammer, a melee weapon."
 ITEM.longdesc = "A heavy sledgehammer whose long handle lets both hands put weight behind the head."
-ITEM.category = "GAMMA Weapons"
+ITEM.category = "GAMMA Weapons (Melee)"
 
 ITEM.model = "models/cotz/gamma/world/axe3.mdl"
 

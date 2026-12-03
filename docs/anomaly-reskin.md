@@ -147,4 +147,6 @@ reproduce the hand-tuned ACOG aims on the old guns to within about 0.005 units. 
 reskinned gun's sight pictures, how attachments sit on the model, reload speed, the back-slot PAC
 position and the inventory icon. Check hand contact during hip fire, clearance around the front post
 and rear notch in ADS, and partial and empty reloads. Repeat with light sleeves and bulky gloves.
-Switch between CW and a stock c_hands weapon to check that the hands follow the current viewmodel.
+CW parents the hands to its custom viewmodel for the hands draw and returns them to the engine
+viewmodel immediately afterward. Switch between CW, the Hands SWEP and a stock c_hands weapon
+to check that the first frame uses the incoming viewmodel's pose.

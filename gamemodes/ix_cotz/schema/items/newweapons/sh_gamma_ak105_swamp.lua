@@ -1,7 +1,7 @@
 ITEM.name = "AK-101 \"Swamp Thing\""
 ITEM.description = "AK-101 \"Swamp Thing\", chambered for 5.56x45mm."
 ITEM.longdesc = "A carbine version of the AK-74M rifle, the AK-105, like the AK-104, features a shortened barrel and is ideal for close quarters combat. The rifle is designed with modern and composite materials to significantly reduce weight and improve accuracy. A monster of a weapon, the \"Swamp Thing\" is fitted with an Elcan scope, side-mounted sight, laser module, extended magazine and a collection of additional alterations to make this weapon handle like a dream."
-ITEM.category = "GAMMA Weapons"
+ITEM.category = "GAMMA Weapons (5.56x45mm)"
 
 ITEM.model = "models/cotz/gamma/world/ak105_swamp.mdl"
 

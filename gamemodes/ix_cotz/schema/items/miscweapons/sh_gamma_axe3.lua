@@ -1,7 +1,7 @@
-ITEM.name = "GAMMA Gerber Tomahawk"
+ITEM.name = "Gerber Tomahawk"
 ITEM.description = "Gerber Tomahawk, a melee weapon."
 ITEM.longdesc = "A tactical tomahawk with a narrow cutting head and a spike on the back."
-ITEM.category = "GAMMA Weapons"
+ITEM.category = "GAMMA Weapons (Melee)"
 
 ITEM.model = "models/cotz/gamma/world/knife9.mdl"
 

@@ -1,7 +1,7 @@
-ITEM.name = "GAMMA Kukri"
+ITEM.name = "Kukri"
 ITEM.description = "Kukri, a melee weapon."
 ITEM.longdesc = "The kukri's forward-curved blade puts its weight near the tip, so each cut chops like a small axe."
-ITEM.category = "GAMMA Weapons"
+ITEM.category = "GAMMA Weapons (Melee)"
 
 ITEM.model = "models/cotz/gamma/world/knife8.mdl"
 
@@ -19,6 +19,7 @@ ITEM.canRepair = false
 ITEM.knifetier = 4
 ITEM.isPoachKnife = true
 
+ITEM.exRender = true
 ITEM.iconCam = {
 	pos = Vector(4.97526, -206.66768, -1.61429),
 	ang = Angle(0, 90, 0),

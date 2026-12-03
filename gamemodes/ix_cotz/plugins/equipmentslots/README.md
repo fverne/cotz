@@ -5,7 +5,11 @@ knife, artifact detector, binoculars, Geiger counter, anomaly detector, light,
 compass, and GPS tracker slots. Drag an item from the backpack onto a compatible
 slot, click anywhere on a card to choose a matching backpack item, or use its usual Equip action.
 Slot interiors use the same skin painting as backpack cells. Empty cards have no inset button or text. Equipped images have no inset background.
-An occupied slot must be unequipped before choosing a replacement.
+Drag onto an occupied card or click it and choose a replacement to swap.
+The outgoing item uses the incoming item's backpack cells when it fits. The server
+also checks nearby placements and other space in the main backpack if needed.
+Equal-size items can trade places with a full backpack. The swap uses one cancellable
+equipment action and rechecks both items and their available space when it completes.
 Headlamps and handheld flashlights share the Light slot; only one can be equipped at a time.
 The slot retains its existing `headlamp` ID and saved position.
 
@@ -52,10 +56,11 @@ Installation takes six seconds and can be cancelled with F. The old cartridge re
 filter's cell, so a full backpack can still swap filters. Filter actions also work through the equipped
 item's context menu; the mask stays equipped.
 Section headers use the same plain label and thin divider as the bottom protection header.
-Equipment icons use the existing `ix.util.GetItemIcon` material cache, including
-its `img` priority, rather than rebuilding spawn icons when the menu opens.
-Icons preserve their aspect ratio and shrink to fit each slot, capped at their
-owning backpack grid's display size so larger slots never enlarge an item image.
+Equipment and inventory icons use the same material cache, including explicit
+`img` overrides and cached model renders. Slot artwork can extend behind the
+title and condition bars. The label, unequip button, bars, and power indicator
+draw above the artwork. Icons preserve their aspect ratio and shrink to fit each
+card, up to their backpack display size.
 [Vendor gear customization](../gearcustomization/README.md) uses appearance-specific
 rendered icons through that same helper, retaining explicit image overrides.
 Right-click equipped icons for the existing item actions. Use the × button,
@@ -66,8 +71,9 @@ footprint both when requested and after a delayed action; if those cells become
 occupied, the item stays equipped instead of moving to another position.
 
 Combined equipment occupies every applicable slot but remains one item instance.
-An occupied slot must be cleared before replacing its item. Unequipping requires
-enough space in the main backpack, including after a delayed action finishes.
+A swap replaces one item instance at a time. If an incoming item overlaps multiple
+occupied slots, those slots must belong to the same outgoing item. Unequipping
+requires enough space in the main backpack when the action finishes.
 Equipped items retain their normal weight, protection, carry bonuses, device
 effects, ammunition, durability, attachments, and hotkey availability.
 The existing Drop action goes directly to the world and does not require backpack
@@ -186,7 +192,11 @@ These use mocks; live drawing, menu focus, and networking still require a client
 Multiplayer acceptance checks:
 
 - Equip and unequip each family through context menus, drag/drop, and hotkeys.
-- Check all linked slots for integrated suits/headgear; reject conflicting items.
+- Check all linked slots for integrated suits/headgear. Swap a combined item and
+  reject a replacement that would displace more than one item.
+- Fill the backpack and swap two compatible equal-size weapons through drag/drop
+  and the slot picker. Check both placements, then repeat with different sizes,
+  cancellation, and a return footprint that becomes blocked during the delay.
 - Fill the freed backpack space; reject unequip without stripping effects, then
   free space and retry. Also fill it during the unequip delay.
 - Verify weapon clips, reserve ammo, attachments, durability, armor/radiation

@@ -131,18 +131,8 @@ function SWEP:OnReloaded()
 end
 
 function SWEP:Holster()
-	if (!IsValid(self:GetOwner())) then
-		return
-	end
-
-	local viewModel = self:GetOwner():GetViewModel()
-
-	if (IsValid(viewModel)) then
-		viewModel:SetPlaybackRate(1)
-		viewModel:ResetSequence(ACT_VM_FISTS_HOLSTER)
-		if CLIENT then
-			self.NextAllowedPlayRateChange = CurTime() + viewModel:SequenceDuration()
-		end
+	if SERVER then
+		self:DropObject()
 	end
 
 	return true
@@ -361,15 +351,6 @@ function SWEP:PlayPickupSound(surfaceProperty)
 	end
 
 	self:GetOwner():EmitSound(result, 75, 100, 40)
-end
-
-function SWEP:Holster()
-	if (!IsFirstTimePredicted() or CLIENT) then
-		return
-	end
-
-	self:DropObject()
-	return true
 end
 
 function SWEP:OnRemove()

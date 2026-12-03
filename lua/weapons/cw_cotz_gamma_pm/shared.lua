@@ -8,7 +8,7 @@ local EMPTY_RELOAD_TIME = 114 / 30
 
 SWEP.Base = "cw_base"
 SWEP.PrintName = "GAMMA PM"
-SWEP.Category = "GAMMA Weapons"
+SWEP.Category = "GAMMA Weapons (9x18mm)"
 SWEP.Author = table.concat({
 	"GAMMA 3DSS (Redotix99, Andtheherois, party50)",
 	"Pretty Pistols Pack (Blackgrowl)",

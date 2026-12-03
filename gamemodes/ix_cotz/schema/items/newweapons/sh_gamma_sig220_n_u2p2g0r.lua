@@ -1,7 +1,7 @@
 ITEM.name = "SIG P220 \"Stalker\" [Kit #1]"
 ITEM.description = "SIG P220 \"Stalker\" [Kit #1], chambered for 9x19mm."
 ITEM.longdesc = "Often considered the best out-of-the-box .45 caliber double-action pistol available, the P220 is known for accuracy that parallels that of competition handguns. An instant success, it has been adopted by the Swiss and Japanese SDF and many European police organizations. The \"Custom Nine\" has been fitted with a threaded barrel, tritium sights, laser designator and 19-round magazine, among other various internal modifications."
-ITEM.category = "GAMMA Weapons"
+ITEM.category = "GAMMA Weapons (9x19mm)"
 
 ITEM.model = "models/cotz/gamma/world/sig220_n_u2p2g0r.mdl"
 

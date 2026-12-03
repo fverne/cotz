@@ -1,7 +1,7 @@
 ITEM.name = "TT-33"
 ITEM.description = "TT-33, chambered for 7.62x25mm."
 ITEM.longdesc = "A Soviet, semi-automatic pistol developed as a service pistol for the Soviet military to replace the Nagant M1895 revolver. During its lifetime, many communist or Soviet bloc countries made variations of the TT-33 pistol until it was eventually replaced by the Makarov PM in 1952."
-ITEM.category = "GAMMA Weapons"
+ITEM.category = "GAMMA Weapons (7.62x25mm)"
 
 ITEM.model = "models/cotz/gamma/world/tt33.mdl"
 

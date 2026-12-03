@@ -1,7 +1,7 @@
 ITEM.name = "VSS Vintorez \"Venal\""
 ITEM.description = "VSS Vintorez \"Venal\", chambered for 9x39mm."
 ITEM.longdesc = "Intended for various Spetsnaz troops of the Soviet Army, KGB and MVD, the VSS is quite popular among its users for its stealthy capabilities, integral suppressor and the great lethality of the heavy 9x39mm round. This model is an early prototype. This model includes a vertical foregrip and laser designator and was made and extensively modified on request for an unknown member of the mercenaries. The workmanship is absolutely exceptional."
-ITEM.category = "GAMMA Weapons (Extra Ports)"
+ITEM.category = "GAMMA Weapons (9x39mm)"
 
 ITEM.model = "models/cotz/gamma/world/vintorez_m2.mdl"
 

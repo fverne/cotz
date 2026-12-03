@@ -8,7 +8,7 @@ local VIEWMODEL_FOV = 73.5
 
 SWEP.Base = "cw_base"
 SWEP.PrintName = "GAMMA TOZ-106"
-SWEP.Category = "GAMMA Weapons"
+SWEP.Category = "GAMMA Weapons (.410 Bore)"
 SWEP.Author = "Boomsticks and Sharpsticks (Mich), 3DSS for GAMMA (Redotix99, Andtheherois, party50), THAP (IENCE), Oleh's Weapons Sounds Tweaks and Fixes"
 SWEP.Spawnable = true
 SWEP.AdminOnly = true

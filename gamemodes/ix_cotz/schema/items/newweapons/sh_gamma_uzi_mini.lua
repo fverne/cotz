@@ -1,7 +1,7 @@
 ITEM.name = "IMI Mini Uzi"
 ITEM.description = "IMI Mini Uzi, chambered for 9x19mm."
 ITEM.longdesc = "A boxy open-bolt design that feeds its magazine through the pistol grip."
-ITEM.category = "GAMMA Weapons (Extra Ports)"
+ITEM.category = "GAMMA Weapons (9x19mm)"
 
 ITEM.model = "models/cotz/gamma/world/uzi_mini.mdl"
 

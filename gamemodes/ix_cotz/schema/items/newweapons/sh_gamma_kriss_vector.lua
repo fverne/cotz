@@ -1,7 +1,7 @@
 ITEM.name = "KRISS Vector"
 ITEM.description = "KRISS Vector, chambered for .45 ACP."
 ITEM.longdesc = "A boxy .45 submachine gun whose bolt travels down into the frame behind the magazine."
-ITEM.category = "GAMMA Weapons"
+ITEM.category = "GAMMA Weapons (.45 ACP)"
 
 ITEM.model = "models/cotz/gamma/world/kriss_vector.mdl"
 

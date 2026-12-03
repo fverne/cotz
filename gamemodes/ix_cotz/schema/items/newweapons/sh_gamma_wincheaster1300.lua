@@ -1,7 +1,7 @@
 ITEM.name = "TOZ-194"
 ITEM.description = "TOZ-194, chambered for 12 Gauge."
 ITEM.longdesc = "A plain Russian pump-action with a pistol grip and a tube that runs almost to the muzzle."
-ITEM.category = "GAMMA Weapons"
+ITEM.category = "GAMMA Weapons (12 Gauge)"
 
 ITEM.model = "models/cotz/gamma/world/wincheaster1300.mdl"
 

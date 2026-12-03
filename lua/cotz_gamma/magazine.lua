@@ -1,8 +1,8 @@
-AddCSLuaFile("cotz_gamma/extra_ports.lua")
+AddCSLuaFile("cotz_gamma/categories.lua")
 AddCSLuaFile("cotz_gamma/actions.lua")
 AddCSLuaFile("cotz_gamma/ammo.lua")
 
-local EXTRA_PORTS = include("cotz_gamma/extra_ports.lua")
+local weaponCategory = include("cotz_gamma/categories.lua")
 local applyAction = include("cotz_gamma/actions.lua")
 local applyAmmoVariants = include("cotz_gamma/ammo.lua")
 
@@ -33,7 +33,7 @@ return function(weapon, config)
 	weapon.Base = "cw_base"
 	weapon.PrintName = config.name
 	weapon.Author = config.author
-	weapon.Category = EXTRA_PORTS[config.slug] and "GAMMA Weapons (Extra Ports)" or "GAMMA Weapons"
+	weapon.Category = weaponCategory(config.primary.Ammo)
 	weapon.Spawnable = true
 	weapon.AdminOnly = true
 	weapon.Primary = config.primary

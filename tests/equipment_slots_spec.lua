@@ -65,6 +65,8 @@ mysql = {Update = function(_, name)
 
 	return query
 end}
+function mysql:Escape(value) return value end
+function mysql:RawQuery(statement) queries[#queries + 1] = statement end
 local receivers = {}
 local reads = {}
 local packets = {}
@@ -503,6 +505,76 @@ advance(4.1)
 check(not positioned.data.equip and positioned.gridX == 6 and positioned.gridY == 4,
 	"Delayed unequip retains the requested position until completion")
 
+local previousInventory = inventory
+inventory = newInventory(91, 4, 2)
+inventory.client = client
+plugin:ConfigureInventory(inventory)
+local oldGun = newItem({weaponCategory = "primary", width = 2, height = 2, data = {ammo = 17}})
+perform(oldGun, "Equip")
+local newGun = newItem({weaponCategory = "primary", width = 2, height = 2, delayed = true})
+local blocker = newItem({width = 2, height = 2}, 3, 1)
+oldGun.delayed = true
+local function requestSwap(item)
+	advance(0.3)
+	reads = {item.id, 6, true, false}
+	receivers["cotz/equipment/action"](0, client)
+end
+
+requestSwap(newGun)
+check(client.blackScreen and oldGun.data.equip and not newGun.data.equip, "A swap uses one cancellable delay")
+client.blackScreen = nil
+advance(4.1)
+check(oldGun.data.equip and not newGun.data.equip, "Cancelling a swap retains the original loadout")
+requestSwap(newGun)
+advance(4.1)
+check(newGun.data.equip and not oldGun.data.equip, "Same-size weapons can swap in a full backpack")
+check(inventory:GetItemAt(1, 1) == oldGun and inventory:GetItemAt(2, 2) == oldGun
+	and inventory:GetItemAt(3, 1) == blocker and oldGun.data.ammo == 17,
+	"The outgoing weapon occupies the incoming footprint without disturbing other items or saved ammo")
+check(oldGun.effects == 2 and newGun.effects == 1 and oldGun.postCalls == 2 and newGun.postCalls == 1,
+	"Swapping runs each normal action's effects and post-hooks once")
+local swapQuery = queries[#queries]
+check(type(swapQuery) == "string" and swapQuery:find("IN (" .. newGun.id .. ", " .. oldGun.id .. ")", 1, true),
+	"Both item rows persist in one statement")
+
+requestSwap(oldGun)
+blocked.CanPlayerEquipItem = false
+advance(4.1)
+blocked.CanPlayerEquipItem = nil
+check(newGun.data.equip and not oldGun.data.equip, "Swap permissions are rechecked after the delay")
+requestSwap(oldGun)
+inventory:Remove(oldGun.id, true, true, true)
+advance(4.1)
+check(newGun.data.equip and not oldGun.data.equip, "A missing incoming item aborts a pending swap")
+place(oldGun, 1, 1)
+
+local smaller = newItem({weaponCategory = "primary", width = 1, height = 2}, 1, 1)
+inventory:Remove(oldGun.id, true, true, true)
+place(smaller, 1, 1)
+local fitBlocker = newItem({width = 1, height = 2}, 2, 1)
+requestSwap(smaller)
+check(not client.blackScreen and newGun.data.equip and not smaller.data.equip,
+	"A swap with no room for the outgoing item rejects before either action")
+inventory:Remove(fitBlocker.id, true, true, true)
+requestSwap(smaller)
+place(fitBlocker, 2, 1)
+advance(4.1)
+check(newGun.data.equip and not smaller.data.equip, "The return footprint is rechecked when a swap finishes")
+inventory:Remove(fitBlocker.id, true, true, true)
+smaller.hooks.Equip = function() return false end
+requestSwap(smaller)
+advance(4.1)
+check(newGun.data.equip and not smaller.data.equip and inventory:GetItemAt(1, 1) == smaller,
+	"An incoming action that fails restores outgoing equipment and preserves both placements")
+smaller.hooks.Equip = function()
+	check(not inventory:FindEmptySlot(1, 1, true), "Equip callbacks cannot fill the outgoing item's reserved cells")
+end
+requestSwap(smaller)
+advance(4.1)
+check(smaller.data.equip and inventory:GetItemAt(2, 2) == newGun,
+	"A differently sized swap succeeds when the original backpack anchor has enough room")
+
+inventory = previousInventory
 check(plugin:GetItemSlots({weaponCategory = "Binoculars"})[1] == 10, "Binoculars use the former PDA region")
 check(#plugin:GetItemSlots({isPDA = true, gridX = 1}) == 0, "Backpack PDAs have no equipment slot")
 check(plugin:GetItemSlots({isPDA = true, gridX = 40})[1] == 10, "Saved PDAs remain recoverable")
@@ -554,6 +626,12 @@ check(inventory:Add(positioned.id, 1, nil, 32, 1) == false and addCalls == 0,
 	"Refreshed Add cannot bypass reserved-cell protection")
 check(inventory:Add(positioned.id, 1, nil, 3, 3) == "refreshed-add" and addCalls == 1,
 	"Normal adds call the refreshed implementation exactly once")
+local initialDispatcher = plugin.serverOriginals.PerformInventoryAction
+local oldSetDataWrapper = itemMeta.SetData
+dofile("gamemodes/ix_cotz/plugins/equipmentslots/sv_plugin.lua")
+plugin:OnReloaded()
+check(itemMeta.SetData ~= oldSetDataWrapper and plugin.serverOriginals.PerformInventoryAction == initialDispatcher,
+	"Server file refresh reinstalls equipment wrappers without wrapping the previous versions")
 local fittingInventory = newInventory(200, 1, 1)
 plugin:ConfigureInventory(fittingInventory)
 fittingInventory.slots[1] = {[1] = {id = 999}}

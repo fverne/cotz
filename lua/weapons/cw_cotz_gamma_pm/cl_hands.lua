@@ -45,6 +45,24 @@ local function restoreSuitSkin(hands)
 	hands.cotzSuitSkin = nil
 end
 
+local function restoreHandsModel(hands)
+	local swap = hands.cotzGammaSwap
+	hands.cotzGammaSwap = nil
+	if swap and hands:GetModel() == swap.applied then
+		setHandsModel(hands, swap.original)
+	end
+end
+
+hook.Add("PreDrawViewModel", "cotz/gamma-pm/restore-hands-rig", function(_, client, weapon)
+	if usesGammaHands(weapon) then return end
+
+	local hands = client:GetHands()
+	if not IsValid(hands) or not hands.cotzGammaSwap then return end
+
+	restoreSuitSkin(hands)
+	restoreHandsModel(hands)
+end)
+
 -- The GAMMA rigs have a single body, so the engine draws it for any bodygroup value the suit hands use.
 hook.Add("PreDrawPlayerHands", "cotz/gamma-pm/hands", function(hands, _, client, weapon)
 	restoreSuitSkin(hands)
@@ -67,10 +85,7 @@ hook.Add("PreDrawPlayerHands", "cotz/gamma-pm/hands", function(hands, _, client,
 		return
 	end
 
-	hands.cotzGammaSwap = nil
-	if not isSwapped then return end
-
-	setHandsModel(hands, swap.original)
+	restoreHandsModel(hands)
 end)
 
 hook.Add("PostDrawPlayerHands", "cotz/gamma-pm/suit-skin", function(hands)

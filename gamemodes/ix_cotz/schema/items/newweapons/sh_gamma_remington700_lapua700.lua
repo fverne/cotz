@@ -1,7 +1,7 @@
 ITEM.name = "Remington 700 \"Deer Hunter\" [Kit]"
 ITEM.description = "Remington 700 \"Deer Hunter\" [Kit], chambered for .338 Lapua."
 ITEM.longdesc = "Often regarded as the number one bolt-action of all time, the Model 700 is a top choice for many military and law enforcement officers. With unequalled precision paired with unmatched build quality and reliability, it remains an industry leader to this day though its design is almost 6 decades old. This model has been modified for .338 Lapua Magnum."
-ITEM.category = "GAMMA Weapons"
+ITEM.category = "GAMMA Weapons (.338 Lapua)"
 
 ITEM.model = "models/cotz/gamma/world/remington700_lapua700.mdl"
 

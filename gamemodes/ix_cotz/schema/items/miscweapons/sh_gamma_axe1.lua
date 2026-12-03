@@ -1,7 +1,7 @@
-ITEM.name = "GAMMA Hunting Axe"
+ITEM.name = "Hunting Axe"
 ITEM.description = "Hunting Axe, a melee weapon."
 ITEM.longdesc = "A hatchet with a broad steel head, short enough to swing in a cramped corridor."
-ITEM.category = "GAMMA Weapons"
+ITEM.category = "GAMMA Weapons (Melee)"
 
 ITEM.model = "models/cotz/gamma/world/axe.mdl"
 
