@@ -38,6 +38,7 @@ return function(weapon, config)
 	weapon.AdminOnly = true
 	weapon.Primary = config.primary
 	weapon.FireModes = config.fireModes
+	weapon.FireModeDelays = config.fireModeDelays
 	weapon.ViewModel = "models/cotz/gamma/view/" .. config.slug .. ".mdl"
 	weapon.WorldModel = "models/cotz/gamma/world/" .. config.slug .. ".mdl"
 	weapon.ViewModelFOV = config.fov

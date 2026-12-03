@@ -216,5 +216,14 @@ include("cotz_gamma/magazine.lua")(SWEP, {
 			lensMaterial = "models/cotz/gamma/attachments/lense_rt",
 			align = "GammaSusatAxisAlign",
 		},
+		{
+			id = "md_gamma_point_aimpro",
+			model = "models/cotz/gamma/attachments/gamma_point_aimpro_point_aimpro_2406a29e31.mdl",
+			pos = Vector(-7.9448, -0.0138, 2.6829),
+			angle = Angle(-0.3461, -0.1092, -0),
+			aimField = "GammaPointAimpro",
+			aimPos = Vector(-1.5781, -3.148, 1.0339),
+			aimAng = Vector(0.3406, 0.1073, -6.8149),
+		},
 	},
 })

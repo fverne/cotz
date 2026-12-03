@@ -1,0 +1,63 @@
+ITEM.name = "FNX-45 [custom] (Full-Auto)"
+ITEM.description = "FNX-45 [custom] fitted with a full-auto selector."
+ITEM.longdesc = "The modified FNX-45 [custom] can fire a continuous string while the trigger is held. The selector retains the single-shot setting."
+ITEM.category = "GAMMA Weapons (.45 ACP)"
+
+ITEM.model = "models/cotz/gamma/world/fnx45_custom.mdl"
+
+ITEM.price = 8000
+ITEM.width = 2
+ITEM.height = 1
+ITEM.unloadedweight = 1.39
+ITEM.bulletweight = 0.020714286
+
+ITEM.class = "cw_cotz_gamma_fnx45_custom_full_auto"
+ITEM.weaponCategory = "secondary"
+ITEM.noBusiness = true
+ITEM.canRepair = true
+ITEM.canAttach = false
+ITEM.validAttachments = {}
+ITEM.anomalyInventoryAttachments = true
+
+ITEM.iconCam = {
+	pos = Vector(2.20938, -134.89972, 0.74508),
+	ang = Angle(0, 90, 0),
+	fov = 4.693,
+}
+
+ITEM.pacData = {
+[1] = {
+	["children"] = {
+		[1] = {
+			["children"] = {
+				[1] = {
+					["children"] = {
+					},
+					["self"] = {
+						["Angles"] = Angle(-16.447, -95.444, -31.473),
+						["Model"] = "models/cotz/gamma/world/fnx45_custom.mdl",
+						["ClassName"] = "model",
+						["Position"] = Vector(-7.838, 5.498, 1.694),
+						["UniqueID"] = "3631113066",
+						["Bone"] = "pelvis",
+						["Name"] = "fnx45_custom",
+					},
+				},
+			},
+			["self"] = {
+				["AffectChildrenOnly"] = true,
+				["ClassName"] = "event",
+				["UniqueID"] = "1372482006",
+				["Event"] = "weapon_class",
+				["Invert"] = false,
+				["Name"] = "weapon class find simple\"@@1\"",
+				["Arguments"] = "cw_cotz_gamma_fnx45_custom_full_auto@@0",
+			},
+		},
+	},
+	["self"] = {
+		["ClassName"] = "group",
+		["UniqueID"] = "3491810210",
+	},
+},
+}

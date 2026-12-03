@@ -34,6 +34,15 @@ function SWEP:recalculateFirerate()
 	self.FireDelay = self.FireDelay_Orig * self.FireDelayMult
 end
 
+function SWEP:GetFireModeDelay()
+	local modeDelay = self.FireModeDelays and self.FireModeDelays[self.FireMode]
+	if modeDelay then
+		return modeDelay * (self.FireDelayMult or 1)
+	end
+
+	return self.FireDelay
+end
+
 function SWEP:recalculateVelocitySensitivity()
 	self.VelocitySensitivity = self.VelocitySensitivity_Orig * self.VelocitySensitivityMult
 end

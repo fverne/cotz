@@ -42,6 +42,7 @@ include("cotz_gamma/magazine.lua")(SWEP, {
 		Ammo = "5.45x39MM",
 	},
 	fireModes = {"auto", "semi", "2burst"},
+	fireModeDelays = {["2burst"] = 60 / 1000},
 	fov = 73.5,
 	muzzleEffect = "muzzleflash_ak74",
 	shell = "mainshell",

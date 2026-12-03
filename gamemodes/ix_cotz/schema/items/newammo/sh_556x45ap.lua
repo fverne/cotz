@@ -1,4 +1,4 @@
-ITEM.name = "5.56x45mm SS190"
+ITEM.name = "5.56x45mm M855A1 AP"
 ITEM.model = "models/lostsignalproject/items/ammo/556x45.mdl"
 ITEM.width = 2
 ITEM.height = 1
@@ -6,7 +6,7 @@ ITEM.ammo = "5.56x45MM -AP-" // type of the ammo
 ITEM.ammoAmount = 100 // amount of the ammo
 ITEM.description = ""
 ITEM.quantdesc =  "A box that contains %s rounds of Armor-Piercing 5.56x45mm ammo. "
-ITEM.longdesc = "A standard-issue NATO 5.56x45 caliber round specially designed for accurate automatic fire. Provides good ballistic characteristics, having been designed on the basis of a hunting round. Widely known under its SS109 index."
+ITEM.longdesc = "The M855A1 is an enhanced-penetration 5.56x45mm cartridge developed for the US armed forces. Its exposed steel penetrator sits ahead of a copper core."
 ITEM.price = 1106
 ITEM.img = ix.util.GetMaterial("cotz/icons/ammo/ammo_long_9_1.png")
 

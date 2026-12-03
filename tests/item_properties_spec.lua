@@ -215,8 +215,8 @@ check(rowsById(gun).attachments == "Compatible attachments: None" and rowsById(g
 gun.canAttach, gun.validAttachments = true, {"md_kobra", "md_pbs1", "md_unknown"}
 gun.data.attachments = {"md_pbs1"}
 rows = rowsById(gun)
-check(rows.attachments == "Compatible attachments:\n  Kobra Sight\n  PBS Supressor", "compatible attachments by name")
-check(rows.installedAttachments == "Installed attachments:\n  PBS Supressor", "installed attachments by name")
+check(rows.attachments == "Compatible attachments:\n  Kobra Sight\n  PBS-1 Suppressor", "compatible attachments by name")
+check(rows.installedAttachments == "Installed attachments:\n  PBS-1 Suppressor", "installed attachments by name")
 positions = {}
 for index, row in ipairs(ix.itemProperties.GetRows(gun)) do
 	positions[row.id] = index

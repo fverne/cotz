@@ -6,6 +6,7 @@ local AMMO_CATEGORIES = {
 	["7.62x51MM"] = "7.62x51mm",
 	[".45 ACP"] = ".45 ACP",
 	["12 Gauge"] = "12 Gauge",
+	["12 Gauge -SG-"] = "12 Gauge",
 	["9x18MM"] = "9x18mm",
 	["7.62x54MMR"] = "7.62x54mmR",
 	["9x39MM"] = "9x39mm",

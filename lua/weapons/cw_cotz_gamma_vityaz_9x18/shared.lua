@@ -1,0 +1,7 @@
+AddCSLuaFile()
+AddCSLuaFile("cotz_gamma/conversion.lua")
+
+include("cotz_gamma/conversion.lua")(SWEP, "cw_cotz_gamma_vityaz", {
+	name = "PP-19-01 Vityaz (9x18mm)",
+	ammo = "9x18MM",
+})

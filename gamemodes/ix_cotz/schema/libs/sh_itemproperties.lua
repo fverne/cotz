@@ -160,7 +160,7 @@ local EFFECT_ICONS = {
 -- CW 2.0 fire mode keys grouped by firing style; a weapon is shown by its fastest available group.
 local FIRE_MODE_GROUPS = {
 	auto = "auto", ["2burst"] = "burst", ["3burst"] = "burst", semi = "semi",
-	pump = "pump", double = "break", ["break"] = "break", bolt = "bolt",
+	pump = "pump", double = "break", ["break"] = "break", bolt = "bolt", lever = "bolt",
 }
 local FIRE_MODE_PRIORITY = {"auto", "burst", "semi", "pump", "break", "bolt"}
 
@@ -331,6 +331,11 @@ function ix.itemProperties.GetRows(item)
 				local rpm = primary.RPM or (delay and delay > 0 and 60 / delay)
 				if rpm then
 					local text = "Cyclic rate: " .. ix.itemProperties.Format("number", rpm) .. " rpm"
+					local burstDelay = weapon.FireModeDelays and weapon.FireModeDelays["2burst"]
+					if burstDelay and burstDelay > 0 then
+						local burstRPM = 60 / (burstDelay * (weapon.FireDelayMult or 1))
+						text = text .. " (" .. ix.itemProperties.Format("number", burstRPM) .. " rpm in 2-round burst)"
+					end
 					local row = addText(rows, "fireRate", text)
 					row.variant = ix.itemProperties.GetFireModeGroup(weapon)
 					row.detail = true

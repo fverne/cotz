@@ -1,7 +1,7 @@
 local att = {}
 att.name = "md_saker"
-att.displayName = "SAKER"
-att.displayNameShort = "SAKER"
+att.displayName = "NATO Suppressor"
+att.displayNameShort = "NATO"
 att.isSuppressor = true
 
 att.statModifiers = {RecoilMult = -0.15,

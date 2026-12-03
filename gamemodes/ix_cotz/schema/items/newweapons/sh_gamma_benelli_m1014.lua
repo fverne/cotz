@@ -1,6 +1,6 @@
 ITEM.name = "M1014"
 ITEM.description = "M1014, chambered for 12 Gauge."
-ITEM.longdesc = "An inertia-driven semi-automatic with a collapsible stock and ghost-ring sights along the rail."
+ITEM.longdesc = "Two gas pistons cycle the M1014's bolt. A collapsible stock shortens the shotgun for carry, and the rear ghost ring gives a clear view of the front post."
 ITEM.category = "GAMMA Weapons (12 Gauge)"
 
 ITEM.model = "models/cotz/gamma/world/benelli_m1014.mdl"

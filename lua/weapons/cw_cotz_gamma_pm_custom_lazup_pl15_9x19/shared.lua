@@ -1,0 +1,9 @@
+AddCSLuaFile()
+AddCSLuaFile("cotz_gamma/conversion.lua")
+
+include("cotz_gamma/conversion.lua")(SWEP, "cw_cotz_gamma_pm_custom_lazup_pl15", {
+	name = "Makarov PM Pistol 9x18 (9x19mm)",
+	ammo = "9x19MM",
+	fireDelay = 0.1967213,
+	clip = 4,
+})

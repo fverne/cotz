@@ -59,10 +59,19 @@ inventory ID with a GAMMA model on that weapon. GAMMA-specific attachments use
 `md_gamma_*` CW IDs and `gamma_optic_*` Helix item IDs. The item model comes from a fitted
 GAMMA variant.
 
-GAMMA firearm item weights and conventional magazine-fed fire rates have been aligned with the enabled
-GAMMA configuration, using the asset workspace's source resolver. The transfer logs are
-`reports/gamma_weapons_port/weight-transfer.csv` and `fire-rate-transfer.csv` in `cotz_assets`.
-Special action timings and the AN-94's separate burst rate require individual review.
+GAMMA firearm weights, magazine capacities and fire rates follow the enabled GAMMA configuration
+where the source data resolves. Burst overrides apply only in their configured selector mode,
+and CW applies fire-delay modifiers to those rates as well. The source
+and transfer reports live in `reports/gamma_weapons_port/` in `cotz_assets`.
+
+Calibre and full-auto conversions have their own item and SWEP IDs. A conversion shares its original
+weapon's models, handling and fitted hardware, and defines its changed calibre, capacity, selector
+or rate in its own SWEP. The item carries its own weight and description. The source report
+`conversion-transfer.csv` identifies the GAMMA upgrade record behind each conversion.
+
+The optic coverage report distinguishes GAMMA scope entries that already map to a fitted COTZ
+attachment ID from entries that need a separate model fit or classification. Fit and check the
+aim for each affected viewmodel before enabling those entries.
 
 ## Dropped attachment items
 

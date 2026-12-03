@@ -425,7 +425,7 @@ function SWEP:Initialize()
 		self.FireMode = t
 	t = CustomizableWeaponry.firemodes.registeredByID[t]
 
-	self.Primary.Auto = t.auto
+	self.Primary.Automatic = t.auto
 	self.BurstAmount = t.burstamt
 
 	self.CurCone = self.HipSpread
@@ -1345,8 +1345,9 @@ function SWEP:Think()
 		if not self.Owner:KeyDown(IN_ATTACK) then
 			if self.BurstAmount and self.BurstAmount > 0 then
 				self.dt.Shots = 0
-				self:SetNextPrimaryFire(CT + self.FireDelay * self.BurstCooldownMul)
-				self.ReloadWait = CT + self.FireDelay * self.BurstCooldownMul
+				local cooldown = self:GetFireModeDelay() * self.BurstCooldownMul
+				self:SetNextPrimaryFire(CT + cooldown)
+				self.ReloadWait = CT + cooldown
 			end
 		end
 	end
@@ -1690,17 +1691,18 @@ function SWEP:PrimaryAttack()
 		self:TakePrimaryAmmo(self.AmmoPerShot)
 	end
 
-	self:SetNextPrimaryFire(CT + self.FireDelay)
+	local fireDelay = self:GetFireModeDelay()
+	self:SetNextPrimaryFire(CT + fireDelay)
 
 	-- either force the weapon back to hip after firing, or don't
 	if self.ForceBackToHipAfterAimedShot then
 		self.dt.State = CW_IDLE
 		self:SetNextSecondaryFire(CT + self.ForcedHipWaitTime)
 	else
-		self:SetNextSecondaryFire(CT + self.FireDelay)
+		self:SetNextSecondaryFire(CT + fireDelay)
 	end
 
-	self.ReloadWait = CT + (self.WaitForReloadAfterFiring and self.WaitForReloadAfterFiring or self.FireDelay)
+	self.ReloadWait = CT + (self.WaitForReloadAfterFiring or fireDelay)
 
 	self:postPrimaryAttack()
 	CustomizableWeaponry.callbacks.processCategory(self, "postConsumeAmmo")

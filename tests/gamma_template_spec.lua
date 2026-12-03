@@ -44,6 +44,7 @@ local ammoDirectory = "gamemodes/ix_cotz/schema/items/newammo/"
 
 local expectedSlots = {
 	["12 Gauge"] = {SG = "am_slugrounds", TR = "am_trishot", DT = "am_dartrounds", MG = "am_magnumbuck"},
+	["12 Gauge -SG-"] = {},
 	["23x75MM"] = {SG = "am_slugrounds"},
 	[".45 ACP -41-"] = {},
 	["Gauss Battery"] = {},
@@ -150,6 +151,25 @@ for _, folder in ipairs({"newweapons", "miscweapons"}) do
 end
 assert(load("cw_cotz_gamma_mp5").Category == "GAMMA Weapons (9x19mm)")
 assert(load("cw_cotz_gamma_toz106").Category == "GAMMA Weapons (.410 Bore)")
+
+local rechambered = load("cw_cotz_gamma_bizon_762x25")
+assert(rechambered.Primary.Ammo == "7.62x25MM")
+assert(rechambered.Primary.ClipSize == 45 and math.abs(60 / rechambered.FireDelay - 494) < 0.01)
+local automatic = load("cw_cotz_gamma_beretta_full_auto")
+assert(automatic.FireModes[1] == "semi" and automatic.FireModes[2] == "auto")
+assert(not automatic.Primary.Automatic, "the Beretta conversion starts in semi-auto")
+assert(math.abs(60 / automatic.FireDelay - 1105) < 0.01)
+local slug = load("cw_cotz_gamma_toz106_12x76")
+assert(slug.Primary.Ammo == "12 Gauge -SG-" and slug.Shots == 1 and slug.FireModes[1] == "bolt")
+
+local steppeEagle = load("cw_cotz_gamma_desert_eagle_nimble")
+dofile("lua/weapons/cw_base/sh_stats.lua")
+steppeEagle.FireMode = "2burst"
+assert(steppeEagle:GetFireModeDelay() == 60 / 1500)
+steppeEagle.FireDelayMult = 1.5
+assert(steppeEagle:GetFireModeDelay() == 60 / 1500 * 1.5)
+steppeEagle.FireMode = "semi"
+assert(steppeEagle:GetFireModeDelay() == steppeEagle.FireDelay)
 
 local k98 = load("cw_cotz_gamma_k98_mod")
 assert(k98.CotzFixedScope.zoom == 5 and k98.CotzFixedScope.reticle:find("/k98_mod/", 1, true))

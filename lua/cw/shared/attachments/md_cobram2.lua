@@ -1,7 +1,7 @@
 local att = {}
 att.name = "md_cobram2"
-att.displayName = "Cobra M2"
-att.displayNameShort = "M2"
+att.displayName = ".45 ACP Suppressor"
+att.displayNameShort = ".45 ACP"
 att.isSuppressor = true
 
 att.statModifiers = {RecoilMult = -0.15,

@@ -214,5 +214,17 @@ include("cotz_gamma/magazine.lua")(SWEP, {
 			lensMaterial = "models/cotz/gamma/attachments/lense_rt",
 			align = "GammaSusatAxisAlign",
 		},
+		{
+			id = "md_gamma_marchf",
+			model = "models/cotz/gamma/attachments/gamma_marchf_marchf_268c157dc1.mdl",
+			pos = Vector(-22.739, -0.009, 2.8024),
+			angle = Angle(0, 0, 0),
+			size = Vector(0.8627, 0.8627, 0.8627),
+			aimField = "GammaMarchf",
+			aimPos = Vector(-1.9221, -3.7323, 1.478),
+			aimAng = Vector(0.0031, 0.0065, -5.9191),
+			lensMaterial = "models/cotz/gamma/attachments/lense_rt",
+			align = "GammaMarchfAxisAlign",
+		},
 	},
 })

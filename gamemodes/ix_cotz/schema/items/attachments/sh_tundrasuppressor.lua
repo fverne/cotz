@@ -12,4 +12,4 @@ ITEM.attachName = "md_tundra9mm"
 ITEM.attachSlot = 2
 ITEM.upgradeIcon = Material("cotz/gamma_icons/silencer.png")
 
-ITEM.img = ix.util.GetMaterial("cotz/gamma_inventory/optics/wpn_sil_9mm.png")
+ITEM.img = ix.util.GetMaterial("cotz/ui/icons/attachment_silencer10.png")

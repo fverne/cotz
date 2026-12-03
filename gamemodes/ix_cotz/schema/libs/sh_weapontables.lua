@@ -47,10 +47,10 @@ ix.weapontables.attachments["md_eotech"] = {name = "Eotech Holographic Sight", s
 ix.weapontables.attachments["md_reflex"] = {name = "King Arms MR", slot = 1, uID = "kingarmsmr"}
 ix.weapontables.attachments["md_kobra"] = {name = "Kobra Sight", slot = 1, uID = "kobra"}
 ix.weapontables.attachments["md_acog"] = {name = "Trijicon ACOG Sight", slot = 1, uID = "acog"}
-ix.weapontables.attachments["md_pbs1"] = {name = "PBS Supressor", slot = 2, uID = "pbssuppressor"}
-ix.weapontables.attachments["md_cobram2"] = {name = "Cobra M2 Suppressor", slot = 2, uID = "cobrasuppressor"}
+ix.weapontables.attachments["md_pbs1"] = {name = "PBS-1 Suppressor", slot = 2, uID = "pbssuppressor"}
+ix.weapontables.attachments["md_cobram2"] = {name = ".45 ACP Suppressor", slot = 2, uID = "cobrasuppressor"}
 ix.weapontables.attachments["md_tundra9mm"] = {name = "9mm Suppressor", slot = 2, uID = "tundrasuppressor"}
-ix.weapontables.attachments["md_saker"] = {name = "SAKER Supressor", slot = 2, uID = "sakersuppressor"}
+ix.weapontables.attachments["md_saker"] = {name = "NATO Suppressor", slot = 2, uID = "sakersuppressor"}
 ix.weapontables.attachments["md_foregrip"] = {name = "Foregrip", slot = 3, uID = "foregrip"}
 
 ix.weapontables.attachments.cw_anomaly_1p29 = {

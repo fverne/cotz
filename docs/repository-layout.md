@@ -42,10 +42,6 @@ Tooltips use `ix.cotzIcons.propertyColor` or a reading's own `ix.cotzIcons.palet
 the tint multiplies it. The set is built by `work/2026-12-01-cotz-gamma-ui-icons/scripts/build_icons.py` in
 the `cotz_assets` repository; glyphs GAMMA lacks are older COTZ glyphs placed in a GAMMA frame.
 
-Selected ammunition and optic inventory images use the coloured GAMMA cut-outs installed under
-`cotz_ui/materials/cotz/gamma_inventory/`. Their transparent canvases are padded to the corresponding
-item's inventory dimensions so the inventory does not stretch the source artwork. The source mapping
-and offline checks are in `work/2026-12-03-gamma-catalogue-icons` in the `cotz_assets` repository.
 The legacy `tundrasuppressor` item and `md_tundra9mm` attachment IDs now display as the GAMMA 9mm
 Suppressor; their IDs remain in use by saved items and weapons.
 
