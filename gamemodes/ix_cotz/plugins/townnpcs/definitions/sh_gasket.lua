@@ -100,7 +100,7 @@ PLUGIN:Register("gasket", {
 			step = "v3/sidearms/brhp",
 			terms = {nil, 1, "SELLONLY", 1, 48, 1},
 		},
-		beretta_m9a3 = {
+		m9a3 = {
 			step = "v3/sidearms/beretta92",
 			terms = {nil, 1, "SELLONLY", 1, 48, 1},
 		},
@@ -156,7 +156,7 @@ PLUGIN:Register("gasket", {
 			step = "v3/sidearms/deagle44",
 			terms = {nil, 1, "SELLONLY", 1, 48, 1},
 		},
-		grizzly_winmag = {
+		grizzly = {
 			step = "v3/sidearms/m1911chic",
 			terms = {nil, 1, "SELLONLY", 1, 48, 1},
 		},
@@ -1250,7 +1250,7 @@ PLUGIN:Register("gasket", {
 				{pool = "town_expansion_a5605073b6ac", quantity = 1, mode = "any"},
 			},
 			stock = {
-				items = {"grizzly_winmag"},
+				items = {"grizzly"},
 				bonus = 1,
 			},
 			intermissionFor = "v3/sidearms/fiveseven",

@@ -154,7 +154,19 @@ local mts255 = load("cw_lax410s")
 assert(mts255.Primary.ClipSize == 5 and mts255.Primary.Ammo == ".45 ACP -41-" and not mts255.Chamberable)
 local vssk = load("cw_vssk")
 assert(vssk.Primary.Ammo == "12.7x55mm" and vssk.Primary.ClipSize == 5 and vssk.Damage == 650)
-assert(load("cw_m1911chic").FireModes[1] == "auto" and SWEP.Damage == 70 and SWEP.Primary.Ammo == ".45 ACP")
+assert(load("cw_cotz_gamma_l96a1m").Primary.Ammo == ".338 Lapua", "AWSM uses .338 Lapua")
+assert(load("cw_m1911chic").FireModes[1] == "auto" and SWEP.Damage == 180 and SWEP.Primary.Ammo == ".45 ACP")
+for _, pair in ipairs({
+	{"cw_sten", "cw_cotz_gamma_uzi_micro"},
+	{"cw_sterling", "cw_cotz_gamma_uzi_mini"},
+	{"cw_ar159mm", "cw_cotz_gamma_udp9"},
+}) do
+	local replacement, donor = load(pair[1]), load(pair[2])
+	for _, field in ipairs({"Damage", "FireDelay", "Recoil", "AimSpread", "HipSpread"}) do
+		assert(replacement[field] == donor[field], pair[1] .. " differs from donor: " .. field)
+	end
+	assert(replacement.Primary.ClipSize == donor.Primary.ClipSize, pair[1] .. " magazine capacity")
+end
 
 local doubleBarrel = load("cw_toz34")
 doubleBarrel.FireMode = "2burst"

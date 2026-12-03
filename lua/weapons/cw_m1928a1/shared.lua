@@ -13,7 +13,7 @@ SWEP.Primary.Automatic = true
 
 SWEP.Damage = 70
 SWEP.Shots = 1
-SWEP.FireDelay = 60 / 750
+SWEP.FireDelay = 0.08
 SWEP.Recoil = 1.15
 SWEP.SpeedDec = 10
 SWEP.AimSpread = 0.016

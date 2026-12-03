@@ -19,7 +19,7 @@ ENT.WeaponProps = {
 		hold = "rifle",
 		hand = RIFLE_HAND,
 	},
-	beretta_m9a3 = {
+	m9a3 = {
 		model = "models/flaymi/anomaly/weapons/w_models/wpn_beretta92fs.mdl",
 		hold = "pistol",
 		hand = PISTOL_HAND,
@@ -149,7 +149,7 @@ ENT.WeaponProps = {
 		hold = "rifle",
 		hand = RIFLE_HAND,
 	},
-	winchester1300 = {
+	toz194 = {
 		model = "models/flaymi/anomaly/weapons/w_models/wpn_winchester1300_w.mdl",
 		hold = "rifle",
 		hand = RIFLE_HAND,

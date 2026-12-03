@@ -58,6 +58,7 @@ for id in pairs(used) do
 	local swep = assert(read("lua/weapons/" .. class .. "/shared.lua") or read("lua/weapons/" .. class .. ".lua"),
 		"Item class has no SWEP: " .. class)
 	local hold = swep:match('\n%s*SWEP.HoldType%s*=%s*"([^"]+)"')
+	if not hold then hold = swep:match('\n%s*HoldType%s*=%s*"([^"]+)"') end
 	local donor = swep:match('include%("weapons/(cw_cotz_gamma_[%w_]+)/shared%.lua"%)')
 	if not hold and donor then
 		local source = assert(read("lua/weapons/" .. donor .. "/shared.lua"))

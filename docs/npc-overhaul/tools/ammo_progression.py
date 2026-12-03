@@ -45,7 +45,15 @@ def regular_order(data, ammo):
             if not weapon_class or not price:
                 raise ValueError(f"{path}: expected literal weapon class and price")
             weapon = ROOT / f"lua/weapons/{weapon_class[1]}/shared.lua"
-            default = re.search(r'SWEP.Primary.Ammo\s*=\s*"([^"]+)"', weapon.read_text())
+            weapon_source = weapon.read_text()
+            default = re.search(r'SWEP.Primary.Ammo\s*=\s*"([^"]+)"', weapon_source)
+            if not default:
+                donor = re.search(r'include\("weapons/(cw_cotz_gamma_\w+)/shared\.lua"\)', weapon_source)
+                if donor:
+                    weapon_source = (ROOT / f"lua/weapons/{donor[1]}/shared.lua").read_text()
+                primary = re.search(r'(?:primary|SWEP\.Primary)\s*=\s*\{([^}]+)\}', weapon_source, re.S)
+                if primary:
+                    default = re.search(r'\bAmmo\s*=\s*"([^"]+)"', primary[1])
             if not default:
                 raise ValueError(f"{weapon}: expected literal primary ammunition")
             # .410 bore has its own item, despite being encoded as a .45 ACP attachment load.

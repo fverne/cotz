@@ -3,10 +3,10 @@ ITEM.description = "A compact, magazine-fed bolt-action shotgun chambered for .4
 ITEM.longdesc = "The folding stock wraps underneath the action. Its four-round magazine holds two more shells than the standard model."
 ITEM.model = "models/cotz/gamma/world/toz106_m1.mdl"
 ITEM.exRender = true
-ITEM.class = "cw_ij600"
+ITEM.class = "cw_cotz_gamma_toz106_m1"
 ITEM.weaponCategory = "primary"
 ITEM.price = 5800
-ITEM.width = 3
+ITEM.width = 4
 ITEM.height = 1
 
 ITEM.bulletweight = 0.031
@@ -51,7 +51,7 @@ ITEM.pacData = {
 				["Event"] = "weapon_class",
 				["Invert"] = false,
 				["Name"] = "weapon class find simple\"@@1\"",
-				["Arguments"] = "cw_ij600@@0",
+				["Arguments"] = "cw_cotz_gamma_toz106_m1@@0",
 			},
 		},
 	},

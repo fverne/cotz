@@ -30,7 +30,7 @@ ix.randomitems.tables["cache_weapons_shotgun_tier2"] = {
 -- Pistols
 -----------------------------------------------------------------------------------
 ix.randomitems.tables["cache_weapons_pistol_tier1"] = {
-  {500,  {"beretta_m9a3",      {["durability"] = 5, ["attachments"] = { "md_tundra9mm" }}}},
+  {500,  {"m9a3",      {["durability"] = 5, ["attachments"] = { "md_tundra9mm" }}}},
   {500,  {"brhp",           {["durability"] = 5, ["attachments"] = { "md_rmr" }}}},
   {800,  {"cz52", {["durability"] = 5}}},
   {800,  {"fort17", {["durability"] = 5}}},
@@ -48,7 +48,7 @@ ix.randomitems.tables["cache_weapons_pistol_tier2"] = {
   {500,  {"p99",              {["durability"] = 5}}},
   {500,  {"m1911",            {["durability"] = 5, ["attachments"] = { "md_cobram2", "md_rmr" }}}},
   {300,  {"taurusragingbull", {["durability"] = 5}}},
-  {150,  {"grizzly_winmag",        {["durability"] = 5}}},
+  {150,  {"grizzly",        {["durability"] = 5}}},
 }
 
 ix.randomitems.tables["cache_weapons_pistol_tier3"] = {
@@ -74,7 +74,7 @@ ix.randomitems.tables["cache_weapons_smg_tier1"] = {
   {750,  {"mp5k",                 {["durability"] = 5}}},
   {500,  {"mp5k",                 {["durability"] = 5, ["attachments"] = { "md_tundra9mm" }}}},
   {500,  {"mp9a1",                {["durability"] = 5, ["attachments"] = { "md_tundra9mm" }}}},
-  {150,  {"grizzly_winmag",            {["durability"] = 5}}},
+  {150,  {"grizzly",            {["durability"] = 5}}},
 }
 
 ix.randomitems.tables["cache_weapons_smg_tier2"] = {
@@ -142,7 +142,7 @@ ix.randomitems.tables["cache_weapons_rifle_tier2"] = {
   {600,  {"g3a3",                {["durability"] = 5 }}},
   {500,  {"hk416",               {["durability"] = 5, ["attachments"] = { "md_foregrip" }}}},
   {500,  {"hk416",               {["durability"] = 5, ["attachments"] = { "md_schmidt_shortdot" }}}},
-  {500,  {"m4a1_burst",               {["durability"] = 5, ["attachments"] = { "md_eotech" }}}},
+  {500,  {"m4a1",               {["durability"] = 5, ["attachments"] = { "md_eotech" }}}},
   {500,  {"ak103",                {["durability"] = 5, ["attachments"] = { "md_aimpoint" }}}},
   {500,  {"sg550",               {["durability"] = 5, ["attachments"] = { "md_eotech" }}}},
   {300,  {"sv98",                {["durability"] = 5, ["attachments"] = { "md_nightforce_nxs" }}}},

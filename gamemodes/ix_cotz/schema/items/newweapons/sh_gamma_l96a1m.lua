@@ -1,5 +1,5 @@
 ITEM.name = "AWSM"
-ITEM.description = "AWSM, chambered for .300 Win Mag."
+ITEM.description = "AWSM, chambered for .338 Lapua."
 ITEM.longdesc = "The L115, also known as the Artic Warfare Magnum is one of the most desirable sniper rifles in the Zone.\nIt fires the .338 Lapua bullet, boasting immense damage against even the most armored targets and effective ranges of up to 1500 meters."
 ITEM.category = "GAMMA Weapons"
 

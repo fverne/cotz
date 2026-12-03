@@ -5,7 +5,7 @@ SWEP.PrintName = "Ingram MAC-10"
 SWEP.Category = "STALKER Weapons"
 SWEP.CotzGammaHands = true
 
-SWEP.Primary.ClipSize = 32
+SWEP.Primary.ClipSize = 30
 SWEP.Primary.DefaultClip = 0
 SWEP.Primary.Ammo = "9x19MM"
 SWEP.FireModes = {"auto"}

@@ -3,7 +3,7 @@ ITEM.description = "SIG SG 550, chambered for 5.56x45mm."
 ITEM.longdesc = "A marksman variant of the popular SG 550 rifle, the 550-1 constitutes a perfect middle ground between a sniper and an assault rifle while retaining the strong points of both types of weaponry. Though it is somewhat lacking in stopping power and accuracy when compared to a dedicated sniper rifle, it retains the reliability and build quality of the SG 550."
 ITEM.model = "models/cotz/gamma/world/sig550.mdl"
 ITEM.exRender = true
-ITEM.class = "cw_sg552"
+ITEM.class = "cw_cotz_gamma_sig550"
 ITEM.weaponCategory = "primary"
 ITEM.price = 24000
 ITEM.width = 5
@@ -51,7 +51,7 @@ ITEM.pacData = {
 				["Event"] = "weapon_class",
 				["Invert"] = false,
 				["Name"] = "weapon class find simple\"@@1\"",
-				["Arguments"] = "cw_sg552@@0",
+				["Arguments"] = "cw_cotz_gamma_sig550@@0",
 			},
 		},
 	},

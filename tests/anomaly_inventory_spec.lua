@@ -204,7 +204,12 @@ assert(reskinCount == 61)
 for id in pairs(anomalyHardware) do
 	assert(standardHardware[id], id .. " must also be available on a regular CW firearm")
 end
-for class in pairs(PROFILES.weapons) do assert(classes[class], class) end
+for class in pairs(PROFILES.weapons) do
+	if not classes[class] then
+		local weapon = assert(io.open("lua/weapons/" .. class .. "/shared.lua"), class)
+		weapon:close()
+	end
+end
 
 assert(not PROFILES.GetForModel("cw_mp5", "models/srp/weapons/w_mp5.mdl"))
 assert(PROFILES.GetForModel("cw_mp5", "models/flaymi/anomaly/weapons/w_models/wpn_mp5.mdl"))

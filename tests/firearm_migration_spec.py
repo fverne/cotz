@@ -36,6 +36,37 @@ def migration_sql(adapter, database="existing"):
 
 
 class FirearmMigrationSpec(unittest.TestCase):
+    def test_replacements_use_gamma_classes_for_equipment_and_pac(self):
+        replacements = {
+            "uzi_micro": "uzi_micro", "uzi_mini": "uzi_mini", "udp9": "udp9",
+            "sks": "sks_b", "grizzly": "colt1911_camo",
+            "awsm": "l96a1m", "mac10": "mac10", "toz106": "toz106",
+        }
+        for item, donor in replacements.items():
+            source = (ITEMS / f"sh_{item}.lua").read_text()
+            weapon_class = "cw_cotz_gamma_" + donor
+            self.assertIn(f'ITEM.class = "{weapon_class}"', source)
+            self.assertIn(f'["Arguments"] = "{weapon_class}@@0"', source)
+
+        migration = (ROOT / MIGRATION).read_text().split("local RENAME_TABLES")[0]
+        for item in set(re.findall(r'^\s*\w+ = "(\w+)",$', migration, re.M)):
+            if item == "sks_545":
+                continue
+            path = ITEMS / f"sh_{item}.lua"
+            if not path.exists():
+                continue
+            source = path.read_text()
+            match = re.search(r'ITEM\.class\s*=\s*"([^"]+)"', source)
+            if not match:
+                continue
+            weapon_class = match[1]
+            weapon = ROOT / "lua/weapons" / weapon_class / "shared.lua"
+            if weapon.exists() and re.search(r'include\("weapons/cw_cotz_gamma_\w+/shared.lua"\)',
+                                              weapon.read_text()):
+                self.fail(f"{item} still uses the GAMMA wrapper {weapon_class}")
+            if weapon_class.startswith("cw_cotz_gamma_"):
+                self.assertIn(f'["Arguments"] = "{weapon_class}@@0"', source, item)
+
     def test_existing_item_rows_keep_their_state(self):
         renames = re.findall(r'^\t(\w+) = "(\w+)",$', (ROOT / MIGRATION).read_text(), re.M)
         self.assertIn(("fort12", "fort17"), renames)

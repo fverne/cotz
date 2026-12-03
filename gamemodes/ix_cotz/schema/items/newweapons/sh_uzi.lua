@@ -3,7 +3,7 @@ ITEM.description = "An automatic submachine gun chambered in 9x19mm."
 ITEM.longdesc = "The Uzi feeds through the pistol grip. Its open-bolt action and telescoping bolt fit inside a short stamped receiver."
 ITEM.model = "models/cotz/gamma/world/uzi.mdl"
 ITEM.exRender = true
-ITEM.class = "cw_uzi"
+ITEM.class = "cw_cotz_gamma_uzi"
 ITEM.weaponCategory = "primary"
 ITEM.width = 3
 ITEM.price = 7500
@@ -51,7 +51,7 @@ ITEM.pacData = {
 				["Event"] = "weapon_class",
 				["Invert"] = false,
 				["Name"] = "weapon class find simple\"@@1\"",
-				["Arguments"] = "cw_uzi@@0",
+				["Arguments"] = "cw_cotz_gamma_uzi@@0",
 			},
 		},
 	},

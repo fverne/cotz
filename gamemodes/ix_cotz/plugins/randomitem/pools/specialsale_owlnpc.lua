@@ -25,7 +25,7 @@ ix.randomitems.tables["specialsale_owlnpc_headgear"] = {
 ix.randomitems.tables["specialsale_owlnpc_weapon_pistol"] = {
   {100, {"stechaps"}},
   {100, {"glock19"}},
-  {100,  {"grizzly_winmag"}},
+  {100,  {"grizzly"}},
   {100,  {"deagle"}},
   {100,  {"fiveseven"}},
   {100,  {"g2contender500"}},

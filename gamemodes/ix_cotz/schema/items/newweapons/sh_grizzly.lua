@@ -1,9 +1,9 @@
 ITEM.name = "L.A.R. Grizzly Win Mag"
-ITEM.description = "A fully automatic L.A.R. Grizzly pistol chambered in .45 ACP."
-ITEM.longdesc = "The Grizzly follows the 1911 layout with a longer slide. This example's automatic fire makes the weight of the slide and frame welcome."
+ITEM.description = "A semiautomatic L.A.R. Grizzly pistol chambered in .357 Magnum."
+ITEM.longdesc = "The Grizzly follows the 1911 layout with a longer slide and a substantial frame."
 ITEM.model = "models/cotz/gamma/world/colt1911_camo.mdl"
 ITEM.exRender = true
-ITEM.class = "cw_m1911chic"
+ITEM.class = "cw_cotz_gamma_colt1911_camo"
 ITEM.weaponCategory = "secondary"
 ITEM.price = 20000
 ITEM.width = 2
@@ -52,7 +52,7 @@ ITEM.pacData = {
 				["Event"] = "weapon_class",
 				["Invert"] = false,
 				["Name"] = "weapon class find simple\"@@1\"",
-				["Arguments"] = "cw_m1911chic@@0",
+				["Arguments"] = "cw_cotz_gamma_colt1911_camo@@0",
 			},
 		},
 	},

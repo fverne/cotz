@@ -4,10 +4,10 @@ ITEM.longdesc = "The MTS-255 loads from the side through a swing-out cylinder. L
 ITEM.model = "models/cotz/gamma/world/eft_mts_255.mdl"
 ITEM.exRender = true
 ITEM.previousAmmo = ".45 ACP"
-ITEM.class = "cw_lax410s"
+ITEM.class = "cw_cotz_gamma_eft_mts_255"
 ITEM.weaponCategory = "secondary"
 ITEM.price = 11000
-ITEM.width = 3
+ITEM.width = 4
 ITEM.height = 1
 
 ITEM.bulletweight = 0.015
@@ -53,7 +53,7 @@ ITEM.pacData = {
 				["Event"] = "weapon_class",
 				["Invert"] = false,
 				["Name"] = "weapon class find simple\"@@1\"",
-				["Arguments"] = "cw_lax410s@@0",
+				["Arguments"] = "cw_cotz_gamma_eft_mts_255@@0",
 			},
 		},
 	},

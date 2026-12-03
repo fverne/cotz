@@ -3,7 +3,7 @@ ITEM.description = "A compact 5.56x45mm G36 with a fixed optic."
 ITEM.longdesc = "The short fore-end keeps the rifle easy to bring around a corner. Its optic sits high above the receiver and gives the shooter a clear sight picture over the handguard."
 ITEM.model = "models/cotz/gamma/world/g36v_rwap_cut_kit.mdl"
 ITEM.exRender = true
-ITEM.class = "cw_g36c"
+ITEM.class = "cw_cotz_gamma_g36v_rwap_cut_kit"
 ITEM.weaponCategory = "primary"
 ITEM.price = 24900
 ITEM.width = 4
@@ -51,7 +51,7 @@ ITEM.pacData = {
 				["Event"] = "weapon_class",
 				["Invert"] = false,
 				["Name"] = "weapon class find simple\"@@1\"",
-				["Arguments"] = "cw_g36c@@0",
+				["Arguments"] = "cw_cotz_gamma_g36v_rwap_cut_kit@@0",
 			},
 		},
 	},

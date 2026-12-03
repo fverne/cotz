@@ -20,7 +20,7 @@ ix.randomitems.tables["specialsale_raritynpc_smg_1"] = {
   {100, {"pp2000"}},
   {100, {"stechaps"}},
   {100, {"glock19"}},
-  {100,  {"grizzly_winmag"}},
+  {100,  {"grizzly"}},
 }
 
 ix.randomitems.tables["specialsale_raritynpc_rifle_1"] = {

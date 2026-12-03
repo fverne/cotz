@@ -3,7 +3,7 @@ ITEM.description = "FN F2000, chambered for 5.56x45mm."
 ITEM.longdesc = "The rounded bullpup receiver houses a forward ejection chute."
 ITEM.model = "models/cotz/gamma/world/fn2000_nimble.mdl"
 ITEM.exRender = true
-ITEM.class = "cw_f2000"
+ITEM.class = "cw_cotz_gamma_fn2000_nimble"
 ITEM.weaponCategory = "primary"
 ITEM.price = 28500
 ITEM.width = 4
@@ -51,7 +51,7 @@ ITEM.pacData = {
 				["Event"] = "weapon_class",
 				["Invert"] = false,
 				["Name"] = "weapon class find simple\"@@1\"",
-				["Arguments"] = "cw_f2000@@0",
+				["Arguments"] = "cw_cotz_gamma_fn2000_nimble@@0",
 			},
 		},
 	},

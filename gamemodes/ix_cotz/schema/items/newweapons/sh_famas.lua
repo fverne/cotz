@@ -3,7 +3,7 @@ ITEM.description = "A French bullpup rifle chambered in 5.56x45mm."
 ITEM.longdesc = "The F1 feeds from a straight 25-round magazine. Its carry handle bridges the receiver and protects the sights."
 ITEM.model = "models/cotz/gamma/world/famas3.mdl"
 ITEM.exRender = true
-ITEM.class = "cw_famas"
+ITEM.class = "cw_cotz_gamma_famas3"
 ITEM.weaponCategory = "primary"
 ITEM.price = 23700
 ITEM.width = 5
@@ -51,7 +51,7 @@ ITEM.pacData = {
 				["Event"] = "weapon_class",
 				["Invert"] = false,
 				["Name"] = "weapon class find simple\"@@1\"",
-				["Arguments"] = "cw_famas@@0",
+				["Arguments"] = "cw_cotz_gamma_famas3@@0",
 			},
 		},
 	},

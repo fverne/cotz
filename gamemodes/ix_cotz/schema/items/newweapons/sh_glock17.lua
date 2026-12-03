@@ -3,7 +3,7 @@ ITEM.description = "Glock 17, chambered for 9x19mm."
 ITEM.longdesc = "A classic polymer-framed, short recoil-operated pistol trusted by law enforcement officers and military personnel around the globe because of its unsurpassed reliability, optimal magazine capacity and low weight. The Glock 17 is easy to operate and maintain and is a versatile weapon that can be used for self-defense, target shooting, or combat situations. This pistol has been equipped with an integrated base for sight installation, a tactical rubber grip and a threaded barrel among various internal modifications."
 ITEM.model = "models/cotz/gamma/world/glock17_m1.mdl"
 ITEM.exRender = true
-ITEM.class = "cw_glock17"
+ITEM.class = "cw_cotz_gamma_glock17_m1"
 ITEM.weaponCategory = "secondary"
 ITEM.price = 4800
 ITEM.width = 2
@@ -52,7 +52,7 @@ ITEM.pacData = {
 				["Event"] = "weapon_class",
 				["Invert"] = false,
 				["Name"] = "weapon class find simple\"@@1\"",
-				["Arguments"] = "cw_glock17@@0",
+				["Arguments"] = "cw_cotz_gamma_glock17_m1@@0",
 			},
 		},
 	},

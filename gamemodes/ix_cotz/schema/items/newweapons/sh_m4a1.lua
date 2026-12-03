@@ -1,9 +1,9 @@
 ITEM.name = "M4A1"
-ITEM.description = "An M4A1 carbine chambered for 5.56x45mm with a three-round burst setting."
+ITEM.description = "An M4A1 carbine chambered for 5.56x45mm."
 ITEM.longdesc = "The M4 Carbine descends from a family of firearms tracing its lineage back to the original AR-15 by ArmaLite. It is a gas operated, air cooled, selective fire rifle, sharing 80% of its parts with the M16 assault rifle, though it is notably shorter and lighter. It has been adopted by United States Special Operations Command (USSOCOM) and is the preferred weapon of the U.S. Army Special Forces and Navy SEALs. The A1 variant strengthened the barrel and replaced the burst-fire fire select with a fully automatic option."
 ITEM.model = "models/cotz/gamma/world/m4a1_siber.mdl"
 ITEM.exRender = true
-ITEM.class = "cw_ws_m16a4"
+ITEM.class = "cw_cotz_gamma_m4a1_siber"
 ITEM.weaponCategory = "primary"
 ITEM.price = 22500
 ITEM.width = 5
@@ -51,7 +51,7 @@ ITEM.pacData = {
 				["Event"] = "weapon_class",
 				["Invert"] = false,
 				["Name"] = "weapon class find simple\"@@1\"",
-				["Arguments"] = "cw_ws_m16a4@@0",
+				["Arguments"] = "cw_cotz_gamma_m4a1_siber@@0",
 			},
 		},
 	},

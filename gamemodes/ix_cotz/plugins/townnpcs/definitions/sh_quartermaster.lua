@@ -90,7 +90,7 @@ PLUGIN:Register("quartermaster", {
 			step = "v3/nato-rifles/l85",
 			terms = {nil, 1, "SELLONLY", 1, 48, 1},
 		},
-		m4a1_burst = {
+		m4a1 = {
 			step = "v3/nato-rifles/m16a4",
 			terms = {nil, 1, "SELLONLY", 1, 48, 1},
 		},

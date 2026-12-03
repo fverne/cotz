@@ -1,7 +1,7 @@
 AddCSLuaFile()
 include("weapons/cw_cotz_gamma_wincheaster1300/shared.lua")
 
-SWEP.PrintName = "Winchester 1300"
+SWEP.PrintName = "TOZ-194"
 SWEP.Category = "STALKER Weapons"
 SWEP.CotzGammaHands = true
 
@@ -13,7 +13,7 @@ SWEP.Primary.Automatic = false
 
 SWEP.Damage = 35
 SWEP.Shots = 9
-SWEP.FireDelay = 60 / 120
+SWEP.FireDelay = 0.5
 SWEP.Recoil = 4.2
 SWEP.SpeedDec = 15
 SWEP.AimSpread = 0.005

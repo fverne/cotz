@@ -3,7 +3,7 @@ ITEM.description = "A gas-piston carbine chambered in 5.56x45mm."
 ITEM.longdesc = "The HK416 retains familiar AR-pattern controls. Its short-stroke piston keeps combustion gas out of the receiver."
 ITEM.model = "models/cotz/gamma/world/hk416.mdl"
 ITEM.exRender = true
-ITEM.class = "cw_hk416"
+ITEM.class = "cw_cotz_gamma_hk416"
 ITEM.weaponCategory = "primary"
 ITEM.price = 29000
 ITEM.width = 5
@@ -51,7 +51,7 @@ ITEM.pacData = {
 				["Event"] = "weapon_class",
 				["Invert"] = false,
 				["Name"] = "weapon class find simple\"@@1\"",
-				["Arguments"] = "cw_hk416@@0",
+				["Arguments"] = "cw_cotz_gamma_hk416@@0",
 			},
 		},
 	},

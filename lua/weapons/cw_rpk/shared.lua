@@ -5,7 +5,7 @@ SWEP.PrintName = "RPK-16"
 SWEP.Category = "STALKER Weapons"
 SWEP.CotzGammaHands = true
 
-SWEP.Primary.ClipSize = 45
+SWEP.Primary.ClipSize = 60
 SWEP.Primary.DefaultClip = 0
 SWEP.Primary.Ammo = "5.45x39MM"
 SWEP.FireModes = {"auto", "semi"}
@@ -13,7 +13,7 @@ SWEP.Primary.Automatic = true
 
 SWEP.Damage = 83
 SWEP.Shots = 1
-SWEP.FireDelay = 0.1
+SWEP.FireDelay = 0.0923077
 SWEP.Recoil = 1.65
 SWEP.SpeedDec = 25
 SWEP.AimSpread = 0.005

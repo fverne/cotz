@@ -15,7 +15,7 @@ ENT.ModelGroup = "merc"
 ENT.weapons = {
 	{{"makarov", { ["durability"] = 5, ["wear"] = 15, ["ammo"] = 5 }}, "weapon_npc_makarov"},
 	{{"fort17", { ["durability"] = 5, ["wear"] = 15, ["ammo"] = 5 }}, "weapon_npc_tokarev"},
-	{{"beretta_m9a3", { ["durability"] = 5, ["wear"] = 15, ["ammo"] = 5 }}, "weapon_npc_brhp"},
+	{{"m9a3", { ["durability"] = 5, ["wear"] = 15, ["ammo"] = 5 }}, "weapon_npc_brhp"},
 	{{"swr8", { ["durability"] = 5, ["wear"] = 10, ["ammo"] = 2 }}, "weapon_npc_brhp"},
 }
 

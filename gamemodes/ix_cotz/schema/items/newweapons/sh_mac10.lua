@@ -1,15 +1,15 @@
 ITEM.name = "Ingram MAC-10"
-ITEM.description = "A compact 9x19mm machine pistol with a telescoping wire stock."
+ITEM.description = "A compact .45 ACP machine pistol with a telescoping wire stock."
 ITEM.longdesc = "The magazine feeds through the grip. The short receiver and close-set controls make the gun compact with the stock retracted."
 ITEM.model = "models/cotz/gamma/world/mac10.mdl"
 ITEM.exRender = true
-ITEM.class = "cw_mac11"
+ITEM.class = "cw_cotz_gamma_mac10"
 ITEM.weaponCategory = "primary"
 ITEM.price = 6000
 ITEM.width = 2
 ITEM.height = 2
 
-ITEM.bulletweight = 0.008
+ITEM.bulletweight = 0.020
 ITEM.unloadedweight = 1.59
 
 
@@ -51,7 +51,7 @@ ITEM.pacData = {
 				["Event"] = "weapon_class",
 				["Invert"] = false,
 				["Name"] = "weapon class find simple\"@@1\"",
-				["Arguments"] = "cw_mac11@@0",
+				["Arguments"] = "cw_cotz_gamma_mac10@@0",
 			},
 		},
 	},

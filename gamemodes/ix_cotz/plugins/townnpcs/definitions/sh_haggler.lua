@@ -111,7 +111,7 @@ PLUGIN:Register("haggler", {
 			step = "v3/pact-cqb/pp2000",
 			terms = {nil, 1, "SELLONLY", 1, 48, 1},
 		},
-		winchester1300 = {
+		toz194 = {
 			step = "v3/pact-cqb/toz194",
 			terms = {nil, 1, "SELLONLY", 1, 48, 1},
 		},
@@ -529,7 +529,7 @@ PLUGIN:Register("haggler", {
 			name = "PP-2000 stock increase",
 			kind = "delivery",
 			requires = {"v3/pact-cqb/pp2000"},
-			briefing = "Before the Winchester 1300, let's increase your PP-2000 reserve. The supplies are listed here. It helps to have room for a returning customer's choice, even when that customer enjoys considering every other gun first.",
+			briefing = "Before the TOZ-194, let's increase your PP-2000 reserve. The supplies are listed here. It helps to have room for a returning customer's choice, even when that customer enjoys considering every other gun first.",
 			completion = "Your PP-2000 stock capacity is larger. The normal refill still applies to that room on the sheet.",
 			requirements = {
 				{pool = "town_expansion_8b4b54445113", quantity = 1, mode = "any"},
@@ -549,11 +549,11 @@ PLUGIN:Register("haggler", {
 		{
 			id = "v3/pact-cqb/toz194",
 			branch = "pact-cqb",
-			name = "Winchester 1300",
+			name = "TOZ-194",
 			kind = "delivery",
 			requires = {"v3/pact-cqb/pp2000", "v3/pact-cqb/toz194/stock"},
-			briefing = "For the Winchester 1300, bring this workshop order. A shotgun question gives me a pleasant change from discussing somebody's idea of my profit margin. Let's preserve that improvement by agreeing on the supplies before anything else.",
-			completion = "The Winchester 1300 can be purchased now. I have the complete delivery and no need to revisit the terms.",
+			briefing = "For the TOZ-194, bring this workshop order. A shotgun question gives me a pleasant change from discussing somebody's idea of my profit margin. Let's preserve that improvement by agreeing on the supplies before anything else.",
+			completion = "The TOZ-194 can be purchased now. I have the complete delivery and no need to revisit the terms.",
 			requirements = {
 				{pool = "town_expansion_8b4b54445113", quantity = 2, mode = "any"},
 				{pool = "town_expansion_a16c78633f5e", quantity = 1, mode = "random"},
@@ -567,17 +567,17 @@ PLUGIN:Register("haggler", {
 		{
 			id = "v3/pact-cqb/pp1901vityaz/stock",
 			branch = "pact-cqb",
-			name = "Winchester 1300 stock increase",
+			name = "TOZ-194 stock increase",
 			kind = "delivery",
 			requires = {"v3/pact-cqb/toz194"},
-			briefing = "The Winchester 1300 reserve needs these supplies. Completing the list raises your allowance. Think of it as another bit of business already settled when you next come looking, rather than another gun already waiting.",
-			completion = "Winchester 1300 stock capacity increased. The shelf itself makes no advance promises.",
+			briefing = "The TOZ-194 reserve needs these supplies. Completing the list raises your allowance. Think of it as another bit of business already settled when you next come looking, rather than another gun already waiting.",
+			completion = "TOZ-194 stock capacity increased. The shelf itself makes no advance promises.",
 			requirements = {
 				{pool = "town_expansion_8b4b54445113", quantity = 1, mode = "any"},
 				{pool = "town_expansion_e28cbf1cd692", quantity = 1, mode = "any"},
 			},
 			stock = {
-				items = {"winchester1300"},
+				items = {"toz194"},
 				bonus = 1,
 			},
 			intermissionFor = "v3/pact-cqb/pp1901vityaz",

@@ -3,9 +3,9 @@ ITEM.description = "Remington 870, chambered for 12 Gauge."
 ITEM.longdesc = "The Remington Model 870 is a pump-action shotgun manufactured by Remington Arms Company, LLC.\nIt is widely used by the public for sport shooting, hunting, and self-defense. It is also commonly used by law enforcement and military organizations worldwide.\nOn April 13, 2009, the ten millionth Model 870 was produced; the 870 holds the record for best-selling shotgun in history."
 ITEM.model = "models/cotz/gamma/world/remington870.mdl"
 ITEM.exRender = true
-ITEM.class = "cw_mossberg500"
+ITEM.class = "cw_cotz_gamma_remington870"
 ITEM.weaponCategory = "primary"
-ITEM.width = 4
+ITEM.width = 5
 ITEM.price = 10200
 ITEM.height = 1
 
@@ -51,7 +51,7 @@ ITEM.pacData = {
 				["Event"] = "weapon_class",
 				["Invert"] = false,
 				["Name"] = "weapon class find simple\"@@1\"",
-				["Arguments"] = "cw_mossberg500@@0",
+				["Arguments"] = "cw_cotz_gamma_remington870@@0",
 			},
 		},
 	},

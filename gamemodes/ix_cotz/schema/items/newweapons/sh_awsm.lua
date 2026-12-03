@@ -3,7 +3,7 @@ ITEM.description = "A British bolt-action precision rifle chambered in .338 Lapu
 ITEM.longdesc = "The AWSM uses a rigid chassis to support a heavy barrel. An adjustable cheekpiece aligns the shooter behind the scope."
 ITEM.model = "models/cotz/gamma/world/l96a1m.mdl"
 ITEM.exRender = true
-ITEM.class = "cw_l115"
+ITEM.class = "cw_cotz_gamma_l96a1m"
 ITEM.weaponCategory = "primary"
 ITEM.width = 6
 ITEM.price = 65000
@@ -53,7 +53,7 @@ ITEM.pacData = {
 				["Event"] = "weapon_class",
 				["Invert"] = false,
 				["Name"] = "weapon class find simple\"@@1\"",
-				["Arguments"] = "cw_l115@@0",
+				["Arguments"] = "cw_cotz_gamma_l96a1m@@0",
 			},
 		},
 	},

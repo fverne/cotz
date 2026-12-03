@@ -259,16 +259,18 @@ inventory items. Switching ammo returns loaded rounds to their matching box.
 GAMMA shotgun definitions set pellet count and clump spread per model. The default loads fire nine
 pellets for 12-gauge and 23×75mm and five for .410 Magnum Buck.
 
-Selected legacy firearms load their GAMMA donor SWEP in the existing weapon class, then apply COTZ tuning.
+Renamed legacy firearms use their GAMMA donor SWEP class directly, including its combat tuning, magazine
+capacity, calibre and fire modes. The AWSM uses .338 Lapua, and the 5.45x39mm SKS retains its separate
+class and calibre. Their inventory dimensions match the donor items.
 Firearms with new names use matching item filenames and migrate existing saves through
 `schema/libs/sh_firearm_migration.lua`. Converted items use their model names in the interface.
 A filename can distinguish separately balanced items with the same model name. Their inventory model, icon
 camera and holstered PAC placement use the donor's art, and attachment fitting follows the donor model.
 The legacy and standalone guns that use the former 20-gauge ports fire COTZ .410 Magnum Buck
-(`.45 ACP -41-`). On the first equip or character load after a calibre change, a stored load of a
-different calibre is unloaded as its original ammunition. Existing 20-gauge ammo boxes still load
+(`.45 ACP -41-`). For items with a legacy calibre conversion, the first equip or character load unloads
+the stored rounds as their original ammunition. Existing 20-gauge ammo boxes still load
 from saves. The two Henry .410 items converge on one five-shell MTS-255 in the secondary slot.
-Its inventory footprint fits both former items. If the merged item conflicts with an equipped sidearm,
+If the merged item conflicts with an equipped sidearm,
 that sidearm stays equipped and the MTS-255 stays in inventory. The PPSh uses the GAMMA drum model
 and its 71-round capacity. The standard SKS takes ten rounds of 7.62x39mm, and the `sks_545` takes
 ten rounds of 5.45x39mm. Equipping a saved SKS returns any rounds above capacity or from an earlier

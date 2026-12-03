@@ -4,9 +4,9 @@ ITEM.longdesc = "The stock folds beneath the action. Its short barrel and two-ro
 ITEM.model = "models/cotz/gamma/world/toz106.mdl"
 ITEM.exRender = true
 ITEM.previousAmmo = ".45 ACP"
-ITEM.class = "cw_toz106"
+ITEM.class = "cw_cotz_gamma_toz106"
 ITEM.weaponCategory = "primary"
-ITEM.width = 3
+ITEM.width = 4
 ITEM.price = 4000
 ITEM.height = 1
 
@@ -52,7 +52,7 @@ ITEM.pacData = {
 				["Event"] = "weapon_class",
 				["Invert"] = false,
 				["Name"] = "weapon class find simple\"@@1\"",
-				["Arguments"] = "cw_toz106@@0",
+				["Arguments"] = "cw_cotz_gamma_toz106@@0",
 			},
 		},
 	},

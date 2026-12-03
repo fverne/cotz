@@ -3,7 +3,7 @@ ITEM.description = "Saiga-12 (SAIGA12S Mk 1), chambered for 12 Gauge."
 ITEM.longdesc = "A 12-gauge combat shotgun recognizable by its Kalashnikov design, intended for engaging targets at short range or in confined spaces. Known for its effectiveness and lethality, it has replaced the Armsel Protecta for Russian riot control and infantry combat."
 ITEM.model = "models/cotz/gamma/world/saiga12s_m1.mdl"
 ITEM.exRender = true
-ITEM.class = "cw_saiga12"
+ITEM.class = "cw_cotz_gamma_saiga12s_m1"
 ITEM.weaponCategory = "primary"
 ITEM.price = 20600
 ITEM.width = 5
@@ -51,7 +51,7 @@ ITEM.pacData = {
 				["Event"] = "weapon_class",
 				["Invert"] = false,
 				["Name"] = "weapon class find simple\"@@1\"",
-				["Arguments"] = "cw_saiga12@@0",
+				["Arguments"] = "cw_cotz_gamma_saiga12s_m1@@0",
 			},
 		},
 	},

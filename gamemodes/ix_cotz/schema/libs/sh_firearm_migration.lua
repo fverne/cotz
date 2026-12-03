@@ -2,7 +2,7 @@ local RENAMES = {
 	akm = "akms",
 	an94k = "an94",
 	ar159mm = "udp9",
-	beretta92 = "beretta_m9a3",
+	beretta92 = "m9a3",
 	fnfal = "sa58",
 	fort12 = "fort17",
 	gamma_ithacam37_stakeout_20x70 = "gamma_ithacam37_stakeout_410",
@@ -10,8 +10,8 @@ local RENAMES = {
 	ij600 = "toz106_m1",
 	l115 = "awsm",
 	lax410s = "mts255",
-	m16a4 = "m4a1_burst",
-	m1911chic = "grizzly_winmag",
+	m16a4 = "m4a1",
+	m1911chic = "grizzly",
 	m1928 = "thompson1921",
 	m3super90 = "mp133",
 	mac11 = "mac10",
@@ -25,12 +25,10 @@ local RENAMES = {
 	sterling = "uzi_mini",
 	striker = "protecta",
 	svu = "svu_a",
-	toz194 = "winchester1300",
 }
 
 local SUPERSEDED_IDS = {
 	l85a2 = "famas",
-	m4a1 = "hk416",
 	mp5k_auto = "uzi",
 	mts255_3 = "mts255",
 	sks_10 = "sks_545",
@@ -43,6 +41,10 @@ local SUPERSEDED_IDS = {
 
 -- Earlier IDs and merged items that no longer have a separate workshop slot.
 local INTERIM_IDS = {
+	beretta_m9a3 = "m9a3",
+	grizzly_winmag = "grizzly",
+	m4a1_burst = "m4a1",
+	winchester1300 = "toz194",
 	an94_n = "an94",
 	f2000_competitor = "f2000",
 	g36c_specop = "g36c",

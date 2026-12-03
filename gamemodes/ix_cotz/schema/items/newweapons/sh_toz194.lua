@@ -1,9 +1,9 @@
-ITEM.name = "Winchester 1300"
-ITEM.description = "A 12-gauge Winchester 1300 pump-action shotgun."
+ITEM.name = "TOZ-194"
+ITEM.description = "A 12-gauge TOZ-194 pump-action shotgun."
 ITEM.longdesc = "Fresh shells feed into the tube below the barrel. Cycling the fore-end extracts the spent shell and brings the next one up from the tube."
 ITEM.model = "models/cotz/gamma/world/wincheaster1300.mdl"
 ITEM.exRender = true
-ITEM.class = "cw_toz194"
+ITEM.class = "cw_cotz_gamma_wincheaster1300"
 ITEM.weaponCategory = "primary"
 ITEM.price = 8000
 ITEM.width = 4
@@ -51,7 +51,7 @@ ITEM.pacData = {
 				["Event"] = "weapon_class",
 				["Invert"] = false,
 				["Name"] = "weapon class find simple\"@@1\"",
-				["Arguments"] = "cw_toz194@@0",
+				["Arguments"] = "cw_cotz_gamma_wincheaster1300@@0",
 			},
 		},
 	},
