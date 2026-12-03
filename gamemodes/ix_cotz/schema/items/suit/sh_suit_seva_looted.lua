@@ -9,6 +9,7 @@ ITEM.width = 2
 ITEM.height = 3
 ITEM.img = ix.util.GetMaterial("cotz/cr3pis-icons/helmetless/scientific_outfit.png")
 ITEM.helmetImg = ix.util.GetMaterial("cotz/cr3pis-icons/helm_protective.png")
+ITEM.gasmaskImg = ix.util.GetMaterial("cotz/cr3pis-icons/helm_protective.png")
 ITEM.overlayPath = "vgui/overlays/hud_sci"
 ITEM.weight = 10.504
 ITEM.baseSuit = "suit_seva"

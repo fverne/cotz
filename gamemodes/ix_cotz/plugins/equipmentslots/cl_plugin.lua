@@ -33,6 +33,7 @@ local COLORS = {
 
 local INTEGRATED_SLOT_IMAGES = {
 	helmet = "helmetImg",
+	gasmask = "gasmaskImg",
 	backpack = "backpackImg",
 }
 
@@ -179,11 +180,14 @@ end
 
 function PANEL:AddEquipmentIcon(card, item, index)
 	local material
+	local useTankIcon
 	if item.isBodyArmor then
 		local slot = PLUGIN.slots[index]
 		local imageField = INTEGRATED_SLOT_IMAGES[slot.id]
 		if imageField and item[slot.field] then
-			material = ix.util.GetMaterial(item[imageField] or "vgui/inspectionhud/no")
+			local image = item[imageField]
+			material = ix.util.GetMaterial(image or "vgui/inspectionhud/no")
+			useTankIcon = not image and slot.id == "backpack" and item.filterType == "air_tank"
 		end
 	end
 
@@ -200,11 +204,16 @@ function PANEL:AddEquipmentIcon(card, item, index)
 		if item.PaintOverlayIcons then item:PaintOverlayIcons(item, width, height) end
 	end
 	icon.ExtraPaint = function(_, width, height)
-		if material then
-			local materialWidth, materialHeight = material:Width(), material:Height()
+		local slotMaterial = material
+		if useTankIcon then
+			local tank = ix.item.list[ix.util.GetInstalledFilterID(item)]
+			if tank then slotMaterial = ix.util.GetItemIcon(tank) or material end
+		end
+		if slotMaterial then
+			local materialWidth, materialHeight = slotMaterial:Width(), slotMaterial:Height()
 			local scale = math.min(width / materialWidth, height / materialHeight)
 			local iconWidth, iconHeight = materialWidth * scale, materialHeight * scale
-			surface.SetMaterial(material)
+			surface.SetMaterial(slotMaterial)
 			surface.SetDrawColor(color_white)
 			surface.DrawTexturedRect((width - iconWidth) / 2, (height - iconHeight) / 2, iconWidth, iconHeight)
 			return

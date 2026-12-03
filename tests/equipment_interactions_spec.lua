@@ -117,8 +117,11 @@ local function material(width, height)
 end
 local normalImage = material(64, 64)
 local helmetImage = material(48, 32)
+local gasmaskImage = material(32, 32)
 local backpackImage = material(32, 48)
 local fallbackImage = material(32, 32)
+local mediumTank = {img = material(64, 64)}
+local largeTank = {img = material(64, 96)}
 local materials = {
 	["test/backpack"] = backpackImage,
 	["vgui/inspectionhud/no"] = fallbackImage,
@@ -132,12 +135,16 @@ local iconEnvironment = {
 	end, slots = {
 		{id = "suit", field = "isBodyArmor"},
 		{id = "helmet", field = "isHelmet"},
-		[4] = {id = "backpack", field = "isBackpack"},
+		{id = "gasmask", field = "isGasmask"},
+		{id = "backpack", field = "isBackpack"},
 	}},
 	MOUSE_LEFT = 1,
 	IsValid = function(value) return type(value) == "table" end,
 	dragndrop = {IsDragging = function() return dragging end},
-	ix = {util = {}},
+	ix = {util = {}, item = {list = {
+		gasmask_filter_air_tank = mediumTank,
+		gasmask_filter_air_tank_large = largeTank,
+	}}},
 	color_white = {},
 	surface = {
 		SetMaterial = function(value) drawnMaterial = value end, SetDrawColor = noop,
@@ -152,7 +159,13 @@ assert(load(source:sub(imagesStart, imagesEnd) .. "\n" .. source:sub(first, last
 	setmetatable(iconEnvironment, {__index = _G})))()
 assert(loadfile("gamemodes/ix_cotz/schema/libs/sh_iconhelper.lua", "t",
 	setmetatable(iconEnvironment, {__index = _G})))()
-iconEnvironment.ix.util.GetItemIcon = function() return normalImage end
+assert(loadfile("gamemodes/ix_cotz/plugins/suits/sh_filters.lua", "t",
+	setmetatable(iconEnvironment, {__index = _G})))()
+iconEnvironment.ix.util.GetItemIcon = function(item)
+	if item == mediumTank or item == largeTank then return item.img end
+
+	return normalImage
+end
 iconEnvironment.ix.util.GetMaterial = function(image) return materials[image] or image end
 view:AddEquipmentIcon(card, equipped, 2)
 card:OnMousePressed(1)
@@ -174,8 +187,9 @@ check(card.icon.receiverName == "ixInventoryItem" and sent.card == card and sent
 	"dropping onto the item image delegates to the same equipment drop handler")
 
 local suit = {
-	id = 6, width = 2, height = 3, isBodyArmor = true, isHelmet = true, isBackpack = true,
-	helmetImg = helmetImage, backpackImg = "test/backpack",
+	id = 6, width = 2, height = 3, isBodyArmor = true, isHelmet = true, isGasmask = true, isBackpack = true,
+	helmetImg = helmetImage, gasmaskImg = gasmaskImage, backpackImg = "test/backpack", data = {},
+	GetData = function(self, key) return self.data[key] end,
 }
 local function paintSuitSlot(index)
 	view:AddEquipmentIcon(card, suit, index)
@@ -186,14 +200,28 @@ check(drawnMaterial == normalImage, "Integrated equipment leaves the suit card's
 paintSuitSlot(2)
 check(drawnMaterial == helmetImage and drawnWidth == 96 and drawnHeight == 64,
 	"The integrated helmet card uses the configured material at its own aspect ratio")
+paintSuitSlot(3)
+check(drawnMaterial == gasmaskImage, "The integrated gas mask card uses its configured material")
 paintSuitSlot(4)
 check(drawnMaterial == backpackImage and drawnWidth == 64 and drawnHeight == 96,
 	"The integrated backpack card resolves a material path and preserves its aspect ratio")
-suit.helmetImg, suit.backpackImg = nil, nil
+suit.helmetImg, suit.gasmaskImg, suit.backpackImg = nil, nil, nil
 paintSuitSlot(2)
 check(drawnMaterial == fallbackImage, "A missing integrated helmet image uses the placeholder")
+paintSuitSlot(3)
+check(drawnMaterial == fallbackImage, "A missing integrated gas mask image uses the placeholder")
 paintSuitSlot(4)
 check(drawnMaterial == fallbackImage, "A missing integrated backpack image uses the placeholder")
+
+suit.filterType = "air_tank"
+paintSuitSlot(4)
+check(drawnMaterial == mediumTank.img, "An air-tank suit defaults to the medium tank's item icon")
+suit.data.filterUniqueID = "gasmask_filter_air_tank_large"
+card.icon:Paint(96, 96)
+check(drawnMaterial == largeTank.img, "Swapping tanks updates the icon without rebuilding the card")
+suit.backpackImg = "test/backpack"
+paintSuitSlot(4)
+check(drawnMaterial == backpackImage, "A configured backpack image takes precedence over the tank icon")
 
 first = assert(source:find("function PLUGIN:ReceiveEquipmentDrop(", 1, true))
 last = assert(source:find("\nend", first, true)) + 3

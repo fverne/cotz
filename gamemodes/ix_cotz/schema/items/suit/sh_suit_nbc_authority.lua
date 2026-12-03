@@ -9,6 +9,7 @@ ITEM.width = 2
 ITEM.height = 3
 ITEM.img = ix.util.GetMaterial("cotz/cr3pis-icons/helmetless/nbc_outfit.png")
 ITEM.helmetImg = ix.util.GetMaterial("cotz/cr3pis-icons/helm_respirator_gp5.png")
+ITEM.gasmaskImg = ix.util.GetMaterial("cotz/cr3pis-icons/helm_respirator_gp5.png")
 ITEM.overlayPath = "vgui/overlays/hud_gas"
 ITEM.weight = 8.058
 ITEM.baseSuit = "suit_nbc"
