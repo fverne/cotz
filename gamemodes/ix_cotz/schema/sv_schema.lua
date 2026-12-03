@@ -10,8 +10,10 @@ ix.db.type.cotzMediumText = "MEDIUMTEXT"
 resource.AddWorkshop( '2290932721' ) -- cotz_general
 resource.AddWorkshop( '2290941798' ) -- cotz_wepmats
 resource.AddWorkshop( '2290960561' ) -- cotz_wepmats2
-resource.AddWorkshop( '3848962795' ) -- cotz_dev_models
-resource.AddWorkshop( '3848962559' ) -- cotz_dev_matsounds
+resource.AddWorkshop( '3848962795' ) -- cotz_dev_pact_models
+resource.AddWorkshop( '3848962559' ) -- cotz_dev_pact_matsounds
+resource.AddWorkshop( '3850135692' ) -- cotz_dev_nato_models
+resource.AddWorkshop( '3850135578' ) -- cotz_dev_nato_matsounds
 resource.AddWorkshop( '2290872628' ) -- cotz_playermodels
 resource.AddWorkshop( '2290889386' ) -- cotz_items
 resource.AddWorkshop( '2290895919' ) -- cotz_ui
@@ -25,7 +27,6 @@ resource.AddWorkshop( '2872269374' ) -- cotz_map_waystation
 resource.AddWorkshop( '3161868673' ) -- cotz_map_pripyat
 resource.AddWorkshop( '2290874511' ) -- cotz_gmodreplacements
 -- resource.AddWorkshop( '2447979470' ) -- StormFox 2 Content
-resource.AddWorkshop( '1470158687' ) -- Full Integrated Animation P.M. for NPCs HL2
 resource.AddWorkshop( '2143558752' ) -- xdReanimsBase (GMod) Anim Mods base
 resource.AddWorkshop( '2411672781' ) -- [xdR] Left 4 Dead animations
 resource.AddWorkshop( '531458635' ) -- simpleweather
