@@ -176,22 +176,27 @@ if (SERVER) then
 	-- @bool bState Whether or not the raise the weapon
 	-- @entity[opt=GetActiveWeapon()] weapon Weapon to raise or lower. You should pass this argument if you already have a
 	-- reference to this player's current weapon to avoid an expensive lookup for this player's current weapon.
-	function meta:SetWepRaised(bState, weapon)
+	-- @number[opt=1] raiseDelay Time before attack input is enabled.
+	function meta:SetWepRaised(bState, weapon, raiseDelay)
 		weapon = weapon or self:GetActiveWeapon()
 
 		if (IsValid(weapon)) then
 			local bCanShoot = !bState and weapon.FireWhenLowered or bState
 			self:SetNetVar("raised", bState)
 
-			if (bCanShoot) then
+			local timerName = "ixWeaponRaise" .. self:SteamID64()
+			if bCanShoot and raiseDelay == 0 then
+				timer.Remove(timerName)
+				self:SetNetVar("canShoot", true)
+			elseif (bCanShoot) then
 				-- delay shooting while the raise animation is playing
-				timer.Create("ixWeaponRaise" .. self:SteamID64(), 1, 1, function()
+				timer.Create(timerName, raiseDelay or 1, 1, function()
 					if (IsValid(self)) then
 						self:SetNetVar("canShoot", true)
 					end
 				end)
 			else
-				timer.Remove("ixWeaponRaise" .. self:SteamID64())
+				timer.Remove(timerName)
 				self:SetNetVar("canShoot", false)
 			end
 		else

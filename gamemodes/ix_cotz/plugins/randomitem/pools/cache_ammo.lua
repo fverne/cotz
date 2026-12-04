@@ -34,7 +34,7 @@ ix.randomitems.tables["cache_ammo_pistol_tier2"] = {
   {200, {"9x21hp"}},
   {300, {"45acpap"}},
   {300, {"45acphp"}},
-  {300, {"45acp41"}},
+  {300, {"20x70"}},
   {300, {"357magnumap"}},
   {300, {"357magnumhp"}},
   {600, {"44magnum"}},

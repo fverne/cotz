@@ -422,6 +422,11 @@ existing catalogue compiler. The eight reserved guns remain outside these five c
 | Western close-range | 25 | Western SMGs, PDWs, shotguns and pistol-calibre carbines |
 | Western rifles | 23 | Western sporting rifles, military rifles and precision rifles |
 
+The orders below name milestone positions, which keep their original IDs so saved progress survives.
+Removed guns (Luger P08, M1917, MR96, R8, Model 29, Mateba, Taurus Judge, .500, KP-31, MP40, Winchester
+1895, DP-28) are no longer sold. Their positions now sell or stock the replacement, or nothing when the
+replacement is already sold earlier. The current sales are in `definitions/`.
+
 Sidearm order (item IDs):
 
 ```text

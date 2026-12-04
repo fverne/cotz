@@ -357,7 +357,7 @@ end
 check(catalogEntries > 0, "default sale entries were checked")
 ix.item.list["22lr"] = {isAmmo = true}
 ix.item.list["45acp"] = {isAmmo = true}
-ix.item.list["45acp41"] = {isAmmo = true}
+ix.item.list["20x70"] = {isAmmo = true}
 local templateShop = vendor()
 local templateMethods = {
 	"Model", "Skin", "NoBubble", "DisplayName", "Description", "BuyAll", "Sherpa",

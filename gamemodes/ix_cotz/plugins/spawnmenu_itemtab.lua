@@ -67,16 +67,44 @@ else
     end
 
     local PLUGIN = PLUGIN
+	local firearmMenu = include("cotz/firearm_spawnmenu.lua")
 
     spawnmenu.AddCreationTab("Items", function()
         local p = vgui.Create("SpawnmenuContentPanel")
         local t, n = p.ContentNavBar.Tree, p.OldSpawnlists
         local l = {}
 
+		local firearmEntries, firearmCategories, registered = {}, {}, {}
+		for uid, item in pairs(ix.item.list) do
+			if item.isWeapon and item.class and item.model and item.model ~= "" then
+				local weapon = registered[item.class]
+				if weapon == nil then
+					weapon = weapons.Get(item.class) or false
+					registered[item.class] = weapon
+				end
+				local category = weapon and firearmMenu.GetCategory(weapon, item.class)
+				if category then
+					firearmCategories[uid] = category
+					firearmEntries[#firearmEntries + 1] = {
+						id = uid, item = item, weapon = weapon, model = item.model,
+					}
+				end
+			end
+		end
+		table.sort(firearmEntries, function(first, second)
+			local firstTrade, secondTrade = first.item.noBusiness ~= true, second.item.noBusiness ~= true
+			if firstTrade ~= secondTrade then return firstTrade end
+
+			return first.id < second.id
+		end)
+		local hidden = firearmMenu.FindDuplicates(firearmEntries)
+
         for uid, i in pairs(ix.item.list) do
-            local c = i.category
-            l[c] = l[c] or {}
-            table.insert(l[c], i)
+			if not hidden[uid] then
+				local category = firearmCategories[uid] or i.category
+				l[category] = l[category] or {}
+				table.insert(l[category], i)
+			end
         end
 
         for c, i in SortedPairs(l) do

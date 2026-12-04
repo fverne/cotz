@@ -1,6 +1,6 @@
-ITEM.name = "Gepard PDW Barrel"
-ITEM.description = "A replacement barrel prepared for the Gepard PDW."
-ITEM.longdesc = "The mounting surfaces are cut for the Gepard PDW. A technician fits this barrel together with a matching receiver to rebuild the weapon."
+ITEM.name = "Skorpion (9x21mm) Barrel"
+ITEM.description = "A replacement barrel prepared for the Skorpion (9x21mm)."
+ITEM.longdesc = "The mounting surfaces are cut for the Skorpion (9x21mm). A technician fits this barrel together with a matching receiver to rebuild the weapon."
 
 ITEM.model = "models/illusion/eftcontainers/weaponparts.mdl"
 

@@ -1,7 +1,7 @@
 AddCSLuaFile()
-include("weapons/cw_cotz_gamma_m4a1_siber/shared.lua")
+include("weapons/cw_cotz_gamma_m16/shared.lua")
 
-SWEP.PrintName = "M4A1"
+SWEP.PrintName = "M16A4"
 SWEP.Category = "STALKER Weapons"
 SWEP.CotzGammaHands = true
 

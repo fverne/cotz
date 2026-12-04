@@ -5,7 +5,7 @@ SWEP.PrintName = "PP-2000"
 SWEP.Category = "STALKER Weapons"
 SWEP.CotzGammaHands = true
 
-SWEP.Primary.ClipSize = 44
+SWEP.Primary.ClipSize = 45
 SWEP.Primary.DefaultClip = 0
 SWEP.Primary.Ammo = "9x19MM"
 SWEP.FireModes = {"auto", "semi"}

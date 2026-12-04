@@ -131,10 +131,6 @@ PLUGIN:Register("vesper", {
 			step = "v3/pact-rifles/svd",
 			terms = {nil, 1, "SELLONLY", 1, 48, 1},
 		},
-		dp28 = {
-			step = "v3/pact-rifles/dp28",
-			terms = {nil, 1, "SELLONLY", 1, 48, 1},
-		},
 		["545x39"] = {
 			step = "v3/pact-rifles/saigasemi545/ammo",
 			terms = {nil, 4, "SELLONLY", 4, 48, 1},
@@ -874,7 +870,7 @@ PLUGIN:Register("vesper", {
 			name = "Dragunov SVD stock increase",
 			kind = "delivery",
 			requires = {"v3/pact-rifles/svd"},
-			briefing = "One more reserve order before the last gun. This increases SVD capacity, with normal refill. Bring the full list and we can leave the earlier rifle properly supported while discussing the DP-28.",
+			briefing = "One more reserve order before the last gun. This increases SVD capacity, with normal refill. Bring the full list and we can leave the earlier rifle properly supported while discussing the RPK-16.",
 			completion = "Your SVD reserve is larger. No immediate refill promised, but the allowance is settled.",
 			requirements = {
 				{pool = "town_expansion_43b520596561", quantity = 2, mode = "any"},
@@ -901,11 +897,11 @@ PLUGIN:Register("vesper", {
 		{
 			id = "v3/pact-rifles/dp28",
 			branch = "pact-rifles",
-			name = "DP-28",
+			name = "RPK-16",
 			kind = "delivery",
 			requires = {"v3/pact-rifles/svd", "v3/pact-rifles/dp28/stock"},
-			briefing = "The DP-28 closes this purchase line. Bring the listed expedition supplies back here. You've seen a long set of arrangements through; I'd like the last return to have time for an ordinary conversation rather than another hurried departure.",
-			completion = "DP-28 purchase access is open. That's the line completed. Tell me about the walk if you have the time.",
+			briefing = "The RPK-16 closes this purchase line. Bring the listed expedition supplies back here. You've seen a long set of arrangements through; I'd like the last return to have time for an ordinary conversation rather than another hurried departure.",
+			completion = "RPK-16 purchase access is open. That's the line completed. Tell me about the walk if you have the time.",
 			requirements = {
 				{pool = "town_expansion_43b520596561", quantity = 4, mode = "any"},
 				{pool = "town_expansion_53f9dde5b77b", quantity = 3, mode = "any"},

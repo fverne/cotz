@@ -1,9 +1,9 @@
-ITEM.name = "G3A3"
-ITEM.description= "A battle rifle that fires 7.62x51mm rounds."
-ITEM.longdesc = "The G3 was Germany's response to the more expensive FAL rifle, based on the CETME design.\nWhile made out of mostly plastic furniture, the rifle remains a heavy but reliable choice."
-ITEM.model = "models/cotz/gamma/world/w_g3.mdl"
-ITEM.exRender = true
+ITEM.name = "SA-58 AUS"
+ITEM.description = "A selective-fire battle rifle chambered for 7.62x51mm."
+ITEM.longdesc = "A assault-carbine variant of the paratrooper model FAL able to use any metric-measurement FAL magazines. Notable changes are the 21 inch barrel, Austrian foregrip and Nylon furniture. While civilians are limited to semi-automatic, military and law enforcement variants are equipped with a full-auto option."
+ITEM.model = "models/cotz/gamma/world/w_fal_aus.mdl"
 ITEM.class = "cw_g3a3"
+ITEM.exRender = true
 ITEM.weaponCategory = "primary"
 ITEM.width = 6
 ITEM.price = 34250
@@ -20,9 +20,9 @@ function ITEM:GetWeight()
 end
 
 ITEM.iconCam = {
-	pos = Vector(7.35541, -189.15543, 2.00416),
+	pos = Vector(12.01683, -177.70156, 0.77936),
 	ang = Angle(0, 90, 0),
-	fov = 13.034,
+	fov = 17.380,
 }
 
 ITEM.pacData = {
@@ -34,20 +34,20 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/w_g3.mdl",
+						["Angles"] = Angle(6.329, -179.248, -178.796),
+						["Model"] = "models/cotz/gamma/world/w_fal_aus.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(12.016, -4.998, -1.844),
-						["UniqueID"] = "3832904045",
+						["Position"] = Vector(15.046, -5.601, -2.71),
+						["UniqueID"] = "3501986526",
 						["Bone"] = "spine 2",
-						["Name"] = "g3",
+						["Name"] = "fal_aus",
 					},
 				},
 			},
 			["self"] = {
 				["AffectChildrenOnly"] = true,
 				["ClassName"] = "event",
-				["UniqueID"] = "2473740795",
+				["UniqueID"] = "3031759520",
 				["Event"] = "weapon_class",
 				["Invert"] = false,
 				["Name"] = "weapon class find simple\"@@1\"",
@@ -57,7 +57,7 @@ ITEM.pacData = {
 	},
 	["self"] = {
 		["ClassName"] = "group",
-		["UniqueID"] = "175839297",
+		["UniqueID"] = "1796163778",
 	},
 },
 }

@@ -52,7 +52,7 @@ PLUGIN:Register("old-timer", {
 		},
 		packages = {
 			{
-				items = {"45acp41"},
+				items = {"20x70"},
 				label = "Small-game shells",
 			},
 			{

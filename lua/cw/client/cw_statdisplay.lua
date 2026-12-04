@@ -434,8 +434,8 @@ stat.display = "DEPLOY TIME"
 stat.desc = "Time it takes in seconds to have the weapon be combat-ready upon deploying."
 
 function stat:compare(wep)
-	local orig = wep.DeployTime_Orig / wep.DrawSpeed_Orig
-	local cur = wep.DeployTime / wep.DrawSpeed
+	local orig = (wep.DeployReadyTime or wep.DeployTime_Orig) / wep.DrawSpeed_Orig
+	local cur = (wep.DeployReadyTime or wep.DeployTime) / wep.DrawSpeed
 	
 	if cur < orig then
 		return CustomizableWeaponry.textColors.POSITIVE
@@ -448,11 +448,11 @@ function stat:compare(wep)
 end
 
 function stat:textFunc(wep)
-	return math.Round(wep.DeployTime / wep.DrawSpeed, 2) .. "s"
+	return math.Round((wep.DeployReadyTime or wep.DeployTime) / wep.DrawSpeed, 2) .. "s"
 end
 
 function stat:origTextFunc(wep)
-	return math.Round(wep.DeployTime_Orig / wep.DrawSpeed_Orig, 2) .. "s"
+	return math.Round((wep.DeployReadyTime or wep.DeployTime_Orig) / wep.DrawSpeed_Orig, 2) .. "s"
 end
 
 CustomizableWeaponry.statDisplay:addStat(stat)

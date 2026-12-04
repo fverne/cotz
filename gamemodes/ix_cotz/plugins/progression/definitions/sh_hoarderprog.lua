@@ -36,7 +36,7 @@ ix.progression.Register("hoarderCollection2", {
 	),
 	completionMessage = "Accepted. The interesting parts of our arrangement are now recorded.",
 	completionBenefits = {},
-	vendorUnlocks = {{npc = "'Hoarder'", args = {"sw500", nil, 1, "SELLANDBUY", 1, 48, 1}}},
+	vendorUnlocks = {{npc = "'Hoarder'", args = {"deagle", nil, 1, "SELLANDBUY", 1, 48, 1}}},
 })
 
 ix.progression.Register("hoarderCollection3", {

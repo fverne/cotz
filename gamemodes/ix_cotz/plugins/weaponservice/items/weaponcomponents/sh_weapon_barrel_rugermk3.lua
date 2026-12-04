@@ -1,6 +1,6 @@
-ITEM.name = "Ruger MKIII Barrel"
-ITEM.description = "A replacement barrel prepared for the Ruger MKIII."
-ITEM.longdesc = "The mounting surfaces are cut for the Ruger MKIII. A technician fits this barrel together with a matching receiver to rebuild the weapon."
+ITEM.name = "PB Barrel"
+ITEM.description = "A replacement barrel prepared for the PB."
+ITEM.longdesc = "The mounting surfaces are cut for the PB. A technician fits this barrel together with a matching receiver to rebuild the weapon."
 
 ITEM.model = "models/illusion/eftcontainers/weaponparts.mdl"
 

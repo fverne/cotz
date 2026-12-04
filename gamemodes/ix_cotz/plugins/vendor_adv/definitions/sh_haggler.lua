@@ -21,7 +21,7 @@ ix.npctemplates.templates["tradernpc"] = {
 		["545x39"] = {nil, 4, SELLANDBUY, 4, 12, 1},
 		["22lr"] = {nil, 4, SELLANDBUY, 4, 12, 1},
 		["45acp"] = {nil, 4, SELLANDBUY, 4, 12, 1},
-		["45acp41"] = {nil, 4, SELLANDBUY, 4, 12, 1},
+		["20x70"] = {nil, 4, SELLANDBUY, 4, 12, 1},
 
 		["toz106_m1"] = {nil, 1, SELLANDBUY, 1, 48, 1},
 		["toz106"] = {nil, 1, SELLANDBUY, 1, 48, 1},
@@ -29,7 +29,6 @@ ix.npctemplates.templates["tradernpc"] = {
 		["cz52"] = {nil, 1, SELLANDBUY, 1, 48, 1},
 		["makarov"] = {nil, 1, SELLANDBUY, 1, 48, 1},
 		["tokarev"] = {nil, 1, SELLANDBUY, 1, 48, 1},
-		["m1917"] = {nil, 1, SELLANDBUY, 1, 48, 1},
 		["skorpion"] = {nil, 1, SELLANDBUY, 1, 48, 1},
 		["obrez"] = {nil, 1, SELLANDBUY, 1, 48, 1},
 	},

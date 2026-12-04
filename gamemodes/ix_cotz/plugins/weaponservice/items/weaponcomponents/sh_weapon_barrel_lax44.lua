@@ -1,6 +1,6 @@
-ITEM.name = "Henry Lever Action X Model .44 Barrel"
-ITEM.description = "A replacement barrel prepared for the Henry Lever Action X Model .44."
-ITEM.longdesc = "The mounting surfaces are cut for the Henry Lever Action X Model .44. A technician fits this barrel together with a matching receiver to rebuild the weapon."
+ITEM.name = "Winchester 1873 (.44 Magnum) Barrel"
+ITEM.description = "A replacement barrel prepared for the Winchester 1873 (.44 Magnum)."
+ITEM.longdesc = "The mounting surfaces are cut for the Winchester 1873 (.44 Magnum). A technician fits this barrel together with a matching receiver to rebuild the weapon."
 
 ITEM.model = "models/illusion/eftcontainers/weaponparts.mdl"
 

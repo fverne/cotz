@@ -14,6 +14,7 @@ def ammunition():
     result = {}
     for path in sorted((ROOT / "gamemodes/ix_cotz/schema/items/newammo").glob("sh_*.lua")):
         source = path.read_text()
+        excluded = re.search(r'^ITEM\.(?:noBusiness\s*=\s*true|ammo\s*=\s*"40MM")', source, re.M)
         values = {}
         for field in ("price", "ammoAmount"):
             match = re.search(r"^ITEM\." + field + r"\s*=\s*(\d+(?:\.\d+)?)\s*(?://[^\n]*)?$",
@@ -25,7 +26,8 @@ def ammunition():
         regular = item[:-2] if item.endswith(("ap", "hp")) else item
         if item in {"12gaugedt", "12gaugesg", "12gaugemg", "12gaugetr"}:
             regular = "12gauge"
-        result[item] = {**values, "cost": values["price"] / values["ammoAmount"], "regular": regular}
+        result[item] = {**values, "cost": values["price"] / values["ammoAmount"], "regular": regular,
+                        "town": excluded is None}
     return result
 
 
@@ -56,14 +58,15 @@ def regular_order(data, ammo):
                     default = re.search(r'\bAmmo\s*=\s*"([^"]+)"', primary[1])
             if not default:
                 raise ValueError(f"{weapon}: expected literal primary ammunition")
-            # .410 bore has its own item, despite being encoded as a .45 ACP attachment load.
-            regular = "45acp41" if default[1] == ".45 ACP -41-" else ammo_types.get(default[1])
+            regular = ammo_types.get(default[1])
             if regular not in ammo or ammo[regular]["regular"] != regular:
                 raise ValueError(f"{weapon}: unknown regular ammunition {default[1]}")
+            if not ammo[regular]["town"]:
+                continue
             key = (position, int(price[1]), chain_index, item)
             if regular not in first_uses or key < first_uses[regular]:
                 first_uses[regular] = key
-    regulars = {item for item, entry in ammo.items() if entry["regular"] == item}
+    regulars = {item for item, entry in ammo.items() if entry["regular"] == item and entry["town"]}
     ordered = data["regularAmmoChain"]
     if len(ordered) != len(set(ordered)) or set(ordered) != regulars:
         raise ValueError("regularAmmoChain must contain each regular load exactly once")
@@ -93,7 +96,7 @@ def render(data, ammo, routes):
     ranks = {item: index for index, item in enumerate(regulars)}
     lines = ["# Authored ammunition progression", "",
              "Generated with `python3 docs/npc-overhaul/tools/ammo_progression.py --write`.", "",
-             "`PLUGIN.regularAmmoChain` contains every regular load, excluding AP, HP and special shotgun variants.",
+             "`PLUGIN.regularAmmoChain` lists the regular town loads. Spawn-menu and launcher ammo have separate routes.",
              "The manually authored regularAmmoChain is authoritative; gun first-use data is informational only.",
              "This report never rewrites equipment chains, calibre order or contact allocations.",
              "Brass owns regular-calibre and HP branches; Carbon owns the AP branch.",
@@ -102,7 +105,7 @@ def render(data, ammo, routes):
              "Boxes are measured using their standard round counts; partial stacks can be combined.",
              "Brass also starts with buckshot and slugs; special loads unlock as exchanges in TR, DT, MG order after regular buckshot.",
              "Listed starter ammunition is ungated. Box prices, round counts and damage values are unchanged.", "",
-             "The legacy ID `45acp41` is .410 bore, a separate cartridge rather than a .45 ACP upgrade.", "",
+             "Brass stocks 20-gauge buckshot under `20x70`. Its existing progression step IDs still use `45acp41`.", "",
              "## Regular chain", "", " → ".join(regulars), "",
              "| Regular load | First gun | Position |", "| --- | --- | ---: |"]
     for item in regulars:
@@ -111,7 +114,8 @@ def render(data, ammo, routes):
     lines += ["", "## Seller allocations", "",
              "| Item | Box price | Rounds | Price per round | Regular counterpart | Seller: milestone |",
              "| --- | ---: | ---: | ---: | --- | --- |"]
-    for item, entry in sorted(ammo.items(), key=lambda pair: (ranks[pair[1]["regular"]], pair[1]["cost"], pair[0])):
+    town_ammo = ((item, entry) for item, entry in ammo.items() if entry["town"])
+    for item, entry in sorted(town_ammo, key=lambda pair: (ranks[pair[1]["regular"]], pair[1]["cost"], pair[0])):
         sellers = [f"{slug}: {r[item]}" for slug, r in sorted(routes.items()) if item in r]
         supplies = [slug + ": ungated" for slug, c in sorted(data["contacts"].items())
                     if item in c["supplies"] and item not in routes[slug]]

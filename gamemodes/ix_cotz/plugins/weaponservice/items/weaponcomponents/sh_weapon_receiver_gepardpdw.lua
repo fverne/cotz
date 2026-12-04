@@ -1,6 +1,6 @@
-ITEM.name = "Gepard PDW Receiver"
-ITEM.description = "A replacement receiver prepared for the Gepard PDW."
-ITEM.longdesc = "The action housing and its fitted mechanism are matched to the Gepard PDW. A technician fits this receiver together with a matching barrel to rebuild the weapon."
+ITEM.name = "Skorpion (9x21mm) Receiver"
+ITEM.description = "A replacement receiver prepared for the Skorpion (9x21mm)."
+ITEM.longdesc = "The action housing and its fitted mechanism are matched to the Skorpion (9x21mm). A technician fits this receiver together with a matching barrel to rebuild the weapon."
 
 ITEM.model = "models/illusion/eftcontainers/weaponparts.mdl"
 

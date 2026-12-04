@@ -1,8 +1,9 @@
-ITEM.name = "M1887"
-ITEM.description= "A lever-action shotgun firing 12 gauge shells."
-ITEM.longdesc = "The Model 1887 was one of the first successful repeating shotguns. Its lever-action design was chosen at the behest of the Winchester Repeating Arms Company, best known at the time as manufacturers of lever-action rifles such as the Winchester Model 1873. Designer John Browning suggested that a pump-action would be much more appropriate for a repeating shotgun, but Winchester management's position was that, at the time, the company was known as a 'lever-action firearm company', and felt that their new shotgun must also be a lever-action for reasons of brand recognition."
-ITEM.model = ("models/weapons/w_shot_m1887.mdl")
+ITEM.name = "TOZ-106 M1 (12 Gauge)"
+ITEM.description = "A bolt-action shotgun chambered for 12 gauge."
+ITEM.longdesc = "The folding stock wraps underneath the action. The magazine and bolt have been fitted for 12 gauge."
+ITEM.model = "models/cotz/gamma/world/w_toz106_m1.mdl"
 ITEM.class = "cw_m1887"
+ITEM.exRender = true
 ITEM.weaponCategory = "primary"
 ITEM.price = 9500
 ITEM.width = 4
@@ -19,8 +20,11 @@ function ITEM:GetWeight()
   return self:GetData("weight", self.unloadedweight) + (self.bulletweight * self:GetData("ammo", 0))
 end
 
-ITEM.exRender = false
-ITEM.img = ix.util.GetMaterial("vgui/hud/weapons/m1887.png")
+ITEM.iconCam = {
+	pos = Vector(4.01323, -266.80245, 0.28707),
+	ang = Angle(0, 90, 0),
+	fov = 8.094,
+}
 
 ITEM.pacData = {
 [1] = {
@@ -31,26 +35,22 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(-64, 95, -173),
-						["Position"] = Vector(-8.25, -1, 9),
-						["Model"] = "models/weapons/w_shot_m1887.mdl",
+						["Angles"] = Angle(4.247, -179.51, -179.139),
+						["Model"] = "models/cotz/gamma/world/w_toz106_m1.mdl",
 						["ClassName"] = "model",
-						["Translucent"] = true,
-						["EditorExpand"] = true,
-						["UniqueID"] = "8592533121",
-						["Bone"] = "chest",
-						["Name"] = "1887",
-						["AngleOffset"] = Angle(200, 0, 0),
+						["Position"] = Vector(8.814, -5.571, -3.796),
+						["UniqueID"] = "3548136630",
+						["Bone"] = "spine 2",
+						["Name"] = "toz106_m1",
 					},
 				},
 			},
 			["self"] = {
 				["AffectChildrenOnly"] = true,
 				["ClassName"] = "event",
-				["UniqueID"] = "1452356542",
+				["UniqueID"] = "2759554080",
 				["Event"] = "weapon_class",
 				["Invert"] = false,
-				["EditorExpand"] = true,
 				["Name"] = "weapon class find simple\"@@1\"",
 				["Arguments"] = "cw_m1887@@0",
 			},
@@ -58,8 +58,7 @@ ITEM.pacData = {
 	},
 	["self"] = {
 		["ClassName"] = "group",
-		["UniqueID"] = "81242253283",
-		["EditorExpand"] = true,
+		["UniqueID"] = "1030890906",
 	},
 },
 }

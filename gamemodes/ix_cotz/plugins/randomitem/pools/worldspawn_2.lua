@@ -31,10 +31,9 @@ ix.randomitems.tables["worldspawn_2"] = {
   {132, {"drug_marijuana"}},
   {217, {"drug_cigar"}},
 
-  {64, {"tokarev", {["durability"] = 5, ["ammo"] = 5}}},
+  {128, {"tokarev", {["durability"] = 5, ["ammo"] = 5}}},
   {63, {"makarov", {["durability"] = 5, ["ammo"] = 3}}},
   {33, {"c96", {["durability"] = 5, ["ammo"] = 4}}},
-  {64, {"m1917", {["durability"] = 5, ["ammo"] = 3}}},
   {19, {"kiparis", {["durability"] = 5, ["ammo"] = 7}}},
   {19, {"mac10", {["durability"] = 5, ["ammo"] = 6}}},
   {9, {"mts255", {["durability"] = 5, ["ammo"] = 2}}},

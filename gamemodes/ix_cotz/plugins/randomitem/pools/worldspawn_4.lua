@@ -59,7 +59,7 @@ ix.randomitems.tables["worldspawn_4"] = {
   {52, {"stoegerddshort", {["durability"] = 5, ["ammo"] = 1}}},
   {50, {"aks74u", {["durability"] = 5, ["ammo"] = 4}}},
   {49, {"rugermini14", {["durability"] = 5, ["ammo"] = 2}}},
-  {44, {"w1895", {["durability"] = 5, ["ammo"] = 2}}},
+  {44, {"winchester1873", {["durability"] = 5, ["ammo"] = 2}}},
 
   {41, {"9x18", {["quantity"] = 33}}},
   {33, {"762x25", {["quantity"] = 20}}},

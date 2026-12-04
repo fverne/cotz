@@ -82,7 +82,7 @@ ix.randomitems.tables["bandit_rifle_loot"] = {
 ix.randomitems.tables["bandit_shotgun_loot"] = {
 	{1341, {"12gauge", {["quantity"] = 4}}},
 	{1385, {"12gaugesg", {["quantity"] = 4}}},
-	{955, {"45acp41", {["quantity"] = 7}}},
+	{955, {"20x70", {["quantity"] = 7}}},
 	{259, {"value_wallet"}},
 	{204, {"value_barter_walletwz"}},
 	{259, {"value_crikent_0"}},
@@ -353,7 +353,7 @@ ix.randomitems.tables["mili_rifle_loot"] = {
 ix.randomitems.tables["mili_shotgun_loot"] = {
 	{1601, {"12gauge", {["quantity"] = 5}}},
 	{1847, {"12gaugesg", {["quantity"] = 3}}},
-	{1275, {"45acp41", {["quantity"] = 7}}},
+	{1275, {"20x70", {["quantity"] = 7}}},
 	{163, {"value_bogatir_moreman_tag"}},
 	{101, {"value_milimap"}},
 	{90, {"value_radio"}},
@@ -441,7 +441,7 @@ ix.randomitems.tables["z_rookie_rifle_loot"] = {
 ix.randomitems.tables["z_rookie_shotgun_loot"] = {
 	{1470, {"12gauge", {["quantity"] = 2}}},
 	{1468, {"12gaugesg", {["quantity"] = 2}}},
-	{1468, {"45acp41", {["quantity"] = 3}}},
+	{1468, {"20x70", {["quantity"] = 3}}},
 	{405, {"value_wallet"}},
 	{405, {"value_crikent_0"}},
 	{405, {"value_matches"}},
@@ -589,7 +589,7 @@ ix.randomitems.tables["z_mili_rifle_loot"] = {
 ix.randomitems.tables["z_mili_shotgun_loot"] = {
 	{1491, {"12gauge", {["quantity"] = 2}}},
 	{1490, {"12gaugesg", {["quantity"] = 2}}},
-	{1490, {"45acp41", {["quantity"] = 3}}},
+	{1490, {"20x70", {["quantity"] = 3}}},
 	{388, {"value_bogatir_moreman_tag"}},
 	{240, {"value_milimap"}},
 	{518, {"value_battery_d_0"}},

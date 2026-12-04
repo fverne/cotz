@@ -21,7 +21,7 @@ include("cotz_gamma/magazine.lua")(SWEP, {
 		NormalHoldType = "ar2",
 		RunHoldType = "passive",
 		SpeedDec = 20,
-		Damage = 82,
+		Damage = 135,
 		Shots = 1,
 		FireDelay = 0.0967742,
 		Recoil = 1.3,

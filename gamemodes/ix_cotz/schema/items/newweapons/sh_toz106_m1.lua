@@ -1,5 +1,5 @@
 ITEM.name = "TOZ-106 (4-Rounds)"
-ITEM.description = "A compact, magazine-fed bolt-action shotgun chambered for .410 buckshot."
+ITEM.description = "A compact, magazine-fed bolt-action shotgun chambered for 20-gauge buckshot."
 ITEM.longdesc = "The folding stock wraps underneath the action. Its four-round magazine holds two more shells than the standard model."
 ITEM.model = "models/cotz/gamma/world/w_toz106_m1.mdl"
 ITEM.exRender = true
@@ -9,7 +9,7 @@ ITEM.price = 5800
 ITEM.width = 4
 ITEM.height = 1
 
-ITEM.bulletweight = 0.015
+ITEM.bulletweight = 0.031
 ITEM.unloadedweight = 3.3
 
 

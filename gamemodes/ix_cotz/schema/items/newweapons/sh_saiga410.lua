@@ -1,6 +1,6 @@
-ITEM.name = "Saiga-410"
-ITEM.description= "A semi-automatic shotgun. Fires .410 gauge."
-ITEM.longdesc = "The Saiga-410 is a shotgun firing .410 gauge available in a wide range of configurations, patterned after the Kalashnikov series of assault rifles and named for the Saiga antelope.\nLike the Kalashnikov rifle variants, it is a rotating bolt, gas-operated gun that feeds from a box magazine. The much slimmer profile of the .410 shell means that a greater amount of shots can be fit in the same size magazine."
+ITEM.name = "Saiga (20 Gauge)"
+ITEM.description= "A semi-automatic shotgun. It fires 20-gauge buckshot."
+ITEM.longdesc = "The Saiga (20 Gauge) is a shotgun firing 20-gauge shells available in a wide range of configurations, patterned after the Kalashnikov series of assault rifles and named for the Saiga antelope.\nLike the Kalashnikov rifle variants, it is a rotating bolt, gas-operated gun that feeds from a box magazine. Its eight-shell box magazine sits ahead of the trigger guard and releases from a lever at the rear."
 ITEM.model = "models/cotz/gamma/world/w_saiga12s.mdl"
 ITEM.exRender = true
 ITEM.class = "cw_saiga410"
@@ -9,7 +9,7 @@ ITEM.price = 20600
 ITEM.width = 5
 ITEM.height = 2
 
-ITEM.bulletweight = 0.015
+ITEM.bulletweight = 0.031
 ITEM.unloadedweight = 3.6
 
 

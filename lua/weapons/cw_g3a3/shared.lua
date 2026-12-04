@@ -1,7 +1,7 @@
 AddCSLuaFile()
-include("weapons/cw_cotz_gamma_g3/shared.lua")
+include("weapons/cw_cotz_gamma_fal_aus/shared.lua")
 
-SWEP.PrintName = "G3A3"
+SWEP.PrintName = "SA-58 AUS"
 SWEP.Category = "STALKER Weapons"
 SWEP.CotzGammaHands = true
 
@@ -13,7 +13,7 @@ SWEP.Primary.Automatic = true
 
 SWEP.Damage = 135
 SWEP.Shots = 1
-SWEP.FireDelay = 0.10909090909
+SWEP.FireDelay = 0.0888889
 SWEP.Recoil = 1.7
 SWEP.SpeedDec = 30
 SWEP.AimSpread = 0.005
@@ -25,3 +25,5 @@ SWEP.SpreadCooldown = 0.2
 SWEP.DurabilityDamage = 0.005
 SWEP.WearDamage = 0.05
 SWEP.WearEffect = 0.007
+
+include("cotz_gamma/ammo.lua")(SWEP)

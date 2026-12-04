@@ -6,4 +6,6 @@ include("cotz_gamma/conversion.lua")(SWEP, "cw_cotz_gamma_udp9", {
 	ammo = ".45 ACP",
 	fireDelay = 0.1333333,
 	clip = 29,
+	damage = 68,
+	aimSpread = 0.015,
 })

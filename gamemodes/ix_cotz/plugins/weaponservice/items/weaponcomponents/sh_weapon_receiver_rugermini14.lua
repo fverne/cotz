@@ -1,6 +1,6 @@
-ITEM.name = "Ruger Mini-14 Receiver"
-ITEM.description = "A replacement receiver prepared for the Ruger Mini-14."
-ITEM.longdesc = "The action housing and its fitted mechanism are matched to the Ruger Mini-14. A technician fits this receiver together with a matching barrel to rebuild the weapon."
+ITEM.name = "ADAR 2-15 (15-round) Receiver"
+ITEM.description = "A replacement receiver prepared for the ADAR 2-15 (15-round)."
+ITEM.longdesc = "The action housing and its fitted mechanism are matched to the ADAR 2-15 (15-round). A technician fits this receiver together with a matching barrel to rebuild the weapon."
 
 ITEM.model = "models/illusion/eftcontainers/weaponparts.mdl"
 

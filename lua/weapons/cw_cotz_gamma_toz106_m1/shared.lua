@@ -39,7 +39,7 @@ include("cotz_gamma/magazine.lua")(SWEP, {
 		ClipSize = 4,
 		DefaultClip = 0,
 		Automatic = false,
-		Ammo = ".45 ACP -41-",
+		Ammo = "20x70MM",
 	},
 	fireModes = {"bolt"},
 	fov = 73.5,

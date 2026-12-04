@@ -1,6 +1,6 @@
-ITEM.name = "Nagant Revolver Receiver"
-ITEM.description = "A replacement receiver prepared for the Nagant Revolver."
-ITEM.longdesc = "The action housing and its fitted mechanism are matched to the Nagant Revolver. A technician fits this receiver together with a matching barrel to rebuild the weapon."
+ITEM.name = "PM (7.62x25mm) Receiver"
+ITEM.description = "A replacement receiver prepared for the PM (7.62x25mm)."
+ITEM.longdesc = "The action housing and its fitted mechanism are matched to the PM (7.62x25mm). A technician fits this receiver together with a matching barrel to rebuild the weapon."
 
 ITEM.model = "models/illusion/eftcontainers/weaponparts.mdl"
 

@@ -19,7 +19,7 @@ ix.npctemplates.templates["owlnpc"] = {
 		["762x25"] = {nil, 4, SELLANDBUY, 4, 12, 1},
 		["22lr"] = {nil, 4, SELLANDBUY, 4, 12, 1},
 		["45acp"] = {nil, 4, SELLANDBUY, 4, 12, 1},
-		["45acp41"] = {nil, 4, SELLANDBUY, 4, 12, 1},
+		["20x70"] = {nil, 4, SELLANDBUY, 4, 12, 1},
 
 		["mask_halfmask"] = {25000, 1, SELLONLY, 1, 48, 1}, -- expensive on purpose
 		["mask_gp5"] = {60000, 1, SELLONLY, 1, 48, 1}, -- expensive on purpose

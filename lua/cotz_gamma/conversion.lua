@@ -31,6 +31,14 @@ return function(weapon, source, config)
 		weapon.FireModes = config.fireModes
 	end
 
+	if config.damage then
+		weapon.Damage = config.damage
+	end
+
+	if config.aimSpread then
+		weapon.AimSpread = config.aimSpread
+	end
+
 	if config.ammo == "12 Gauge -SG-" then
 		weapon.Shots = 1
 		weapon.Damage = weapon.Damage * 6

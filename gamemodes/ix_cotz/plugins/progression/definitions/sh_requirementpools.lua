@@ -417,8 +417,8 @@ ix.progression.itemPools = {
 			"reward_generic_valuable: CMore and RMR both weight 2000."
 		),
 		candidates = {
-			{ item = "cmore" },
-			{ item = "trijiconrmr" },
+			{ item = "gamma_optic_he510" },
+			{ item = "gamma_optic_d0cter" },
 		},
 	},
 	attachments = {
@@ -429,8 +429,8 @@ ix.progression.itemPools = {
 		),
 		candidates = {
 			{ item = "foregrip" },
-			{ item = "kingarmsmr" },
-			{ item = "kobra" },
+			{ item = "gamma_optic_romeo8" },
+			{ item = "gamma_optic_ekp8_18" },
 		},
 	},
 	suppressors = {

@@ -9,6 +9,7 @@ ITEM.longdesc = "Originally made for the civilian market, its gas-operated actio
 ITEM.model = "models/cotz/gamma/world/w_mp153.mdl"
 ITEM.exRender = true
 ITEM.class = "cw_mp153"
+ITEM.limitStoredAmmo = true
 ITEM.weaponCategory = "primary"
 ITEM.price = 11000
 ITEM.width = 6

@@ -90,7 +90,7 @@ PLUGIN:Register("quartermaster", {
 			step = "v3/nato-rifles/l85",
 			terms = {nil, 1, "SELLONLY", 1, 48, 1},
 		},
-		m4a1 = {
+		m16a4 = {
 			step = "v3/nato-rifles/m16a4",
 			terms = {nil, 1, "SELLONLY", 1, 48, 1},
 		},
@@ -249,7 +249,7 @@ PLUGIN:Register("quartermaster", {
 			name = "L85 stock increase",
 			kind = "delivery",
 			requires = {"v3/nato-rifles/l85"},
-			briefing = "Before the M16, bring this L85 reserve order. The result is increased capacity for the L85. It changes the allowance, not today's stock count.",
+			briefing = "Before the M16A4, bring this L85 reserve order. The result is increased capacity for the L85. It changes the allowance, not today's stock count.",
 			completion = "Your L85 stock allowance is larger. Availability still depends on the normal refill.",
 			requirements = {
 				{pool = "town_expansion_d3529072739c", quantity = 1, mode = "any"},
@@ -268,11 +268,11 @@ PLUGIN:Register("quartermaster", {
 		{
 			id = "v3/nato-rifles/m16a4",
 			branch = "nato-rifles",
-			name = "M4A1",
+			name = "M16A4",
 			kind = "delivery",
 			requires = {"v3/nato-rifles/l85", "v3/nato-rifles/m16a4/stock"},
-			briefing = "The burst-fire M4A1 purchase route uses this delivery. Check all the entries. I prefer a person who takes a minute to understand the request to one who agrees immediately and renegotiates it from outside.",
-			completion = "burst-fire M4A1 purchase access is ready. Every required entry has arrived.",
+			briefing = "The burst-fire M16A4 purchase route uses this delivery. Check all the entries. I prefer a person who takes a minute to understand the request to one who agrees immediately and renegotiates it from outside.",
+			completion = "burst-fire M16A4 purchase access is ready. Every required entry has arrived.",
 			requirements = {
 				{pool = "town_expansion_429fc498f1b3", quantity = 1, mode = "random"},
 			},
@@ -285,11 +285,11 @@ PLUGIN:Register("quartermaster", {
 		{
 			id = "v3/nato-rifles/lr300",
 			branch = "nato-rifles",
-			name = "LR-300",
+			name = "M4A1",
 			kind = "delivery",
 			requires = {"v3/nato-rifles/m16a4"},
-			briefing = "For the LR-300, bring the full procurement order here. The practical arrangements matter more to me than an extended argument about equipment preferences. You may have your preference without asking me to share it.",
-			completion = "The LR-300 is open for purchase. Your supply delivery is complete.",
+			briefing = "For the M4A1, bring the full procurement order here. The practical arrangements matter more to me than an extended argument about equipment preferences. You may have your preference without asking me to share it.",
+			completion = "The M4A1 is open for purchase. Your supply delivery is complete.",
 			requirements = {
 				{pool = "town_expansion_cdb68b829caa", quantity = 2, mode = "any"},
 				{pool = "town_expansion_0b6d8b4fbf6f", quantity = 1, mode = "random"},
@@ -303,11 +303,11 @@ PLUGIN:Register("quartermaster", {
 		{
 			id = "v3/nato-rifles/sg552/stock",
 			branch = "nato-rifles",
-			name = "LR-300 stock increase",
+			name = "M4A1 stock increase",
 			kind = "delivery",
 			requires = {"v3/nato-rifles/lr300"},
-			briefing = "The LR-300 reserve needs these materials before the SIG arrangement. Completing the order increases its stock capacity. That is a continuing allowance, not immediate equipment issued for your next trip.",
-			completion = "LR-300 capacity increased. No change to the ordinary refill timing.",
+			briefing = "The M4A1 reserve needs these materials before the SIG arrangement. Completing the order increases its stock capacity. That is a continuing allowance, not immediate equipment issued for your next trip.",
+			completion = "M4A1 capacity increased. No change to the ordinary refill timing.",
 			requirements = {
 				{pool = "town_expansion_cdb68b829caa", quantity = 1, mode = "any"},
 				{pool = "town_expansion_a9671194f353", quantity = 1, mode = "any"},
@@ -525,7 +525,7 @@ PLUGIN:Register("quartermaster", {
 			name = "HK416 stock increase",
 			kind = "delivery",
 			requires = {"v3/nato-rifles/hk416"},
-			briefing = "Before the G3, complete the HK416 reserve order. The supplies increase your personal stock capacity. I will keep the distinction between capacity and a gun on the shelf clear, even if it sounds repetitive.",
+			briefing = "Before the SA-58 AUS, complete the HK416 reserve order. The supplies increase your personal stock capacity. I will keep the distinction between capacity and a gun on the shelf clear, even if it sounds repetitive.",
 			completion = "HK416 reserve capacity increased. Today's stock remains a separate count.",
 			requirements = {
 				{pool = "town_expansion_cdb68b829caa", quantity = 2, mode = "any"},
@@ -551,11 +551,11 @@ PLUGIN:Register("quartermaster", {
 		{
 			id = "v3/nato-rifles/g3a3",
 			branch = "nato-rifles",
-			name = "G3A3",
+			name = "SA-58 AUS",
 			kind = "delivery",
 			requires = {"v3/nato-rifles/hk416", "v3/nato-rifles/g3a3/stock"},
-			briefing = "For the G3A3, bring the materials requested here. I can settle the purchase arrangement without hearing why every other rifle was unsuitable. You have made a choice; now we can address its supplies.",
-			completion = "G3A3 purchase access is ready. The full procurement order is received.",
+			briefing = "For the SA-58 AUS, bring the materials requested here. I can settle the purchase arrangement without hearing why every other rifle was unsuitable. You have made a choice; now we can address its supplies.",
+			completion = "SA-58 AUS purchase access is ready. The full procurement order is received.",
 			requirements = {
 				{pool = "town_expansion_cdb68b829caa", quantity = 3, mode = "any"},
 				{pool = "town_expansion_2be74abb2113", quantity = 2, mode = "any"},
@@ -578,7 +578,7 @@ PLUGIN:Register("quartermaster", {
 			name = "7.62x51mm",
 			kind = "delivery",
 			requires = {"v3/nato-rifles/g3a3"},
-			briefing = "The G3A3 draws 7.62x51, and that's a heavier cartridge to account for. Bring this order and I'll enter it for issue. Anything short stays outstanding.",
+			briefing = "The SA-58 AUS draws 7.62x51, and that's a heavier cartridge to account for. Bring this order and I'll enter it for issue. Anything short stays outstanding.",
 			completion = "7.62x51 is entered for issue. The order is complete. Take only what you intend to carry; someone else's allocation shares the shelf.",
 			requirements = {
 				{pool = "town_expansion_cdb68b829caa", quantity = 1, mode = "any"},
@@ -598,11 +598,11 @@ PLUGIN:Register("quartermaster", {
 		{
 			id = "v3/nato-rifles/fnfal/stock",
 			branch = "nato-rifles",
-			name = "G3A3 stock increase",
+			name = "SA-58 AUS stock increase",
 			kind = "delivery",
 			requires = {"v3/nato-rifles/g3a3"},
-			briefing = "The G3A3 reserve needs this smaller delivery. Its stock allowance increases when the order is complete. Supporting the equipment already available remains part of the work before opening another route.",
-			completion = "Your G3A3 capacity is larger. The reserve will refill normally.",
+			briefing = "The SA-58 AUS reserve needs this smaller delivery. Its stock allowance increases when the order is complete. Supporting the equipment already available remains part of the work before opening another route.",
+			completion = "Your SA-58 AUS capacity is larger. The reserve will refill normally.",
 			requirements = {
 				{pool = "town_expansion_cdb68b829caa", quantity = 2, mode = "any"},
 				{pool = "town_expansion_2be74abb2113", quantity = 1, mode = "any"},
@@ -630,8 +630,8 @@ PLUGIN:Register("quartermaster", {
 			name = "sa58",
 			kind = "delivery",
 			requires = {"v3/nato-rifles/g3a3", "v3/nato-rifles/fnfal/stock"},
-			briefing = "The FAL requires this supply request. Bring all entries back here. I appreciate a measured undertaking more than a quick assurance; the supplies still have to be carried by the person agreeing to the delivery.",
-			completion = "FAL purchase access is approved. You've fulfilled the undertaking.",
+			briefing = "The SA-58 OSW requires this supply request. Bring all entries back here. I appreciate a measured undertaking more than a quick assurance; the supplies still have to be carried by the person agreeing to the delivery.",
+			completion = "SA-58 OSW purchase access is approved. You've fulfilled the undertaking.",
 			requirements = {
 				{pool = "town_expansion_cdb68b829caa", quantity = 3, mode = "any"},
 				{pool = "town_expansion_2be74abb2113", quantity = 2, mode = "any"},
@@ -654,8 +654,8 @@ PLUGIN:Register("quartermaster", {
 			name = "fnfal stock increase",
 			kind = "delivery",
 			requires = {"v3/nato-rifles/fnfal"},
-			briefing = "Before the final rifle, complete this FAL reserve arrangement. It increases stock capacity, with no immediate refill. There is no additional task concealed in that explanation.",
-			completion = "FAL stock capacity increased. This reserve order is finished.",
+			briefing = "Before the final rifle, complete this SA-58 OSW reserve arrangement. It increases stock capacity, with no immediate refill. There is no additional task concealed in that explanation.",
+			completion = "SA-58 OSW stock capacity increased. This reserve order is finished.",
 			requirements = {
 				{pool = "town_expansion_cdb68b829caa", quantity = 2, mode = "any"},
 				{pool = "town_expansion_867a15727340", quantity = 2, mode = "any"},

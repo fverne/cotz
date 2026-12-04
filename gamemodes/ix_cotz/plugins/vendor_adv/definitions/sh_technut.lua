@@ -14,7 +14,7 @@ ix.npctemplates.templates["technpc"] = {
 	items = {
 		["22lr"] = {nil, 4, SELLANDBUY, 4, 12, 1},
 		["45acp"] = {nil, 4, SELLANDBUY, 4, 12, 1},
-		["45acp41"] = {nil, 4, SELLANDBUY, 4, 12, 1},
+		["20x70"] = {nil, 4, SELLANDBUY, 4, 12, 1},
 
 		["ruger1022"] = {nil, 1, SELLANDBUY, 1, 48, 1},
 		["rugermk3"] = {nil, 1, SELLANDBUY, 1, 48, 1},

@@ -1,13 +1,13 @@
-ITEM.name = "MP34"
-ITEM.description= "A submachinegun chambered for 9x19mm."
-ITEM.longdesc = "The MP34 is a submachine gun that was manufactured by Waffenfabrik Steyr as Steyr-Solothurn S1-100 and used by the Austrian Gendarmerie and subsequently by units of the German Army and the Waffen SS, in World War II. An exceptionally well-made weapon, it was used by some forces well into the 1970s."
-ITEM.model = ("models/khrcw2/doipack/w_mp34.mdl")
+ITEM.name = "Kiparis (9x19mm)"
+ITEM.description = "A compact submachine gun chambered for 9x19mm."
+ITEM.longdesc = "The OTs-02 is a blowback submachine gun of conventional design. This one has been fitted for 9x19mm in place of its usual Makarov round."
+ITEM.model = "models/cotz/gamma/world/w_kiparis.mdl"
 ITEM.class = "cw_mp34"
+ITEM.exRender = true
 ITEM.weaponCategory = "primary"
 ITEM.price = 6500
 ITEM.width = 4
 ITEM.height = 2
-ITEM.validAttachments = {"md_tundra9mm"}
 
 ITEM.bulletweight = 0.012
 ITEM.unloadedweight = 4.25
@@ -20,9 +20,9 @@ function ITEM:GetWeight()
 end
 
 ITEM.iconCam = {
-	pos = Vector(2, -205, 0),
+	pos = Vector(2.82625, -204.09564, 0.05114),
 	ang = Angle(0, 90, 0),
-	fov = 11.5,
+	fov = 7.8,
 }
 
 ITEM.pacData = {
@@ -34,25 +34,22 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(0, 180, 180),
-						["Position"] = Vector(8.791, -4.424, -1.903),
-						["Model"] = "models/khrcw2/doipack/w_mp34.mdl",
+						["Angles"] = Angle(6.329, -179.248, -178.796),
+						["Model"] = "models/cotz/gamma/world/w_kiparis.mdl",
 						["ClassName"] = "model",
-						["Translucent"] = true,
-						["EditorExpand"] = true,
-						["UniqueID"] = "88831938491",
+						["Position"] = Vector(3.793, -4.855, -4.805),
+						["UniqueID"] = "4096371209",
 						["Bone"] = "spine 2",
-						["Name"] = "cw_mp34",
+						["Name"] = "kiparis",
 					},
 				},
 			},
 			["self"] = {
 				["AffectChildrenOnly"] = true,
 				["ClassName"] = "event",
-				["UniqueID"] = "104433364102",
+				["UniqueID"] = "2421187191",
 				["Event"] = "weapon_class",
 				["Invert"] = false,
-				["EditorExpand"] = true,
 				["Name"] = "weapon class find simple\"@@1\"",
 				["Arguments"] = "cw_mp34@@0",
 			},
@@ -60,8 +57,7 @@ ITEM.pacData = {
 	},
 	["self"] = {
 		["ClassName"] = "group",
-		["UniqueID"] = "81344251183",
-		["EditorExpand"] = true,
+		["UniqueID"] = "1047961621",
 	},
 },
 }

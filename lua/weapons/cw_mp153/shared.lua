@@ -5,15 +5,15 @@ SWEP.PrintName = "Baikal MP-153"
 SWEP.Category = "STALKER Weapons"
 SWEP.CotzGammaHands = true
 
-SWEP.Primary.ClipSize = 7
-SWEP.Primary.DefaultClip = 7
+SWEP.Primary.ClipSize = 6
+SWEP.Primary.DefaultClip = 6
 SWEP.Primary.Ammo = "12 Gauge"
 SWEP.FireModes = {"semi"}
 SWEP.Primary.Automatic = false
 
 SWEP.Damage = 40
 SWEP.Shots = 9
-SWEP.FireDelay = 0.4
+SWEP.FireDelay = 0.3
 SWEP.Recoil = 5.5
 SWEP.SpeedDec = 20
 SWEP.AimSpread = 0.015

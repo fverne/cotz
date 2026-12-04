@@ -5,7 +5,7 @@ ix.taskRewards.settings = {
 			"sharpening_stone_fine", "drink_bottlewater", "food_can_tushonka", "medic_medkit_1",
 		},
 		["'Technut'"] = {
-			"22lr", "45acp41", "attachment_fabric_1", "attachment_ceramicplate_1", "9x18", "45acp", "medic_bandage_2",
+			"22lr", "20x70", "attachment_fabric_1", "attachment_ceramicplate_1", "9x18", "45acp", "medic_bandage_2",
 		},
 		["'Jitters'"] = {
 			"medic_bandage_1", "medic_medkit_1", "medic_bandage_2", "medic_medkit_3", "medic_medkit_2",
@@ -13,7 +13,7 @@ ix.taskRewards.settings = {
 		},
 		["'Cleaner'"] = {"12gauge", "22lr", "9x19", "medic_bandage_1", "drink_bottlewater", "lowtiercookerfuel"},
 		["'Haggler'"] = {
-			"12gauge", "9x18", "762x25", "762x39", "762x54", "45acp41", "45acp", "9x19", "food_can_beans",
+			"12gauge", "9x18", "762x25", "762x39", "762x54", "20x70", "45acp", "9x19", "food_can_beans",
 		},
 		["'Spicy Lemon'"] = {
 			"drink_bottlewater", "drink_bottletea", "food_can_sprats", "lowtiercookerfuel", "food_bread",
@@ -29,7 +29,7 @@ ix.taskRewards.settings = {
 		["'Boss'"] = {
 			"545x39", "556x45", "762x51", "12gaugetr", "medic_bandage_1", "medic_medkit_1", "drug_painkillers",
 		},
-		["'Smartass'"] = {"9x19", "pso1", "cmore", "acog", "shortdot", "45acp", "medic_medkit_1", "drug_caffeine"},
+		["'Smartass'"] = {"9x19", "gamma_optic_po4x34", "gamma_optic_he510", "gamma_optic_specter", "gamma_optic_zf3x", "45acp", "medic_medkit_1", "drug_caffeine"},
 		["'Egghead'"] = {
 			"medic_stimpak_1", "medic_psyheal_2", "medic_antirad_2", "medic_antipsychotic_1", "drug_caffeine",
 			"medic_medkit_1",
@@ -61,6 +61,23 @@ ix.taskRewards.settings = {
 	},
 
 	supplyCatalogueVersion = 7,
+	-- Legacy firearms awaiting a GAMMA replacement.
+	weaponRewardPlaceholders = {
+		c96 = true,
+		c96carbine = true,
+		g2contender = true,
+		g2contender500 = true,
+		mp18 = true,
+		nitro = true,
+		obrez = true,
+		obrezmalfunction = true,
+		ptrs = true,
+		ruger1022 = true,
+		stoegerdd = true,
+		stoegerddshort = true,
+		tkpd = true,
+		w9422 = true,
+	},
 	ammoRewardFraction = 0.5,
 	-- Highest durability on looted or awarded weapons. A reward weapon at this value counts at full item value.
 	weaponReferenceDurability = 5,

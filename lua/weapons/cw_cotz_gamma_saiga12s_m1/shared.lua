@@ -1,99 +1,11 @@
 AddCSLuaFile()
-AddCSLuaFile("cotz_gamma/magazine.lua")
+AddCSLuaFile("weapons/cw_cotz_gamma_saiga12s/shared.lua")
+include("weapons/cw_cotz_gamma_saiga12s/shared.lua")
 
-include("cotz_gamma/magazine.lua")(SWEP, {
-	slug = "saiga12s_m1",
-	name = "Saiga-12 \"Nerd\" (SAIGA12S Mk 1)",
-	author = table.concat({
-		"23- THAP Rework - IENCE",
-		"410- 3DSS for GAMMA - Redotix99 & Andtheherois & party50",
-		"318- BAS Saiga Reanimation v2 - Synd1cate",
-		"360- GAMMA Reload Timing Fix - aegis27",
-		"85- Saiga 12K replacer patches - Strogglet15",
-		"Oleh's Weapons Sounds Tweaks and Fixes",
-		"76- Boomsticks and Sharpsticks - Mich",
-		"G.A.M.M.A. Large Files",
-		"Norfair's Saiga12 Textures Improvements",
-	}, ", "),
-	tuning = {
-		Slot = 3,
-		SlotPos = 0,
-		HoldType = "ar2",
-		NormalHoldType = "ar2",
-		RunHoldType = "passive",
-		SpeedDec = 20,
-		Damage = 45,
-		Shots = 9,
-		ClumpSpread = 0.014,
-		FireDelay = 0.24,
-		Recoil = 3,
-		HipSpread = 0.08,
-		AimSpread = 0.005,
-		VelocitySensitivity = 0.5,
-		MaxSpreadInc = 0.1,
-		SpreadPerShot = 0.06,
-		SpreadCooldown = 0.2,
-		DurabilityDamage = 0.005,
-		WearDamage = 0.05,
-		WearEffect = 0.007,
-		Chamberable = true,
-	},
-	primary = {
-		ClipSize = 6,
-		DefaultClip = 0,
-		Automatic = false,
-		Ammo = "12 Gauge",
-	},
-	fireModes = {"semi"},
-	fov = 73.5,
-	muzzleEffect = "muzzleflash_ak74",
-	shell = "mainshell",
-	shellScale = 1,
-	aimPos = Vector(-2.03856, -4.12969, 2.11493),
-	aimAng = Vector(0, 0, -6.35685),
-	holdPos = Vector(0.059, 3.833, -0.65573),
-	holdAng = Angle(-10, 0, 180),
-	attachScale = 1.0468,
-	attachShift = Vector(0.4142, -0.0204, -0.2198),
-	attachAngle = Angle(0, 0, 0),
-	hipRoll = -12.73467,
-	hipPivot = Vector(30.52933, -1.85464, -3.68917),
-	shots = {"fire_1", "fire_2", "fire_3", "fire_4"},
-	cues = {"draw", "holster", "reload", "reload_empty"},
-	deploy = 0.583333,
-	holster = 0.45,
-	reload = 2.95,
-	emptyReload = 3.88333,
-	suppressor = "md_cobram2",
-	optics = {
-		{
-			id = "md_gamma_1p76",
-			model = "models/cotz/gamma/attachments/gamma_1p76_1p76_24858815cd.mdl",
-			pos = Vector(-20.7724, -0.0931, 2.7864),
-			angle = Angle(-0.1037, -0.0623, 0),
-			aimField = "Gamma1p76",
-			aimPos = Vector(-2.0713, -3.3423, 0.8984),
-			aimAng = Vector(0.1008, 0.0518, -6.3841),
-		},
-		{
-			id = "md_kobra",
-			model = "models/cotz/gamma/attachments/kobra_kobra_0c7c1e0043.mdl",
-			pos = Vector(-18.4563, -0.0171, 2.6885),
-			angle = Angle(0, 0, 0.0805),
-			size = Vector(1.063, 1.063, 1.063),
-			aimField = "Kobra",
-			aimPos = Vector(-2.1419, -3.3423, 1.0144),
-			aimAng = Vector(-0.0029, -0.0105, -6.3841),
-		},
-		{
-			id = "md_reflex",
-			model = "models/cotz/gamma/attachments/reflex_okp_c67cd2d4a8.mdl",
-			pos = Vector(-17.3647, -0.2999, 2.1882),
-			angle = Angle(-0.1372, 0, 0),
-			size = Vector(1.0783, 1.0783, 1.0783),
-			aimField = "Reflex",
-			aimPos = Vector(-1.8075, -3.3423, 1.4588),
-			aimAng = Vector(0.1343, -0.0105, -6.3841),
-		},
-	},
-})
+SWEP.PrintName = "Saiga-12 (6 Rounds)"
+SWEP.Primary.ClipSize = 6
+SWEP.Primary.Automatic = false
+SWEP.FireModes = {"semi"}
+
+SWEP.Damage = 45
+SWEP.FireDelay = 0.24

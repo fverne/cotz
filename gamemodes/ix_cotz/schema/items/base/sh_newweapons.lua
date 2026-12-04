@@ -47,8 +47,16 @@ function ITEM:OnRegistered()
 		end
 	end
 
-	self.validAttachments = attachments
-	self.canAttach = #attachments > 0
+	-- Profiles still place retired optics, which no longer have a definition or an inventory item.
+	local available = {}
+	for _, id in ipairs(attachments) do
+		if ix.weapontables.attachments[id] then
+			available[#available + 1] = id
+		end
+	end
+
+	self.validAttachments = available
+	self.canAttach = #available > 0
 end
 
 local function getAttachmentItem(id)
@@ -372,6 +380,10 @@ function ITEM:Unload(player, storedLimit)
 end
 
 local function getPreviousAmmo(item)
+	-- Set on instances converted from a removed gun of another calibre.
+	local replaced = item:GetData("convertedFromAmmo")
+	if replaced then return replaced end
+
 	local converted = item:GetData("gammaAmmoConverted")
 	if converted == true then return item.previousConvertedAmmo end
 	if not converted then return item.previousAmmo end
@@ -386,13 +398,15 @@ function ITEM:ConvertStoredAmmo(client, weapon)
 	self:SetData("ammoType", nil)
 	self:SetData("ammoRechamber", nil)
 	self:SetData("gammaAmmoConverted", weapon.Primary.Ammo)
+	self:SetData("convertedFromAmmo", nil)
 end
 
 function ITEM:PrepareStoredAmmo(client, weapon)
 	self:ConvertStoredAmmo(client, weapon)
-	if self.limitStoredAmmo then
+	if self.limitStoredAmmo or self:GetData("limitStoredAmmo") then
 		local capacity = weapon.Primary.ClipSize + (weapon.Chamberable and 1 or 0)
 		self:Unload(client, capacity)
+		self:SetData("limitStoredAmmo", nil)
 	end
 end
 
@@ -622,7 +636,10 @@ function ITEM:GetAmmoType()
 	end
 
 	local subtype = self:GetData("ammoType")
-	if subtype and not ammo:match(" %-%w+%-$") then
+	local alternate = subtype and ix.weapontables.ammosubtypes[subtype]
+	if alternate and alternate.ammo and ammo == alternate.baseAmmo then
+		ammo = alternate.ammo
+	elseif subtype and not (alternate and alternate.ammo) and not ammo:match(" %-%w+%-$") then
 		ammo = ammo .. " -" .. subtype .. "-"
 	end
 
@@ -646,6 +663,10 @@ end
 -- Returns the uppercase ammo subtype (e.g. "AP" from "9x18 -AP-"), or nil when the ammo has none.
 function ITEM:GetAmmoSubtype(ammoType)
 	local ammoName = game.GetAmmoName(ammoType)
+	if ammoName == "20x70MM" then
+		local registered = weapons.Get(self.class)
+		if registered and registered.Primary.Ammo == ".45 ACP" then return "41" end
+	end
 
 	if not ammoName or string.sub(ammoName, -1) ~= "-" then return end
 

@@ -1,67 +1,63 @@
-ITEM.name = "Marlin 1894C .357 Magnum"
-ITEM.description= "A classic lever-action rifle. Fires .357 Magnum."
-ITEM.longdesc = "A modified Marlin brand rifle. It is a traditional lever-action with exposed hammer, straight grip, tube magazine and barrel bands."
-ITEM.model = ("models/weapons/tfa_nmrih/w_fa_win1892.mdl")
-ITEM.class = "cw_w9422357"
-ITEM.weaponCategory = "primary"
+ITEM.name = "Karabiner 98k (.357 Magnum)"
+ITEM.description = "A bolt-action Karabiner 98k converted to .357 Magnum."
+ITEM.longdesc = "The conversion retains the Mauser bolt and the fixed magazine. The shorter cartridges feed from a five-round internal box loaded through the open action."
+ITEM.category = "GAMMA Weapons (.357 Magnum)"
+
+ITEM.model = "models/cotz/gamma/world/w_k98.mdl"
+
 ITEM.price = 21000
 ITEM.width = 6
 ITEM.height = 1
-ITEM.validAttachments = {"md_microt1","md_eotech","md_aimpoint","md_cmore","md_schmidt_shortdot","md_reflex","md_nightforce_nxs","md_tundra9mm"}
-
+ITEM.unloadedweight = 3.7
 ITEM.bulletweight = 0.016153846
-ITEM.unloadedweight = 2.6
 
-
-
-
-function ITEM:GetWeight()
-  return self:GetData("weight", self.unloadedweight) + (self.bulletweight * self:GetData("ammo", 0))
-end
+ITEM.class = "cw_w9422357"
+ITEM.weaponCategory = "primary"
+ITEM.canRepair = true
+ITEM.canAttach = false
+ITEM.validAttachments = {}
+ITEM.anomalyInventoryAttachments = true
+ITEM.limitStoredAmmo = true
 
 ITEM.iconCam = {
-	pos = Vector(13, -205, 0),
-	ang = Angle(0, 90, -0),
-	fov = 11.5,
+	pos = Vector(15.33978, -261.83729, 0.47785),
+	ang = Angle(0, 90, 0),
+	fov = 12.977,
 }
 
 ITEM.pacData = {
-[1] = {
-	["children"] = {
-		[1] = {
-			["children"] = {
-				[1] = {
-					["children"] = {
-					},
-					["self"] = {
-						["Angles"] = Angle(0, 180, 180),
-						["Position"] = Vector(15.528, -3.515, -3.556),
-						["Model"] = "models/weapons/tfa_nmrih/w_fa_win1892.mdl",
-						["ClassName"] = "model",
-						["Translucent"] = true,
-						["EditorExpand"] = true,
-						["UniqueID"] = "235253253",
-						["Bone"] = "spine 2",
-						["Name"] = "w9422",
+	[1] = {
+		["children"] = {
+			[1] = {
+				["children"] = {
+					[1] = {
+						["children"] = {
+						},
+						["self"] = {
+							["Angles"] = Angle(6.329, -179.248, -178.796),
+							["Model"] = "models/cotz/gamma/world/w_k98.mdl",
+							["ClassName"] = "model",
+							["Position"] = Vector(20.033, -5.038, -2.691),
+							["UniqueID"] = "4732707987",
+							["Bone"] = "spine 2",
+							["Name"] = "k98",
+						},
 					},
 				},
-			},
-			["self"] = {
-				["AffectChildrenOnly"] = true,
-				["ClassName"] = "event",
-				["UniqueID"] = "62424562456",
-				["Event"] = "weapon_class",
-				["Invert"] = false,
-				["EditorExpand"] = true,
-				["Name"] = "weapon class find simple\"@@1\"",
-				["Arguments"] = "cw_w9422357@@0",
+				["self"] = {
+					["AffectChildrenOnly"] = true,
+					["ClassName"] = "event",
+					["UniqueID"] = "1843571949",
+					["Event"] = "weapon_class",
+					["Invert"] = false,
+					["Name"] = "weapon class find simple\"@@1\"",
+					["Arguments"] = "cw_w9422357@@0",
+				},
 			},
 		},
+		["self"] = {
+			["ClassName"] = "group",
+			["UniqueID"] = "2680452751",
+		},
 	},
-	["self"] = {
-		["ClassName"] = "group",
-		["UniqueID"] = "253523235",
-		["EditorExpand"] = true,
-	},
-},
 }

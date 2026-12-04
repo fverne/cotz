@@ -97,9 +97,6 @@ return {
 			world = "models/cotz/gamma/world/w_ppsh41_rednew.mdl",
 			worldSkin = 1,
 		},
-		saiga12s_m1 = {
-			view = "models/cotz/gamma/view/c_vepr.mdl",
-		},
 		scar_siber = {
 			view = "models/cotz/gamma/view/c_scar_new.mdl",
 			world = "models/cotz/gamma/world/w_scar_new.mdl",
@@ -220,7 +217,7 @@ return {
 		["cw_cotz_gamma_pm_custom"] = "cw_cotz_gamma_pm_custom",
 		["cw_cotz_gamma_pm_custom_9x19"] = "cw_cotz_gamma_pm_custom",
 		["cw_cotz_gamma_ppsh41_woodnew"] = "cw_cotz_gamma_ppsh41_woodnew",
-		["cw_cotz_gamma_saiga12s_m1"] = "cw_cotz_gamma_saiga12s_m1",
+		["cw_cotz_gamma_saiga12s_m1"] = "cw_cotz_gamma_saiga12s",
 		["cw_cotz_gamma_scar_siber"] = "cw_cotz_gamma_scar_siber",
 		["cw_cotz_gamma_scar_siber_m1_black"] = "cw_cotz_gamma_scar_siber_m1_black",
 		["cw_cotz_gamma_sig220_n"] = "cw_cotz_gamma_sig220_n",

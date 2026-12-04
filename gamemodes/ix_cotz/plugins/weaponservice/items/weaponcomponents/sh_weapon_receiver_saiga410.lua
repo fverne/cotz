@@ -1,6 +1,6 @@
-ITEM.name = "Saiga-410 Receiver"
-ITEM.description = "A replacement receiver prepared for the Saiga-410."
-ITEM.longdesc = "The action housing and its fitted mechanism are matched to the Saiga-410. A technician fits this receiver together with a matching barrel to rebuild the weapon."
+ITEM.name = "20-gauge Saiga Receiver"
+ITEM.description = "A replacement receiver prepared for the 20-gauge Saiga."
+ITEM.longdesc = "The action housing and its fitted mechanism are matched to the 20-gauge Saiga. A technician fits this receiver together with a matching barrel to rebuild the weapon."
 
 ITEM.model = "models/illusion/eftcontainers/weaponparts.mdl"
 

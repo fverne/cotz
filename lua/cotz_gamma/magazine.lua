@@ -57,6 +57,8 @@ return function(weapon, config)
 	weapon.LuaViewmodelRecoil = false
 	weapon.ReloadSpeed = 1
 	weapon.DeployTime = config.deploy
+	weapon.DeployTime_Empty = config.emptyDeploy
+	weapon.DeployReadyTime = config.ready
 	weapon.HolsterTime = config.holster
 	weapon.ReloadTime = config.reload
 	weapon.ReloadHalt = config.reload

@@ -46,7 +46,7 @@ local expectedSlots = {
 	["12 Gauge"] = {SG = "am_slugrounds", TR = "am_trishot", DT = "am_dartrounds", MG = "am_magnumbuck"},
 	["12 Gauge -SG-"] = {},
 	["23x75MM"] = {SG = "am_slugrounds"},
-	[".45 ACP -41-"] = {},
+	["20x70MM"] = {},
 	["Gauss Battery"] = {},
 	["OG-7B Rocket"] = {},
 }
@@ -103,11 +103,54 @@ local suppressor = rifle.AttachmentModelsVM[rifle.Attachments[1].atts[1]]
 assert(suppressor.worldShift and suppressor.worldShift.x > 0, "the suppressor carries its third-person shift")
 
 local noVariants = load("cw_cotz_gamma_toz106")
-assert(noVariants.Primary.Ammo == ".45 ACP -41-" and not noVariants.Attachments["+reload"],
-	"the TOZ-106 takes only COTZ .410 buckshot")
+assert(noVariants.Primary.Ammo == "20x70MM" and not noVariants.Attachments["+reload"],
+	"the TOZ-106 takes only 20-gauge buckshot")
+assert(not CustomizableWeaponry.ammoTypes[".45 ACP -41-"])
+assert(not CustomizableWeaponry.ammoTypes[".300 Win Mag"])
+assert(load("cw_cotz_gamma_m98b").Primary.Ammo == ".338 Lapua")
+local saigaTwelve = load("cw_cotz_gamma_saiga12s")
+local saigaSix = load("cw_cotz_gamma_saiga12s_m1")
+local saigaTwenty = load("cw_saiga410")
+assert(saigaTwelve.ViewModel == saigaSix.ViewModel and saigaSix.ViewModel == saigaTwenty.ViewModel)
+assert(saigaTwelve.WorldModel == saigaSix.WorldModel and saigaSix.WorldModel == saigaTwenty.WorldModel)
+assert(saigaTwelve.Damage == 42 and saigaSix.Damage == 45 and saigaTwenty.Damage == 32)
+assert(saigaTwelve.Primary.ClipSize == 12 and saigaSix.Primary.ClipSize == 6 and saigaTwenty.Primary.ClipSize == 8)
+assert(saigaTwelve.FireDelay == 0.3333333 and saigaSix.FireDelay == 0.24 and saigaTwenty.Primary.Ammo == "20x70MM")
+local ppsh = load("cw_ppsh")
+assert(ppsh.Damage == 39 and ppsh.Recoil == 0.95 and ppsh.Primary.ClipSize == 71 and ppsh.FireDelay == 0.048)
+assert(load("cw_cotz_gamma_beretta").FireDelay == 0.08)
+assert(load("cw_cotz_gamma_beretta_9x18").Damage == 50)
+assert(load("cw_cotz_gamma_remington700_archangel").Damage == 220)
+
+local replacements = {
+	{class = "cw_rugermini14", donor = "adar2_15", ammo = "5.56x45MM", clip = 15,
+		damage = 75, aim = 0.005, hip = 0.12, velocity = 4, maxSpread = 0.09, spreadPerShot = 0.03},
+	{class = "cw_remmsr", donor = "dvl10", ammo = ".338 Lapua", clip = 10,
+		damage = 550, aim = 0.005, hip = 0.1, velocity = 18, maxSpread = 0.9, spreadPerShot = 0.007},
+	{class = "cw_w9422357", donor = "k98", ammo = ".357 Magnum", clip = 5,
+		damage = 160, aim = 0.005, hip = 0.13, velocity = 3, maxSpread = 0.4, spreadPerShot = 0.007},
+	{class = "cw_ragingbull", donor = "desert_eagle_nimble", ammo = ".357 Magnum", clip = 12,
+		damage = 160, aim = 0.009, hip = 0.065, velocity = 3, maxSpread = 0.4, spreadPerShot = 0.02},
+}
+local donorFields = {
+	"ViewModel", "WorldModel", "ReloadTime", "ReloadTime_Empty", "ReloadHalt", "ReloadHalt_Empty",
+	"ReloadStartTime", "InsertShellTime", "ReloadFinishWait", "FireDelay", "Recoil", "Chamberable",
+}
+for _, spec in ipairs(replacements) do
+	local replacement = load(spec.class)
+	local donor = load("cw_cotz_gamma_" .. spec.donor)
+	checkAmmo(spec.class, replacement)
+	assert(replacement.Primary.Ammo == spec.ammo and replacement.Primary.ClipSize == spec.clip, spec.class)
+	assert(replacement.Damage == spec.damage and replacement.AimSpread == spec.aim, spec.class)
+	assert(replacement.HipSpread == spec.hip and replacement.VelocitySensitivity == spec.velocity, spec.class)
+	assert(replacement.MaxSpreadInc == spec.maxSpread and replacement.SpreadPerShot == spec.spreadPerShot, spec.class)
+	assert(replacement.SpreadCooldown == 0.2, spec.class)
+	for _, field in ipairs(donorFields) do
+		assert(replacement[field] == donor[field], spec.class .. " should keep the donor's " .. field)
+	end
+end
 
 local classDirectory = "lua/weapons/"
-local replacementModels = {}
 local weaponCategories = {}
 for class in lfs.dir(classDirectory) do
 	local file = io.open(classDirectory .. class .. "/shared.lua")
@@ -129,10 +172,7 @@ for class in lfs.dir(classDirectory) do
 				assert(replacement.Animations[action] == sequence, class .. " " .. action)
 			end
 			assert(replacement.FireSound == donor.FireSound and replacement.ReloadSpeed == donor.ReloadSpeed, class)
-			assert(replacement.Primary.Ammo ~= "20x70MM" and replacement.Damage > 0, class)
-			local key = replacement.ViewModel .. ":" .. replacement.Primary.Ammo
-			assert(not replacementModels[key], class .. " duplicates " .. tostring(replacementModels[key]))
-			replacementModels[key] = class
+			assert(replacement.Damage > 0, class)
 		end
 	end
 end
@@ -150,7 +190,7 @@ for _, folder in ipairs({"newweapons", "miscweapons"}) do
 	end
 end
 assert(load("cw_cotz_gamma_mp5").Category == "GAMMA Weapons (9x19mm)")
-assert(load("cw_cotz_gamma_toz106").Category == "GAMMA Weapons (.410 Bore)")
+assert(load("cw_cotz_gamma_toz106").Category == "GAMMA Weapons (20 Gauge)")
 
 local rechambered = load("cw_cotz_gamma_bizon_762x25")
 assert(rechambered.Primary.Ammo == "7.62x25MM")
@@ -183,11 +223,11 @@ assert(sks.Primary.Ammo == "7.62x39MM" and sks.Primary.ClipSize == 10)
 local sks545 = load("cw_saigasport545")
 assert(sks545.Primary.Ammo == "5.45x39MM" and sks545.Primary.ClipSize == 10)
 local mts255 = load("cw_lax410s")
-assert(mts255.Primary.ClipSize == 5 and mts255.Primary.Ammo == ".45 ACP -41-" and not mts255.Chamberable)
+assert(mts255.Primary.ClipSize == 5 and mts255.Primary.Ammo == "20x70MM" and not mts255.Chamberable)
 local vssk = load("cw_vssk")
 assert(vssk.Primary.Ammo == "12.7x55mm" and vssk.Primary.ClipSize == 5 and vssk.Damage == 650)
 assert(load("cw_cotz_gamma_l96a1m").Primary.Ammo == ".338 Lapua", "AWSM uses .338 Lapua")
-assert(load("cw_m1911chic").FireModes[1] == "auto" and SWEP.Damage == 180 and SWEP.Primary.Ammo == ".45 ACP")
+assert(load("cw_m1911chic").FireModes[1] == "auto" and SWEP.Damage == 70 and SWEP.Primary.Ammo == ".45 ACP")
 for _, pair in ipairs({
 	{"cw_sten", "cw_cotz_gamma_uzi_micro"},
 	{"cw_sterling", "cw_cotz_gamma_uzi_mini"},

@@ -1,11 +1,11 @@
 AddCSLuaFile()
-include("weapons/cw_cotz_gamma_fal_aus/shared.lua")
+include("weapons/cw_cotz_gamma_fal_sa58_osw/shared.lua")
 
-SWEP.PrintName = "SA-58"
+SWEP.PrintName = "SA-58 OSW"
 SWEP.Category = "STALKER Weapons"
 SWEP.CotzGammaHands = true
 
-SWEP.Primary.ClipSize = 20
+SWEP.Primary.ClipSize = 30
 SWEP.Primary.DefaultClip = 0
 SWEP.Primary.Ammo = "7.62x51MM"
 SWEP.FireModes = {"auto", "semi"}

@@ -1,7 +1,7 @@
 ITEM.name = "Ithaca M37 Stakeout"
-ITEM.description = "Ithaca M37 Stakeout, chambered for .410 buckshot."
+ITEM.description = "Ithaca M37 Stakeout, chambered for 20-gauge buckshot."
 ITEM.longdesc = "A cut-down Ithaca with a pistol grip, its tube shortened to fit a narrower 20-gauge shell."
-ITEM.category = "GAMMA Weapons (.410 Bore)"
+ITEM.category = "GAMMA Weapons (20 Gauge)"
 
 ITEM.model = "models/cotz/gamma/world/w_ithacam37_stakeout_20x70.mdl"
 
@@ -9,9 +9,8 @@ ITEM.price = 13500
 ITEM.width = 6
 ITEM.height = 1
 ITEM.unloadedweight = 2.26
-ITEM.bulletweight = 0.015
+ITEM.bulletweight = 0.031
 
-ITEM.previousAmmo = "20x70MM"
 ITEM.class = "cw_cotz_gamma_ithacam37_stakeout_20x70"
 ITEM.weaponCategory = "primary"
 ITEM.noBusiness = true

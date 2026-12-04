@@ -225,7 +225,7 @@ end
 
 local AMMO_VARIANTS = {
 	HP = "Hollow Point", AP = "Armor Piercing", SG = "Slug", TR = "Trishot",
-	DT = "Dart", MG = "Magnum Buck", ["41"] = "Magnum Buck",
+	DT = "Dart", MG = "Magnum Buck",
 }
 
 function ix.itemProperties.GetAmmoNames(item, weapon)
@@ -239,7 +239,9 @@ function ix.itemProperties.GetAmmoNames(item, weapon)
 		for _, attachment in ipairs(slot.atts or {}) do attachments[attachment] = true end
 	end
 	for subtype, definition in pairs(ix.weapontables and ix.weapontables.ammosubtypes or {}) do
-		if attachments[definition.uID] then allowed[baseAmmo .. " -" .. subtype .. "-"] = true end
+		if attachments[definition.uID] then
+			allowed[definition.ammo or (baseAmmo .. " -" .. subtype .. "-")] = true
+		end
 	end
 	local names, seen = {}, {}
 	for _, definition in pairs(ix.item.list) do

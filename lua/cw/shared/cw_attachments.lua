@@ -63,6 +63,14 @@ function CustomizableWeaponry:registerAttachment(tbl)
 	local cvName = "cw_att_" .. tbl.name .. "_cl"
 	
 	if CLIENT then
+		local iconPath = "cotz/attachmenticons/" .. tbl.name .. ".png"
+		if file.Exists("materials/" .. iconPath, "GAME") then
+			local icon = Material(iconPath, "smooth")
+			if not icon:IsError() then
+				tbl.displayIconMaterial = icon
+			end
+		end
+
 		CreateClientConVar(cvName, CustomizableWeaponry.giveAllAttachmentsOnSpawn, true, true)
 	end
 	

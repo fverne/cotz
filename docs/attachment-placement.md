@@ -108,6 +108,15 @@ models with compiled collision where available in `cotz_general`. Fitted GAMMA o
 ship without compiled collision. When physics initialization fails, `ix_item` builds box
 collision from the selected model's bounds.
 
+## Attachment icons
+
+The separate `cotz_attachmenticons` addon supplies the inventory art and CW customization cards.
+Mount it on the server and clients. Each PNG in `materials/cotz/attachmenticons/` is named for its
+CW attachment ID. Inventory items reference the PNG through `ITEM.img`. The addon's `index.csv`
+records the GAMMA atlas, source rectangle and caption edits. After regenerating attachment items,
+restore their image paths with the `cotz_assets` task `2026-12-04-gamma-attachment-icons`
+(`scripts/build_addon.py COTZ ADDON_DIR --apply-items`).
+
 ## Batch generation
 
 Run `cotz_attachment_batch all`, or name classes such as `cotz_attachment_batch cw_9a91 cw_gepardpdw`.

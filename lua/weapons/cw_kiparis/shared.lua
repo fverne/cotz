@@ -5,7 +5,7 @@ SWEP.PrintName = "OTs-02 Kiparis"
 SWEP.Category = "STALKER Weapons"
 SWEP.CotzGammaHands = true
 
-SWEP.Primary.ClipSize = 20
+SWEP.Primary.ClipSize = 30
 SWEP.Primary.DefaultClip = 0
 SWEP.Primary.Ammo = "9x18MM"
 SWEP.FireModes = {"auto", "semi"}

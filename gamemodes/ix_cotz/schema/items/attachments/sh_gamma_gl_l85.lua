@@ -15,4 +15,4 @@ ITEM.attachSlot = 4
 ITEM.repairCost = ITEM.price / 100 * 1
 
 ITEM.upgradeIcon = Material("cotz/gamma_icons/customize.png")
-ITEM.img = ix.util.GetMaterial("cotz/ui/icons/attachment_m203.png")
+ITEM.img = ix.util.GetMaterial("cotz/attachmenticons/md_gamma_gl_l85.png")

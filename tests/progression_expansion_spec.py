@@ -15,6 +15,12 @@ MERGED_FIREARM_STOCK_STEPS = {
     ("haggler", "v3/pact-cqb/toz66short/stock"),
     ("smartass", "v3/nato-cqb/m3super90/stock"),
     ("vesper", "v3/pact-rifles/ak74/stock"),
+    # Stock steps for guns whose sale moved to an earlier step when removed guns were replaced.
+    ("gasket", "v3/sidearms/glock17/stock"),
+    ("gasket", "v3/sidearms/taurusjudge/stock"),
+    ("gasket", "v3/sidearms/swmodel29/stock"),
+    ("gasket", "v3/sidearms/deagle44/stock"),
+    ("gasket", "v3/sidearms/m1911chic/stock"),
 }
 
 
@@ -34,7 +40,7 @@ class ProgressionExpansionTests(unittest.TestCase):
         # Definitions and pools have been hand-tuned since generation, so the files are the source of truth.
         # Do not regenerate them with expand_progression.py; it would revert those edits.
         _, count = expansion.outputs()
-        self.assertEqual(count, 228)
+        self.assertEqual(count, 223)
 
     def test_ammunition_unlocks_survive_regeneration(self):
         contacts = deepcopy(self.data["contacts"])

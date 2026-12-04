@@ -4,7 +4,7 @@ ix.randomitems.tables["task_reward_ammo_01"] = {
     {250,  {"9x18"}},
     {250,  {"762x25"}},
     {250,  {"45acp"}},
-    {250,  {"45acp41"}},
+    {250,  {"20x70"}},
 }
 
 ix.randomitems.tables["task_reward_ammo_01_small"] = { 
@@ -12,7 +12,7 @@ ix.randomitems.tables["task_reward_ammo_01_small"] = {
     {500, {"9x18", {["quantity"] = 50}}},
     {500, {"762x25", {["quantity"] = 30}}},
     {500, {"45acp", {["quantity"] = 50}}},
-    {500, {"45acp41", {["quantity"] = 10}}},
+    {500, {"20x70", {["quantity"] = 10}}},
 }
 
 ix.randomitems.tables["task_reward_ammo_01_aphp"] = { 
@@ -24,7 +24,7 @@ ix.randomitems.tables["task_reward_ammo_01_aphp"] = {
     {250,  {"762x25hp", {["quantity"] = 30}}},
     {250,  {"45acpap", {["quantity"] = 50}}},
     {250,  {"45acphp", {["quantity"] = 50}}},
-    {250,  {"45acp41", {["quantity"] = 10}}}, -- doesnt have ap or hp
+    {250,  {"20x70", {["quantity"] = 10}}}, -- doesnt have ap or hp
 }
 
 ix.randomitems.tables["task_reward_ammo_02"] = { 

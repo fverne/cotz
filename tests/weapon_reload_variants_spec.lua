@@ -25,7 +25,7 @@ local weapon = {
 	GetOwner = function(self) return self.Owner end,
 	RefreshInventoryAmmo = function() end,
 	SetNextPrimaryFire = function(self, time) self.nextPrimaryFire = time end,
-	SetNextSecondaryFire = function() end,
+	SetNextSecondaryFire = function(self, time) self.nextSecondaryFire = time end,
 	SetReloadGestureStart = function(self, time) self.gestureStart = time end,
 	SetReloadGestureEnd = function(self, time) self.gestureEnd = time end,
 	SetReloadGestureStage = function(self, stage) self.gestureStage = stage end,
@@ -433,3 +433,58 @@ weapon:Deploy()
 assert(drawCalls == 2 and weapon.viewModelHolstered)
 weapon:RecoverViewModelFromHolster()
 assert(drawCalls == 3, "a replayed Deploy still recovers the holstered viewmodel")
+
+environment.IsFirstTimePredicted = function() return true end
+weapon.DeployTime = 1
+weapon.DeployReadyTime = 0.5
+weapon.DrawSpeed = 2
+weapon:Deploy()
+assert(weapon.nextPrimaryFire == now + 0.25 and weapon.nextSecondaryFire == now + 0.25)
+assert(weapon.ReloadWait == now + 0.25 and weapon.HolsterWait == now + 0.25)
+assert(weapon.drawEndsAt == now + 0.5, "a ready time leaves the full draw animation running")
+
+weapon.DrawSpeed = 1
+weapon.DeployReadyTime = nil
+weapon.DeployTime_Empty = 0.75
+weapon.clip = 0
+weapon:Deploy()
+assert(weapon.ReloadWait == now + 0.75 and weapon.drawEndsAt == now + 0.75)
+weapon.clip = 1
+weapon:Deploy()
+assert(weapon.ReloadWait == now + 1 and weapon.drawEndsAt == now + 1)
+
+local playerFile = assert(io.open("gamemodes/helix/gamemode/core/meta/sh_player.lua", "r"))
+local playerSource = playerFile:read("*a")
+playerFile:close()
+local schemaFile = assert(io.open("gamemodes/ix_cotz/schema/sh_hooks.lua", "r"))
+local schemaSource = schemaFile:read("*a")
+schemaFile:close()
+
+local raiseTimer
+local player = {
+	vars = {keepraised = true},
+	SteamID64 = function() return "player" end,
+	GetNetVar = function(self, key) return self.vars[key] end,
+	SetNetVar = function(self, key, value) self.vars[key] = value end,
+	IsRestricted = function() return false end,
+}
+local playerEnvironment = {
+	meta = player,
+	Schema = {},
+	IsValid = environment.IsValid,
+	timer = {
+		Create = function(_, delay) raiseTimer = delay end,
+		Remove = function() raiseTimer = nil end,
+	},
+}
+local setRaised = assert(playerSource:match("(function meta:SetWepRaised%b().-\n\tend)"))
+assert(load(setRaised:gsub("!", "not "), nil, "t", playerEnvironment))()
+local switchRaised = assert(schemaSource:match("(local function getSwitchRaiseDelay.-\nend)\n\nfunction Schema:PlayerSwitchWeapon"))
+assert(load(switchRaised, nil, "t", playerEnvironment))()
+
+player:SetWepRaised(true, weapon)
+assert(raiseTimer == 1, "an ordinary raise still uses Helix's delay")
+playerEnvironment.Schema:PlayerWeaponChanged(player, weapon)
+assert(raiseTimer == nil and player.vars.canShoot, "a raised CW switch hands timing to Deploy")
+playerEnvironment.Schema:PlayerWeaponChanged(player, {})
+assert(raiseTimer == 1, "other weapons still use Helix's delay")

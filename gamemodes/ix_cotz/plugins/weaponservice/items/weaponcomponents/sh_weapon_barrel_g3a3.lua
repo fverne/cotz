@@ -1,6 +1,6 @@
-ITEM.name = "G3A3 Barrel"
-ITEM.description = "A replacement barrel prepared for the G3A3."
-ITEM.longdesc = "The mounting surfaces are cut for the G3A3. A technician fits this barrel together with a matching receiver to rebuild the weapon."
+ITEM.name = "SA-58 AUS Barrel"
+ITEM.description = "A replacement barrel prepared for the SA-58 AUS."
+ITEM.longdesc = "The mounting surfaces are cut for the SA-58 AUS. A technician fits this barrel together with a matching receiver to rebuild the weapon."
 
 ITEM.model = "models/illusion/eftcontainers/weaponparts.mdl"
 

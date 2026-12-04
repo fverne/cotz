@@ -11,11 +11,13 @@ ROOT = Path(__file__).resolve().parents[1]
 MIGRATION = "gamemodes/ix_cotz/schema/libs/sh_firearm_migration.lua"
 ITEMS = ROOT / "gamemodes/ix_cotz/schema/items/newweapons"
 COMPONENTS = ROOT / "gamemodes/ix_cotz/plugins/weaponservice/items/weaponcomponents"
+AMMO = ITEMS.with_name("newammo")
 
 PRINTER = """
 SERVER = true
 ix, Schema = {}, {}
-mysql = {module = arg[1], RawQuery = function(_, query) print(query) end}
+ix.data = {Get = function() end, Set = function() end}
+mysql = {module = arg[1], RawQuery = function(_, query, callback) if not callback then print(query) end end}
 sql = {TableExists = function() return arg[2] == "existing" end}
 SortedPairs = pairs
 dofile("%s")
@@ -50,7 +52,7 @@ class FirearmMigrationSpec(unittest.TestCase):
 
         migration = (ROOT / MIGRATION).read_text().split("local RENAME_TABLES")[0]
         for item in set(re.findall(r'^\s*\w+ = "(\w+)",$', migration, re.M)):
-            if item == "sks_545":
+            if item in {"sks_545", "saiga12"}:
                 continue
             path = ITEMS / f"sh_{item}.lua"
             if not path.exists():
@@ -68,7 +70,11 @@ class FirearmMigrationSpec(unittest.TestCase):
                 self.assertIn(f'["Arguments"] = "{weapon_class}@@0"', source, item)
 
     def test_existing_item_rows_keep_their_state(self):
-        renames = re.findall(r'^\t(\w+) = "(\w+)",$', (ROOT / MIGRATION).read_text(), re.M)
+        definitions = (ROOT / MIGRATION).read_text().split("local RENAME_TABLES")[0]
+        renames = [
+            (bare or quoted, new)
+            for bare, quoted, new in re.findall(r'^\t(?:(\w+)|\["(\w+)"\]) = "(\w+)",$', definitions, re.M)
+        ]
         self.assertIn(("fort12", "fort17"), renames)
         self.assertIn(("glock17_bruder", "glock17"), renames)
         self.assertIn(("glock18", "glock19"), renames)
@@ -94,7 +100,9 @@ class FirearmMigrationSpec(unittest.TestCase):
                 self.assertEqual(rows, [(index, ident, 5, 7, 2, data) for index, ident in enumerate(expected)])
 
         for old, new in renames:
-            directory = COMPONENTS if old.startswith("weapon_") else ITEMS
+            directory = AMMO if new.startswith("338lapua") or new == "20x70" else (
+                COMPONENTS if old.startswith("weapon_") else ITEMS
+            )
             self.assertFalse((directory / f"sh_{old}.lua").exists(), old)
             self.assertTrue((directory / f"sh_{new}.lua").is_file(), new)
 

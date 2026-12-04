@@ -10,7 +10,6 @@ local RENAMES = {
 	ij600 = "toz106_m1",
 	l115 = "awsm",
 	lax410s = "mts255",
-	m16a4 = "m4a1",
 	m1911chic = "grizzly",
 	m1928 = "thompson1921",
 	m3super90 = "mp133",
@@ -43,7 +42,7 @@ local SUPERSEDED_IDS = {
 local INTERIM_IDS = {
 	beretta_m9a3 = "m9a3",
 	grizzly_winmag = "grizzly",
-	m4a1_burst = "m4a1",
+	m4a1_burst = "m16a4",
 	winchester1300 = "toz194",
 	an94_n = "an94",
 	f2000_competitor = "f2000",
@@ -71,20 +70,171 @@ local INTERIM_IDS = {
 	weapon_receiver_saigasemi = "weapon_receiver_sks",
 }
 
-local RENAME_TABLES = {SUPERSEDED_IDS, INTERIM_IDS, RENAMES}
+local AMMO_RENAMES = {
+	["45acp41"] = "20x70",
+	gamma_300winmag = "338lapua",
+	gamma_300winmagap = "338lapuaap",
+	gamma_300winmaghp = "338lapuahp",
+}
+
+local RENAME_TABLES = {SUPERSEDED_IDS, INTERIM_IDS, RENAMES, AMMO_RENAMES}
 local ORIGINAL_IDS = {}
 for oldID, newID in pairs(RENAMES) do
 	ORIGINAL_IDS[newID] = oldID
 end
 
+-- Guns that were removed, and the former M4A1 item that is the M16A4 again. Unlike the renames above, these are
+-- converted a single time, so a later item may reuse an old ID. Owned copies of removed guns are bought back
+-- instead (see BUYBACKS); this table still covers vendor stock, pending rewards and the dropped-item pool.
+-- fromAmmo marks a stored load of a calibre the new gun does not take; clip is set when the new magazine holds
+-- fewer rounds than the old one.
+local REPLACEMENTS = {
+	dp28 = {id = "rpk16", fromAmmo = "7.62x54MMR"},
+	kp31 = {id = "skorpion_9x19", clip = 20},
+	lugerp08 = {id = "p99"},
+	m1917 = {id = "tokarev", fromAmmo = ".45 ACP"},
+	m4a1 = {id = "m16a4"},
+	mateba = {id = "deagle44"},
+	mp40 = {id = "mp34", clip = 20},
+	mr96 = {id = "mp412"},
+	sw500 = {id = "deagle", fromAmmo = ".500 Magnum"},
+	swmodel29 = {id = "deagle44"},
+	swr8 = {id = "mp412", clip = 6},
+	taurusjudge = {id = "grizzly", fromAmmo = ".45 ACP"},
+	w1895 = {id = "winchester1873", fromAmmo = "7.62x54MMR"},
+}
+local REPLACEMENT_FLAG = "firearmReplacements2026"
+
+-- The removed definitions' prices and calibres, kept to pay owners what Gasket would have paid for them.
+local BUYBACKS = {
+	dp28 = {price = 35600, ammo = "7.62x54MMR", barrel = 180, receiver = 200},
+	kp31 = {price = 9600, ammo = "9x19MM", barrel = 120, receiver = 135},
+	lugerp08 = {price = 4250, ammo = "9x19MM", barrel = 60, receiver = 75},
+	m1917 = {price = 850, ammo = ".45 ACP", barrel = 40, receiver = 50},
+	mateba = {price = 14000, ammo = ".44 Magnum", barrel = 120, receiver = 135},
+	mp40 = {price = 7200, ammo = "9x19MM", barrel = 90, receiver = 100},
+	mr96 = {price = 8400, ammo = ".357 Magnum", barrel = 90, receiver = 100},
+	sw500 = {price = 19000, ammo = ".500 Magnum", barrel = 150, receiver = 170},
+	swmodel29 = {price = 12500, ammo = ".44 Magnum", barrel = 120, receiver = 135},
+	swr8 = {price = 12000, ammo = ".357 Magnum", barrel = 120, receiver = 135},
+	taurusjudge = {price = 6800, ammo = ".45 ACP", barrel = 120, receiver = 135},
+	w1895 = {price = 17500, ammo = "7.62x54MMR", barrel = 60, receiver = 75},
+}
+local BUYBACK_SCALE = 0.3 -- Gasket's buyScale
+
+-- Retired optics, each pointed at a GAMMA optic of similar magnification. item is the retired inventory item.
+local OPTICS = {
+	md_rmr = {to = "md_gamma_d0cter", power = 1, item = "trijiconrmr"},
+	md_reflex = {to = "md_gamma_romeo8", power = 1, item = "kingarmsmr"},
+	md_kobra = {to = "md_gamma_ekp8_18", power = 1, item = "kobra"},
+	md_microt1 = {to = "md_gamma_aim_acro", power = 1, item = "microt1"},
+	md_eotech = {to = "md_gamma_uh2", power = 1, item = "eotech"},
+	md_cmore = {to = "md_gamma_he510", power = 1, item = "cmore"},
+	md_aimpoint = {to = "md_gamma_point_aimpro", power = 1, item = "aimpoint"},
+	md_schmidt_shortdot = {to = "md_gamma_zf3x", power = 2.5, item = "shortdot"},
+	md_acog = {to = "md_gamma_specter", power = 4, item = "acog"},
+	md_pso1 = {to = "md_gamma_po4x34", power = 4, item = "pso1"},
+	md_psothermal = {to = "md_gamma_po4x34", power = 4},
+	md_nightforce_nxs = {to = "md_gamma_leupold", power = 8, item = "nightforce"},
+	cw_anomaly_1p29 = {to = "md_gamma_susat", power = 4, item = "anomaly_attachment_1p29"},
+	cw_anomaly_mosin = {to = "md_gamma_zf3x", power = 3.5, item = "anomaly_attachment_mosin"},
+}
+local OPTIC_ITEMS = {}
+for _, optic in pairs(OPTICS) do
+	if optic.item then
+		OPTIC_ITEMS[optic.item] = "gamma_optic_" .. string.sub(optic.to, #"md_gamma_" + 1)
+		REPLACEMENTS[optic.item] = {id = OPTIC_ITEMS[optic.item]}
+	end
+end
+-- GAMMA sights that may stand in when a gun cannot take the preferred replacement, grouped by magnification.
+local STAND_INS = {
+	{power = 1, "d0cter", "romeo8", "ekp8_18", "aim_acro", "uh2", "he510", "point_aimpro", "1p63", "1p76",
+		"1p87", "0kp2", "kemper", "mepro", "p1x42", "pk6", "hco", "lco1", "aim_2k"},
+	{power = 2.8, "1p78"},
+	{power = 3, "zf3x", "xps3_magnifier"},
+	{power = 4, "specter", "po4x34", "susat", "wpn_addon_scope_zf4"},
+	{power = 6, "posp", "ps320", "razor_gen2"},
+	{power = 8, "leupold"},
+	{power = 10, "razor_gen3", "marchf"},
+}
+local MAXIMUM_POWER_RATIO = 2
+local RETURNED_OPTICS_KEY = "cotzReturnedOptics"
+
 ix.firearmMigration = {}
 
 function ix.firearmMigration.ResolveID(id)
-	return SUPERSEDED_IDS[id] or INTERIM_IDS[id] or RENAMES[id] or id
+	return SUPERSEDED_IDS[id] or INTERIM_IDS[id] or RENAMES[id] or AMMO_RENAMES[id] or id
 end
 
 function ix.firearmMigration.OriginalID(id)
 	return ORIGINAL_IDS[id] or id
+end
+
+-- The weapon part IDs of each removed gun, pointed at the parts of its replacement.
+local function replacementFor(id)
+	local entry = REPLACEMENTS[id]
+	if entry then return entry.id, entry end
+
+	local prefix, weaponID = string.match(id, "^(weapon_%a+_)(.+)$")
+	-- The former M4A1's parts already carry the M16A4 ID.
+	if prefix and REPLACEMENTS[weaponID] and weaponID ~= "m4a1" then
+		return prefix .. ix.firearmMigration.OriginalID(REPLACEMENTS[weaponID].id)
+	end
+end
+
+-- The replacement for a retired optic that a gun definition accepts: the preferred one, or else the closest
+-- magnification. A dot sight never becomes a scope, or the reverse. Returns nothing when the gun takes neither.
+local function fitOptic(optic, item)
+	local accepted = item and item.validAttachments or {}
+	if table.HasValue(accepted, optic.to) then return optic.to end
+
+	local best, bestRatio
+	for _, group in ipairs(STAND_INS) do
+		local ratio = math.max(group.power, optic.power) / math.min(group.power, optic.power)
+		local closer = not bestRatio or ratio < bestRatio
+		if closer and ratio <= MAXIMUM_POWER_RATIO and (group.power == 1) == (optic.power == 1) then
+			for _, slug in ipairs(group) do
+				if table.HasValue(accepted, "md_gamma_" .. slug) then
+					best, bestRatio = "md_gamma_" .. slug, ratio
+					break
+				end
+			end
+		end
+	end
+
+	return best
+end
+
+-- Points the retired optics fitted in a saved instance at replacements. One the gun cannot take stays fitted as
+-- the preferred replacement, where it can still be detached.
+function ix.firearmMigration.ConvertAttachments(uniqueID, data)
+	local changed = false
+	for index, id in ipairs(data and data.attachments or {}) do
+		if OPTICS[id] then
+			data.attachments[index] = fitOptic(OPTICS[id], ix.item.list[uniqueID]) or OPTICS[id].to
+			changed = true
+		end
+	end
+
+	return changed
+end
+
+-- Returns the replacement ID and updates the saved instance data for its ammunition, or nothing.
+function ix.firearmMigration.Replace(id, data)
+	local replacement, entry = replacementFor(id)
+	if not replacement then return end
+
+	local rounds = tonumber(data and data.ammo) or 0
+	if entry and rounds > 0 then
+		if entry.fromAmmo then
+			data.convertedFromAmmo = entry.fromAmmo
+		end
+		if entry.clip and rounds > entry.clip then
+			data.limitStoredAmmo = true
+		end
+	end
+
+	return replacement
 end
 
 function ix.firearmMigration.RemapKeys(rows)
@@ -105,10 +255,14 @@ function ix.firearmMigration.RemapKeys(rows)
 end
 
 if SERVER then
-	local function remapRewards(rewards)
+	local function remapRewards(rewards, replaceRemoved)
 		local changed = false
 		for _, reward in ipairs(rewards or {}) do
 			local replacement = ix.firearmMigration.ResolveID(reward.item)
+			if replaceRemoved then
+				replacement = ix.firearmMigration.Replace(replacement, reward.data) or replacement
+				changed = ix.firearmMigration.ConvertAttachments(replacement, reward.data) or changed
+			end
 			if replacement ~= reward.item then
 				reward.item = replacement
 				changed = true
@@ -142,13 +296,32 @@ if SERVER then
 		end
 	end
 
+	local function replaceStockKeys(rows)
+		local replacements = {}
+		for id in pairs(rows) do
+			replacements[id] = replacementFor(id)
+		end
+		for oldID, newID in pairs(replacements) do
+			if rows[newID] == nil then
+				rows[newID] = rows[oldID]
+			end
+			rows[oldID] = nil
+		end
+
+		return next(replacements) ~= nil
+	end
+
 	function ix.firearmMigration.MigrateCharacter(character)
 		reconcileMTS255Loadout(character)
+		local replaceRemoved = not character:GetData(REPLACEMENT_FLAG)
 
 		local stock = table.Copy(character:GetVendorStock())
 		local stockChanged = false
 		for _, rows in pairs(stock) do
 			if ix.firearmMigration.RemapKeys(rows) then
+				stockChanged = true
+			end
+			if replaceRemoved and replaceStockKeys(rows) then
 				stockChanged = true
 			end
 		end
@@ -160,7 +333,7 @@ if SERVER then
 		local offersChanged = false
 		for _, offer in pairs(offers) do
 			for _, choice in ipairs(offer.choices or {}) do
-				if remapRewards(choice.items) then
+				if remapRewards(choice.items, replaceRemoved) then
 					offersChanged = true
 				end
 			end
@@ -172,7 +345,7 @@ if SERVER then
 		local workshop = character:GetData("weaponWorkshop")
 		if workshop and workshop.pending then
 			workshop = table.Copy(workshop)
-			if remapRewards(workshop.pending) then
+			if remapRewards(workshop.pending, replaceRemoved) then
 				character:SetData("weaponWorkshop", workshop)
 			end
 		end
@@ -180,19 +353,237 @@ if SERVER then
 		local record = ix.progression.GetCharacterProgression(character)
 		local progressionChanged = false
 		for _, line in pairs(record.lines) do
-			if remapRewards(line.pendingRewards) then
+			if remapRewards(line.pendingRewards, replaceRemoved) then
 				progressionChanged = true
 			end
 		end
 		if progressionChanged then
 			ix.progression.SetCharacterProgression(character, record)
 		end
+
+		if replaceRemoved then
+			character:SetData(REPLACEMENT_FLAG, true)
+		end
 	end
 
+	-- The dropped-item pool is saved per map, so its one-time conversion is flagged per map too.
 	function ix.firearmMigration.MigrateDroppedItems(items)
+		local replaceRemoved = not ix.data.Get(REPLACEMENT_FLAG)
 		for _, item in ipairs(items) do
 			item[1] = ix.firearmMigration.ResolveID(item[1])
+			if replaceRemoved then
+				item[2] = item[2] or {}
+				item[1] = ix.firearmMigration.Replace(item[1], item[2]) or item[1]
+				ix.firearmMigration.ConvertAttachments(item[1], item[2])
+			end
 		end
+		if replaceRemoved then
+			ix.data.Set(REPLACEMENT_FLAG, true)
+		end
+	end
+
+	local function itemPrice(uniqueID)
+		local item = uniqueID and ix.item.list[uniqueID]
+
+		return item and item.price or 0
+	end
+
+	local function loadedAmmoValue(data, calibre)
+		local rounds = tonumber(data.ammo) or 0
+		if rounds <= 0 then return 0 end
+
+		if data.ammoRechamber then
+			calibre = data.ammoRechamber.ammotypeName
+		end
+		local subtype = string.upper(data.ammoType or "")
+		local alternate = ix.weapontables.ammosubtypes and ix.weapontables.ammosubtypes[subtype]
+		if alternate and alternate.ammo and calibre == alternate.baseAmmo then
+			calibre = alternate.ammo
+			subtype = ""
+		end
+
+		local ammoType = ix.weapontables.ammotypes[(string.gsub(calibre, " %-%w+%-$", ""))]
+		if not ammoType then return 0 end
+
+		local box = ix.item.list[ammoType.uID .. string.lower(subtype)] or ix.item.list[ammoType.uID]
+		if not box then return 0 end
+
+		return box.price * rounds / box.ammoAmount
+	end
+
+	-- What Gasket would pay for a removed gun or one of its parts, or nothing for any other item.
+	-- Loaded rounds and fitted suppressors leave with the gun, so they are paid for at the same rate.
+	function ix.firearmMigration.BuybackValue(id, data)
+		local kind, weaponID = string.match(id, "^weapon_(%a+)_(.+)$")
+		local buyback = BUYBACKS[weaponID or id]
+		if not buyback then return end
+
+		if kind then
+			return buyback[kind] and math.floor(buyback[kind] * BUYBACK_SCALE)
+		end
+
+		local condition = math.Clamp(data.durability or 100, 5, 100) / 100
+		local total = math.floor(buyback.price * condition * BUYBACK_SCALE)
+		for _, attachmentID in ipairs(data.attachments or {}) do
+			-- Retired optics have no definition any more; their replacements are handed back instead.
+			local attachment = ix.weapontables.attachments[attachmentID]
+			total = total + math.floor(itemPrice(attachment and attachment.uID) * BUYBACK_SCALE)
+		end
+
+		return total + math.floor(loadedAmmoValue(data, buyback.ammo) * BUYBACK_SCALE)
+	end
+
+	-- The inventory's owner, or for shared storage and the floor, the last character to handle the item.
+	local function rowOwner(row)
+		local inventoryOwner = tonumber(row.inventory_owner)
+		if inventoryOwner and inventoryOwner > 0 then return inventoryOwner end
+
+		local itemOwner = tonumber(row.character_id)
+		if itemOwner and itemOwner > 0 then return itemOwner end
+	end
+
+	local function buyBackRow(row, owner, value)
+		mysql:RawQuery(string.format("UPDATE ix_characters SET money = COALESCE(money, 0) + %d WHERE id = %d",
+			value, owner))
+
+		local query = mysql:Delete("ix_items")
+			query:Where("item_id", row.item_id)
+		query:Execute()
+
+		print(string.format("[firearm buyback] character %d paid %d RU for %s (item %s)",
+			owner, value, row.unique_id, row.item_id))
+	end
+
+	local function owe(owed, owner, optic)
+		owed[owner] = owed[owner] or {}
+		table.insert(owed[owner], "gamma_optic_" .. string.sub(optic.to, #"md_gamma_" + 1))
+	end
+
+	-- Refits a kept gun's retired optics. One the new gun cannot take goes back to the owner; with nobody to
+	-- return it to, it stays fitted, where the next holder can detach it.
+	local function refitOptics(uniqueID, data, owner, owed)
+		local item = ix.item.list[uniqueID]
+		local attachments, changed = {}, false
+		for _, id in ipairs(data.attachments or {}) do
+			local optic = OPTICS[id]
+			if not optic then
+				attachments[#attachments + 1] = id
+			else
+				local fitted = fitOptic(optic, item)
+				if fitted or not owner then
+					attachments[#attachments + 1] = fitted or optic.to
+				else
+					owe(owed, owner, optic)
+				end
+				changed = true
+			end
+		end
+		if changed then
+			data.attachments = attachments
+		end
+
+		return changed
+	end
+
+	local function convertItemRow(row, owed)
+		local data = util.JSONToTable(row.data or "") or {}
+		local owner = rowOwner(row)
+		local value = ix.firearmMigration.BuybackValue(row.unique_id, data)
+		if value then
+			if not owner then return end
+
+			for _, id in ipairs(data.attachments or {}) do
+				if OPTICS[id] then owe(owed, owner, OPTICS[id]) end
+			end
+			buyBackRow(row, owner, value)
+
+			return
+		end
+
+		local uniqueID = OPTIC_ITEMS[row.unique_id]
+			or (row.unique_id == "m4a1" and REPLACEMENTS.m4a1.id)
+			or row.unique_id
+		local refitted = refitOptics(uniqueID, data, owner, owed)
+		if uniqueID == row.unique_id and not refitted then return end
+
+		local query = mysql:Update("ix_items")
+			query:Update("unique_id", uniqueID)
+			if refitted then
+				query:Update("data", util.TableToJSON(data))
+			end
+			query:Where("item_id", row.item_id)
+		query:Execute()
+	end
+
+	-- Optics are saved on the character row and handed over once its inventory is loaded.
+	local function saveOwedOptics(owner, optics)
+		local query = mysql:Select("ix_characters")
+			query:Select("data")
+			query:Where("id", owner)
+			query:Callback(function(rows)
+				if not rows or not rows[1] then return end
+
+				local data = util.JSONToTable(rows[1].data or "") or {}
+				data[RETURNED_OPTICS_KEY] = table.Add(data[RETURNED_OPTICS_KEY] or {}, optics)
+
+				local update = mysql:Update("ix_characters")
+					update:Update("data", util.TableToJSON(data))
+					update:Where("id", owner)
+				update:Execute()
+				print(string.format("[firearm buyback] character %d is owed %s", owner, table.concat(optics, ", ")))
+			end)
+		query:Execute()
+	end
+
+	local function convertItemRows(rows)
+		local owed = {}
+		for _, row in ipairs(rows or {}) do
+			convertItemRow(row, owed)
+		end
+		for owner, optics in pairs(owed) do
+			saveOwedOptics(owner, optics)
+		end
+		ix.data.Set(REPLACEMENT_FLAG .. "Items", true, false, true)
+	end
+
+	-- Hands over optics owed from the conversion. Whatever does not fit is tried again on the next load.
+	function ix.firearmMigration.ReturnOptics(client, character)
+		local optics = character:GetData(RETURNED_OPTICS_KEY)
+		if not optics then return end
+
+		local inventory = character:GetInventory()
+		local waiting = {}
+		for _, uniqueID in ipairs(optics) do
+			if not inventory:Add(uniqueID) then
+				waiting[#waiting + 1] = uniqueID
+			end
+		end
+		character:SetData(RETURNED_OPTICS_KEY, #waiting > 0 and waiting or nil)
+
+		if #waiting > 0 then
+			client:Notify("Make room in your inventory and rejoin to collect your remaining optics.")
+		else
+			client:Notify("Your old optics have been exchanged. The replacements are in your inventory.")
+		end
+	end
+
+	function ix.firearmMigration.ReplaceRemovedItemRows()
+		if ix.data.Get(REPLACEMENT_FLAG .. "Items", false, false, true) then return end
+
+		local ids = {"'m4a1'"}
+		for id in SortedPairs(BUYBACKS) do
+			ids[#ids + 1] = "'" .. id .. "'"
+			ids[#ids + 1] = "'weapon_barrel_" .. id .. "'"
+			ids[#ids + 1] = "'weapon_receiver_" .. id .. "'"
+		end
+		for id in SortedPairs(OPTIC_ITEMS) do
+			ids[#ids + 1] = "'" .. id .. "'"
+		end
+
+		mysql:RawQuery("SELECT item_id, unique_id, data, character_id, (SELECT character_id FROM ix_inventories"
+			.. " WHERE ix_inventories.inventory_id = ix_items.inventory_id) AS inventory_owner FROM ix_items"
+			.. " WHERE unique_id IN (" .. table.concat(ids, ", ") .. ") OR data LIKE '%\"attachments\"%'",
+			convertItemRows)
 	end
 
 	function Schema:DatabaseConnected()
@@ -208,5 +599,6 @@ if SERVER then
 		end
 		mysql:RawQuery("UPDATE ix_items SET unique_id = CASE unique_id " .. table.concat(cases, " ")
 			.. " END WHERE unique_id IN (" .. table.concat(ids, ", ") .. ")")
+		ix.firearmMigration.ReplaceRemovedItemRows()
 	end
 end

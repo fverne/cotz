@@ -91,7 +91,7 @@ PLUGIN:Register("spoor", {
 			step = "v3/slow-rifles/sako85",
 			terms = {nil, 1, "SELLONLY", 1, 48, 1},
 		},
-		w1895 = {
+		winchester1873 = {
 			step = "v3/slow-rifles/w1895",
 			terms = {nil, 1, "SELLONLY", 1, 48, 1},
 		},
@@ -135,7 +135,7 @@ PLUGIN:Register("spoor", {
 			terms = {nil, 4, "SELLONLY", 4, 48, 1},
 			unchained = true,
 		},
-		["762x51"] = {
+		gamma_792x33 = {
 			step = "v3/slow-rifles/sako85/ammo",
 			terms = {nil, 4, "SELLONLY", 4, 48, 1},
 			unchained = true,
@@ -195,11 +195,11 @@ PLUGIN:Register("spoor", {
 		{
 			id = "v3/slow-rifles/sako85nato",
 			branch = "slow-rifles",
-			name = "Sako 85 NATO",
+			name = "Kar98k 5.56",
 			kind = "delivery",
 			requires = {"v3/slow-rifles/mp18"},
-			briefing = "For the NATO Sako 85, I need this delivery. Check the list before deciding what to bring back. I like sitting with a choice for a while; people sometimes mistake that for having nothing to say about it.",
-			completion = "You can purchase the NATO Sako now. The supplies are all here; take your time with the choice.",
+			briefing = "For the 5.56 Kar98k, I need this delivery. Check the list before deciding what to bring back. I like sitting with a choice for a while; people sometimes mistake that for having nothing to say about it.",
+			completion = "You can purchase the 5.56 Kar98k now. The supplies are all here; take your time with the choice.",
 			requirements = {
 				{pool = "town_expansion_4b2888b79c97", quantity = 1, mode = "any"},
 			},
@@ -215,7 +215,7 @@ PLUGIN:Register("spoor", {
 			name = "5.56x45mm",
 			kind = "delivery",
 			requires = {"v3/slow-rifles/sako85nato"},
-			briefing = "The Sako shoots 5.56 in this version, and I'd have nothing for it. Bring this order and I'll stock the rounds. Take your time; the weather around here isn't going to change on your account.",
+			briefing = "The Kar98k shoots 5.56 in this version, and I'd have nothing for it. Bring this order and I'll stock the rounds. Take your time; the weather around here isn't going to change on your account.",
 			completion = "5.56x45 is on the shelf. Good for a small animal at a decent distance, if you've the patience to wait for one.",
 			requirements = {
 				{pool = "town_expansion_4b2888b79c97", quantity = 1, mode = "any"},
@@ -230,11 +230,11 @@ PLUGIN:Register("spoor", {
 		{
 			id = "v3/slow-rifles/obrez/stock",
 			branch = "slow-rifles",
-			name = "Sako 85 NATO stock increase",
+			name = "Kar98k 5.56 stock increase",
 			kind = "delivery",
 			requires = {"v3/slow-rifles/sako85nato"},
-			briefing = "I'd like to increase your NATO Sako reserve. These supplies raise its stock allowance. Having an earlier rifle available can matter more than hurrying to discuss the next one.",
-			completion = "Your NATO Sako capacity is larger. Actual stock still refills normally.",
+			briefing = "I'd like to increase your 5.56 Kar98k reserve. These supplies raise its stock allowance. Having an earlier rifle available can matter more than hurrying to discuss the next one.",
+			completion = "Your 5.56 Kar98k capacity is larger. Actual stock still refills normally.",
 			requirements = {
 				{pool = "town_expansion_4b2888b79c97", quantity = 1, mode = "any"},
 			},
@@ -347,7 +347,7 @@ PLUGIN:Register("spoor", {
 			name = "Mosin Nagant stock increase",
 			kind = "delivery",
 			requires = {"v3/slow-rifles/mosin"},
-			briefing = "Before the other Sako, there's a Mosin reserve order. Complete this list for a larger allowance. A familiar option doesn't become less useful because someone has begun asking about a different rifle.",
+			briefing = "Before the other Kar98k, there's a Mosin reserve order. Complete this list for a larger allowance. A familiar option doesn't become less useful because someone has begun asking about a different rifle.",
 			completion = "Your Mosin stock capacity is increased. Refill remains as usual.",
 			requirements = {
 				{pool = "town_expansion_2453b1622777", quantity = 1, mode = "any"},
@@ -367,11 +367,11 @@ PLUGIN:Register("spoor", {
 		{
 			id = "v3/slow-rifles/sako85",
 			branch = "slow-rifles",
-			name = "Sako 85",
+			name = "Kar98k",
 			kind = "delivery",
 			requires = {"v3/slow-rifles/mosin", "v3/slow-rifles/sako85/stock"},
-			briefing = "This Sako 85 has its own purchase request. Read the current list rather than remembering the earlier Sako arrangement. I have made enough mistakes from recognising something too quickly to recommend that approach.",
-			completion = "The Sako 85 is available to buy. This request is complete in its own right.",
+			briefing = "This Kar98k has its own purchase request. Read the current list rather than remembering the earlier Kar98k arrangement. I have made enough mistakes from recognising something too quickly to recommend that approach.",
+			completion = "The Kar98k is available to buy. This request is complete in its own right.",
 			requirements = {
 				{pool = "town_expansion_2453b1622777", quantity = 2, mode = "any"},
 				{pool = "town_expansion_a64750b77a87", quantity = 1, mode = "random"},
@@ -385,11 +385,11 @@ PLUGIN:Register("spoor", {
 		{
 			id = "v3/slow-rifles/sako85/ammo",
 			branch = "slow-rifles",
-			name = "7.62x51mm",
+			name = "7.92x33mm",
 			kind = "delivery",
 			requires = {"v3/slow-rifles/sako85"},
-			briefing = "The Sako 85 is a calm rifle, and 7.62x51 suits it. Bring this order and I'll put rounds aside for it. I like a rifle that doesn't need explaining.",
-			completion = "7.62x51 is available now. A good round for someone prepared to wait. Come back and tell me what you saw, if you'd like.",
+			briefing = "The Kar98k takes 7.92x33. Bring this order and I'll put those rounds aside. I like a rifle that doesn't need explaining.",
+			completion = "7.92x33 is available now. A good round for someone prepared to wait. Come back and tell me what you saw, if you'd like.",
 			requirements = {
 				{pool = "town_expansion_2453b1622777", quantity = 1, mode = "any"},
 			},
@@ -403,11 +403,11 @@ PLUGIN:Register("spoor", {
 		{
 			id = "v3/slow-rifles/w1895/stock",
 			branch = "slow-rifles",
-			name = "Sako 85 stock increase",
+			name = "Kar98k stock increase",
 			kind = "delivery",
 			requires = {"v3/slow-rifles/sako85"},
-			briefing = "I'd like more room in your Sako reserve before the Winchester. The supplies are here on the order. It doesn't require bringing a rifle back or proving you used the last purchase.",
-			completion = "Sako reserve capacity increased. The stock will refill through the ordinary arrangement.",
+			briefing = "I'd like more room in your Kar98k reserve before the Winchester. The supplies are here on the order. It doesn't require bringing a rifle back or proving you used the last purchase.",
+			completion = "Kar98k reserve capacity increased. The stock will refill through the ordinary arrangement.",
 			requirements = {
 				{pool = "town_expansion_2453b1622777", quantity = 1, mode = "any"},
 				{pool = "town_expansion_707d65dea71d", quantity = 1, mode = "any"},
@@ -426,11 +426,11 @@ PLUGIN:Register("spoor", {
 		{
 			id = "v3/slow-rifles/w1895",
 			branch = "slow-rifles",
-			name = "Winchester 1895",
+			name = "Winchester 1873",
 			kind = "delivery",
 			requires = {"v3/slow-rifles/sako85", "v3/slow-rifles/w1895/stock"},
-			briefing = "For the Winchester 1895, bring this hunting-supply request. I enjoy watching someone examine a rifle without being told what they should admire first. We can get the supply agreement finished and leave you to that.",
-			completion = "The Winchester 1895 is open for purchase. I'll let you have a look without commentary.",
+			briefing = "For the Winchester 1873, bring this hunting-supply request. I enjoy watching someone examine a rifle without being told what they should admire first. We can get the supply agreement finished and leave you to that.",
+			completion = "The Winchester 1873 is open for purchase. I'll let you have a look without commentary.",
 			requirements = {
 				{pool = "town_expansion_2453b1622777", quantity = 2, mode = "any"},
 				{pool = "town_expansion_67b16c2b8dd0", quantity = 1, mode = "random"},
@@ -444,7 +444,7 @@ PLUGIN:Register("spoor", {
 		{
 			id = "v3/slow-rifles/obrezmalfunction/stock",
 			branch = "slow-rifles",
-			name = "Winchester 1895 stock increase",
+			name = "Winchester 1873 stock increase",
 			kind = "delivery",
 			requires = {"v3/slow-rifles/w1895"},
 			briefing = "This smaller order increases the Winchester reserve. Bring the whole list back here. I like having useful things available without needing another persuasive account of why they should be.",
@@ -454,7 +454,7 @@ PLUGIN:Register("spoor", {
 				{pool = "town_expansion_707d65dea71d", quantity = 1, mode = "any"},
 			},
 			stock = {
-				items = {"w1895"},
+				items = {"winchester1873"},
 				bonus = 1,
 			},
 			intermissionFor = "v3/slow-rifles/obrezmalfunction",
@@ -531,7 +531,7 @@ PLUGIN:Register("spoor", {
 			name = "SV-98 stock increase",
 			kind = "delivery",
 			requires = {"v3/slow-rifles/sv98"},
-			briefing = "I'd like the SV-98 reserve increased before the Henry. Bring the listed supplies. Keeping a rifle in the allowance doesn't decide how often you must take it out.",
+			briefing = "I'd like the SV-98 reserve increased before the .44 Winchester. Bring the listed supplies. Keeping a rifle in the allowance doesn't decide how often you must take it out.",
 			completion = "Your SV-98 stock capacity is larger. It refills normally when stock arrives.",
 			requirements = {
 				{pool = "town_expansion_2453b1622777", quantity = 2, mode = "any"},
@@ -557,11 +557,11 @@ PLUGIN:Register("spoor", {
 		{
 			id = "v3/slow-rifles/lax44",
 			branch = "slow-rifles",
-			name = "Henry Lever Action X Model .44",
+			name = "Winchester 1873 .44",
 			kind = "delivery",
 			requires = {"v3/slow-rifles/sv98", "v3/slow-rifles/lax44/stock"},
-			briefing = "The Henry .44 has this purchase request. Read the list before setting out. I sometimes prefer leaving a decision until I've finished eating; equipment will still be equipment afterwards, without the hurry I've brought to it.",
-			completion = "The Henry .44 is open for purchase. The order is done; you needn't rush the next decision.",
+			briefing = "The .44 Winchester .44 has this purchase request. Read the list before setting out. I sometimes prefer leaving a decision until I've finished eating; equipment will still be equipment afterwards, without the hurry I've brought to it.",
+			completion = "The .44 Winchester .44 is open for purchase. The order is done; you needn't rush the next decision.",
 			requirements = {
 				{pool = "town_expansion_2453b1622777", quantity = 3, mode = "any"},
 				{pool = "town_expansion_26dee0f0dae1", quantity = 2, mode = "any"},
@@ -604,11 +604,11 @@ PLUGIN:Register("spoor", {
 		{
 			id = "v3/slow-rifles/l115/stock",
 			branch = "slow-rifles",
-			name = "Henry Lever Action X Model .44 stock increase",
+			name = "Winchester 1873 .44 stock increase",
 			kind = "delivery",
 			requires = {"v3/slow-rifles/lax44"},
-			briefing = "Before the AWSM, this delivery increases your Henry reserve. It is capacity for the rifle already available. Make the choice about another purchase when you've had a look at the actual stock.",
-			completion = "Your Henry stock allowance has increased. The reserve remains on its ordinary refill.",
+			briefing = "Before the AWSM, this delivery increases your .44 Winchester reserve. It is capacity for the rifle already available. Make the choice about another purchase when you've had a look at the actual stock.",
+			completion = "Your .44 Winchester stock allowance has increased. The reserve remains on its ordinary refill.",
 			requirements = {
 				{pool = "town_expansion_2453b1622777", quantity = 2, mode = "any"},
 				{pool = "town_expansion_26dee0f0dae1", quantity = 1, mode = "any"},
@@ -710,11 +710,11 @@ PLUGIN:Register("spoor", {
 		{
 			id = "v3/slow-rifles/trg42",
 			branch = "slow-rifles",
-			name = "SAKO TRG-42",
+			name = "DVL-10 Saboteur",
 			kind = "delivery",
 			requires = {"v3/slow-rifles/l115", "v3/slow-rifles/trg42/stock"},
-			briefing = "The TRG-42 is the final purchase arrangement here. Bring all the requested field supplies back. I'm glad to finish a long sequence without needing a conclusion about what sort of person you are now. We can simply have done the work.",
-			completion = "The TRG-42 is available to purchase. That completes the rifle arrangements. Sit a while if you want.",
+			briefing = "The DVL-10 is the final purchase arrangement here. Bring all the requested field supplies back. I'm glad to finish a long sequence without needing a conclusion about what sort of person you are now. We can simply have done the work.",
+			completion = "The DVL-10 is available to purchase. That completes the rifle arrangements. Sit a while if you want.",
 			requirements = {
 				{pool = "town_expansion_2453b1622777", quantity = 4, mode = "any"},
 				{pool = "town_expansion_f90cbd1a38e0", quantity = 3, mode = "any"},

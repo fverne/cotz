@@ -5,8 +5,8 @@
 Anomaly models, reload timings, optics and inventory cameras as configured on November 24, 2026.
 The models and sounds come from `cotz_general`. The materials come from `cotz_wepmats`.
 
-The live test copies are in the **Anomaly Reskins** category. See the
-[in-game testing instructions](../../../docs/anomaly-reskin.md) to try them alongside the legacy firearms.
+The later **Anomaly Reskins** test copies are archived alongside the standalone Anomaly guns.
+See the [reskin guide](../../../docs/anomaly-reskin.md) for the archived test classes and item IDs.
 
 Review any newer edits to the affected weapon and item definitions before copying the backup over
 them. To restore all backed-up definitions, run this command from the repository root.

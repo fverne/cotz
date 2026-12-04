@@ -1,6 +1,6 @@
-ITEM.name = "LR-300 Receiver"
-ITEM.description = "A replacement receiver prepared for the LR-300."
-ITEM.longdesc = "The action housing and its fitted mechanism are matched to the LR-300. A technician fits this receiver together with a matching barrel to rebuild the weapon."
+ITEM.name = "M4A1 Receiver"
+ITEM.description = "A replacement receiver prepared for the M4A1."
+ITEM.longdesc = "The action housing and its fitted mechanism are matched to the M4A1. A technician fits this receiver together with a matching barrel to rebuild the weapon."
 
 ITEM.model = "models/illusion/eftcontainers/weaponparts.mdl"
 

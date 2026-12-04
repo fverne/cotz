@@ -43,9 +43,9 @@ ix.backgrounds["alcoholic_light"] = {
 	name = "Alcoholic (Light)",
 	description = "You started drinking when you were young and could never kick the habit.".. 
 	"\n\nStarting Equipment:"..
-	"\n  1x Contender (.45 ACP, .410 Magnum Buck) (Damaged)"..
+	"\n  1x Contender (.45 ACP, 20-gauge Buckshot) (Damaged)"..
 	"\n  15x rounds of .45 ACP"..
-	"\n  10x rounds of .410 Magnum Buck"..
+	"\n  10x rounds of 20-gauge Buckshot"..
 	"\n  1x Ochakovo Beer, 2l (Almost Full)"..
 	"\n  1x Baltika no 7, 900ml"..
 	"\n  1x Damaged Bag with Supplies"..
@@ -56,7 +56,7 @@ ix.backgrounds["alcoholic_light"] = {
 		character:GetInventory():Add("suit_anorak", 1, {["durability"] = 85})
 		character:GetInventory():Add("g2contender", 1, {["durability"] = 50})
 		character:GetInventory():Add("45acp", 1, {["quantity"] = 15})
-		character:GetInventory():Add("45acp41", 1, {["quantity"] = 10})
+		character:GetInventory():Add("20x70", 1, {["quantity"] = 10})
 		character:GetInventory():Add("drink_bottlebeer_1", 1, {["quantity"] = 3})
 		character:GetInventory():Add("drink_canbeer_5", 1)
 		character:GetInventory():Add("bagrubles", 1, {["quantity"] = 500})
@@ -152,9 +152,9 @@ ix.backgrounds["addict_light"] = {
 	name = "Addict (Light)",
 	description = "You lived a luxury life, but a sudden turn of events made you go to the zone.".. 
 	"\n\nStarting Equipment:"..
-	"\n  1x Contender (.45 ACP, .410 Magnum Buck) (Damaged)"..
+	"\n  1x Contender (.45 ACP, 20-gauge Buckshot) (Damaged)"..
 	"\n  15x rounds of .45 ACP"..
-	"\n  10x rounds of .410 Magnum Buck"..
+	"\n  10x rounds of 20-gauge Buckshot"..
 	"\n  1x Ochakovo Beer, 2l (Almost Full)"..
 	"\n  1x Baltika no 7, 900ml"..
 	"\n  1x Damaged Bag with Supplies"..
@@ -167,7 +167,7 @@ ix.backgrounds["addict_light"] = {
 		character:GetInventory():Add("suit_anorak", 1, {["durability"] = 85})
 		character:GetInventory():Add("g2contender", 1, {["durability"] = 50})
 		character:GetInventory():Add("45acp", 1, {["quantity"] = 20})
-		character:GetInventory():Add("45acp41", 1, {["quantity"] = 20})
+		character:GetInventory():Add("20x70", 1, {["quantity"] = 20})
 		character:GetInventory():Add("drink_bottlebeer_1", 1, {["quantity"] = 3})
 		character:GetInventory():Add("drink_canbeer_5", 1)
 		character:GetInventory():Add("bagrubles", 1, {["quantity"] = 1000})
@@ -242,7 +242,7 @@ ix.backgrounds["mobpawn"] = {
 	"\n  1x Anorak"..
 	"\n  1x Damaged Bag with Supplies"..
 	"\n  1x G2 Contender"..
-	"\n  30x .410 Magnum Buck"..
+	"\n  30x 20-gauge Buckshot"..
 	"\n  1000 Rubles",
 
 	OnCreated = function(client, character) 
@@ -251,7 +251,7 @@ ix.backgrounds["mobpawn"] = {
 		character:GetInventory():Add("bagrubles", 1, {["quantity"] = 1000})
 		character:GetInventory():Add("kit_newchar", 1)
 		character:GetInventory():Add("g2contender", 1, {["durability"] = 35})
-		character:GetInventory():Add("45acp41", 1, {["quantity"] = 30})
+		character:GetInventory():Add("20x70", 1, {["quantity"] = 30})
 	end,
 	OnLoaded = function(character)
 		--local client = character:GetPlayer()  

@@ -1,6 +1,6 @@
-ITEM.name = "MP34 Barrel"
-ITEM.description = "A replacement barrel prepared for the MP34."
-ITEM.longdesc = "The mounting surfaces are cut for the MP34. A technician fits this barrel together with a matching receiver to rebuild the weapon."
+ITEM.name = "Kiparis (9x19mm) Barrel"
+ITEM.description = "A replacement barrel prepared for the Kiparis (9x19mm)."
+ITEM.longdesc = "The mounting surfaces are cut for the Kiparis (9x19mm). A technician fits this barrel together with a matching receiver to rebuild the weapon."
 
 ITEM.model = "models/illusion/eftcontainers/weaponparts.mdl"
 

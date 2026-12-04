@@ -1,12 +1,10 @@
 # Anomaly CW2.0 inventory weapons
 
-The 82 regular `anomaly_<id>` inventory items cover the installed Anomaly pack's firearms and launcher
-variants without a regular CotZ counterpart. They equip the pack's VM-recoil SWEPs and use its world
-models and inventory cameras. The pack's SWEPs, including their bases, live in `lua/weapons/cw_anomaly_*`.
-Install the Anomaly CW2.0 content in `cotz_general` and `cotz_wepmats` alongside CotZ to supply the
-models, sounds, materials, attachment and projectile entities, and sound registrations. The items are
-available through administrator item spawning and have no business, loot, vendor, reward or progression
-entries.
+The 82 standalone `anomaly_<id>` firearm and launcher items are in
+[`archive/items/anomaly/`](../archive/items/anomaly/). The SWEPs are in
+[`archive/weapons/anomaly/`](../archive/weapons/anomaly/). The items equip the pack's VM-recoil SWEPs
+and use its world models and inventory cameras. Restored guns use the models, sounds and materials in
+`cotz_general` and `cotz_wepmats`, alongside the attachment and projectile entities in this repository.
 
 ## Balance
 
@@ -39,9 +37,9 @@ can be removed with **Detach**.
 The Kar98k, G43, RPG-7 and Gauss rifle have no equivalent CotZ pack ammunition. The M79 and RG-6 have
 no CotZ inventory ammunition supply.
 
-The 307 debug inventory definitions were removed. Helix skips saved instances whose item definitions
-are missing. Existing debug rows in a database can be recovered by restoring their definitions before
-loading an affected inventory. The regular `anomaly_<id>` and existing CotZ weapon IDs are still registered.
+Helix skips saved instances whose item definitions are missing, including the 307 previously removed
+debug items and the archived `anomaly_<id>` firearms. Existing rows can be recovered by restoring their
+definitions before loading the affected inventory.
 
 Run `tests/run.sh anomaly_inventory weapon_world_attachments anomaly_reskin` for the catalogue,
 installation and reskin checks.

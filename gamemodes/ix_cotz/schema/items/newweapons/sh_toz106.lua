@@ -1,5 +1,5 @@
 ITEM.name = "TOZ-106"
-ITEM.description = "A compact, magazine-fed bolt-action shotgun chambered for .410 buckshot."
+ITEM.description = "A compact, magazine-fed bolt-action shotgun chambered for 20-gauge buckshot."
 ITEM.longdesc = "The stock folds beneath the action. Its short barrel and two-round magazine make the weapon compact enough to carry folded."
 ITEM.model = "models/cotz/gamma/world/w_toz106.mdl"
 ITEM.exRender = true
@@ -10,7 +10,7 @@ ITEM.width = 4
 ITEM.price = 4000
 ITEM.height = 1
 
-ITEM.bulletweight = 0.015
+ITEM.bulletweight = 0.031
 ITEM.unloadedweight = 2.4
 
 

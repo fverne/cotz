@@ -13,7 +13,7 @@ local AMMO_CATEGORIES = {
 	["7.62x25MM"] = "7.62x25mm",
 	["23x75MM"] = "23x75mm",
 	["9x21MM"] = "9x21mm",
-	[".45 ACP -41-"] = ".410 Bore",
+	["20x70MM"] = "20 Gauge",
 	[".357 Magnum"] = ".357 Magnum",
 	["12.7x55mm"] = "12.7x55mm",
 	["5.7x28MM"] = "5.7x28mm",
@@ -21,9 +21,8 @@ local AMMO_CATEGORIES = {
 	[".338 Lapua"] = ".338 Lapua",
 	["Gauss Battery"] = "Gauss",
 	["OG-7B Rocket"] = "Rockets",
-	[".300 Win Mag"] = ".300 Win Mag",
 }
 
-return function(ammo)
-	return "GAMMA Weapons (" .. (AMMO_CATEGORIES[ammo] or ammo) .. ")"
+return function(ammo, category)
+	return (category or "GAMMA Weapons") .. " (" .. (AMMO_CATEGORIES[ammo] or ammo) .. ")"
 end

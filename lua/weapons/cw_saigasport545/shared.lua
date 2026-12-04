@@ -11,7 +11,7 @@ SWEP.Primary.Ammo = "5.45x39MM"
 SWEP.FireModes = {"semi"}
 SWEP.Primary.Automatic = false
 
-SWEP.Damage = 82
+SWEP.Damage = 70
 SWEP.Shots = 1
 SWEP.FireDelay = 0.08
 SWEP.Recoil = 1.9

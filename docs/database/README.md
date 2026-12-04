@@ -79,3 +79,70 @@ component IDs stay compatible with components already in circulation.
 
 Deploy this change to all servers sharing the database at the same time and restart them so the
 connection hook runs against the same set of item definitions on every server.
+
+### One-time buyback of removed firearms
+
+The same file handles the removed guns once, flagged `firearmReplacements2026`. These are not permanent
+renames, so a later item may reuse an old ID.
+
+On database connection every owned copy of a removed gun is deleted and its character is paid what Gasket
+would have paid: 30% of the old price, scaled by durability (minimum 5%). Fitted suppressors and loaded rounds
+are paid at 30% too, and a fitted optic is returned as its GAMMA replacement. Removed barrels and receivers pay 30% of their old price. The owner is the inventory's
+character, or otherwise the last character to handle the item (shared containers and the floor). Items no
+character has handled stay in the table and never load. Each payment is printed to the server console.
+Players get no in-game notice. The former merged `m4a1` item becomes `m16a4`.
+
+### Retired ammunition
+
+The firearm migration maps saved .410 boxes to 20-gauge buckshot and .300 Winchester Magnum boxes to the
+corresponding .338 Lapua load. It keeps the saved stack quantities and remaps pending rewards, drops and vendor
+stock through the same item-ID mapping. Loaded rounds count as the replacement calibre. The Contender's saved
+alternate-load code now selects 20 gauge.
+
+### Retired optics
+
+The same pass replaces every non-GAMMA optic. The old items and definitions are gone.
+
+| Old optic | Replacement |
+| --- | --- |
+| Trijicon RMR | Docter Sight III (1x) |
+| King Arms MR | SIG Romeo8 (1x) |
+| Kobra | EKP 8-18 (1x) |
+| Aimpoint Micro T1 | Aimpoint ACRO P-1 (1x) |
+| EOTech | Vortex UH-1 Gen II (1x) |
+| C-More | Holosun HE510C (1x) |
+| Aimpoint CompM4 | Aimpoint PRO (1x) |
+| Schmidt ShortDot (2.5x) | ZF 3x |
+| PU scope (3.5x) | ZF 3x |
+| ACOG (4x) | ELCAN SpecterDR |
+| PSO-1, PSO-T (4x) | PO4x34 |
+| 1P29 (4x) | SUSAT |
+| Nightforce NXS (8x) | Leupold Mark 8 |
+
+A fitted optic becomes the listed replacement, or else the closest GAMMA magnification the gun accepts (never
+more than twice or half, and never swapping a dot for a scope). Otherwise the listed replacement is saved to
+the character and added to its inventory on load; if there is no room it is retried on the next load. Some guns
+accept no GAMMA sight and therefore have no optic option. `weapon_attachment_profiles.lua` still lists the old
+IDs for placement; item registration filters them out.
+
+Unclaimed copies are not paid for. Vendor stock, pending rewards and the dropped-item pool switch to a
+similar gun instead:
+
+| Removed ID | Becomes |
+| --- | --- |
+| `lugerp08` | `p99` |
+| `m1917` | `tokarev` |
+| `mr96`, `swr8` | `mp412` |
+| `swmodel29`, `mateba` | `deagle44` |
+| `taurusjudge` | `grizzly` |
+| `sw500` | `deagle` |
+| `kp31` | `skorpion_9x19` |
+| `mp40` | `mp34` |
+| `w1895` | `winchester1873` |
+| `dp28` | `rpk16` |
+| `m4a1` | `m16a4` |
+
+Vendor stock and pending rewards convert once per character, and the dropped-item pool once per map. The flags
+live in each server's `data` folder. Stop every server sharing the database before deploying, then start them
+one at a time: a running server would overwrite the paid money, and two starting together could pay twice.
+Back up the database first; the buyback is not reversible.

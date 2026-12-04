@@ -11,12 +11,12 @@ SWEP.Primary.Ammo = "9x19MM"
 SWEP.FireModes = {"auto", "3burst", "semi"}
 SWEP.Primary.Automatic = true
 
-SWEP.Damage = 56
+SWEP.Damage = 43
 SWEP.Shots = 1
-SWEP.FireDelay = 0.075
+SWEP.FireDelay = 0.12
 SWEP.Recoil = 1.1
 SWEP.SpeedDec = 5
-SWEP.AimSpread = 0.025
+SWEP.AimSpread = 0.035
 SWEP.HipSpread = 0.055
 SWEP.VelocitySensitivity = 3
 SWEP.MaxSpreadInc = 0.08

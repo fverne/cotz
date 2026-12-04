@@ -54,7 +54,7 @@ for poolID, rows in pairs(ix.randomitems.tables) do
 		if checkEntry(row[2][1], row[2][2], poolID) then pooled = pooled + 1 end
 	end
 end
-check(pooled > 700, "firearm loot and reward pools were inspected")
+check(pooled > 600, "firearm loot and reward pools were inspected")
 
 local fallback = read(plugins .. "randomitem/libs/sh_randomitems.lua"):match('"mp5a3",%s*{.-%["durability"%]%s*=%s*([%d.]+)')
 check(tonumber(fallback) >= MIN_DURABILITY and tonumber(fallback) <= MAX_DURABILITY,

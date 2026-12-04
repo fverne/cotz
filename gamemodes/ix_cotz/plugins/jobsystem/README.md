@@ -235,6 +235,10 @@ Reward weapons spawn at no more than 5% durability. Budget calculations value th
 `weaponReferenceDurability` in `definitions/sh_rewardsettings.lua`, not 100%, so the lower durability does
 not shrink job reward budgets. Keep that setting equal to the highest reward-pool weapon durability.
 
+Firearms awaiting a GAMMA replacement are excluded from new equipment reward choices and weapon
+reward kits. See `weaponRewardPlaceholders` in `definitions/sh_rewardsettings.lua` when adding a
+replacement and restoring its reward entries.
+
 Jobsystem owns repeatable reward preparation, hand-in choices, bonus accounting and stored claims.
 Town contacts configure rewards beside their jobs in `townnpcs/definitions/sh_<contact>.lua`.
 Reward lists are independent of vendor stock and purchase unlocks. NPC conversation/access checks

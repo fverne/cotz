@@ -1,6 +1,6 @@
-ITEM.name = "Sako 85 NATO Receiver"
-ITEM.description = "A replacement receiver prepared for the Sako 85 NATO."
-ITEM.longdesc = "The action housing and its fitted mechanism are matched to the Sako 85 NATO. A technician fits this receiver together with a matching barrel to rebuild the weapon."
+ITEM.name = "Karabiner 98k (5.56mm) Receiver"
+ITEM.description = "A replacement receiver prepared for the Karabiner 98k (5.56mm)."
+ITEM.longdesc = "The action housing and its fitted mechanism are matched to the Karabiner 98k (5.56mm). A technician fits this receiver together with a matching barrel to rebuild the weapon."
 
 ITEM.model = "models/illusion/eftcontainers/weaponparts.mdl"
 

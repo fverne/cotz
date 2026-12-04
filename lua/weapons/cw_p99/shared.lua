@@ -5,7 +5,7 @@ SWEP.PrintName = "P99"
 SWEP.Category = "STALKER Weapons"
 SWEP.CotzGammaHands = true
 
-SWEP.Primary.ClipSize = 15
+SWEP.Primary.ClipSize = 16
 SWEP.Primary.DefaultClip = 0
 SWEP.Primary.Ammo = "9x19MM"
 SWEP.FireModes = {"semi"}

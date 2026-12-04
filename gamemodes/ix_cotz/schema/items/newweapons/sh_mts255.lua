@@ -1,5 +1,5 @@
 ITEM.name = "MTS-255"
-ITEM.description = "A revolving shotgun chambered for .410 buckshot with a five-shell cylinder."
+ITEM.description = "A revolving shotgun chambered for 20-gauge buckshot with a five-shell cylinder."
 ITEM.longdesc = "The MTS-255 loads from the side through a swing-out cylinder. Loading each chamber by hand takes longer than changing a detachable magazine."
 ITEM.model = "models/cotz/gamma/world/w_eft_mts_255.mdl"
 ITEM.exRender = true
@@ -10,7 +10,7 @@ ITEM.price = 11000
 ITEM.width = 4
 ITEM.height = 1
 
-ITEM.bulletweight = 0.015
+ITEM.bulletweight = 0.031
 ITEM.unloadedweight = 3.45
 
 

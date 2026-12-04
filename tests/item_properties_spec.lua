@@ -188,7 +188,7 @@ check(rowsById(slowHealing)["effect/1"] == "Health restoration: +1.6% per 1 seco
 CLIENT = false
 LocalPlayer = function() return nil end
 dofile("gamemodes/ix_cotz/schema/libs/sh_weapontables.lua")
-for _, name in ipairs({"45acp", "45acpap", "45acphp", "45acp41"}) do
+for _, name in ipairs({"45acp", "45acpap", "45acphp", "20x70"}) do
 	local definition = item(root .. "newammo/sh_" .. name .. ".lua", "base_newammo")
 	definition.isAmmo = true
 	ix.item.list[name] = definition
@@ -199,11 +199,11 @@ local judgeAttachments = assert(judgeSource:match('SWEP.Attachments%s*=%s*(%b{})
 local judgeDefinition = {Primary = {Ammo = judgeAmmo}, Attachments = assert(load("return " .. judgeAttachments))()}
 weapons.Get = function() return judgeDefinition end
 local judgeRows = rowsById(gun)
-for _, name in ipairs({".45 ACP", ".45 ACP Hydro-Shok", ".45 ACP Armor-Piercing", ".410 Magnum Buck"}) do
+for _, name in ipairs({".45 ACP", ".45 ACP Hydro-Shok", ".45 ACP Armor-Piercing", "20x70mm Buckshot"}) do
 	check(judgeRows.cartridge:find(name, 1, true), "Judge lists compatible ammo item: " .. name)
 end
 check(not judgeRows.cartridge:find("-41-", 1, true), "engine subtype is hidden")
-local equippedJudge = {Primary = {Ammo = ".45 ACP -41-"}}
+local equippedJudge = {Primary = {Ammo = "20x70MM"}}
 gun.GetOwner = function() return {
 	IsPlayer = function() return true end, GetWeapon = function() return equippedJudge end,
 } end
@@ -212,10 +212,10 @@ check(rowsById(gun).cartridge == judgeRows.cartridge, "equipped variant retains 
 gun.GetOwner, gun.data.equip = nil, nil
 check(rowsById(gun).attachments == "Compatible attachments: None" and rowsById(gun).installedAttachments == nil,
 	"non-attachable firearm states no compatible attachments")
-gun.canAttach, gun.validAttachments = true, {"md_kobra", "md_pbs1", "md_unknown"}
+gun.canAttach, gun.validAttachments = true, {"md_gamma_ekp8_18", "md_pbs1", "md_unknown"}
 gun.data.attachments = {"md_pbs1"}
 rows = rowsById(gun)
-check(rows.attachments == "Compatible attachments:\n  Kobra Sight\n  PBS-1 Suppressor", "compatible attachments by name")
+check(rows.attachments == "Compatible attachments:\n  EKP 8-18\n  PBS-1 Suppressor", "compatible attachments by name")
 check(rows.installedAttachments == "Installed attachments:\n  PBS-1 Suppressor", "installed attachments by name")
 positions = {}
 for index, row in ipairs(ix.itemProperties.GetRows(gun)) do

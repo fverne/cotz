@@ -150,13 +150,21 @@ if CLIENT then
 end
 
 
+local function getSwitchRaiseDelay(client, weapon)
+	if IsValid(weapon) and weapon.CW20Weapon and not client:IsRestricted()
+		and not client:GetNetVar("forcedSequence") then
+		-- CW already gates attack input through its own deploy timer.
+		return 0
+	end
+end
+
 function Schema:PlayerWeaponChanged(client, weapon)
 	if (CLIENT) then
 		return
 	end
 	-- If player already had weapon raised
 	if (client:GetNetVar("keepraised",false)) then
-		client:SetWepRaised(client:GetNetVar("keepraised",false), weapon)
+		client:SetWepRaised(true, weapon, getSwitchRaiseDelay(client, weapon))
 		return true
 	end
 end
@@ -167,7 +175,7 @@ function Schema:PlayerSwitchWeapon(client, oldWeapon, weapon)
     if (SERVER) then
         if IsValid(client:GetActiveWeapon()) then
             if client:Alive() and client:GetActiveWeapon():GetClass() == "ix_hands" then
-                client:SetWepRaised(true, weapon)
+                client:SetWepRaised(true, weapon, getSwitchRaiseDelay(client, weapon))
             end
 
             client:SetNetVar("keepraised", client:IsWepRaised())

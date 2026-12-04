@@ -4,6 +4,7 @@ ITEM.longdesc = "A shorter version of the German MP5 submachinegun, mostly ident
 ITEM.model = "models/cotz/gamma/world/w_mp5_kurtz.mdl"
 ITEM.exRender = true
 ITEM.class = "cw_mp5k"
+ITEM.limitStoredAmmo = true
 ITEM.weaponCategory = "primary"
 ITEM.width = 2
 ITEM.price = 9500

@@ -20,7 +20,6 @@ CustomizableWeaponry.registerNewAmmo = CustomizableWeaponry.registerAmmo
 
 
 --SPECIAL
-CustomizableWeaponry:registerAmmo(".45 ACP -41-", ".410 Magnum Buck", 4, 8) -- Naughty
 
 --Regular Ammo
 CustomizableWeaponry:registerAmmo("7.62x25MM", "7.62x25MM Rounds", 7.62, 25)
@@ -47,7 +46,6 @@ CustomizableWeaponry:registerAmmo("12 Gauge", "12 Gauge Shells", 5, 10)
 CustomizableWeaponry:registerAmmo("20x70MM", "20x70mm Buckshot", 15.6, 70)
 CustomizableWeaponry:registerAmmo("23x75MM", "23x75mm Buckshot", 23, 75)
 CustomizableWeaponry:registerAmmo("7.92x33MM", "7.92x33mm Rounds", 7.92, 33)
-CustomizableWeaponry:registerAmmo(".300 Win Mag", ".300 Winchester Magnum Rounds", 7.82, 67)
 CustomizableWeaponry:registerAmmo("Gauss Battery", "Gauss Batteries", 8, 70)
 CustomizableWeaponry:registerAmmo("OG-7B Rocket", "OG-7B Rockets", 0, 0, DMG_BLAST)
 CustomizableWeaponry:registerAmmo(".700 Nitro Express", ".700 Nitro Express", 17.8, 89)
@@ -87,7 +85,6 @@ CustomizableWeaponry:registerAmmo("9x39MM -AP-", "9x39MM Rounds - Armor Piercing
 CustomizableWeaponry:registerAmmo("12.7x55mm", "12.7x55mm STs-130", 12.7, 55,DMG_AIRBOAT)
 CustomizableWeaponry:registerAmmo("9.3x64mm", "9.3x64mm 7N33", 9.3, 64,DMG_AIRBOAT)
 CustomizableWeaponry:registerAmmo("7.92x33MM -AP-", "7.92x33mm Rounds - Armor Piercing", 7.92, 33, DMG_AIRBOAT)
-CustomizableWeaponry:registerAmmo(".300 Win Mag -AP-", ".300 Winchester Magnum - Armor Piercing", 7.82, 67, DMG_AIRBOAT)
 CustomizableWeaponry:registerAmmo("12.7x55mm -AP-", "12.7x55mm Rounds - Armor Piercing", 12.7, 55, DMG_AIRBOAT)
 
 --HOLLOWPOINT AMMO
@@ -112,5 +109,4 @@ CustomizableWeaponry:registerAmmo("9x19MM -HP-", "9x19MM Rounds - Overpressure",
 CustomizableWeaponry:registerAmmo("9x21MM -HP-", "9x21MM Gyurza - Overpressure", 9, 21)
 CustomizableWeaponry:registerAmmo("9x39MM -HP-", "9x39MM Rounds - Overpressure", 9, 39)
 CustomizableWeaponry:registerAmmo("7.92x33MM -HP-", "7.92x33mm Rounds - Overpressure", 7.92, 33)
-CustomizableWeaponry:registerAmmo(".300 Win Mag -HP-", ".300 Winchester Magnum - Overpressure", 7.82, 67)
 CustomizableWeaponry:registerAmmo("12.7x55mm -HP-", "12.7x55mm Rounds - Overpressure", 12.7, 55)

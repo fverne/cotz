@@ -91,6 +91,7 @@ AddCSLuaFile("sh_attachments.lua")
 AddCSLuaFile("sh_cotzattachments.lua")
 AddCSLuaFile("sh_cotzlauncher.lua")
 AddCSLuaFile("cotz/attachment_policy.lua")
+AddCSLuaFile("cotz/firearm_spawnmenu.lua")
 AddCSLuaFile("cotz/weapon_attachment_profiles.lua")
 AddCSLuaFile("cotz_gamma/attachment_mounts.lua")
 AddCSLuaFile("cotz_gamma/model_variants.lua")
@@ -572,6 +573,10 @@ function SWEP:SetupDataTables()
 end
 
 function SWEP:GetDeployTime()
+	if self.DeployTime_Empty and self:Clip1() == 0 then
+		return self.DeployTime_Empty
+	end
+
 	return self.DeployTime
 end
 
@@ -608,7 +613,7 @@ function SWEP:Deploy()
 	self.dt.HolsterDelay = 0
 
 	local CT = CurTime()
-	local deployTime = CT + self:GetDeployTime() / self.DrawSpeed
+	local deployTime = CT + (self.DeployReadyTime or self:GetDeployTime()) / self.DrawSpeed
 
 	self:SetNextSecondaryFire(deployTime)
 	self:SetNextPrimaryFire(deployTime)
@@ -811,7 +816,6 @@ local SHOTGUN_GESTURE_AMMO = {
 	["12 Gauge"] = true,
 	["20x70MM"] = true,
 	["23x75MM"] = true,
-	[".45 ACP -41-"] = true,
 }
 
 function SWEP:PlayReloadGesture(startTime, endTime, stage)

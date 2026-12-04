@@ -210,16 +210,22 @@ base relationships. Entity and weapon framework paths likewise remain stable. Ne
 folders inside `items/` cannot be assumed to load recursively.
 
 Generated GAMMA firearms and launchers load from `newweapons/`. GAMMA melee items load from
-`miscweapons/`, with knives using COTZ's knife slot and poaching system. Their Items and Weapons
-spawn-menu categories group firearms by ammunition, launchers by rocket type, and melee weapons together.
+`miscweapons/`, with knives using COTZ's knife slot and poaching system.
+The Q menu’s Items and Weapons tabs group active GAMMA and legacy COTZ firearms by ammunition.
+When SWEPs share a world model and the same tuning and attachment choices, one Q-menu entry represents them.
+A different calibre, capacity, fire mode, or handling stat keeps a separate entry.
 Keep item categories aligned with the ammunition categories in `lua/cotz_gamma/categories.lua`.
 The 9A-91 retains its
 `gamma_wpn_9a91` item ID. Both `gamma_pm` and `gamma_pm_custom` use the roster's
 `wpn_pm_custom` source section.
 
 New GAMMA ports use `lua/cotz_gamma/actions.lua` for weapon-specific reload states and
-`lua/cotz_gamma/melee.lua` to configure melee weapons on `cw_cotz_melee_base`. CW renders a magnified
-fixed scope as a full-screen reticle using the port's magnification. Fixed 1x sights use the viewmodel
+`lua/cotz_gamma/melee.lua` to configure melee weapons on `cw_cotz_melee_base`.
+Firearms normally unlock at the end of their draw. The AK5C and SKS families set a `ready` time
+at the start of their final settling motion, and the MP-412 uses its shorter `emptyDeploy` time
+when drawn empty. Raising a CW firearm during a weapon switch uses CW's own deploy lock.
+CW renders a magnified fixed scope as a full-screen reticle using the port's magnification.
+Fixed 1x sights use the viewmodel
 lens. The assets ship in four addons. `cotz_gamma_nato_models` and `cotz_gamma_pact_models` hold each side's gun
 models, and `cotz_gamma_nato_matsounds` and `cotz_gamma_pact_matsounds` their materials and sounds. Pact covers
 Soviet, Russian, Warsaw Pact and other Eastern-bloc designs. Optics follow the side that designed them.
@@ -265,25 +271,31 @@ the asset tool `tools/gamma_audio` levels: a sound's Lua volume cannot exceed 1.
 second sound inside a sequence that chains two GAMMA clips, such as a shotgun's first shell after an empty start.
 `cotz_gamma/ammo.lua` fills CW's Ammo slot from the final calibre. Rifle and pistol ports use HP
 and AP, 12 gauge has slug, tri-shot, dart and magnum buck, and 23x75mm has buckshot and slug.
-The dedicated .410 loads, Gauss batteries and RPG rockets each use one ammunition type.
+The dedicated 20-gauge guns, Gauss batteries and RPG rockets each use one ammunition type.
 Press C (the context-menu binding) while the gun is idle to cycle its Ammo slot. The CW customization
 menu also shows this slot on inventory-managed guns. Optics and suppressors are managed through Helix
 inventory items. Switching ammo returns loaded rounds to their matching box.
 
 GAMMA shotgun definitions set pellet count and clump spread per model. The default loads fire nine
-pellets for 12-gauge and 23×75mm and five for .410 Magnum Buck.
+pellets for 12-gauge and 23×75mm and five for 20-gauge buckshot.
 
-Renamed legacy firearms use their GAMMA donor SWEP class directly, including its combat tuning, magazine
-capacity, calibre and fire modes. The AWSM uses .338 Lapua, and the 5.45x39mm SKS retains its separate
-class and calibre. Their inventory dimensions match the donor items.
+GAMMA ports use donor magazine sizes and shot delays where they keep the donor's chambering and action.
+Semi-only pistols use their equivalent pistol's cadence on master. Damage and aim spread use the closest
+master reference by chambering and barrel length. The AWSM and M98B use .338 Lapua, and the 5.45x39mm SKS
+retains its separate class and calibre.
 Firearms with new names use matching item filenames and migrate existing saves through
 `schema/libs/sh_firearm_migration.lua`. Converted items use their model names in the interface.
+Some GAMMA replacements instead keep their existing item ID and class: the legacy `shared.lua` includes the
+donor SWEP and then overrides COTZ damage, ammunition and magazine size. Owners of removed guns are paid for them
+a single time; see [database notes](database/README.md#one-time-buyback-of-removed-firearms).
 A filename can distinguish separately balanced items with the same model name. Their inventory model, icon
 camera and holstered PAC placement use the donor's art, and attachment fitting follows the donor model.
-The legacy and standalone guns that use the former 20-gauge ports fire COTZ .410 Magnum Buck
-(`.45 ACP -41-`). For items with a legacy calibre conversion, the first equip or character load unloads
-the stored rounds as their original ammunition. Existing 20-gauge ammo boxes still load
-from saves. The two Henry .410 items converge on one five-shell MTS-255 in the secondary slot.
+The former .410 ports fire 20-gauge buckshot (`20x70MM`). The Contender offers 20 gauge in its alternate
+ammo slot. The 6- and 12-round Saiga-12s and the 20-gauge Saiga share the Saiga model and have separate tuning.
+Saved .410 boxes migrate to 20 gauge. Saved .300 Winchester Magnum boxes migrate to the corresponding
+.338 Lapua load. For other legacy calibre conversions, the first equip or character load unloads the stored
+rounds as their original ammunition. The two former Henry items converge on one five-shell MTS-255 in the
+secondary slot.
 If the merged item conflicts with an equipped sidearm,
 that sidearm stays equipped and the MTS-255 stays in inventory. The PPSh uses the GAMMA drum model
 and its 71-round capacity. The standard SKS takes ten rounds of 7.62x39mm, and the `sks_545` takes
@@ -322,6 +334,13 @@ The workbook's existing-item comparator tab is reference data, not part of this 
 - `archive/items/`: former `old/` and `oldv2/` subfolders under kits, suits, and artifacts (89 files).
 - `archive/weapons/`: the superseded melee bases `tfa_nmrih_base`, `tfa_nmrimelee_base` and
   `cw_anomaly_melee_base`, replaced by `cw_cotz_melee_base`.
+- `archive/weapons/anomaly/` and `archive/items/anomaly/` hold the standalone Anomaly firearms and
+  launchers, the COTZ Anomaly reskins, and their inventory definitions. Anomaly throwables and the
+  GAMMA RPG-7 still use the shared `cw_anomaly_gun_base`.
+
+Helix skips saved items whose definitions are archived. Their database rows can be recovered by
+restoring the matching item and SWEP definitions. Restart the server and reconnect clients to load
+the updated set of definitions.
 
 Those nested item versions were already outside Helix's item discovery depth. They remain inactive.
 Do not restore archived code by copying the entire archive into a live item or plugin directory;

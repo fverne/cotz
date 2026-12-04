@@ -39,7 +39,7 @@ PLUGIN:Register("haggler", {
 		quantities = {5, 9, 15},
 		trigger = "banditKilled",
 	},
-	supplies = {"22lr", "762x25", "9x18", "9x19", "45acp", "45acp41", "helm_tanker"},
+	supplies = {"22lr", "762x25", "9x18", "9x19", "45acp", "20x70", "helm_tanker"},
 	rewards = {
 		bonusCash = true,
 		bonusPackages = {
@@ -120,6 +120,10 @@ PLUGIN:Register("haggler", {
 			terms = {nil, 1, "SELLONLY", 1, 48, 1},
 		},
 		saiga410 = {
+			step = "v3/pact-cqb/saiga410",
+			terms = {nil, 1, "SELLONLY", 1, 48, 1},
+		},
+		saiga12s = {
 			step = "v3/pact-cqb/saiga410",
 			terms = {nil, 1, "SELLONLY", 1, 48, 1},
 		},
@@ -632,11 +636,11 @@ PLUGIN:Register("haggler", {
 		{
 			id = "v3/pact-cqb/saiga410",
 			branch = "pact-cqb",
-			name = "Saiga-410",
+			name = "20-gauge Saiga",
 			kind = "delivery",
 			requires = {"v3/pact-cqb/pp1901vityaz", "v3/pact-cqb/saiga410/stock"},
-			briefing = "For the Saiga-410, complete this supply delivery. That is the purchase arrangement. I can see you considering what else might fit in the pack; let's get the order home before we build the next load around it.",
-			completion = "The Saiga-410 is available to purchase. Everything required has made it onto the counter.",
+			briefing = "For the 20-gauge Saiga, complete this supply delivery. That is the purchase arrangement. I can see you considering what else might fit in the pack; let's get the order home before we build the next load around it.",
+			completion = "The 20-gauge Saiga is available to purchase. Everything required has made it onto the counter.",
 			requirements = {
 				{pool = "town_expansion_8b4b54445113", quantity = 3, mode = "any"},
 				{pool = "town_expansion_aee789b711ad", quantity = 2, mode = "any"},
@@ -651,18 +655,18 @@ PLUGIN:Register("haggler", {
 		{
 			id = "v3/pact-cqb/gepardpdw/stock",
 			branch = "pact-cqb",
-			name = "Saiga-410 stock increase",
+			name = "20-gauge Saiga stock increase",
 			kind = "delivery",
 			requires = {"v3/pact-cqb/saiga410"},
-			briefing = "I'd like more capacity for the Saiga-410 before the Gepard. These materials cover it. A customer shouldn't have to begin a fresh argument about access every time he returns for a gun he already likes.",
-			completion = "Saiga-410 allowance increased. Access is settled; current stock still depends on refill.",
+			briefing = "I'd like more capacity for the 20-gauge Saiga before the 9x21 Skorpion. These materials cover it. A customer shouldn't have to begin a fresh argument about access every time he returns for a gun he already likes.",
+			completion = "20-gauge Saiga allowance increased. Access is settled; current stock still depends on refill.",
 			requirements = {
 				{pool = "town_expansion_8b4b54445113", quantity = 2, mode = "any"},
 				{pool = "town_expansion_aee789b711ad", quantity = 1, mode = "any"},
 				{pool = "town_expansion_6611c76f562e", quantity = 1, mode = "any"},
 			},
 			stock = {
-				items = {"saiga410"},
+				items = {"saiga410", "saiga12s"},
 				bonus = 1,
 			},
 			intermissionFor = "v3/pact-cqb/gepardpdw",
@@ -675,11 +679,11 @@ PLUGIN:Register("haggler", {
 		{
 			id = "v3/pact-cqb/gepardpdw",
 			branch = "pact-cqb",
-			name = "Gepard PDW",
+			name = "9x21 Skorpion",
 			kind = "delivery",
 			requires = {"v3/pact-cqb/saiga410", "v3/pact-cqb/gepardpdw/stock"},
-			briefing = "The Gepard PDW is next. Bring this workshop request and you can buy it. Some people prefer asking about unusual equipment because they enjoy my explanation; others want the explanation finished so they can look. I can accommodate either.",
-			completion = "Gepard purchase access is ready. I'll let you decide which kind of customer you are today.",
+			briefing = "The 9x21 Skorpion is next. Bring this workshop request and you can buy it. Some people prefer asking about unusual equipment because they enjoy my explanation; others want the explanation finished so they can look. I can accommodate either.",
+			completion = "9x21 Skorpion purchase access is ready. I'll let you decide which kind of customer you are today.",
 			requirements = {
 				{pool = "town_expansion_8b4b54445113", quantity = 3, mode = "any"},
 				{pool = "town_expansion_aee789b711ad", quantity = 2, mode = "any"},
@@ -697,7 +701,7 @@ PLUGIN:Register("haggler", {
 			name = "9x21mm Gyurza SP-11 (7N28)",
 			kind = "delivery",
 			requires = {"v3/pact-cqb/gepardpdw"},
-			briefing = "The Gepard eats a cartridge I don't keep in the ordinary run of things. Bring this order and I'll start carrying it. A gun without ammunition is an expensive paperweight, and I dislike giving a customer a reason to resent me.",
+			briefing = "The 9x21 Skorpion eats a cartridge I don't keep in the ordinary run of things. Bring this order and I'll start carrying it. A gun without ammunition is an expensive paperweight, and I dislike giving a customer a reason to resent me.",
 			completion = "9x21 is on the shelf. A few boxes, not a flood. If I flooded the shelf I'd only end up bargaining against my own stock.",
 			requirements = {
 				{pool = "town_expansion_8b4b54445113", quantity = 1, mode = "any"},
@@ -712,11 +716,11 @@ PLUGIN:Register("haggler", {
 		{
 			id = "v3/pact-cqb/pp19/stock",
 			branch = "pact-cqb",
-			name = "Gepard PDW stock increase",
+			name = "9x21 Skorpion stock increase",
 			kind = "delivery",
 			requires = {"v3/pact-cqb/gepardpdw"},
-			briefing = "The Gepard reserve needs its own delivery. The list raises stock capacity, without making anything arrive immediately. I can make a convincing case for a reserve while still letting you read that last sentence.",
-			completion = "Your Gepard capacity is larger. The honest limitation remains: ordinary refill.",
+			briefing = "The 9x21 Skorpion reserve needs its own delivery. The list raises stock capacity, without making anything arrive immediately. I can make a convincing case for a reserve while still letting you read that last sentence.",
+			completion = "Your 9x21 Skorpion capacity is larger. The honest limitation remains: ordinary refill.",
 			requirements = {
 				{pool = "town_expansion_8b4b54445113", quantity = 2, mode = "any"},
 				{pool = "town_expansion_5881eaf81d7e", quantity = 1, mode = "any"},

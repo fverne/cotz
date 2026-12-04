@@ -1,13 +1,13 @@
-ITEM.name = "Browning Hi-Power"
-ITEM.description= "A semi-automatic pistol chambered for 9x19mm."
-ITEM.longdesc = "The Browning Hi-Power pistol is product of the French military requesting a new service pistol.\nThe Hi-Power name alludes to the 13-round magazine capacity, almost twice that of contemporary designs such as the Luger or Colt M1911.\nIt has been widely used throughout history, mainly in the second world war by both the Axis and the Allied forces.\nWhen the war ended, over 50 armies adopted it as their service pistol."
-ITEM.model = "models/weapons/w_pist_brhp.mdl"
+ITEM.name = "SIG P226R"
+ITEM.description = "A semi-automatic pistol chambered for 9x19mm."
+ITEM.longdesc = "The P226 set the standard by which all other combat handguns are measured. Serving alongside the U.S. Navy SEALs for decades and seeing action around the globe, its accuracy and reliability have earned its reputation as the premiere combat pistol."
+ITEM.model = "models/cotz/gamma/world/w_sig226.mdl"
 ITEM.class = "cw_brhp"
+ITEM.exRender = true
 ITEM.weaponCategory = "secondary"
 ITEM.price = 1200
 ITEM.width = 2
 ITEM.height = 1
-ITEM.validAttachments = {"md_microt1","md_eotech","md_rmr","md_tundra9mm"}
 
 ITEM.bulletweight = 0.012
 ITEM.unloadedweight = 1.01
@@ -19,8 +19,11 @@ function ITEM:GetWeight()
   return self:GetData("weight", self.unloadedweight) + (self.bulletweight * self:GetData("ammo", 0))
 end
 
-ITEM.exRender = false
-ITEM.img = ix.util.GetMaterial("vgui/hud/weapons/brhp.png")
+ITEM.iconCam = {
+	pos = Vector(2.52127, -271.57091, 0.74697),
+	ang = Angle(0, 90, 0),
+	fov = 2.187,
+}
 
 ITEM.pacData = {
 [1] = {
@@ -31,25 +34,22 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Model"] = "models/weapons/w_pist_brhp.mdl",
+						["Angles"] = Angle(-21.645, -95.326, -30.628),
+						["Model"] = "models/cotz/gamma/world/w_sig226.mdl",
 						["ClassName"] = "model",
-						["Translucent"] = true,
-						["Position"] = Vector(-6.418, 3.162, 3.067),
-						["EditorExpand"] = true,
-						["UniqueID"] = "3543276491",
+						["Position"] = Vector(-8.234, 6.046, 2.14),
+						["UniqueID"] = "4681696964",
 						["Bone"] = "pelvis",
-						["Name"] = "brhp",
-						["Angles"] = Angle(-30, 180, 0),
+						["Name"] = "sig226",
 					},
 				},
 			},
 			["self"] = {
 				["AffectChildrenOnly"] = true,
 				["ClassName"] = "event",
-				["UniqueID"] = "1016812402",
+				["UniqueID"] = "1927548602",
 				["Event"] = "weapon_class",
 				["Invert"] = false,
-				["EditorExpand"] = true,
 				["Name"] = "weapon class find simple\"@@1\"",
 				["Arguments"] = "cw_brhp@@0",
 			},
@@ -57,8 +57,7 @@ ITEM.pacData = {
 	},
 	["self"] = {
 		["ClassName"] = "group",
-		["UniqueID"] = "1118321183",
-		["EditorExpand"] = true,
+		["UniqueID"] = "2629948632",
 	},
 },
 }

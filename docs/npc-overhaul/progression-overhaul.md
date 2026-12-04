@@ -13,7 +13,7 @@ introduction or joined ending. The Original and Arena Master retain no finite pr
 | Atlas | Binoculars; Geiger counter/GPS; anomaly detector; headlamp | Flashlight, compass |
 | Ballast | Initial hideout access, then Swamps hideout improvements | Buys all at 0.3 |
 | Gasket | Sidearms; strong alcohol | Nagant, Contender, M1917, Ruger Mk III; .22, 7.62x25, 9x18, .45 ACP |
-| Haggler | Pact CQB/shotguns | .22, 7.62x25, 9x18, 9x19, .45 ACP, .410; tanker helmet |
+| Haggler | Pact CQB/shotguns | .22, 7.62x25, 9x18, 9x19, .45 ACP, 20 gauge; tanker helmet |
 | Jitters | Separate medkit, bandage, antirad, antipsychotic, psy-healing and stimpak branches | Basic bandages and medkits |
 | Mute | Regional mutant PDA reports; emission warnings | None |
 | Old Timer | Knives; melee in groups of 2/2/3; high-tier cooker; hidestashers | Lead pipe, low-tier cooker, charcoal |

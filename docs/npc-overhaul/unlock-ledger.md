@@ -188,8 +188,8 @@ The first 20% of actual unlocks in each branch, rounded up, are category-only. S
 | brass | v3/regular-ammo/22lr/stock-2 | Stock: 22lr +6 total | — | 60% of accepted hand-in value on completion; Sources: rp_garbage_cotz |
 | brass | v3/regular-ammo/762x25 | Stock: 762x25 +3 total | — | 60% of accepted hand-in value on completion; Sources: rp_marsh_cs, rp_garbage_cotz |
 | brass | v3/regular-ammo/45acp41/stock | Stock: 762x25 +6 total | — | 60% of accepted hand-in value on completion; Sources: rp_marsh_cs, rp_garbage_cotz |
-| brass | v3/regular-ammo/45acp41 | Stock: 45acp41 +3 total | — | 60% of accepted hand-in value on completion; Sources: rp_marsh_cs, rp_garbage_cotz |
-| brass | v3/regular-ammo/9x19/stock | Stock: 45acp41 +6 total | — | 60% of accepted hand-in value on completion; Sources: rp_marsh_cs, rp_garbage_cotz |
+| brass | v3/regular-ammo/45acp41 | Stock: 20x70 +3 total | — | 60% of accepted hand-in value on completion; Sources: rp_marsh_cs, rp_garbage_cotz |
+| brass | v3/regular-ammo/9x19/stock | Stock: 20x70 +6 total | — | 60% of accepted hand-in value on completion; Sources: rp_marsh_cs, rp_garbage_cotz |
 | brass | v3/regular-ammo/9x19 | Stock: 9x19 +3 total | — | 60% of accepted hand-in value on completion; Sources: rp_marsh_cs, rp_garbage_cotz |
 | brass | v3/regular-ammo/45acp/stock | Stock: 9x19 +6 total | — | 60% of accepted hand-in value on completion; Sources: rp_marsh_cs, rp_garbage_cotz |
 | brass | v3/regular-ammo/45acp | Stock: 45acp +3 total | — | 60% of accepted hand-in value on completion; Sources: rp_marsh_cs, rp_garbage_cotz |

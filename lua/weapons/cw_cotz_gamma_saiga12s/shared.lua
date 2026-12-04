@@ -3,7 +3,7 @@ AddCSLuaFile("cotz_gamma/magazine.lua")
 
 include("cotz_gamma/magazine.lua")(SWEP, {
 	slug = "saiga12s",
-	name = "Saiga-12",
+	name = "Saiga-12 (12 Rounds)",
 	author = table.concat({
 		"23- THAP Rework - IENCE",
 		"85- Saiga 12K replacer patches - Strogglet15",
@@ -17,7 +17,7 @@ include("cotz_gamma/magazine.lua")(SWEP, {
 		NormalHoldType = "ar2",
 		RunHoldType = "passive",
 		SpeedDec = 20,
-		Damage = 45,
+		Damage = 42,
 		Shots = 9,
 		ClumpSpread = 0.014,
 		FireDelay = 0.3333333,

@@ -1,5 +1,5 @@
 local PREFIX = "gamemodes/ix_cotz/schema/"
-local OPTIC = "md_microt1"
+local OPTIC = "md_gamma_uh2"
 
 Material = function(path) return path end
 Vector = function(...) return {...} end
@@ -30,9 +30,9 @@ local poses = include("cotz/weapon_attachment_poses.lua")
 ix = {item = {list = {}}, weight = {Update = function() end}, util = {GetMaterial = Material}}
 dofile(PREFIX .. "libs/sh_weapontables.lua")
 
-local function loadItem(folder, name)
+local function loadItem(directory, name)
 	ITEM = {}
-	dofile(PREFIX .. "items/" .. folder .. "/" .. name)
+	dofile(directory .. name)
 	return ITEM
 end
 
@@ -47,14 +47,14 @@ local function loadBase(name)
 end
 
 local base = loadBase("sh_newweapons.lua")
-local buckshot = {Primary = {Ammo = ".45 ACP -41-"}}
+local buckshot = {Primary = {Ammo = "20x70MM"}}
 weapons = {Get = function() return buckshot end}
 game = {
 	GetAmmoID = function(name) return name end,
 	GetAmmoName = function(id) return id end,
 }
 local oldAmmo = {
-	previousAmmo = "20x70MM",
+	previousAmmo = ".45 ACP",
 	data = {ammo = 3, equip = true},
 	GetOwner = function() end,
 	GetData = function(self, key, fallback) return self.data[key] or fallback end,
@@ -65,7 +65,7 @@ local returned = 0
 local inventory = {
 	GetItemsByUniqueID = function() return {} end,
 	Add = function(_, id, _, data)
-		assert(id == "20x70", "a stored 20-gauge load returns its original shells")
+		assert(id == "45acp", "a stored .45 load returns its original rounds")
 		returned = returned + data.quantity
 		return true
 	end,
@@ -77,11 +77,11 @@ local client = {
 	EmitSound = function() end,
 }
 oldAmmo:ConvertStoredAmmo(client, buckshot)
-assert(oldAmmo:GetData("ammo") == 0 and oldAmmo:GetAmmoType() == ".45 ACP -41-")
+assert(oldAmmo:GetData("ammo") == 0 and oldAmmo:GetAmmoType() == "20x70MM")
 oldAmmo:SetData("ammo", 2)
 oldAmmo:SetData("ammoType", "41")
 oldAmmo:ConvertStoredAmmo(client, buckshot)
-assert(returned == 3 and oldAmmo:GetData("ammo") == 2 and oldAmmo:GetAmmoType() == ".45 ACP -41-")
+assert(returned == 3 and oldAmmo:GetData("ammo") == 2 and oldAmmo:GetAmmoType() == "20x70MM")
 
 local alreadyBuckshot = table.Copy(oldAmmo)
 alreadyBuckshot.previousAmmo = ".45 ACP"
@@ -89,6 +89,13 @@ alreadyBuckshot.data.gammaAmmoConverted = nil
 setmetatable(alreadyBuckshot, {__index = base})
 alreadyBuckshot:ConvertStoredAmmo(client, buckshot)
 assert(returned == 3 and alreadyBuckshot:GetData("ammo") == 2 and alreadyBuckshot:GetData("ammoType") == nil)
+
+local contender = {Primary = {Ammo = ".45 ACP"}}
+weapons.Get = function() return contender end
+assert(oldAmmo:GetAmmoSubtype("20x70MM") == "41")
+assert(oldAmmo:GetAmmoType() == "20x70MM", "the Contender preserves loaded buckshot across calibre migration")
+weapons.Get = function() return buckshot end
+assert(oldAmmo:GetAmmoSubtype("20x70MM") == nil, "dedicated shotguns save their default chambering")
 
 local sks = {Primary = {Ammo = "7.62x39MM", ClipSize = 10}, Chamberable = false}
 weapons.Get = function() return sks end
@@ -126,10 +133,29 @@ assert(returned == 31 and originalSKS:GetAmmoType() == "5.45x39MM -AP-")
 
 local firearmCount, reskinCount = 0, 0
 local classes, anomalyHardware, standardHardware = {}, {}, {}
-for file in lfs.dir(PREFIX .. "items/newweapons") do
+local archivedItems = "archive/items/anomaly/"
+local archivedWeapons = "archive/weapons/anomaly/"
+local firearmItems = {}
+local liveItems = PREFIX .. "items/newweapons/"
+local liveAttachments = PREFIX .. "items/attachments/"
+for file in lfs.dir(liveItems) do
 	assert(not file:match("^sh_debug_cw_anomaly_"), "Unexpected Anomaly debug weapon " .. file)
+	assert(not file:match("^sh_anomaly_"), "Anomaly item still loads " .. file)
+	firearmItems[file] = liveItems
+end
+for file in lfs.dir(archivedItems) do
+	if file:match("^sh_anomaly_") then firearmItems[file] = archivedItems end
+end
+for file in lfs.dir(archivedWeapons) do
+	if file:match("^cw_") then
+		local liveWeapon = "lua/weapons/" .. file:gsub("%.lua$", "")
+		assert(not lfs.attributes(liveWeapon) and not lfs.attributes(liveWeapon .. ".lua"),
+			"Anomaly SWEP still loads " .. file)
+	end
+end
+for file, directory in pairs(firearmItems) do
 	if file:match("^sh_.*%.lua$") and not file:match("^sh_debug_") then
-		local firearm = setmetatable(loadItem("newweapons", file), {__index = base})
+		local firearm = setmetatable(loadItem(directory, file), {__index = base})
 		firearm.uniqueID = file:match("^sh_(.*)%.lua$")
 		local sourceClass = PROFILES.GetSourceClass(firearm.class, firearm.model)
 		assert(PROFILES.weapons[sourceClass], file)
@@ -153,7 +179,7 @@ for file in lfs.dir(PREFIX .. "items/newweapons") do
 		if isReskin then
 			assert(firearm.category == "Anomaly Reskins" and firearm.noBusiness and sourceClass ~= firearm.class, file)
 			assert(profile and profile.anomalyModel, file)
-			local weapon = assert(io.open("lua/weapons/" .. firearm.class .. "/shared.lua"))
+			local weapon = assert(io.open(archivedWeapons .. firearm.class .. "/shared.lua"))
 			local source = weapon:read("*a")
 			weapon:close()
 			assert(source:find('SWEP.Category = "Anomaly Reskins"', 1, true), file)
@@ -163,16 +189,16 @@ for file in lfs.dir(PREFIX .. "items/newweapons") do
 		elseif isStandalone then
 			assert(firearm.noBusiness and firearm.anomalyInventoryAttachments, file)
 			assert(firearm.price > 0 and firearm.unloadedweight > 0, file)
+			assert(lfs.attributes(archivedWeapons .. firearm.class .. ".lua", "mode") == "file", file)
 			firearmCount = firearmCount + 1
 		elseif firearm.uniqueID == "gamma_pm" then
-			assert(firearm.category == "GAMMA Weapons" and firearm.weaponCategory == "secondary", file)
+			assert(firearm.category == "GAMMA Weapons (9x18mm)" and firearm.weaponCategory == "secondary", file)
 			assert(firearm.noBusiness and firearm.anomalyInventoryAttachments, file)
 			assert(firearm.canAttach and #firearm.validAttachments == 1 and suppressor == "md_tundra9mm", file)
 		elseif firearm.uniqueID == "gamma_vityaz" then
-			assert(firearm.category == "GAMMA Weapons" and firearm.weaponCategory == "primary", file)
+			assert(firearm.category == "GAMMA Weapons (9x19mm)" and firearm.weaponCategory == "primary", file)
 			assert(firearm.canAttach and firearm.anomalyInventoryAttachments and #firearm.validAttachments >= 3, file)
-			assert(table.HasValue(firearm.validAttachments, "md_eotech"), file)
-			assert(table.HasValue(firearm.validAttachments, "md_acog"), file)
+			assert(table.HasValue(firearm.validAttachments, "md_gamma_ekp8_18"), file)
 			assert(suppressor == "md_tundra9mm", file)
 		end
 
@@ -186,7 +212,7 @@ for file in lfs.dir(PREFIX .. "items/newweapons") do
 				standardHardware[id] = true
 			end
 			local definition = assert(ix.weapontables.attachments[id], id)
-			local hardware = loadItem("attachments", "sh_" .. definition.uID .. ".lua")
+			local hardware = loadItem(liveAttachments, "sh_" .. definition.uID .. ".lua")
 			assert(hardware.attachName == id and hardware.attachSlot == definition.slot, file)
 			if profile and definition.slot == 2 then
 				assert(table.HasValue(suppressors, id), file)
@@ -196,7 +222,8 @@ for file in lfs.dir(PREFIX .. "items/newweapons") do
 		if profile then
 			assert(muzzleCount == #suppressors, file)
 			for _, id in ipairs(PROFILES.GetSights(firearm.class, firearm.model)) do
-				assert(table.HasValue(firearm.validAttachments, id), file .. " missing " .. id)
+				assert(not ix.weapontables.attachments[id] or table.HasValue(firearm.validAttachments, id),
+					file .. " missing " .. id)
 			end
 		end
 	end
@@ -230,15 +257,9 @@ assert(not table.HasValue(PROFILES.GetSights("cw_hk416"), "md_pso1"))
 assert(table.HasValue(PROFILES.GetSights("cw_akm"), "md_pso1"))
 assert(table.HasValue(PROFILES.GetSights("cw_ws_mosin"), "cw_anomaly_mosin"))
 
-local retained = {sh_anomaly_attachment_1p29 = true, sh_anomaly_attachment_mosin = true}
 for file in lfs.dir(PREFIX .. "items/attachments") do
-	local name = file:match("^(sh_anomaly_attachment_.*)%.lua$")
-	if name then
-		assert(retained[name], "Unexpected Anomaly attachment " .. file)
-		retained[name] = nil
-	end
+	assert(not file:match("^sh_anomaly_attachment_"), "Unexpected Anomaly attachment " .. file)
 end
-assert(next(retained) == nil)
 
 local retired = {GetData = function() return {"cw_anomaly_kobra"} end}
 assert(base.functions.detach.multiOptions(retired)[1].name == "Retired attachment")
@@ -306,7 +327,7 @@ CustomizableWeaponry = {
 	findAttachment = function(_, id) return {name = id} end,
 }
 
-local hardware = loadItem("attachments", "sh_microt1.lua")
+local hardware = loadItem(liveAttachments, "sh_gamma_optic_uh2.lua")
 hardware.player = client
 equipped:attachSpecificAttachment(OPTIC)
 assert(calls == 0, "The weapon must own the saved attachment before CW applies it.")

@@ -50,7 +50,7 @@ PLUGIN:Register("brass", {
 		["12gauge"] = {initial = 2, maximum = 2, interval = 12, amount = 1},
 		["12gaugesg"] = {initial = 2, maximum = 2, interval = 12, amount = 1},
 	},
-	supplies = {"22lr", "762x25", "9x18", "9x19", "45acp", "45acp41", "12gauge", "12gaugesg"},
+	supplies = {"22lr", "762x25", "9x18", "9x19", "45acp", "20x70", "12gauge", "12gaugesg"},
 	rewards = {
 		bonusCash = true,
 		bonusPackages = {
@@ -252,17 +252,17 @@ PLUGIN:Register("brass", {
 		{
 			id = "v3/regular-ammo/45acp41",
 			branch = "regular-ammo",
-			name = ".410 Magnum Buck stock increase",
+			name = "20-gauge Buckshot stock increase",
 			kind = "delivery",
 			requires = {"v3/regular-ammo/762x25"},
-			briefing = "The .410 buckshot is already available. This delivery increases how much can be held for you. Bring the listed bench supplies and let me account for them before we start discussing the next calibre.",
-			completion = "Your .410 buckshot stock capacity is increased. Every supply entry has been received.",
+			briefing = "The 20-gauge buckshot is already available. This delivery increases how much can be held for you. Bring the listed bench supplies and let me account for them before we start discussing the next calibre.",
+			completion = "Your 20-gauge buckshot stock capacity is increased. Every supply entry has been received.",
 			requirements = {
 				{pool = "town_expansion_64a8e2e09127", quantity = 1, mode = "any"},
 			},
 			stock = {
 				bonus = 3,
-				items = {"45acp41"},
+				items = {"20x70"},
 			},
 			branchIndex = 3,
 			branchLength = 24,
@@ -273,17 +273,17 @@ PLUGIN:Register("brass", {
 		{
 			id = "v3/regular-ammo/9x19/stock",
 			branch = "regular-ammo",
-			name = ".410 Magnum Buck stock increase",
+			name = "20-gauge Buckshot stock increase",
 			kind = "delivery",
 			requires = {"v3/regular-ammo/45acp41"},
-			briefing = "There's a further .410 allowance to arrange whenever you want it. The request is here. Finishing it raises total capacity; it does not put new shells on the shelf today.",
-			completion = "The .410 reserve has increased again. Actual stock still needs its regular refill.",
+			briefing = "There's a further 20-gauge allowance to arrange whenever you want it. The request is here. Finishing it raises total capacity; it does not put new shells on the shelf today.",
+			completion = "The 20-gauge reserve has increased again. Actual stock still needs its regular refill.",
 			requirements = {
 				{pool = "town_expansion_64a8e2e09127", quantity = 1, mode = "any"},
 			},
 			stock = {
 				bonus = 6,
-				items = {"45acp41"},
+				items = {"20x70"},
 			},
 			intermissionFor = "v3/regular-ammo/45acp41",
 			branchIndex = 3,

@@ -4,6 +4,7 @@ AddCSLuaFile("cotz_gamma/conversion.lua")
 include("cotz_gamma/conversion.lua")(SWEP, "cw_cotz_gamma_pm_bas", {
 	name = "Makarov PM (9x19mm)",
 	ammo = "9x19MM",
-	fireDelay = 0.2142857,
+	fireDelay = 0.12,
 	clip = 4,
+	damage = 55,
 })

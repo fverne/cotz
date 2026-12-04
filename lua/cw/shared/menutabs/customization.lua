@@ -23,6 +23,22 @@ if CLIENT then
 	local greyGradient = surface.GetTextureID("cw2/gui/greygrad")
 	local gradient = surface.GetTextureID("cw2/gui/gradient")
 
+	local function drawAttachmentIcon(attachment, x, y, size)
+		local material = attachment.displayIconMaterial
+		if not material then
+			surface.SetTexture(attachment.displayIcon)
+			surface.DrawTexturedRect(x, y, size, size)
+			return
+		end
+
+		local width, height = material:Width(), material:Height()
+		local scale = size / math.max(width, height)
+		width, height = width * scale, height * scale
+
+		surface.SetMaterial(material)
+		surface.DrawTexturedRect(x + (size - width) / 2, y + (size - height) / 2, width, height)
+	end
+
 	function tab:drawFunc()
 		for k, v in pairs(self.Attachments) do
 			local meetsReqs = false
@@ -94,8 +110,7 @@ if CLIENT then
 							
 							surface.SetDrawColor(255, 255, 255, 255 * self.CustomizeMenuAlpha)
 							
-							surface.SetTexture(foundAtt.displayIcon)
-							surface.DrawTexturedRect(baseXPos - 1, y + 50 - 1, 116, 116)
+							drawAttachmentIcon(foundAtt, baseXPos - 1, y + 50 - 1, 116)
 							
 							-- draw the reticle/beam color icon
 							if foundAtt.colorType then

@@ -1,8 +1,11 @@
-ITEM.name = "Ruger MKIII"
-ITEM.description= "An internally silenced target practice pistol chambered for .22LR."
-ITEM.longdesc = "The Ruger Mark III is a .22 Long Rifle semi-automatic pistol manufactured by Sturm, Ruger & Company.\nIt is the successor to the Ruger MK II, and includes several new features."
-ITEM.model = ("models/weapons/w_pist_ruger23a1.mdl")
+ITEM.name = "PB"
+ITEM.description = "An integrally suppressed pistol chambered for 9x18mm."
+ITEM.longdesc = "The PB (Pistolet Besshumnyj or Silent Pistol) was developed in 1967 for Spetsnaz units of the Soviet Army and KGB operatives. The pistol is based on a modified Makarov PM and features a unique integrated two-part suppressor that reduces bullet velocity to below subsonic levels."
+ITEM.model = "models/cotz/gamma/world/w_pb.mdl"
 ITEM.class = "cw_rugermk3"
+ITEM.limitStoredAmmo = true
+ITEM.previousAmmo = ".22LR"
+ITEM.exRender = true
 ITEM.weaponCategory = "secondary"
 ITEM.width = 2
 ITEM.price = 300
@@ -20,9 +23,9 @@ function ITEM:GetWeight()
 end
 
 ITEM.iconCam = {
-	pos = Vector(-2, 200, -1.6000000238419),
-	ang = Angle(0, 270, -1.2000000476837),
-	fov = 4,
+	pos = Vector(4.07324, -240.20306, 0.49237),
+	ang = Angle(0, 90, 0),
+	fov = 3.626,
 }
 
 ITEM.pacData = {
@@ -34,25 +37,22 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Model"] = "models/weapons/w_pist_ruger23a1.mdl",
+						["Angles"] = Angle(-21.645, -95.326, -30.628),
+						["Model"] = "models/cotz/gamma/world/w_pb.mdl",
 						["ClassName"] = "model",
-						["Translucent"] = true,
-						["Position"] = Vector(-6.612, 3.164, 3.017),
-						["EditorExpand"] = true,
-						["UniqueID"] = "3543276351",
+						["Position"] = Vector(-7.918, 7.537, 1.746),
+						["UniqueID"] = "1840311058",
 						["Bone"] = "pelvis",
-						["Name"] = "ruger",
-						["Angles"] = Angle(0, 90, 30),
+						["Name"] = "pb",
 					},
 				},
 			},
 			["self"] = {
 				["AffectChildrenOnly"] = true,
 				["ClassName"] = "event",
-				["UniqueID"] = "1532812402",
+				["UniqueID"] = "4727513964",
 				["Event"] = "weapon_class",
 				["Invert"] = false,
-				["EditorExpand"] = true,
 				["Name"] = "weapon class find simple\"@@1\"",
 				["Arguments"] = "cw_rugermk3@@0",
 			},
@@ -60,8 +60,7 @@ ITEM.pacData = {
 	},
 	["self"] = {
 		["ClassName"] = "group",
-		["UniqueID"] = "8358321183",
-		["EditorExpand"] = true,
+		["UniqueID"] = "3286098190",
 	},
 },
 }

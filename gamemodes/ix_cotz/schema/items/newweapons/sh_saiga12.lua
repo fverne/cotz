@@ -1,7 +1,7 @@
 ITEM.name = "Saiga-12"
-ITEM.description = "Saiga-12 (SAIGA12S Mk 1), chambered for 12 Gauge."
+ITEM.description = "A semi-automatic Saiga-12 with a six-round magazine."
 ITEM.longdesc = "A 12-gauge combat shotgun recognizable by its Kalashnikov design, intended for engaging targets at short range or in confined spaces. Known for its effectiveness and lethality, it has replaced the Armsel Protecta for Russian riot control and infantry combat."
-ITEM.model = "models/cotz/gamma/world/w_saiga12s_m1.mdl"
+ITEM.model = "models/cotz/gamma/world/w_saiga12s.mdl"
 ITEM.exRender = true
 ITEM.class = "cw_cotz_gamma_saiga12s_m1"
 ITEM.weaponCategory = "primary"
@@ -20,9 +20,9 @@ function ITEM:GetWeight()
 end
 
 ITEM.iconCam = {
-	pos = Vector(5.87584, -213.81172, -1.43255),
+	pos = Vector(5.76017, -204.35277, -1.44526),
 	ang = Angle(0, 90, 0),
-	fov = 10.395,
+	fov = 10.879,
 }
 
 ITEM.pacData = {
@@ -35,7 +35,7 @@ ITEM.pacData = {
 					},
 					["self"] = {
 						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/w_saiga12s_m1.mdl",
+						["Model"] = "models/cotz/gamma/world/w_saiga12s.mdl",
 						["ClassName"] = "model",
 						["Position"] = Vector(10.795, -4.985, -5.382),
 						["UniqueID"] = "4041433949",

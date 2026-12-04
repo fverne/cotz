@@ -118,6 +118,8 @@ end
 local function equipmentChoices(character, npc, budget, minimum)
 	local result, used = {}, {}
 	local function consider(itemID)
+		if ix.taskRewards.settings.weaponRewardPlaceholders[itemID] then return end
+
 		local item = ix.item.list[itemID]
 		local value = item and ix.taskRewards.UnitValue(itemID) or 0
 		if not used[itemID] and item and (item.isWeapon or item.isBodyArmor)

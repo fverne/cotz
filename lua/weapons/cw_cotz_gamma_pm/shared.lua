@@ -32,7 +32,7 @@ SWEP.RunHoldType = "normal"
 SWEP.FireModes = {"semi"}
 SWEP.Primary = {ClipSize = 8, DefaultClip = 8, Automatic = false, Ammo = "9x18MM"}
 SWEP.Damage = 47
-SWEP.FireDelay = 0.1764706
+SWEP.FireDelay = 0.1
 SWEP.Recoil = 1.5
 SWEP.HipSpread = 0.045
 SWEP.AimSpread = 0.025

@@ -31,9 +31,8 @@ ix.randomitems.tables["specialsale_raritynpc_rifle_1"] = {
 }
 
 ix.randomitems.tables["specialsale_raritynpc_heavy_1"] = {
-  {100, {"dp28"}},
+  {200, {"rpk16"}},
   {100, {"pkm"}},
-  {100, {"rpk16"}},
 }
 
 ix.randomitems.tables["specialsale_raritynpc_longrifle_1"] = { 

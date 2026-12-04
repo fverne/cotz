@@ -1,6 +1,6 @@
-ITEM.name = "Browning Hi-Power Barrel"
-ITEM.description = "A replacement barrel prepared for the Browning Hi-Power."
-ITEM.longdesc = "The mounting surfaces are cut for the Browning Hi-Power. A technician fits this barrel together with a matching receiver to rebuild the weapon."
+ITEM.name = "SIG P226R Barrel"
+ITEM.description = "A replacement barrel prepared for the SIG P226R."
+ITEM.longdesc = "The mounting surfaces are cut for the SIG P226R. A technician fits this barrel together with a matching receiver to rebuild the weapon."
 
 ITEM.model = "models/illusion/eftcontainers/weaponparts.mdl"
 

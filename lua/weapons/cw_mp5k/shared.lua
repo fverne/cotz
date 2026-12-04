@@ -5,7 +5,7 @@ SWEP.PrintName = "MP5k"
 SWEP.Category = "STALKER Weapons"
 SWEP.CotzGammaHands = true
 
-SWEP.Primary.ClipSize = 30
+SWEP.Primary.ClipSize = 20
 SWEP.Primary.DefaultClip = 0
 SWEP.Primary.Ammo = "9x19MM"
 SWEP.FireModes = {"auto", "3burst", "semi"}
@@ -13,7 +13,7 @@ SWEP.Primary.Automatic = true
 
 SWEP.Damage = 46
 SWEP.Shots = 1
-SWEP.FireDelay = 0.06666
+SWEP.FireDelay = 0.075
 SWEP.Recoil = 1.6
 SWEP.SpeedDec = 0
 SWEP.AimSpread = 0.025

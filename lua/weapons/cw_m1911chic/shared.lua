@@ -11,12 +11,12 @@ SWEP.Primary.Ammo = ".45 ACP"
 SWEP.FireModes = {"auto"}
 SWEP.Primary.Automatic = true
 
-SWEP.Damage = 180
+SWEP.Damage = 70
 SWEP.Shots = 1
 SWEP.FireDelay = 0.08
 SWEP.Recoil = 2.8
 SWEP.SpeedDec = 5
-SWEP.AimSpread = 0.008
+SWEP.AimSpread = 0.017
 SWEP.HipSpread = 0.07
 SWEP.VelocitySensitivity = 2
 SWEP.MaxSpreadInc = 0.15

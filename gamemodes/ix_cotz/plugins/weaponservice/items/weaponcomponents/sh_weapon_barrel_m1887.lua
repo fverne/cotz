@@ -1,6 +1,6 @@
-ITEM.name = "M1887 Barrel"
-ITEM.description = "A replacement barrel prepared for the M1887."
-ITEM.longdesc = "The mounting surfaces are cut for the M1887. A technician fits this barrel together with a matching receiver to rebuild the weapon."
+ITEM.name = "TOZ-106 M1 (12 Gauge) Barrel"
+ITEM.description = "A replacement barrel prepared for the TOZ-106 M1 (12 Gauge)."
+ITEM.longdesc = "The mounting surfaces are cut for the TOZ-106 M1 (12 Gauge). A technician fits this barrel together with a matching receiver to rebuild the weapon."
 
 ITEM.model = "models/illusion/eftcontainers/weaponparts.mdl"
 

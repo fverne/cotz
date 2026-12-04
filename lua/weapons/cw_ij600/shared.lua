@@ -7,7 +7,7 @@ SWEP.CotzGammaHands = true
 
 SWEP.Primary.ClipSize = 4
 SWEP.Primary.DefaultClip = 0
-SWEP.Primary.Ammo = ".45 ACP -41-"
+SWEP.Primary.Ammo = "20x70MM"
 SWEP.FireModes = {"bolt"}
 SWEP.Primary.Automatic = false
 SWEP.Chamberable = true

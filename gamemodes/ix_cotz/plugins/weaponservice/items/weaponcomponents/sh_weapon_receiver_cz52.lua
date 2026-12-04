@@ -1,6 +1,6 @@
-ITEM.name = "CZ-52 Receiver"
-ITEM.description = "A replacement receiver prepared for the CZ-52."
-ITEM.longdesc = "The action housing and its fitted mechanism are matched to the CZ-52. A technician fits this receiver together with a matching barrel to rebuild the weapon."
+ITEM.name = "SIG P220 (9x19mm) Receiver"
+ITEM.description = "A replacement receiver prepared for the SIG P220 (9x19mm)."
+ITEM.longdesc = "The action housing and its fitted mechanism are matched to the SIG P220 (9x19mm). A technician fits this receiver together with a matching barrel to rebuild the weapon."
 
 ITEM.model = "models/illusion/eftcontainers/weaponparts.mdl"
 

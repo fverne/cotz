@@ -1,6 +1,6 @@
-ITEM.name = "Saiga-410 Barrel"
-ITEM.description = "A replacement barrel prepared for the Saiga-410."
-ITEM.longdesc = "The mounting surfaces are cut for the Saiga-410. A technician fits this barrel together with a matching receiver to rebuild the weapon."
+ITEM.name = "20-gauge Saiga Barrel"
+ITEM.description = "A replacement barrel prepared for the 20-gauge Saiga."
+ITEM.longdesc = "The mounting surfaces are cut for the 20-gauge Saiga. A technician fits this barrel together with a matching receiver to rebuild the weapon."
 
 ITEM.model = "models/illusion/eftcontainers/weaponparts.mdl"
 

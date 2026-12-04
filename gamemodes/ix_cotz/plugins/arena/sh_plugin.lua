@@ -241,7 +241,7 @@ function playerMeta:GetCameraAttach()
 end
 
 local nerfPellets = {
-	[".45 ACP -41-"] = true,
+	["20x70MM"] = true,
 	["12 Gauge"] = true,
 	["12 Gauge -DT-"] = true,
 	["12 Gauge -MG-"] = true,

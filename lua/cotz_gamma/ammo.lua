@@ -1,6 +1,6 @@
 -- Ammunition variants a GAMMA port offers in CW's Ammo slot, in the order COTZ's other weapons list them. A gun
 -- gets every variant that CW registers for its calibre (lua/cw/shared/cw_ammo.lua).
--- Dedicated .410 guns already use a specific load and keep their single ammunition.
+-- Dedicated 20-gauge guns use buckshot only.
 local VARIANTS = {
 	{suffix = "-HP-", attachment = "am_hollowpoint"},
 	{suffix = "-AP-", attachment = "am_armorpiercing"},

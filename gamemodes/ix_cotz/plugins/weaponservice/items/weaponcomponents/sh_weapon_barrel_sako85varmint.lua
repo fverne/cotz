@@ -1,6 +1,6 @@
-ITEM.name = "Sako 85 Varmint Barrel"
-ITEM.description = "A replacement barrel prepared for the Sako 85 Varmint."
-ITEM.longdesc = "The mounting surfaces are cut for the Sako 85 Varmint. A technician fits this barrel together with a matching receiver to rebuild the weapon."
+ITEM.name = "Karabiner 98k (.22 LR) Barrel"
+ITEM.description = "A replacement barrel prepared for the Karabiner 98k (.22 LR)."
+ITEM.longdesc = "The mounting surfaces are cut for the Karabiner 98k (.22 LR). A technician fits this barrel together with a matching receiver to rebuild the weapon."
 
 ITEM.model = "models/illusion/eftcontainers/weaponparts.mdl"
 

@@ -1,6 +1,6 @@
-ITEM.name = "Serbu Super Shorty Receiver"
-ITEM.description = "A replacement receiver prepared for the Serbu Super Shorty."
-ITEM.longdesc = "The action housing and its fitted mechanism are matched to the Serbu Super Shorty. A technician fits this receiver together with a matching barrel to rebuild the weapon."
+ITEM.name = "TOZ-106 (12 Gauge) Receiver"
+ITEM.description = "A replacement receiver prepared for the TOZ-106 (12 Gauge)."
+ITEM.longdesc = "The action housing and its fitted mechanism are matched to the TOZ-106 (12 Gauge). A technician fits this receiver together with a matching barrel to rebuild the weapon."
 
 ITEM.model = "models/illusion/eftcontainers/weaponparts.mdl"
 

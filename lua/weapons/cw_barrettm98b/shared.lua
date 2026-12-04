@@ -5,7 +5,7 @@ SWEP.PrintName = "Barrett M98b"
 SWEP.Category = "STALKER Weapons"
 SWEP.CotzGammaHands = true
 
-SWEP.Primary.ClipSize = 5
+SWEP.Primary.ClipSize = 10
 SWEP.Primary.DefaultClip = 0
 SWEP.Primary.Ammo = ".338 Lapua"
 SWEP.FireModes = {"bolt"}
@@ -13,7 +13,7 @@ SWEP.Primary.Automatic = false
 
 SWEP.Damage = 450
 SWEP.Shots = 1
-SWEP.FireDelay = 1.6
+SWEP.FireDelay = 1.7142857
 SWEP.Recoil = 7.2
 SWEP.SpeedDec = 35
 SWEP.AimSpread = 0.003

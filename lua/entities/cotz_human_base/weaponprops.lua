@@ -49,11 +49,6 @@ ENT.WeaponProps = {
 		hold = "rifle",
 		hand = RIFLE_HAND,
 	},
-	m1917 = {
-		model = "models/flaymi/anomaly/weapons/w_models/wpn_mp412_w.mdl",
-		hold = "pistol",
-		hand = PISTOL_HAND,
-	},
 	m3supershort = {
 		model = "models/flaymi/anomaly/weapons/w_models/wpn_spas12_w.mdl",
 		hold = "rifle",
@@ -134,7 +129,7 @@ ENT.WeaponProps = {
 		hold = "rifle",
 		hand = RIFLE_HAND,
 	},
-	swr8 = {
+	mp412 = {
 		model = "models/flaymi/anomaly/weapons/w_models/wpn_mp412_w.mdl",
 		hold = "pistol",
 		hand = PISTOL_HAND,

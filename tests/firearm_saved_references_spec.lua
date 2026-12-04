@@ -26,18 +26,30 @@ local character = {
 	end,
 	workshop = {pending = {{item = "weapon_barrel_lax410", token = "1/1"}}},
 	GetInventory = function(self) return self.inventory end,
+	data = {},
 	GetData = function(self, key)
-		return key == "taskRewardOffers" and self.offers or self.workshop
+		if key == "taskRewardOffers" then return self.offers end
+		if key == "weaponWorkshop" then return self.workshop end
+
+		return self.data[key]
 	end,
 	SetData = function(self, key, value)
 		if key == "taskRewardOffers" then
 			self.offers = value
-		else
-			assert(key == "weaponWorkshop")
+		elseif key == "weaponWorkshop" then
 			self.workshop = value
+		else
+			assert(key == "firearmReplacements2026")
+			self.data[key] = value
 		end
 		saves = saves + 1
 	end,
+}
+
+local stored = {}
+ix.data = {
+	Get = function(key) return stored[key] end,
+	Set = function(key, value) stored[key] = value end,
 }
 
 ix.progression = {
@@ -56,7 +68,7 @@ assert(character.workshop.pending[1].item == "weapon_barrel_lax410s" and charact
 local line = character.progression.lines["v3/sidearms/fort12"]
 assert(line.completed and line.pendingRewards[1].item == "fort17" and line.pendingRewards[1].data.durability == 42)
 ix.firearmMigration.MigrateCharacter(character)
-assert(saves == 4, "a second load makes no writes")
+assert(saves == 5, "a second load makes no writes")
 
 local drops = {{"fort12", {ammo = 2}}, {"ppsh", {ammo = 16}}}
 ix.firearmMigration.MigrateDroppedItems(drops)
@@ -67,6 +79,10 @@ assert(ix.firearmMigration.OriginalID("glock19") == "glock18")
 local glockStock = {glock18 = 2, glock19_hornet = 1}
 assert(ix.firearmMigration.RemapKeys(glockStock))
 assert(glockStock.glock19 == 1 and not glockStock.glock18 and not glockStock.glock19_hornet)
+local ammoDrops = {{"45acp41", {quantity = 14}}, {"gamma_300winmagap", {quantity = 27}}}
+ix.firearmMigration.MigrateDroppedItems(ammoDrops)
+assert(ammoDrops[1][1] == "20x70" and ammoDrops[1][2].quantity == 14)
+assert(ammoDrops[2][1] == "338lapuaap" and ammoDrops[2][2].quantity == 27)
 
 local function equippedItem(id, uniqueID)
 	return {
@@ -87,3 +103,168 @@ assert(first.data.equip and not second.data.equip and second.data.ammo == 2)
 items[#items + 1] = sidearm
 ix.firearmMigration.MigrateCharacter(character)
 assert(sidearm.data.equip and not first.data.equip and first.data.ammo == 2)
+
+-- Removed guns convert once, so a later item may reuse an old ID.
+local function removedGunOwner()
+	local owner = table.Copy(character)
+	owner.data, owner.inventory = {}, nil
+	owner.stock = {vendor = {lugerp08 = {count = 1}, mr96 = {count = 2}, swr8 = {count = 3}}}
+	owner.offers = {offer = {choices = {{items = {{item = "m4a1", quantity = 1}}}}}}
+	owner.workshop = {pending = {{item = "weapon_receiver_sw500"}, {item = "weapon_barrel_m4a1"}}}
+	owner.progression = {lines = {line = {pendingRewards = {{item = "w1895", data = {ammo = 5}}}}}}
+
+	return owner
+end
+
+local owner = removedGunOwner()
+ix.firearmMigration.MigrateCharacter(owner)
+assert(owner.stock.vendor.p99.count == 1 and owner.stock.vendor.mp412 and not owner.stock.vendor.swr8)
+assert(owner.offers.offer.choices[1].items[1].item == "m16a4")
+assert(owner.workshop.pending[1].item == "weapon_receiver_deagle")
+assert(owner.workshop.pending[2].item == "weapon_barrel_m4a1")
+local reward = owner.progression.lines.line.pendingRewards[1]
+assert(reward.item == "winchester1873" and reward.data.convertedFromAmmo == "7.62x54MMR")
+owner.stock = {vendor = {lugerp08 = {count = 1}}}
+ix.firearmMigration.MigrateCharacter(owner)
+assert(owner.stock.vendor.lugerp08 and not owner.stock.vendor.p99, "replacements never run twice")
+
+local data = {ammo = 32}
+assert(ix.firearmMigration.Replace("mp40", data) == "mp34" and data.limitStoredAmmo)
+assert(not ix.firearmMigration.Replace("p99", {}))
+
+stored = {}
+drops = {{"taurusjudge", {ammo = 5}}, {"dp28"}}
+ix.firearmMigration.MigrateDroppedItems(drops)
+assert(drops[1][1] == "grizzly" and drops[1][2].convertedFromAmmo == ".45 ACP" and drops[2][1] == "rpk16")
+drops = {{"dp28", {}}}
+ix.firearmMigration.MigrateDroppedItems(drops)
+assert(drops[1][1] == "dp28", "the dropped-item pool converts once")
+
+local rows = {
+	{item_id = 1, unique_id = "swr8", inventory_owner = "7", character_id = "9",
+		data = {durability = 50, ammo = 8, ammoType = "AP", attachments = {"md_test"}}},
+	{item_id = 2, unique_id = "weapon_barrel_dp28", inventory_owner = "0", character_id = "9", data = {}},
+	{item_id = 3, unique_id = "m4a1", inventory_owner = "7", data = {}},
+	{item_id = 4, unique_id = "lugerp08", inventory_owner = "NULL", character_id = "NULL", data = {}},
+}
+local updates, deleted, queries = {}, {}, {}
+util = {JSONToTable = function(value) return value end}
+SortedPairs = pairs
+math.Clamp = function(value, minimum, maximum) return math.max(minimum, math.min(maximum, value)) end
+ix.weapontables = {ammotypes = {[".357 Magnum"] = {uID = "357magnum"}}, attachments = {md_test = {uID = "sight"}}}
+ix.item = {list = {["357magnumap"] = {price = 1000, ammoAmount = 80}, sight = {price = 2000}}}
+ix.weapontables.ammotypes["20x70MM"] = {uID = "20x70"}
+ix.weapontables.ammosubtypes = {["41"] = {ammo = "20x70MM", baseAmmo = ".45 ACP"}}
+ix.item.list["20x70"] = {price = 600, ammoAmount = 20}
+local emptyJudge = ix.firearmMigration.BuybackValue("taurusjudge", {})
+local loadedJudge = ix.firearmMigration.BuybackValue("taurusjudge", {ammoType = "41", ammo = 5})
+assert(loadedJudge - emptyJudge == 45, "old alternate loads are paid at the 20-gauge box price")
+mysql = {
+	RawQuery = function(_, query, callback)
+		if callback then
+			callback(rows)
+		else
+			queries[#queries + 1] = query
+		end
+	end,
+	Delete = function()
+		local query = {}
+		function query:Where(_, value) self.id = value end
+		function query:Execute() deleted[self.id] = true end
+
+		return query
+	end,
+	Update = function()
+		local query = {values = {}}
+		function query:Update(key, value) self.values[key] = value end
+		function query:Where(_, value) self.id = value end
+		function query:Execute() updates[self.id] = self.values end
+
+		return query
+	end,
+}
+stored = {}
+ix.firearmMigration.ReplaceRemovedItemRows()
+-- 12000 at half condition, a 2000 RU sight and a 100 RU tenth of a box, each at Gasket's 30%.
+assert(queries[1] == "UPDATE ix_characters SET money = COALESCE(money, 0) + 2430 WHERE id = 7", queries[1])
+assert(queries[2] == "UPDATE ix_characters SET money = COALESCE(money, 0) + 54 WHERE id = 9", queries[2])
+assert(#queries == 2 and deleted[1] and deleted[2], "bought-back items are removed")
+assert(updates[3].unique_id == "m16a4" and not deleted[3])
+assert(not deleted[4] and not updates[4], "items nobody has handled are left alone")
+queries = {}
+ix.firearmMigration.ReplaceRemovedItemRows()
+assert(#queries == 0, "the item table converts once")
+
+-- Retired optics become GAMMA optics the gun can take, or go back to the owner.
+table.HasValue = function(values, target)
+	for _, value in pairs(values) do if value == target then return true end end
+
+	return false
+end
+table.Add = function(target, source)
+	for _, value in ipairs(source) do target[#target + 1] = value end
+
+	return target
+end
+ix.item.list.scoped = {validAttachments = {"md_gamma_posp", "md_gamma_1p63", "md_saker"}}
+ix.item.list.bare = {validAttachments = {}}
+ix.item.list.m16a4 = {validAttachments = {"md_gamma_uh2"}}
+rows = {
+	{item_id = 1, unique_id = "scoped", inventory_owner = "7",
+		data = {attachments = {"md_pso1", "md_kobra", "md_saker"}}},
+	{item_id = 2, unique_id = "bare", inventory_owner = "7", data = {attachments = {"md_schmidt_shortdot"}}},
+	{item_id = 3, unique_id = "shortdot", data = {}},
+	{item_id = 4, unique_id = "m4a1", inventory_owner = "7", data = {attachments = {"md_eotech"}}},
+	{item_id = 5, unique_id = "mr96", inventory_owner = "7", data = {attachments = {"md_rmr"}}},
+}
+local characterData
+util.TableToJSON = function(value) return value end
+mysql.Select = function()
+	local query = {Select = function() end, Where = function() end}
+	function query:Callback(callback) self.callback = callback end
+	function query:Execute() self.callback({{data = {kept = true}}}) end
+
+	return query
+end
+local update = mysql.Update
+mysql.Update = function(self, tableName)
+	local query = update(self, tableName)
+	if tableName == "ix_characters" then
+		function query:Execute() characterData = self.values.data end
+	end
+
+	return query
+end
+updates, deleted, queries, stored = {}, {}, {}, {}
+ix.firearmMigration.ReplaceRemovedItemRows()
+local fitted = updates[1].data.attachments
+assert(fitted[1] == "md_gamma_posp" and fitted[2] == "md_gamma_1p63" and fitted[3] == "md_saker")
+assert(#updates[2].data.attachments == 0)
+assert(updates[3].unique_id == "gamma_optic_zf3x", "loose optics are swapped in place")
+assert(updates[4].unique_id == "m16a4" and updates[4].data.attachments[1] == "md_gamma_uh2")
+assert(characterData.kept and #characterData.cotzReturnedOptics == 2)
+assert(characterData.cotzReturnedOptics[1] == "gamma_optic_zf3x")
+assert(characterData.cotzReturnedOptics[2] == "gamma_optic_d0cter")
+assert(queries[1] == "UPDATE ix_characters SET money = COALESCE(money, 0) + 2520 WHERE id = 7", queries[1])
+
+local room, added = 1, {}
+local owedData = {cotzReturnedOptics = {"gamma_optic_zf3x", "gamma_optic_d0cter"}}
+local returning = {
+	GetData = function(_, key) return owedData[key] end,
+	SetData = function(_, key, value) owedData[key] = value end,
+	GetInventory = function()
+		return {Add = function(_, id)
+			if room == 0 then return false end
+			room = room - 1
+			added[#added + 1] = id
+
+			return true
+		end}
+	end,
+}
+local client = {Notify = function() end}
+ix.firearmMigration.ReturnOptics(client, returning)
+assert(added[1] == "gamma_optic_zf3x" and owedData.cotzReturnedOptics[1] == "gamma_optic_d0cter")
+room = 1
+ix.firearmMigration.ReturnOptics(client, returning)
+assert(added[2] == "gamma_optic_d0cter" and owedData.cotzReturnedOptics == nil)

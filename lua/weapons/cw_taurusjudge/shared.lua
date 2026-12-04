@@ -76,7 +76,7 @@ SWEP.ADSFireAnim = true
 SWEP.CanRestOnObjects = false
 
 SWEP.Attachments = {[1] = {header = "Sight", offset = {300, -700}, atts = {"md_microt1"}},
-["+reload"] = {header = "Ammo", offset = {800, -200}, atts = {"am_hollowpoint", "am_armorpiercing", "am_410buck"}}}
+["+reload"] = {header = "Ammo", offset = {800, -200}, atts = {"am_hollowpoint", "am_armorpiercing", "am_20gaugebuck"}}}
 
 SWEP.Animations = {fire = {"shoot1", "shoot2"},
 	reload = "reload",
@@ -205,7 +205,7 @@ function SWEP:IndividualThink()
 	end
 	
 		
-if self.ActiveAttachments.am_410buck then
+if self.ActiveAttachments.am_20gaugebuck then
 	    self.MuzzleVelocity = 259
 	self:setBodygroup(self.MagBGs.main, self.MagBGs.shell)
 	self.FireSound = "CWC_JUDGE_FIRE"

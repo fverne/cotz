@@ -1,6 +1,6 @@
-ITEM.name = "SAKO TRG-42 Barrel"
-ITEM.description = "A replacement barrel prepared for the SAKO TRG-42."
-ITEM.longdesc = "The mounting surfaces are cut for the SAKO TRG-42. A technician fits this barrel together with a matching receiver to rebuild the weapon."
+ITEM.name = "DVL-10 M1 Saboteur Barrel"
+ITEM.description = "A replacement barrel prepared for the DVL-10 M1 Saboteur."
+ITEM.longdesc = "The mounting surfaces are cut for the DVL-10 M1 Saboteur. A technician fits this barrel together with a matching receiver to rebuild the weapon."
 
 ITEM.model = "models/illusion/eftcontainers/weaponparts.mdl"
 

@@ -12,4 +12,4 @@ ITEM.attachName = "md_saker"
 ITEM.attachSlot = 2
 ITEM.upgradeIcon = Material("cotz/gamma_icons/silencer.png")
 
-ITEM.img = ix.util.GetMaterial("cotz/ui/icons/attachment_silencer19.png")
+ITEM.img = ix.util.GetMaterial("cotz/attachmenticons/md_saker.png")

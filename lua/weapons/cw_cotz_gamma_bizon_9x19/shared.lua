@@ -6,4 +6,6 @@ include("cotz_gamma/conversion.lua")(SWEP, "cw_cotz_gamma_bizon", {
 	ammo = "9x19MM",
 	fireDelay = 0.1113173,
 	clip = 53,
+	damage = 53,
+	aimSpread = 0.015,
 })

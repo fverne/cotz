@@ -1,14 +1,14 @@
 AddCSLuaFile()
+AddCSLuaFile("cotz_gamma/ammo.lua")
 include("weapons/cw_cotz_gamma_saiga12s/shared.lua")
 
-SWEP.PrintName = "Saiga-410"
+SWEP.PrintName = "Saiga (20 Gauge)"
 SWEP.Category = "STALKER Weapons"
 SWEP.CotzGammaHands = true
 
 SWEP.Primary.ClipSize = 8
 SWEP.Primary.DefaultClip = 0
-SWEP.Primary.Ammo = ".45 ACP -41-"
-include("cotz_gamma/ammo.lua")(SWEP)
+SWEP.Primary.Ammo = "20x70MM"
 SWEP.FireModes = {"semi"}
 SWEP.Primary.Automatic = false
 
@@ -28,6 +28,4 @@ SWEP.DurabilityDamage = 0.005
 SWEP.WearDamage = 0.05
 SWEP.WearEffect = 0.007
 
-AddCSLuaFile("cotz_gamma/ammo.lua")
-SWEP.Attachments["+reload"] = nil
 include("cotz_gamma/ammo.lua")(SWEP)

@@ -79,6 +79,10 @@ function Schema:PlayerSpawnEffect(client, weapon, info)
 	return client:IsAdmin() or client:GetCharacter():HasFlags("N")
 end
 
+function Schema:PlayerLoadedCharacter(client, character)
+	ix.firearmMigration.ReturnOptics(client, character)
+end
+
 -- Runs before Helix's character setup applies the saved model, skin and bodygroups.
 function Schema:PrePlayerLoadedCharacter(client, character)
 	ix.suitAppearance.MigrateCharacter(character)

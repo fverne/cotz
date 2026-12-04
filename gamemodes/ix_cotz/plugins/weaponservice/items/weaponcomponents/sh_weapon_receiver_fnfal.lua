@@ -1,6 +1,6 @@
-ITEM.name = "SA-58 Receiver"
-ITEM.description = "A replacement receiver prepared for the SA-58."
-ITEM.longdesc = "The action housing and its fitted mechanism are matched to the SA-58. A technician fits this receiver together with a matching barrel to rebuild the weapon."
+ITEM.name = "SA-58 OSW Receiver"
+ITEM.description = "A replacement receiver prepared for the SA-58 OSW."
+ITEM.longdesc = "The action housing and its fitted mechanism are matched to the SA-58 OSW. A technician fits this receiver together with a matching barrel to rebuild the weapon."
 
 ITEM.model = "models/illusion/eftcontainers/weaponparts.mdl"
 

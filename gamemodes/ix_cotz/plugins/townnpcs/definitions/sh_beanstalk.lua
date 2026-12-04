@@ -88,47 +88,47 @@ PLUGIN:Register("beanstalk", {
 			step = "v3/suppressors/sakersuppressor",
 			terms = {nil, 1, "SELLONLY", 1, 48, 1},
 		},
-		trijiconrmr = {
+		gamma_optic_d0cter = {
 			step = "v3/red-dots/trijiconrmr",
 			terms = {nil, 1, "SELLONLY", 1, 48, 1},
 		},
-		kobra = {
+		gamma_optic_ekp8_18 = {
 			step = "v3/red-dots/kobra",
 			terms = {nil, 1, "SELLONLY", 1, 48, 1},
 		},
-		microt1 = {
+		gamma_optic_aim_acro = {
 			step = "v3/red-dots/microt1",
 			terms = {nil, 1, "SELLONLY", 1, 48, 1},
 		},
-		eotech = {
+		gamma_optic_uh2 = {
 			step = "v3/red-dots/eotech",
 			terms = {nil, 1, "SELLONLY", 1, 48, 1},
 		},
-		cmore = {
+		gamma_optic_he510 = {
 			step = "v3/red-dots/cmore",
 			terms = {nil, 1, "SELLONLY", 1, 48, 1},
 		},
-		aimpoint = {
+		gamma_optic_point_aimpro = {
 			step = "v3/red-dots/aimpoint",
 			terms = {nil, 1, "SELLONLY", 1, 48, 1},
 		},
-		kingarmsmr = {
+		gamma_optic_romeo8 = {
 			step = "v3/optics/kingarmsmr",
 			terms = {nil, 1, "SELLONLY", 1, 48, 1},
 		},
-		pso1 = {
+		gamma_optic_po4x34 = {
 			step = "v3/optics/pso1",
 			terms = {nil, 1, "SELLONLY", 1, 48, 1},
 		},
-		shortdot = {
+		gamma_optic_zf3x = {
 			step = "v3/optics/shortdot",
 			terms = {nil, 1, "SELLONLY", 1, 48, 1},
 		},
-		acog = {
+		gamma_optic_specter = {
 			step = "v3/optics/acog",
 			terms = {nil, 1, "SELLONLY", 1, 48, 1},
 		},
-		nightforce = {
+		gamma_optic_leupold = {
 			step = "v3/optics/nightforce",
 			terms = {nil, 1, "SELLONLY", 1, 48, 1},
 		},
@@ -356,11 +356,11 @@ PLUGIN:Register("beanstalk", {
 		{
 			id = "v3/red-dots/trijiconrmr",
 			branch = "red-dots",
-			name = "Trijicon RMR",
+			name = "Docter Sight",
 			kind = "delivery",
 			requires = {},
-			briefing = "For the RMR, this is the supply request. A sight is a small object around which people can develop very large preferences. I find those interesting until somebody mistakes my questions for an invitation to settle the subject for everybody else.",
-			completion = "You can purchase the RMR here now. Your delivery is complete, whatever the next equipment debate decides.",
+			briefing = "For the Docter, this is the supply request. A sight is a small object around which people can develop very large preferences. I find those interesting until somebody mistakes my questions for an invitation to settle the subject for everybody else.",
+			completion = "You can purchase the Docter here now. Your delivery is complete, whatever the next equipment debate decides.",
 			requirements = {
 				{
 					pool = "town_expansion_c065cd2ebf15",
@@ -378,16 +378,16 @@ PLUGIN:Register("beanstalk", {
 		{
 			id = "v3/red-dots/kobra/stock",
 			branch = "red-dots",
-			name = "Trijicon RMR stock increase",
+			name = "Docter Sight stock increase",
 			kind = "delivery",
 			requires = {"v3/red-dots/trijiconrmr"},
-			briefing = "The RMR allowance needs its own reserve order. Bring these research materials and I'll increase the capacity. I appreciate a request small enough to finish discussing without losing the original question.",
-			completion = "RMR stock capacity increased. A reserve arranged, with the usual refill still to follow.",
+			briefing = "The Docter allowance needs its own reserve order. Bring these research materials and I'll increase the capacity. I appreciate a request small enough to finish discussing without losing the original question.",
+			completion = "Docter stock capacity increased. A reserve arranged, with the usual refill still to follow.",
 			requirements = {
 				{pool = "town_expansion_c81d136325a3", quantity = 1, mode = "any"},
 			},
 			stock = {
-				items = {"trijiconrmr"},
+				items = {"gamma_optic_d0cter"},
 				bonus = 1,
 			},
 			intermissionFor = "v3/red-dots/kobra",
@@ -400,11 +400,11 @@ PLUGIN:Register("beanstalk", {
 		{
 			id = "v3/red-dots/kobra",
 			branch = "red-dots",
-			name = "Kobra sight",
+			name = "EKP 8-18 sight",
 			kind = "delivery",
 			requires = {"v3/red-dots/trijiconrmr", "v3/red-dots/kobra/stock"},
-			briefing = "The Kobra purchase route is next. Complete the research delivery listed here. You're welcome to prefer the sight without giving me a theory of why every other choice is mistaken; I get enough of that when Egghead and I agree on the result.",
-			completion = "The Kobra is available to purchase. That was a useful delivery and a mercifully uncomplicated agreement.",
+			briefing = "The EKP 8-18 purchase route is next. Complete the research delivery listed here. You're welcome to prefer the sight without giving me a theory of why every other choice is mistaken; I get enough of that when Egghead and I agree on the result.",
+			completion = "The EKP 8-18 is available to purchase. That was a useful delivery and a mercifully uncomplicated agreement.",
 			requirements = {
 				{
 					pool = "town_expansion_c065cd2ebf15",
@@ -422,17 +422,17 @@ PLUGIN:Register("beanstalk", {
 		{
 			id = "v3/red-dots/microt1/stock",
 			branch = "red-dots",
-			name = "Kobra sight stock increase",
+			name = "EKP 8-18 sight stock increase",
 			kind = "delivery",
 			requires = {"v3/red-dots/kobra"},
-			briefing = "I'd like to put more room in the Kobra reserve before the Micro T1. The list covers that capacity increase. No fresh sight appears just because I've found a better place to write the allowance.",
-			completion = "Your Kobra allowance has increased. The stock itself will refill normally.",
+			briefing = "I'd like to put more room in the EKP 8-18 reserve before the ACRO. The list covers that capacity increase. No fresh sight appears just because I've found a better place to write the allowance.",
+			completion = "Your EKP 8-18 allowance has increased. The stock itself will refill normally.",
 			requirements = {
 				{pool = "town_expansion_de7b35dd9b7f", quantity = 1, mode = "any"},
 				{pool = "town_expansion_2543f03b06bc", quantity = 1, mode = "any"},
 			},
 			stock = {
-				items = {"kobra"},
+				items = {"gamma_optic_ekp8_18"},
 				bonus = 1,
 			},
 			intermissionFor = "v3/red-dots/microt1",
@@ -445,11 +445,11 @@ PLUGIN:Register("beanstalk", {
 		{
 			id = "v3/red-dots/microt1",
 			branch = "red-dots",
-			name = "Aimpoint Micro T1",
+			name = "Aimpoint ACRO",
 			kind = "delivery",
 			requires = {"v3/red-dots/kobra", "v3/red-dots/microt1/stock"},
-			briefing = "The Micro T1 is available through this research order. I like small equipment until I need to find it under a stack of notes. Bring the supplies listed here and we can open the purchase arrangement without adding to that particular experiment.",
-			completion = "Micro T1 purchase access is complete. I'll keep this delivery somewhere less ambitious than the paper pile.",
+			briefing = "The ACRO is available through this research order. I like small equipment until I need to find it under a stack of notes. Bring the supplies listed here and we can open the purchase arrangement without adding to that particular experiment.",
+			completion = "ACRO purchase access is complete. I'll keep this delivery somewhere less ambitious than the paper pile.",
 			requirements = {
 				{
 					pool = "town_expansion_c065cd2ebf15",
@@ -473,17 +473,17 @@ PLUGIN:Register("beanstalk", {
 		{
 			id = "v3/red-dots/eotech/stock",
 			branch = "red-dots",
-			name = "Aimpoint Micro T1 stock increase",
+			name = "Aimpoint ACRO stock increase",
 			kind = "delivery",
 			requires = {"v3/red-dots/microt1"},
-			briefing = "This order concerns the Micro T1 reserve. Complete it and the stock capacity rises. I've put the heading first so neither of us confuses it with the Eotech request while discussing something more interesting.",
-			completion = "The Micro T1 reserve is larger now. Heading and result agree, which is always pleasing.",
+			briefing = "This order concerns the ACRO reserve. Complete it and the stock capacity rises. I've put the heading first so neither of us confuses it with the UH-1 request while discussing something more interesting.",
+			completion = "The ACRO reserve is larger now. Heading and result agree, which is always pleasing.",
 			requirements = {
 				{pool = "town_expansion_de7b35dd9b7f", quantity = 1, mode = "any"},
 				{pool = "town_expansion_a93997bc4506", quantity = 1, mode = "any"},
 			},
 			stock = {
-				items = {"microt1"},
+				items = {"gamma_optic_aim_acro"},
 				bonus = 1,
 			},
 			intermissionFor = "v3/red-dots/eotech",
@@ -496,11 +496,11 @@ PLUGIN:Register("beanstalk", {
 		{
 			id = "v3/red-dots/eotech",
 			branch = "red-dots",
-			name = "Eotech holographic sight",
+			name = "UH-1 holographic sight",
 			kind = "delivery",
 			requires = {"v3/red-dots/microt1", "v3/red-dots/eotech/stock"},
-			briefing = "For the Eotech, bring this delivery. I have no objection to enthusiasm about equipment; I share it often enough. I'd simply like us to establish the supplies before enthusiasm becomes an assumption that an arrangement has already been made.",
-			completion = "The Eotech purchase arrangement is ready. The required materials are all here.",
+			briefing = "For the UH-1, bring this delivery. I have no objection to enthusiasm about equipment; I share it often enough. I'd simply like us to establish the supplies before enthusiasm becomes an assumption that an arrangement has already been made.",
+			completion = "The UH-1 purchase arrangement is ready. The required materials are all here.",
 			requirements = {
 				{
 					pool = "town_expansion_c065cd2ebf15",
@@ -524,18 +524,18 @@ PLUGIN:Register("beanstalk", {
 		{
 			id = "v3/red-dots/cmore/stock",
 			branch = "red-dots",
-			name = "Eotech holographic sight stock increase",
+			name = "UH-1 holographic sight stock increase",
 			kind = "delivery",
 			requires = {"v3/red-dots/eotech"},
-			briefing = "The Eotech reserve could use these research supplies. This increases your allowance rather than changing the sight. It is perfectly acceptable to want a dependable reserve of something you already like.",
-			completion = "Your Eotech stock capacity has increased. Refill remains as usual.",
+			briefing = "The UH-1 reserve could use these research supplies. This increases your allowance rather than changing the sight. It is perfectly acceptable to want a dependable reserve of something you already like.",
+			completion = "Your UH-1 stock capacity has increased. Refill remains as usual.",
 			requirements = {
 				{pool = "town_expansion_de7b35dd9b7f", quantity = 2, mode = "any"},
 				{pool = "town_expansion_c0bcbab54219", quantity = 1, mode = "any"},
 				{pool = "town_expansion_42f95bf26576", quantity = 1, mode = "any"},
 			},
 			stock = {
-				items = {"eotech"},
+				items = {"gamma_optic_uh2"},
 				bonus = 1,
 			},
 			intermissionFor = "v3/red-dots/cmore",
@@ -553,11 +553,11 @@ PLUGIN:Register("beanstalk", {
 		{
 			id = "v3/red-dots/cmore",
 			branch = "red-dots",
-			name = "CMore Railway",
+			name = "HE510C Railway",
 			kind = "delivery",
 			requires = {"v3/red-dots/eotech", "v3/red-dots/cmore/stock"},
-			briefing = "The CMore Railway is the next sight I can make available. Bring the listed research order here. When you return, put it beside the trays rather than on the notes, please; I have finally reached a stage where the order of both makes sense to me.",
-			completion = "You can purchase the CMore now. And I can still read the notes underneath the delivery, thank you.",
+			briefing = "The HE510C Railway is the next sight I can make available. Bring the listed research order here. When you return, put it beside the trays rather than on the notes, please; I have finally reached a stage where the order of both makes sense to me.",
+			completion = "You can purchase the HE510C now. And I can still read the notes underneath the delivery, thank you.",
 			requirements = {
 				{
 					pool = "town_expansion_c065cd2ebf15",
@@ -592,11 +592,11 @@ PLUGIN:Register("beanstalk", {
 		{
 			id = "v3/red-dots/aimpoint/stock",
 			branch = "red-dots",
-			name = "CMore Railway stock increase",
+			name = "HE510C Railway stock increase",
 			kind = "delivery",
 			requires = {"v3/red-dots/cmore"},
-			briefing = "I'd like to expand the CMore reserve before the final sight order. These supplies provide the larger allowance. I should resist the temptation to call it a small request before you've read it; you're the one bringing it back.",
-			completion = "CMore capacity increased. You have the larger allowance, with normal restocking.",
+			briefing = "I'd like to expand the HE510C reserve before the final sight order. These supplies provide the larger allowance. I should resist the temptation to call it a small request before you've read it; you're the one bringing it back.",
+			completion = "HE510C capacity increased. You have the larger allowance, with normal restocking.",
 			requirements = {
 				{pool = "town_expansion_de7b35dd9b7f", quantity = 2, mode = "any"},
 				{pool = "town_expansion_2543f03b06bc", quantity = 2, mode = "any"},
@@ -604,7 +604,7 @@ PLUGIN:Register("beanstalk", {
 				{pool = "town_expansion_daac7c31b7d8", quantity = 1, mode = "any"},
 			},
 			stock = {
-				items = {"cmore"},
+				items = {"gamma_optic_he510"},
 				bonus = 1,
 			},
 			intermissionFor = "v3/red-dots/aimpoint",
@@ -622,11 +622,11 @@ PLUGIN:Register("beanstalk", {
 		{
 			id = "v3/red-dots/aimpoint",
 			branch = "red-dots",
-			name = "Aimpoint CompM4",
+			name = "Aimpoint PRO",
 			kind = "delivery",
 			requires = {"v3/red-dots/cmore", "v3/red-dots/aimpoint/stock"},
-			briefing = "The CompM4 closes this sight line. This is the complete research delivery for its purchase access. There's satisfaction in finishing a sequence properly, even if I immediately think of another question. You are under no obligation to stay for that question.",
-			completion = "The CompM4 is available to buy. The sight arrangements are complete; I will leave that fact unqualified for a moment.",
+			briefing = "The Aimpoint PRO closes this sight line. This is the complete research delivery for its purchase access. There's satisfaction in finishing a sequence properly, even if I immediately think of another question. You are under no obligation to stay for that question.",
+			completion = "The Aimpoint PRO is available to buy. The sight arrangements are complete; I will leave that fact unqualified for a moment.",
 			requirements = {
 				{
 					pool = "town_expansion_c065cd2ebf15",
@@ -667,11 +667,11 @@ PLUGIN:Register("beanstalk", {
 		{
 			id = "v3/optics/kingarmsmr",
 			branch = "optics",
-			name = "King Arms MR",
+			name = "SIG Romeo8",
 			kind = "delivery",
 			requires = {},
-			briefing = "The King Arms MR begins the optics arrangements. I need this research delivery before opening purchase access. Looking more closely is usually rewarding, though occasionally it only reveals how much of the original account was my assumption. I try to keep that part in the notes as well.",
-			completion = "King Arms MR purchase access is ready. The supply list, at least, has a definite answer.",
+			briefing = "The SIG Romeo8 begins the optics arrangements. I need this research delivery before opening purchase access. Looking more closely is usually rewarding, though occasionally it only reveals how much of the original account was my assumption. I try to keep that part in the notes as well.",
+			completion = "SIG Romeo8 purchase access is ready. The supply list, at least, has a definite answer.",
 			requirements = {
 				{
 					pool = "town_expansion_c065cd2ebf15",
@@ -689,16 +689,16 @@ PLUGIN:Register("beanstalk", {
 		{
 			id = "v3/optics/pso1/stock",
 			branch = "optics",
-			name = "King Arms MR stock increase",
+			name = "SIG Romeo8 stock increase",
 			kind = "delivery",
 			requires = {"v3/optics/kingarmsmr"},
-			briefing = "Before the PSO-1, there's the King Arms reserve. Bring the supplies here and the capacity will increase. I like a little room for an ordinary replacement without having to turn it into a new discussion of equipment.",
-			completion = "Your King Arms stock allowance is larger. Actual stock will follow its normal refill.",
+			briefing = "Before the PO4x34, there's the SIG Romeo8 reserve. Bring the supplies here and the capacity will increase. I like a little room for an ordinary replacement without having to turn it into a new discussion of equipment.",
+			completion = "Your SIG Romeo8 stock allowance is larger. Actual stock will follow its normal refill.",
 			requirements = {
 				{pool = "town_expansion_de7b35dd9b7f", quantity = 1, mode = "any"},
 			},
 			stock = {
-				items = {"kingarmsmr"},
+				items = {"gamma_optic_romeo8"},
 				bonus = 1,
 			},
 			intermissionFor = "v3/optics/pso1",
@@ -711,11 +711,11 @@ PLUGIN:Register("beanstalk", {
 		{
 			id = "v3/optics/pso1",
 			branch = "optics",
-			name = "PSO-1",
+			name = "PO4x34",
 			kind = "delivery",
 			requires = {"v3/optics/kingarmsmr", "v3/optics/pso1/stock"},
-			briefing = "For the PSO-1, complete the research order below. I sometimes spend too long on the interesting equipment and too little on the practical request. This is my attempt to put the list where you can finish reading it before I begin again.",
-			completion = "The PSO-1 purchase route is open. I'll take the completed list before explaining anything further.",
+			briefing = "For the PO4x34, complete the research order below. I sometimes spend too long on the interesting equipment and too little on the practical request. This is my attempt to put the list where you can finish reading it before I begin again.",
+			completion = "The PO4x34 purchase route is open. I'll take the completed list before explaining anything further.",
 			requirements = {
 				{
 					pool = "town_expansion_c065cd2ebf15",
@@ -733,17 +733,17 @@ PLUGIN:Register("beanstalk", {
 		{
 			id = "v3/optics/shortdot/stock",
 			branch = "optics",
-			name = "PSO-1 stock increase",
+			name = "PO4x34 stock increase",
 			kind = "delivery",
 			requires = {"v3/optics/pso1"},
-			briefing = "The PSO-1 reserve needs these supplies. This is the allowance for an optic already available to you. I have kept it separate from the Shortdot arrangement because my earlier notes were beginning to read like two conversations at once.",
-			completion = "PSO-1 stock capacity is increased. One conversation successfully concluded.",
+			briefing = "The PO4x34 reserve needs these supplies. This is the allowance for an optic already available to you. I have kept it separate from the ZF 3x arrangement because my earlier notes were beginning to read like two conversations at once.",
+			completion = "PO4x34 stock capacity is increased. One conversation successfully concluded.",
 			requirements = {
 				{pool = "town_expansion_de7b35dd9b7f", quantity = 1, mode = "any"},
 				{pool = "town_expansion_a93997bc4506", quantity = 1, mode = "any"},
 			},
 			stock = {
-				items = {"pso1"},
+				items = {"gamma_optic_po4x34"},
 				bonus = 1,
 			},
 			intermissionFor = "v3/optics/shortdot",
@@ -756,11 +756,11 @@ PLUGIN:Register("beanstalk", {
 		{
 			id = "v3/optics/shortdot",
 			branch = "optics",
-			name = "Schmidt Shortdot",
+			name = "ZF 3x",
 			kind = "delivery",
 			requires = {"v3/optics/pso1", "v3/optics/shortdot/stock"},
-			briefing = "The Shortdot is the next optic on offer through a research delivery. Bring what's listed here. You can tell me how you chose it afterwards, if you wish; an equipment preference needn't be defended before it becomes a purchase.",
-			completion = "The Shortdot can be purchased here now. The delivery is settled, so the preference can remain yours.",
+			briefing = "The ZF 3x is the next optic on offer through a research delivery. Bring what's listed here. You can tell me how you chose it afterwards, if you wish; an equipment preference needn't be defended before it becomes a purchase.",
+			completion = "The ZF 3x can be purchased here now. The delivery is settled, so the preference can remain yours.",
 			requirements = {
 				{
 					pool = "town_expansion_c065cd2ebf15",
@@ -784,18 +784,18 @@ PLUGIN:Register("beanstalk", {
 		{
 			id = "v3/optics/acog/stock",
 			branch = "optics",
-			name = "Schmidt Shortdot stock increase",
+			name = "ZF 3x stock increase",
 			kind = "delivery",
 			requires = {"v3/optics/shortdot"},
-			briefing = "This smaller order increases the Shortdot reserve. It does not put another optic into current stock immediately. I prefer mentioning the dull limitation here to discovering it during somebody's otherwise carefully prepared departure.",
-			completion = "Shortdot stock allowance increased. Current availability still depends on the shelf.",
+			briefing = "This smaller order increases the ZF 3x reserve. It does not put another optic into current stock immediately. I prefer mentioning the dull limitation here to discovering it during somebody's otherwise carefully prepared departure.",
+			completion = "ZF 3x stock allowance increased. Current availability still depends on the shelf.",
 			requirements = {
 				{pool = "town_expansion_de7b35dd9b7f", quantity = 2, mode = "any"},
 				{pool = "town_expansion_c0bcbab54219", quantity = 1, mode = "any"},
 				{pool = "town_expansion_42f95bf26576", quantity = 1, mode = "any"},
 			},
 			stock = {
-				items = {"shortdot"},
+				items = {"gamma_optic_zf3x"},
 				bonus = 1,
 			},
 			intermissionFor = "v3/optics/acog",
@@ -813,11 +813,11 @@ PLUGIN:Register("beanstalk", {
 		{
 			id = "v3/optics/acog",
 			branch = "optics",
-			name = "ACOG Sight",
+			name = "SpecterDR Sight",
 			kind = "delivery",
 			requires = {"v3/optics/shortdot", "v3/optics/acog/stock"},
-			briefing = "For the ACOG, I need the complete research request. Take a moment to check every entry. I have been known to follow an interesting object away from a nearly finished task, so I won't criticise the extra minute you spend being thorough.",
-			completion = "ACOG purchase access is ready. Every entry is received; I can stop hovering over the request.",
+			briefing = "For the SpecterDR, I need the complete research request. Take a moment to check every entry. I have been known to follow an interesting object away from a nearly finished task, so I won't criticise the extra minute you spend being thorough.",
+			completion = "SpecterDR purchase access is ready. Every entry is received; I can stop hovering over the request.",
 			requirements = {
 				{
 					pool = "town_expansion_c065cd2ebf15",
@@ -852,11 +852,11 @@ PLUGIN:Register("beanstalk", {
 		{
 			id = "v3/optics/nightforce/stock",
 			branch = "optics",
-			name = "ACOG Sight stock increase",
+			name = "SpecterDR Sight stock increase",
 			kind = "delivery",
 			requires = {"v3/optics/acog"},
-			briefing = "The ACOG reserve comes before the Nightforce purchase arrangement. These research supplies increase your allowance for the optic already unlocked. There's no need to bring an extra sample merely because I looked interested.",
-			completion = "Your ACOG reserve capacity has increased. Exactly the delivery we agreed, thank you.",
+			briefing = "The SpecterDR reserve comes before the Mark 8 purchase arrangement. These research supplies increase your allowance for the optic already unlocked. There's no need to bring an extra sample merely because I looked interested.",
+			completion = "Your SpecterDR reserve capacity has increased. Exactly the delivery we agreed, thank you.",
 			requirements = {
 				{pool = "town_expansion_de7b35dd9b7f", quantity = 2, mode = "any"},
 				{pool = "town_expansion_2543f03b06bc", quantity = 2, mode = "any"},
@@ -864,7 +864,7 @@ PLUGIN:Register("beanstalk", {
 				{pool = "town_expansion_daac7c31b7d8", quantity = 1, mode = "any"},
 			},
 			stock = {
-				items = {"acog"},
+				items = {"gamma_optic_specter"},
 				bonus = 1,
 			},
 			intermissionFor = "v3/optics/nightforce",
@@ -882,11 +882,11 @@ PLUGIN:Register("beanstalk", {
 		{
 			id = "v3/optics/nightforce",
 			branch = "optics",
-			name = "Nightforce NXS",
+			name = "Leupold Mark 8",
 			kind = "delivery",
 			requires = {"v3/optics/acog", "v3/optics/nightforce/stock"},
-			briefing = "The Nightforce is the final optic arrangement here. Bring the research materials on this list. I'd like to finish the practical terms plainly, then leave room for your account of the journey instead of turning the return into another explanation of mine.",
-			completion = "The Nightforce purchase route is open. That's the optics line completed. Please, take your time putting the pack down.",
+			briefing = "The Mark 8 is the final optic arrangement here. Bring the research materials on this list. I'd like to finish the practical terms plainly, then leave room for your account of the journey instead of turning the return into another explanation of mine.",
+			completion = "The Mark 8 purchase route is open. That's the optics line completed. Please, take your time putting the pack down.",
 			requirements = {
 				{
 					pool = "town_expansion_c065cd2ebf15",

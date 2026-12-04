@@ -1,6 +1,6 @@
-ITEM.name = "Sako 85 Barrel"
-ITEM.description = "A replacement barrel prepared for the Sako 85."
-ITEM.longdesc = "The mounting surfaces are cut for the Sako 85. A technician fits this barrel together with a matching receiver to rebuild the weapon."
+ITEM.name = "Karabiner 98k Barrel"
+ITEM.description = "A replacement barrel prepared for the Karabiner 98k."
+ITEM.longdesc = "The mounting surfaces are cut for the Karabiner 98k. A technician fits this barrel together with a matching receiver to rebuild the weapon."
 
 ITEM.model = "models/illusion/eftcontainers/weaponparts.mdl"
 

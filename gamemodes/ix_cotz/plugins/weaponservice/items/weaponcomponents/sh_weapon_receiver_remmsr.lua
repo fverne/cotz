@@ -1,6 +1,6 @@
-ITEM.name = "Remington MSR Receiver"
-ITEM.description = "A replacement receiver prepared for the Remington MSR."
-ITEM.longdesc = "The action housing and its fitted mechanism are matched to the Remington MSR. A technician fits this receiver together with a matching barrel to rebuild the weapon."
+ITEM.name = "DVL-10 M2 Urbana (.338 Lapua) Receiver"
+ITEM.description = "A replacement receiver prepared for the DVL-10 M2 Urbana (.338 Lapua)."
+ITEM.longdesc = "The action housing and its fitted mechanism are matched to the DVL-10 M2 Urbana (.338 Lapua). A technician fits this receiver together with a matching barrel to rebuild the weapon."
 
 ITEM.model = "models/illusion/eftcontainers/weaponparts.mdl"
 

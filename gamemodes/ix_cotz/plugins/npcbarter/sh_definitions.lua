@@ -1,10 +1,10 @@
 --[[
 	ix.npcbarter.Register("'Old Timer'", "testbarter", {
 		name = "Shot for tails", -- Currently unused
-		description = "A box of .410 buck for 3 blind dog tails, or 1 pseudodog tail.", -- Description that will be shown in the dialogue
+		description = "A box of 20-gauge buck for 3 blind dog tails, or 1 pseudodog tail.", -- Description that will be shown in the dialogue
 		defaultActive = true, -- Is this active by default
 
-		barterItem = {"45acp41", 1, {["quantity"] = 5}}, -- Item that will awarded when barter is completed
+		barterItem = {"20x70", 1, {["quantity"] = 5}}, -- Item that will awarded when barter is completed
 
 		-- Only one type of item can be required at a time
 		reqItem = { -- This means that this configuration will add 2 barters, one requiring 3 dog tails and one requiring a single pseudodog tail
@@ -16,11 +16,11 @@
 
 -- ix.npcbarter.Register("'Old Timer'", "testbarter", {
 -- 	name = "Shot for tails",
--- 	description = "A box of .410 buck for 3 blind dog tails, or 1 pseudodog tail.",
+-- 	description = "A box of 20-gauge buck for 3 blind dog tails, or 1 pseudodog tail.",
 -- 	defaultActive = true,
 
 -- 	-- Item that will awarded when barter is completed
--- 	barterItem = {"45acp41"},
+-- 	barterItem = {"20x70"},
 
 -- 	-- Only one type of item can be required at a time
 -- 	reqItem = {
@@ -109,7 +109,7 @@ ix.npcbarter.Register("'Old Timer'", "mutantpartbarter5", {
 	defaultActive = true,
 
 	-- Item that will awarded when barter is completed
-	barterItem = {"45acp41", 1},
+	barterItem = {"20x70", 1},
 
 	-- Only one type of item can be required at a time
 	reqItem = {"part_boar", 2},
@@ -166,11 +166,11 @@ ix.npcbarter.Register("'Old Timer'", "mutantpartbarter9", {
 
 -- ix.npcbarter.Register("'Old Timer'", "newbiebarter1", {
 -- 	name = "Decomposing Bullets",
--- 	description = "I'll give you a box of .410 Buckshot for 4 pieces of Decomposing Meat.",
+-- 	description = "I'll give you a box of 20-gauge buckshot for 4 pieces of Decomposing Meat.",
 -- 	defaultActive = true,
 
 -- 	-- Item that will awarded when barter is completed
--- 	barterItem = {"45acp41", 1},
+-- 	barterItem = {"20x70", 1},
 
 -- 	-- Only one type of item can be required at a time
 -- 	reqItem = {"meat_human", 4},
@@ -264,11 +264,11 @@ ix.npcbarter.Register("'Cleaner'", "newbiebartercleaner2", {
 
 ix.npcbarter.Register("'Cleaner'", "newbiebartercleaner3", {
 	name = "Eurofunny 3",
-	description = "I'll give you a box of .410 Buckshot for 20 Euros.",
+	description = "I'll give you a box of 20-gauge buckshot for 20 Euros.",
 	defaultActive = true,
 
 	-- Item that will awarded when barter is completed
-	barterItem = {"45acp41", 1},
+	barterItem = {"20x70", 1},
 
 	-- Only one type of item can be required at a time
 	reqItem = {"value_currency_euro", 20},

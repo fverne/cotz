@@ -8,7 +8,7 @@ local VIEWMODEL_FOV = 73.5
 
 SWEP.Base = "cw_base"
 SWEP.PrintName = "GAMMA TOZ-106"
-SWEP.Category = "GAMMA Weapons (.410 Bore)"
+SWEP.Category = "GAMMA Weapons (20 Gauge)"
 SWEP.Author = "Boomsticks and Sharpsticks (Mich), 3DSS for GAMMA (Redotix99, Andtheherois, party50), THAP (IENCE), Oleh's Weapons Sounds Tweaks and Fixes"
 SWEP.Spawnable = true
 SWEP.AdminOnly = true
@@ -25,7 +25,7 @@ SWEP.HoldType = "ar2"
 SWEP.NormalHoldType = "ar2"
 SWEP.RunHoldType = "passive"
 SWEP.FireModes = {"bolt"}
-SWEP.Primary = {ClipSize = 2, DefaultClip = 2, Automatic = false, Ammo = ".45 ACP -41-"}
+SWEP.Primary = {ClipSize = 2, DefaultClip = 2, Automatic = false, Ammo = "20x70MM"}
 SWEP.Chamberable = true
 SWEP.Damage = 37.5
 SWEP.Shots = 5

@@ -1,6 +1,6 @@
-ITEM.name = "CZ-52 Barrel"
-ITEM.description = "A replacement barrel prepared for the CZ-52."
-ITEM.longdesc = "The mounting surfaces are cut for the CZ-52. A technician fits this barrel together with a matching receiver to rebuild the weapon."
+ITEM.name = "SIG P220 (9x19mm) Barrel"
+ITEM.description = "A replacement barrel prepared for the SIG P220 (9x19mm)."
+ITEM.longdesc = "The mounting surfaces are cut for the SIG P220 (9x19mm). A technician fits this barrel together with a matching receiver to rebuild the weapon."
 
 ITEM.model = "models/illusion/eftcontainers/weaponparts.mdl"
 

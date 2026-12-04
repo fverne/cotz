@@ -19,7 +19,7 @@ ENT.weapons = {
 	{{"makarov", { ["durability"] = 5, ["wear"] = 4, ["ammo"] = 3 }}, "weapon_npc_makarov"},
 	{{"fort17", { ["durability"] = 5, ["wear"] = 3, ["ammo"] = 3 }}, "weapon_npc_tokarev"},
 	{{"m9a3", { ["durability"] = 5, ["wear"] = 2, ["ammo"] = 3 }}, "weapon_npc_brhp"},
-	{{"swr8", { ["durability"] = 5, ["wear"] = 2, ["ammo"] = 2 }}, "weapon_npc_brhp"},
+	{{"mp412", { ["durability"] = 5, ["wear"] = 2, ["ammo"] = 2 }}, "weapon_npc_brhp"},
 	{{"nagantrev", { ["durability"] = 5, ["wear"] = 15, ["ammo"] = 3 }}, "weapon_npc_brhp"},
 }
 

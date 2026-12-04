@@ -1,8 +1,9 @@
-ITEM.name = "Serbu Super Shorty"
-ITEM.description= "An extremely short shotgun. Fires 12 Gauge rounds."
-ITEM.longdesc = "The Super-Shorty is a compact, stockless, pump-action AOW chambered in 12-gauge. The basic architecture of most of the production models is based on the Mossberg Maverick 88 shotgun.\nAs the weapon is originally manufactured without a shoulder stock, it is considered a smooth-bore handgun, and thus an AOW, rather than a short-barrelled shotgun."
-ITEM.model = "models/weapons/w_shot_shortygun.mdl"
+ITEM.name = "TOZ-106 (12 Gauge)"
+ITEM.description = "A compact bolt-action shotgun chambered for 12 gauge."
+ITEM.longdesc = "The stock folds beneath the action. The short barrel keeps the weapon compact, and its action has been fitted for 12 gauge."
+ITEM.model = "models/cotz/gamma/world/w_toz106.mdl"
 ITEM.class = "cw_m3supershort"
+ITEM.exRender = true
 ITEM.weaponCategory = "primary"
 ITEM.price = 7200
 ITEM.width = 2
@@ -20,9 +21,9 @@ function ITEM:GetWeight()
 end
 
 ITEM.iconCam = {
-	pos = Vector(-1, -205, -2.7000000476837),
+	pos = Vector(4.09547, -277.60548, 1.55486),
 	ang = Angle(0, 90, 0),
-	fov = 5,
+	fov = 8.5,
 }
 
 ITEM.pacData = {
@@ -34,25 +35,22 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Model"] = "models/weapons/w_shot_shortygun.mdl",
+						["Angles"] = Angle(4.247, -179.51, -179.139),
+						["Model"] = "models/cotz/gamma/world/w_toz106.mdl",
 						["ClassName"] = "model",
-						["Translucent"] = true,
-						["Position"] = Vector(-8.284, -1.114, 3.494),
-						["EditorExpand"] = true,
-						["UniqueID"] = "3547763835",
-						["Bone"] = "pelvis",
-						["Name"] = "m3short",
-						["Angles"] = Angle(0, -95, -30),
+						["Position"] = Vector(8.739, -5.319, -2.47),
+						["UniqueID"] = "3582151880",
+						["Bone"] = "spine 2",
+						["Name"] = "toz106",
 					},
 				},
 			},
 			["self"] = {
 				["AffectChildrenOnly"] = true,
 				["ClassName"] = "event",
-				["UniqueID"] = "1616466402",
+				["UniqueID"] = "2726591582",
 				["Event"] = "weapon_class",
 				["Invert"] = false,
-				["EditorExpand"] = true,
 				["Name"] = "weapon class find simple\"@@1\"",
 				["Arguments"] = "cw_m3supershort@@0",
 			},
@@ -60,8 +58,7 @@ ITEM.pacData = {
 	},
 	["self"] = {
 		["ClassName"] = "group",
-		["UniqueID"] = "1980476967",
-		["EditorExpand"] = true,
+		["UniqueID"] = "999108068",
 	},
 },
 }

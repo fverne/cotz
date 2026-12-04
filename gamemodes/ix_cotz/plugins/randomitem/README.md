@@ -10,6 +10,9 @@ Vendor stock, paid special sales, character starting kits, admin spawns and exis
 their previous durability. Run
 `luatex --luaonly tests/spawned_weapon_durability_spec.lua`.
 
+The weapon reward kit pools and `reward_generic_valuable` omit legacy firearms awaiting a GAMMA
+replacement. The item IDs remain available for saved inventories and existing world loot.
+
 Worldspawn pool ownership is Swamps 1/2, Garbage regular/rare, Waystation 3/4, and Pripyat 5/6.
 The randomitem library explicitly includes all eight pools on both realms. Map spawn definitions
 must select these pool IDs; registering a pool does not place loot spawners or change map presets.

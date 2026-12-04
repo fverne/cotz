@@ -58,6 +58,7 @@ include("cotz_gamma/magazine.lua")(SWEP, {
 	shots = {"fire_1", "fire_2", "fire_3", "fire_4"},
 	cues = {"draw", "holster", "reload", "reload_empty"},
 	deploy = 0.925926,
+	ready = 16 / 27,
 	holster = 0.833333,
 	reload = 4.9,
 	emptyReload = 4.76667,

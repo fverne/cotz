@@ -21,7 +21,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "attachments"))
 from apply_placements import mask, match_brace, item_files  # noqa: E402
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
-ANOMALY_WEAPONS = REPO_ROOT / "lua" / "weapons"
+ANOMALY_WEAPONS = REPO_ROOT / "archive" / "weapons" / "anomaly"
 
 # COTZ class -> Anomaly id. Guns with integrated-scope render targets or custom world model drawing
 # (L85, L115, VSSK, Mosin, TOZ-194) need manual conversion and are not listed. The 9A-91 already uses

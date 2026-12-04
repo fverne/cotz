@@ -1,6 +1,6 @@
-ITEM.name = "Marlin 1894C .357 Magnum Receiver"
-ITEM.description = "A replacement receiver prepared for the Marlin 1894C .357 Magnum."
-ITEM.longdesc = "The action housing and its fitted mechanism are matched to the Marlin 1894C .357 Magnum. A technician fits this receiver together with a matching barrel to rebuild the weapon."
+ITEM.name = "Karabiner 98k (.357 Magnum) Receiver"
+ITEM.description = "A replacement receiver prepared for the Karabiner 98k (.357 Magnum)."
+ITEM.longdesc = "The action housing and its fitted mechanism are matched to the Karabiner 98k (.357 Magnum). A technician fits this receiver together with a matching barrel to rebuild the weapon."
 
 ITEM.model = "models/illusion/eftcontainers/weaponparts.mdl"
 

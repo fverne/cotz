@@ -1,13 +1,13 @@
-ITEM.name = "SAKO TRG-42"
-ITEM.description= "A Finnish bolt action rifle chambered for .338 Lapua Magnum."
-ITEM.longdesc = "The TRG-42 is the newest development in the TRG sniper rifle family.\nIn addition to a more reliable build, it also fires the massive .338 Lapua Magnum, capable of taking out most humanoid targets in just a single shot."
-ITEM.model = ("models/weapons/tgr/w_spin_scout.mdl")
+ITEM.name = "DVL-10 M1 Saboteur"
+ITEM.description = "A bolt-action sniper rifle chambered for .338 Lapua."
+ITEM.longdesc = "A modular bolt-action rifle built to be compact for its class. The Saboteur configuration carries its suppressor and long-range cartridge for work where the shooter would rather not be located."
+ITEM.model = "models/cotz/gamma/world/w_dvl10_m1.mdl"
 ITEM.class = "cw_trg42"
+ITEM.exRender = true
 ITEM.weaponCategory = "primary"
 ITEM.price = 32000
 ITEM.width = 6
 ITEM.height = 1
-ITEM.validAttachments = {"md_microt1","md_eotech","md_aimpoint","md_cmore","md_schmidt_shortdot","md_acog","md_nightforce_nxs","md_reflex","md_saker","md_foregrip"}
 
 ITEM.bulletweight = 0.017
 ITEM.unloadedweight = 5.1
@@ -20,9 +20,9 @@ function ITEM:GetWeight()
 end
 
 ITEM.iconCam = {
-	pos = Vector(13.5, -205, 1.7000000476837),
+	pos = Vector(6.67273, -191.79066, 1.79679),
 	ang = Angle(0, 90, 0),
-	fov = 13,
+	fov = 12.137,
 }
 
 ITEM.pacData = {
@@ -34,25 +34,22 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Model"] = "models/weapons/tgr/w_spin_scout.mdl",
+						["Angles"] = Angle(6.329, -179.248, -178.796),
+						["Model"] = "models/cotz/gamma/world/w_dvl10_m1.mdl",
 						["ClassName"] = "model",
-						["Translucent"] = true,
-						["Position"] = Vector(16.349, -4.516, -1.726),
-						["EditorExpand"] = true,
-						["UniqueID"] = "3578648314",
+						["Position"] = Vector(11.267, -4.447, -2.35),
+						["UniqueID"] = "5257761997",
 						["Bone"] = "spine 2",
-						["Name"] = "trg-42",
-						["Angles"] = Angle(0, 180, 180),
+						["Name"] = "dvl10_m1",
 					},
 				},
 			},
 			["self"] = {
 				["AffectChildrenOnly"] = true,
 				["ClassName"] = "event",
-				["UniqueID"] = "1418327982",
+				["UniqueID"] = "1301150899",
 				["Event"] = "weapon_class",
 				["Invert"] = false,
-				["EditorExpand"] = true,
 				["Name"] = "weapon class find simple\"@@1\"",
 				["Arguments"] = "cw_trg42@@0",
 			},
@@ -60,8 +57,7 @@ ITEM.pacData = {
 	},
 	["self"] = {
 		["ClassName"] = "group",
-		["UniqueID"] = "7391465467",
-		["EditorExpand"] = true,
+		["UniqueID"] = "2201503441",
 	},
 },
 }

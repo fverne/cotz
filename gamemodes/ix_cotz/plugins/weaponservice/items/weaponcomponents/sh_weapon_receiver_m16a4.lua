@@ -1,6 +1,6 @@
-ITEM.name = "M4A1 Receiver"
-ITEM.description = "A replacement receiver prepared for the M4A1."
-ITEM.longdesc = "The action housing and its fitted mechanism are matched to the M4A1. A technician fits this receiver together with a matching barrel to rebuild the weapon."
+ITEM.name = "M16A4 Receiver"
+ITEM.description = "A replacement receiver prepared for the M16A4."
+ITEM.longdesc = "The action housing and its fitted mechanism are matched to the M16A4. A technician fits this receiver together with a matching barrel to rebuild the weapon."
 
 ITEM.model = "models/illusion/eftcontainers/weaponparts.mdl"
 
@@ -9,7 +9,7 @@ ITEM.width = 2
 ITEM.height = 1
 ITEM.flatweight = 0.45
 
-ITEM.weaponID = "m4a1"
+ITEM.weaponID = "m16a4"
 ITEM.componentKind = "receiver"
 ITEM.commissionRate = 0.2
 ITEM.recipe = {

@@ -118,7 +118,7 @@ ammo("9x18", 30, 10)
 ammo("9x19", 30, 10)
 ammo("762x25", 30, 10)
 ammo("45acp", 30, 10)
-ammo("45acp41", 30, 10)
+ammo("20x70", 30, 10)
 ix.item.list.bagrubles = {name = "Rubles", quantity = 5000000}
 ix.item.list.drug_painkillers = {name = "Painkillers", price = 80, quantity = 8}
 ix.randomitems.tables.ammo = {{1, {"22lr", {quantity = 5}}}, {3, {"12gauge", {quantity = 5}}}}
@@ -187,7 +187,26 @@ local equipment = ix.taskRewards.BuildChoices(owner, "'Old Timer'", 75, "gear")
 check(equipment[#equipment].items[1].item == "rifle", "earned equipment can appear as an explicit choice")
 check(#equipment[#equipment].items == 2 and equipment[#equipment].items[2].data.quantity == 15,
 	"equipment choice contains one weapon and its visible budget remainder")
+ix.item.list.c96 = {name = "C96", price = 60, isWeapon = true}
+ix.progression.definitions.gunGate.vendorUnlocks[1].args[1] = "c96"
+check(ix.progression.CanBuyItem(owner, "'Old Timer'", "c96"), "placeholder purchase access still works")
+for _, choice in ipairs(ix.taskRewards.BuildChoices(owner, "'Old Timer'", 75, "gear")) do
+	check(choice.items[1].item ~= "c96", "unconverted firearms are excluded from new equipment rewards")
+end
 ix.progression.definitions.gunGate = nil
+ix.item.list.c96 = nil
+
+for _, poolFile in ipairs({"task_rewards_weapons", "reward_generic_valuable"}) do
+	dofile("gamemodes/ix_cotz/plugins/randomitem/pools/" .. poolFile .. ".lua")
+end
+for id, pool in pairs(ix.randomitems.tables) do
+	if id:match("^task_reward_weapon_") or id == "reward_generic_valuable" then
+		check(#pool > 0, id .. " still has reward entries")
+		for _, entry in ipairs(pool) do
+			check(not ix.taskRewards.settings.weaponRewardPlaceholders[entry[2][1]], id .. " awards a placeholder")
+		end
+	end
+end
 ix.item.list.medic_bandage_1 = {name = "Gauze Bandage", price = 40, quantity = 3}
 ix.item.list.medic_bandage_2 = {name = "Bandage", price = 80, quantity = 5}
 for tier = 1, 5 do
@@ -1465,11 +1484,11 @@ do
 	check(includes(ix.taskRewards.SupplyCatalogue(recipient, "'Spicy Lemon'"), "hidestasher_cutlery"),
 		"Spicy Lemon offers cutlery")
 	local oldTimer = ix.taskRewards.SupplyCatalogue(recipient, "'Old Timer'")
-	check(includes(oldTimer, "45acp41") and not includes(oldTimer, "12gauge") and not includes(oldTimer, "22lr"),
-		"Old Timer's only ammunition is .410")
+	check(includes(oldTimer, "20x70") and not includes(oldTimer, "12gauge") and not includes(oldTimer, "22lr"),
+		"Old Timer's only ammunition is 20 gauge")
 	for _, choice in ipairs(ix.taskRewards.BuildJobChoices(recipient, "'Old Timer'", 10000, "410:half")) do
 		for _, reward in ipairs(choice.items) do
-			if reward.item == "45acp41" then check(reward.data.quantity == 10, ".410 awards ten shells") end
+			if reward.item == "20x70" then check(reward.data.quantity == 10, "20 gauge awards ten shells") end
 		end
 	end
 	loadReward("value_bolts")
