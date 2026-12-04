@@ -195,13 +195,15 @@ true 0.84 to 0.90), a weapon can name its own fit:
   ways (the CZ-52 and AN-94 pairs, whose sights otherwise landed beyond the muzzle).
 
 The GAMMA firearms set all three: config SWEPs through `attachScale`, `attachShift` and `attachAngle`
-(read by `cotz_gamma/magazine.lua` and `smg.lua`), the PM and TOZ-106 through the `SWEP` fields. Their values
-come from registering each world mesh onto its viewmodel in the asset repository
-(`work/2026-12-01-gamma-firearm-world-hold`). The world stage (`tools/gamma_world`) rescales them with the world
-model, so rerun both after rebuilding a gun's models; `weapon_fit.py` is not used for them. When the world stage
-moves a muzzle attachment back to the visible barrel, it adds the move to `attachShift` so the attachments stay put.
-For worldmodels built from the idle viewmodel mesh, the world stage records the mesh transform and
-computes the attachment correction in the new muzzle frame. This replaces the fit for the previous mesh.
+(read by `cotz_gamma/magazine.lua` and `smg.lua`), the PM and TOZ-106 through the `SWEP` fields. The world stage
+(`tools/gamma_world` in the asset repository) measures them each time it installs models, in
+`gamma_world_attachments.py`, so a rebuilt or newly imported gun never keeps a fit made for another mesh or muzzle
+point; `weapon_fit.py` is not used for them. For worldmodels built from the idle viewmodel mesh it uses the
+recorded mesh transform. Other guns are registered: the idle viewmodel gun is fitted onto the world mesh's default
+bodygroups, so hidden built-in suppressors and optics do not count. A fit is replaced only when the
+registration lands clearly closer, and a measured `suppressorWorldShift` keeps its suppressor in place. Earlier fits
+that carried the world stage's muzzle move put sights up to 11 units in front of their place (UDP-9, MAC-10, K98
+kit); guns without a fit, such as the Mosin, also drew their attachments at the wrong scale and depth.
 
 An `AttachmentModelsVM` entry can also carry `worldShift` (Vector, worldmodel muzzle frame), added after the shared
 fit for that model alone. GAMMA configs set it through `suppressorWorldShift` where the barrel ends at a different
