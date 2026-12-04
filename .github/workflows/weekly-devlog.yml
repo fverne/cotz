@@ -12,6 +12,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Check Copenhagen / CET time
+        id: timecheck
         # Skip the time check if you triggered the workflow manually
         if: github.event_name == 'schedule'
         run: |
@@ -23,10 +24,23 @@ jobs:
             echo "should_run=true" >> $GITHUB_OUTPUT
           fi
 
-      - name: Checkout repository history
+      - name: Checkout prod branch
+        if: steps.timecheck.outputs.should_run == 'true'
         uses: actions/checkout@v4
         with:
+          ref: prod
           fetch-depth: 200
+
+      - name: Merge staging into prod
+        if: steps.timecheck.outputs.should_run == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@https://github.com"
+          
+          # Fetch staging and merge it into prod
+          git fetch origin staging
+          git merge origin/staging --no-edit -m "chore: weekly automated merge from staging to prod"
+          git push origin prod
 
       - name: Generate and Post Weekly Digest
         env:
