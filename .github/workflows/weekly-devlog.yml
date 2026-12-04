@@ -2,10 +2,12 @@ name: Weekly Player Devlog
 
 on:
   schedule:
-    # Triggers at 3:58 and 4:58 UTC on Fridays to cover both CEST (summer) and CET (winter)
-    - cron: '58 3,4 * * 5' #runs before daily restart on cotz server
-  # Allows you to click "Run workflow" manually in GitHub anytime
+    # Triggers at 03:58 and 04:58 UTC on Fridays to cover 05:58 in both CEST (summer) and CET (winter)
+    - cron: '58 3,4 * * 5'
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   generate-devlog:
@@ -13,71 +15,76 @@ jobs:
     steps:
       - name: Check Copenhagen / CET time
         id: timecheck
-        # Skip the time check if you triggered the workflow manually
-        if: github.event_name == 'schedule'
         run: |
           CURRENT_HOUR=$(TZ="Europe/Copenhagen" date +%H)
           if [ "${{ github.event_name }}" = "schedule" ] && [ "$CURRENT_HOUR" != "05" ]; then
-            echo "Not 05:58 in Copenhagen yet (currently $CURRENT_HOUR:59). Skipping."
+            echo "Not 05:58 in Copenhagen yet (currently $CURRENT_HOUR:58). Skipping."
             echo "should_run=false" >> $GITHUB_OUTPUT
           else
             echo "should_run=true" >> $GITHUB_OUTPUT
           fi
 
-      - name: Checkout prod branch
+      - name: Checkout repository
         if: steps.timecheck.outputs.should_run == 'true'
         uses: actions/checkout@v4
         with:
           ref: prod
-          fetch-depth: 200
+          fetch-depth: 0
 
-      - name: Merge staging into prod
+      - name: Collect commits, Squash staging into prod, and Post Digest
         if: steps.timecheck.outputs.should_run == 'true'
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@https://github.com"
-          
-          # Fetch staging and merge it into prod
-          git fetch origin staging
-          git merge origin/staging --no-edit -m "chore: weekly automated merge from staging to prod"
-          git push origin prod
 
-      - name: Generate and Post Weekly Digest
-        env:
-          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
-          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK_URL }}
-        run: |
-          # 1. Find merge commits from the last 7 days referencing secret/ or private/ branches
-          SECRET_MERGES=$(git log --first-parent --merges --since="7 days ago" \
+          git fetch origin staging prod
+
+          # 1. Stop if staging has no new commits ahead of prod
+          NEW_COUNT=$(git rev-list --count origin/prod..origin/staging)
+          if [ "$NEW_COUNT" -eq 0 ]; then
+            echo "Staging has no new commits to release to prod."
+            exit 0
+          fi
+
+          # 2. Scan the ENTIRE commit graph (no --first-parent) for any merge involving secret/ or private/
+          # This catches secret/ -> dev -> staging -> prod regardless of branch depth
+          SECRET_MERGES=$(git log origin/prod..origin/staging --merges \
             --grep="secret/\|private/" -i --pretty=format:"%H")
 
-          # 2. Collect the merge commit hash + every inner commit hash from those secret branches
           touch /tmp/excluded_hashes.txt
           for M in $SECRET_MERGES; do
             echo "$M" >> /tmp/excluded_hashes.txt
+            # Block every commit brought in by that secret merge
             git rev-list "${M}^1..${M}^2" >> /tmp/excluded_hashes.txt
           done
 
-          # 3. Grab ALL commits from the last 7 days (including public branch inner commits),
-          # excluding [private] tags and any commit hash belonging to a secret/private branch
+          # 3. Collect all non-private commits from staging that aren't in prod yet
           COMMITS=""
           while IFS=$'\t' read -r HASH MSG; do
             [ -z "$HASH" ] && continue
             if ! grep -qx "$HASH" /tmp/excluded_hashes.txt; then
               COMMITS="${COMMITS}- ${MSG}"$'\n'
             fi
-          done < <(git log --no-merges --since="7 days ago" \
-            --grep="\[private\]" --invert-grep -i \
+          done < <(git log origin/prod..origin/staging --no-merges \
+            --grep="\[private\]\|secret/\|private/" --invert-grep -i \
             --pretty=format:"%H%x09%s")
 
-          # 4. Stop here if there are no eligible commits this week
+          # 4. Squash-merge staging into prod and push
+          git merge --squash origin/staging
+          git commit -m "chore: weekly release from staging ($(date +%Y-%m-%d))"
+          git push origin prod
+
+          # 5. Stop here if all released commits were private
           if [ -z "$COMMITS" ]; then
-            echo "No eligible commits found this week."
+            echo "No public commits to summarize this week."
             exit 0
           fi
 
-          # 5. Strict player-focused prompt
-          PROMPT="You are a community manager writing weekly patch notes for players of an indie game based on the post-apocalyptic STALKER games. Read these raw developer commits and extract ONLY changes that directly affect the player's experience.
+          # 6. Ask Groq to summarize ONLY player-facing changes
+          PROMPT="You are a community manager writing weekly patch notes for players of an indie game, based on the post apocalyptic STALKER games. Read these raw developer commits and extract ONLY changes that directly affect the player's experience.
 
           INCLUDE:
           - New monsters, enemies, bosses, or NPCs
@@ -93,7 +100,7 @@ jobs:
 
           If none of the commits contain player-facing changes, reply with ONLY the exact word: SKIP
 
-          Format the valid updates as a clean, exciting, but not cringe, Discord post using bullet points. Group similar items together (e.g., '* Balance & Items *', '* New Threats *'). Do not include commit hashes, links, or technical jargon. Keep it under 1800 characters.
+          Format the valid updates as a clean, exciting, but not cringe, Discord post using bullet points. Group similar items together (e.g., '* Balance & Items', '* New Threats'). Do not include commit hashes, links, or technical jargon. Keep it under 1800 characters.
 
           Commits:
           $COMMITS"
@@ -108,13 +115,13 @@ jobs:
             -H "Authorization: Bearer $GROQ_API_KEY" \
             -d "$JSON_PAYLOAD" | jq -r '.choices[0].message.content')
 
-          # 6. Abort if the AI decided all commits were just backend noise
+          # 7. Abort if the AI decided all commits were just backend noise
           if [ "$SUMMARY" = "SKIP" ] || [ -z "$SUMMARY" ] || [ "$SUMMARY" = "null" ]; then
             echo "No player-facing changes to post this week."
             exit 0
           fi
 
-          # 7. Post plain text to Discord
+          # 8. Post plain text to Discord
           DISCORD_PAYLOAD=$(jq -n --arg content "$SUMMARY" '{content: $content}')
           
           curl -s -X POST -H "Content-Type: application/json" \
