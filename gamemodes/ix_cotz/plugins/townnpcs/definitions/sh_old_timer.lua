@@ -144,11 +144,11 @@ PLUGIN:Register("old-timer", {
 		{
 			id = "v3/knives/knife2",
 			branch = "knives",
-			name = "Kitchen Knife",
+			name = "6h4 Bayonet",
 			kind = "delivery",
 			requires = {},
-			briefing = "A kitchen knife is enough for a good many small jobs around a fire. Most people ask about the large blades first, then borrow something sensible to open supper. Bring the supplies on this list back to me and you can buy one here. Keep enough in your own pack for the return; I can wait for the delivery.",
-			completion = "That's everything I asked for. The kitchen knife is available to buy. Don't leave your supper cooling while you admire it.",
+			briefing = "A bayonet like this is enough for a good many small jobs around a fire. Most people ask about the large blades first, then borrow something sensible to open supper. Bring the supplies on this list back to me and you can buy one here. Keep enough in your own pack for the return; I can wait for the delivery.",
+			completion = "That's everything I asked for. The bayonet is available to buy. Don't leave your supper cooling while you admire it.",
 			requirements = {
 				{pool = "town_expansion_0a6bb9f5510f", quantity = 1, mode = "any"},
 			},
@@ -161,11 +161,11 @@ PLUGIN:Register("old-timer", {
 		{
 			id = "v3/knives/knife3",
 			branch = "knives",
-			name = "Survival Knife",
+			name = "Hunting Knife",
 			kind = "delivery",
 			requires = {"v3/knives/knife2"},
-			briefing = "If you want the Survival Knife, we'll need another supply delivery. Read the whole list before deciding what to carry. There's a temptation to call a pack full when it's full of things somebody else wants; you've still got your own walk to make.",
-			completion = "Good. You can buy the Survival Knife now. Keep it somewhere you'll remember when your fingers are cold.",
+			briefing = "If you want the Hunting Knife, we'll need another supply delivery. Read the whole list before deciding what to carry. There's a temptation to call a pack full when it's full of things somebody else wants; you've still got your own walk to make.",
+			completion = "Good. You can buy the Hunting Knife now. Keep it somewhere you'll remember when your fingers are cold.",
 			requirements = {
 				{pool = "town_expansion_e2ad6f9bab62", quantity = 2, mode = "any"},
 				{pool = "town_expansion_b5c2fbdb1c86", quantity = 1, mode = "random"},
@@ -179,11 +179,11 @@ PLUGIN:Register("old-timer", {
 		{
 			id = "v3/knives/knife4/stock",
 			branch = "knives",
-			name = "Survival Knife stock increase",
+			name = "Hunting Knife stock increase",
 			kind = "delivery",
 			requires = {"v3/knives/knife3"},
-			briefing = "I'd like a little more reserve for the Survival Knife before we move on. This delivery increases how many I can hold for you. It doesn't refill the shelf today, so don't plan an outing around a knife you haven't bought yet.",
-			completion = "The reserve allowance for your Survival Knife is increased. We'll let the stock arrive at its own pace.",
+			briefing = "I'd like a little more reserve for the Hunting Knife before we move on. This delivery increases how many I can hold for you. It doesn't refill the shelf today, so don't plan an outing around a knife you haven't bought yet.",
+			completion = "The reserve allowance for your Hunting Knife is increased. We'll let the stock arrive at its own pace.",
 			requirements = {
 				{pool = "town_expansion_e2ad6f9bab62", quantity = 2, mode = "any"},
 				{pool = "town_expansion_2b72ea4f43f9", quantity = 2, mode = "any"},
@@ -209,11 +209,11 @@ PLUGIN:Register("old-timer", {
 		{
 			id = "v3/knives/knife4",
 			branch = "knives",
-			name = "Battered Bayonet",
+			name = "Spetsnaz Switchblade",
 			kind = "delivery",
 			requires = {"v3/knives/knife3", "v3/knives/knife4/stock"},
-			briefing = "The bayonet looks as though it's already had an argument with somebody's idea of good maintenance. Still a blade worth considering. Bring the listed camp supplies here and you can buy it. No need to invent a heroic reason for wanting one; liking the thing is reason enough to ask.",
-			completion = "That settles the bayonet. You can purchase it here. Take a look before choosing; you're the one carrying it.",
+			briefing = "The switchblade folds small enough to keep in a coat pocket. Bring the listed camp supplies here and you can buy it. No need to invent a heroic reason for wanting one; liking the thing is reason enough to ask.",
+			completion = "That settles the switchblade. You can purchase it here. Take a look before choosing; you're the one carrying it.",
 			requirements = {
 				{pool = "town_expansion_e2ad6f9bab62", quantity = 4, mode = "any"},
 				{pool = "town_expansion_2b72ea4f43f9", quantity = 3, mode = "any"},

@@ -1,31 +1,31 @@
-ITEM.name = "Sharpened Rebar"
-ITEM.description = "A homemade stabbing tool."
-ITEM.model = "models/bf4_sweps/w_knife_shank.mdl"
-ITEM.longdesc = "The knife seems to be in poor condition, and doesn't offer much in terms of cutting capabilites, but one of the sides have been sharpened slightly to compensate."
+ITEM.name = "NR-40 Scout Knife"
+ITEM.description = "NR-40 Scout Knife, a melee weapon."
+ITEM.longdesc = "A plain military scout knife with a clipped point and a wooden handle."
 ITEM.category = "Knife"
 
-ITEM.price = 450
-ITEM.height = 1
-ITEM.width = 2
+ITEM.model = "models/cotz/gamma/world/w_knife2.mdl"
 
-ITEM.class = "tfa_nmrih_shankknife"
+ITEM.price = 4250
+ITEM.width = 2
+ITEM.height = 1
+ITEM.weight = 0.45
+
+ITEM.class = "cw_cotz_gamma_knife2"
 ITEM.weaponCategory = "knife"
 ITEM.canAttach = false
-ITEM.repairCost = ITEM.price/100*1
-
-ITEM.weight = 0.850
+ITEM.canRepair = false
 
 ITEM.knifetier = 0
 ITEM.isPoachKnife = true
-ITEM.canRepair = false
 
 ITEM.exRender = true
 ITEM.iconCam = {
-	pos = Vector(0, 22, 5),
-	ang = Angle(0, 270, -115.29412078857),
-	fov = 45,
+	pos = Vector(-2.31133, -203.41163, -0.50793),
+	ang = Angle(0, 90, 0),
+	fov = 3.156,
 }
-ITEM.pacData = {	
+
+ITEM.pacData = {
 [1] = {
 	["children"] = {
 		[1] = {
@@ -34,38 +34,30 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(0.68343126773834, 77.647407531738, 93.750434875488),
-						["Position"] = Vector(4.817, 0.873, -4.607),
-						["Model"] = "models/bf4_sweps/w_knife_shank.mdl",
+						["Angles"] = Angle(6.663, 15.271, -7.918),
+						["Model"] = "models/cotz/gamma/world/w_knife2.mdl",
 						["ClassName"] = "model",
-						["EditorExpand"] = true,
-						["UniqueID"] = "shankknife_1",
+						["Position"] = Vector(11.487, -1.029, -4.411),
+						["UniqueID"] = "2652968512",
 						["Bone"] = "right thigh",
-						["Name"] = "shank knife",
+						["Name"] = "knife2",
 					},
 				},
 			},
 			["self"] = {
 				["AffectChildrenOnly"] = true,
 				["ClassName"] = "event",
-				["UniqueID"] = "shankknife_2",
+				["UniqueID"] = "3394764350",
 				["Event"] = "weapon_class",
 				["Invert"] = false,
-				["EditorExpand"] = true,
 				["Name"] = "weapon class find simple\"@@1\"",
-				["Arguments"] = "tfa_nmrih_shankknife@@0",
+				["Arguments"] = "cw_cotz_gamma_knife2@@0",
 			},
 		},
 	},
 	["self"] = {
 		["ClassName"] = "group",
-		["UniqueID"] = "shankknife_3",
-		["EditorExpand"] = true,
+		["UniqueID"] = "4637738076",
 	},
 },
 }
-
-function ITEM:PopulateTooltipIndividual(tooltip)
-	ix.util.PropertyDesc(tooltip, "Melee", Color(64, 224, 208))
-	ix.util.PropertyDesc(tooltip, "Poaching Tool", Color(64, 224, 208))
-end

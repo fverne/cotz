@@ -1,29 +1,29 @@
-ITEM.name = "M9 Bayonet"
-ITEM.description = "M9 Bayonet, a melee weapon."
-ITEM.longdesc = "The M9 bayonet has a saw back and a hole in the blade that pairs with its scabbard to cut wire."
-ITEM.category = "GAMMA Weapons (Melee)"
+ITEM.name = "OTs-4 Combat Knife"
+ITEM.description = "OTs-4 Combat Knife, a melee weapon."
+ITEM.longdesc = "A Russian combat knife with a long straight blade and a broad crossguard."
+ITEM.category = "Knife"
 
-ITEM.model = "models/cotz/gamma/world/w_knife5.mdl"
+ITEM.model = "models/cotz/gamma/world/w_knife6.mdl"
 
 ITEM.price = 53950
 ITEM.width = 2
 ITEM.height = 1
 ITEM.weight = 1.15
 
-ITEM.class = "cw_cotz_gamma_knife5"
+ITEM.class = "cw_cotz_gamma_knife6"
 ITEM.weaponCategory = "knife"
 ITEM.noBusiness = true
 ITEM.canAttach = false
 ITEM.canRepair = false
 
-ITEM.knifetier = 3
+ITEM.knifetier = 4
 ITEM.isPoachKnife = true
 
 ITEM.exRender = true
 ITEM.iconCam = {
-	pos = Vector(-2.53278, -203.4168, -0.19609),
+	pos = Vector(-3.31157, -214.12203, -0.38722),
 	ang = Angle(0, 90, 0),
-	fov = 3.308,
+	fov = 3.707,
 }
 
 ITEM.pacData = {
@@ -36,29 +36,29 @@ ITEM.pacData = {
 					},
 					["self"] = {
 						["Angles"] = Angle(6.663, 15.271, -7.918),
-						["Model"] = "models/cotz/gamma/world/w_knife5.mdl",
+						["Model"] = "models/cotz/gamma/world/w_knife6.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(11.675, -1.018, -4.744),
-						["UniqueID"] = "3803987150",
+						["Position"] = Vector(12.459, -0.863, -4.635),
+						["UniqueID"] = "3529781843",
 						["Bone"] = "right thigh",
-						["Name"] = "knife5",
+						["Name"] = "knife6",
 					},
 				},
 			},
 			["self"] = {
 				["AffectChildrenOnly"] = true,
 				["ClassName"] = "event",
-				["UniqueID"] = "2259997872",
+				["UniqueID"] = "3062684205",
 				["Event"] = "weapon_class",
 				["Invert"] = false,
 				["Name"] = "weapon class find simple\"@@1\"",
-				["Arguments"] = "cw_cotz_gamma_knife5@@0",
+				["Arguments"] = "cw_cotz_gamma_knife6@@0",
 			},
 		},
 	},
 	["self"] = {
 		["ClassName"] = "group",
-		["UniqueID"] = "1494159058",
+		["UniqueID"] = "1748445263",
 	},
 },
 }

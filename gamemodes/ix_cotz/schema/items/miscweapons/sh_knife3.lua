@@ -1,30 +1,30 @@
-ITEM.name = "Survival Knife"
-ITEM.description = "A survival knife with a plastic handle."
-ITEM.model = "models/bf4_sweps/w_knife_dive.mdl"
-ITEM.longdesc = "This knife offers better poaching capabilities than most other knives, as it's meant for survival but lacks effect when used in combat."
+ITEM.name = "Hunting Knife"
+ITEM.description = "Hunting Knife, a melee weapon."
+ITEM.longdesc = "A hunting knife with a deep belly for skinning and a guard that keeps fingers off the edge."
 ITEM.category = "Knife"
 
-ITEM.price = 53950
-ITEM.height = 1
-ITEM.width = 2
+ITEM.model = "models/cotz/gamma/world/w_knife3.mdl"
 
-ITEM.class = "tfa_nmrih_survivalknife"
+ITEM.price = 53950
+ITEM.width = 2
+ITEM.height = 1
+ITEM.weight = 1.15
+
+ITEM.class = "cw_cotz_gamma_knife3"
 ITEM.weaponCategory = "knife"
 ITEM.canAttach = false
-ITEM.repairCost = ITEM.price/100*1
-
-ITEM.weight = 1.150
+ITEM.canRepair = false
 
 ITEM.knifetier = 2
 ITEM.isPoachKnife = true
-ITEM.canRepair = false
 
 ITEM.exRender = true
 ITEM.iconCam = {
-	pos = Vector(-1, 19.607843399048, 4),
-	ang = Angle(0, 270, -115.29412078857),
-	fov = 45,
+	pos = Vector(-2.83115, -203.42277, -0.47397),
+	ang = Angle(0, 90, 0),
+	fov = 3.377,
 }
+
 ITEM.pacData = {
 [1] = {
 	["children"] = {
@@ -34,38 +34,30 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(17.872457504272, 79.804008483887, 87.52286529541),
-						["Position"] = Vector(4.773, 0.873, -5.468),
-						["Model"] = "models/bf4_sweps/w_knife_dive.mdl",
+						["Angles"] = Angle(6.663, 15.271, -7.918),
+						["Model"] = "models/cotz/gamma/world/w_knife3.mdl",
 						["ClassName"] = "model",
-						["EditorExpand"] = true,
-						["UniqueID"] = "survivalknife_1",
+						["Position"] = Vector(11.98, -0.889, -4.506),
+						["UniqueID"] = "4304146932",
 						["Bone"] = "right thigh",
-						["Name"] = "survival knife",
+						["Name"] = "knife3",
 					},
 				},
 			},
 			["self"] = {
 				["AffectChildrenOnly"] = true,
 				["ClassName"] = "event",
-				["UniqueID"] = "survivalknife_2",
+				["UniqueID"] = "1684343178",
 				["Event"] = "weapon_class",
 				["Invert"] = false,
-				["EditorExpand"] = true,
 				["Name"] = "weapon class find simple\"@@1\"",
-				["Arguments"] = "tfa_nmrih_survivalknife@@0",
+				["Arguments"] = "cw_cotz_gamma_knife3@@0",
 			},
 		},
 	},
 	["self"] = {
 		["ClassName"] = "group",
-		["UniqueID"] = "survivalknife_3",
-		["EditorExpand"] = true,
+		["UniqueID"] = "3124706280",
 	},
 },
 }
-
-function ITEM:PopulateTooltipIndividual(tooltip)
-    ix.util.PropertyDesc(tooltip, "Melee", Color(64, 224, 208))
-	ix.util.PropertyDesc(tooltip, "Poaching Tool", Color(64, 224, 208))
-end

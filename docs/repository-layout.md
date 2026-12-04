@@ -238,10 +238,14 @@ GAMMA variants with matching geometry can share compiled models and select a Sou
 `cotz_gamma/model_variants.lua` table selects viewmodels and worldmodels while the SWEP class retains
 its weapon-specific attachment profile. Helix item and PAC3 models use the same world skin.
 
-All melee SWEPs (the NMRiH `tfa_nmrih_*` ports, `cw_anomaly_knife*`/`cw_anomaly_axe*` and the GAMMA
+GAMMA knife items register as `knife1` through `knife8` in the schema's `miscweapons/` folder.
+Existing `knife1` through `knife4` inventories and stock use the corresponding GAMMA definitions.
+The item ID migration maps saved `gamma_knife1` through `gamma_knife8` to those same numbered IDs.
+
+All active melee SWEPs (the NMRiH `tfa_nmrih_*` ports, `cw_anomaly_knife*`/`cw_anomaly_axe*` and the GAMMA
 knives and axes) use `lua/weapons/cw_cotz_melee_base`, which extends Spy's "CW 2.0 - Melee" base
-(`cw_melee_base`, Workshop 707343339, installed unmodified). Their class names are unchanged, so items,
-poaching times and PAC events still match. Primary fire is the only attack input: a tap releases the quick
+(`cw_melee_base`, Workshop 707343339, installed unmodified). The GAMMA knife items use the GAMMA SWEP
+classes for equip, poaching times and PAC events. Primary fire is the only attack input: a tap releases the quick
 `PrimaryAttack*` swing, and holding past `ChargeWindow` winds up the `SecondaryAttack*` swing, released
 with the button. Models with `charge_begin`/`charge_loop` sequences play them while held; the others play
 `slash_secondary` at normal speed and the client stops it exactly at `ChargeHoldTime`. The hit trace checks

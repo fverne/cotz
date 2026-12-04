@@ -546,13 +546,7 @@ if SERVER then
 					then
 						quantity = item:GetData("quantity", item.quantity or item.ammoAmount)
 						timer.Simple(0.1, function()
-							client:SelectWeapon(
-								"ix_hands"
-									or "tfa_nmrih_combatknife"
-									or "tfa_nmrih_oldknife"
-									or "tfa_nmrih_shankknife"
-									or "tfa_nmrih_survivalknife"
-							) -- yuck
+							client:SelectWeapon("ix_hands")
 						end)
 						invOkay = v:Remove()
 						found = true

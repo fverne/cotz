@@ -1,30 +1,30 @@
-ITEM.name = "Kitchen Knife"
-ITEM.description = "An unsharpened cooking tool."
-ITEM.model = "models/splatolivia/knife/knife.mdl"
-ITEM.longdesc = "This old knife is in quite bad shape. The handle is rotten, and it rattles when you shake it."
+ITEM.name = "6h4 Bayonet"
+ITEM.description = "6h4 Bayonet, a melee weapon."
+ITEM.longdesc = "The 6Kh4 bayonet's scabbard can be locked to the blade to form a wire cutter."
 ITEM.category = "Knife"
 
-ITEM.price = 4250
-ITEM.height = 1
-ITEM.width = 2
+ITEM.model = "models/cotz/gamma/world/w_knife.mdl"
 
-ITEM.class = "tfa_nmrih_oldknife"
+ITEM.price = 4250
+ITEM.width = 2
+ITEM.height = 1
+ITEM.weight = 0.45
+
+ITEM.class = "cw_cotz_gamma_knife"
 ITEM.weaponCategory = "knife"
 ITEM.canAttach = false
-ITEM.repairCost = ITEM.price/100*1
-
-ITEM.weight = 0.450
+ITEM.canRepair = false
 
 ITEM.knifetier = 1
 ITEM.isPoachKnife = true
-ITEM.canRepair = false
 
 ITEM.exRender = true
 ITEM.iconCam = {
-	pos = Vector(20, 3, 0),
-	ang = Angle(-180, 0, -180),
-	fov = 45,
+	pos = Vector(-2.35393, -183.60398, -0.60767),
+	ang = Angle(0, 90, 0),
+	fov = 3.246,
 }
+
 ITEM.pacData = {
 [1] = {
 	["children"] = {
@@ -34,38 +34,30 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(-77.919311523438, -0.00019300662097521, -74.558158874512),
-						["Position"] = Vector(5.061, -0.377, -4.417),
-						["Model"] = "models/splatolivia/knife/knife.mdl",
+						["Angles"] = Angle(6.663, 15.271, -7.918),
+						["Model"] = "models/cotz/gamma/world/w_knife.mdl",
 						["ClassName"] = "model",
-						["EditorExpand"] = true,
-						["UniqueID"] = "oldknife_1",
+						["Position"] = Vector(11.486, -0.83, -4.342),
+						["UniqueID"] = "1266034165",
 						["Bone"] = "right thigh",
-						["Name"] = "kitchen knife",
+						["Name"] = "knife",
 					},
 				},
 			},
 			["self"] = {
 				["AffectChildrenOnly"] = true,
 				["ClassName"] = "event",
-				["UniqueID"] = "oldknife_2",
+				["UniqueID"] = "4823117195",
 				["Event"] = "weapon_class",
 				["Invert"] = false,
-				["EditorExpand"] = true,
 				["Name"] = "weapon class find simple\"@@1\"",
-				["Arguments"] = "tfa_nmrih_oldknife@@0",
+				["Arguments"] = "cw_cotz_gamma_knife@@0",
 			},
 		},
 	},
 	["self"] = {
 		["ClassName"] = "group",
-		["UniqueID"] = "oldknife_3",
-		["EditorExpand"] = true,
+		["UniqueID"] = "4046010345",
 	},
 },
 }
-
-function ITEM:PopulateTooltipIndividual(tooltip)
-  ix.util.PropertyDesc(tooltip, "Melee", Color(64, 224, 208))
-	ix.util.PropertyDesc(tooltip, "Poaching Tool", Color(64, 224, 208))
-end

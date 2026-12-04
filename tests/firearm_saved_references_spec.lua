@@ -75,6 +75,11 @@ ix.firearmMigration.MigrateDroppedItems(drops)
 assert(drops[1][1] == "fort17" and drops[1][2].ammo == 2 and drops[2][1] == "ppsh")
 assert(ix.firearmMigration.OriginalID("fort17") == "fort12", "existing workshop parts use their original IDs")
 assert(ix.firearmMigration.ResolveID("glock17_bruder") == "glock17")
+for i = 1, 8 do
+	local knifeID = "knife" .. i
+	assert(ix.firearmMigration.ResolveID("gamma_" .. knifeID) == knifeID)
+	assert(ix.firearmMigration.ResolveID(knifeID) == knifeID)
+end
 assert(ix.firearmMigration.OriginalID("glock19") == "glock18")
 local glockStock = {glock18 = 2, glock19_hornet = 1}
 assert(ix.firearmMigration.RemapKeys(glockStock))

@@ -44,7 +44,7 @@ local function item(id, properties)
 	return result
 end
 
-local knife = item(1, {isPoachKnife = true, knifetier = 5, class = "tfa_nmrih_combatknife", name = "Knife"})
+local knife = item(1, {isPoachKnife = true, knifetier = 5, class = "cw_cotz_gamma_knife4", name = "Knife"})
 knife:SetData("equip", true)
 check(ix.poaching.GetSharpness(knife) == 100, "existing knives default to full sharpness")
 knife:SetData("sharpness", 110)
@@ -235,7 +235,7 @@ stone.sharpnessRestored = ITEM.sharpnessRestored
 knife:SetData("sharpness", 0)
 check(sharpen.OnRun(stone, {1}) == false and ix.poaching.GetSharpness(knife) == 50, "fine stone restores dull knife")
 check(stone:GetData("quantity") == 2, "fine stone also retains two remaining uses")
-for index = 1, 4 do
+for index = 1, 8 do
 	ITEM = {}
 	dofile("gamemodes/ix_cotz/schema/items/miscweapons/sh_knife" .. index .. ".lua")
 	check(ITEM.canRepair == false, "knife is excluded from NPC repair")

@@ -110,12 +110,11 @@ collision from the selected model's bounds.
 
 ## Attachment icons
 
-The separate `cotz_attachmenticons` addon supplies the inventory art and CW customization cards.
-Mount it on the server and clients. Each PNG in `materials/cotz/attachmenticons/` is named for its
-CW attachment ID. Inventory items reference the PNG through `ITEM.img`. The addon's `index.csv`
-records the GAMMA atlas, source rectangle and caption edits. After regenerating attachment items,
-restore their image paths with the `cotz_assets` task `2026-12-04-gamma-attachment-icons`
-(`scripts/build_addon.py COTZ ADDON_DIR --apply-items`).
+`cotz_ui` supplies the inventory art and CW customization cards. Each PNG in
+`materials/cotz/attachmenticons/` is named for its CW attachment ID. Inventory items reference the
+PNG through `ITEM.img`. The `cotz_assets` task `2026-12-04-gamma-attachment-icons` records the GAMMA
+sources and caption edits. After regenerating attachment items, restore their image paths with that
+task's `scripts/build_addon.py COTZ COTZ_UI --apply-items`.
 
 ## Batch generation
 

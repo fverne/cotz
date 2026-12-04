@@ -1,29 +1,29 @@
-ITEM.name = "Monolith Blade"
-ITEM.description = "Monolith Blade, a melee weapon."
-ITEM.longdesc = "A long single-edged blade, heavier than a utility knife and balanced for slashing."
-ITEM.category = "GAMMA Weapons (Melee)"
+ITEM.name = "M9 Bayonet"
+ITEM.description = "M9 Bayonet, a melee weapon."
+ITEM.longdesc = "The M9 bayonet has a saw back and a hole in the blade that pairs with its scabbard to cut wire."
+ITEM.category = "Knife"
 
-ITEM.model = "models/cotz/gamma/world/w_knife7.mdl"
+ITEM.model = "models/cotz/gamma/world/w_knife5.mdl"
 
-ITEM.price = 111550
+ITEM.price = 53950
 ITEM.width = 2
 ITEM.height = 1
-ITEM.weight = 1.9
+ITEM.weight = 1.15
 
-ITEM.class = "cw_cotz_gamma_knife7"
+ITEM.class = "cw_cotz_gamma_knife5"
 ITEM.weaponCategory = "knife"
 ITEM.noBusiness = true
 ITEM.canAttach = false
 ITEM.canRepair = false
 
-ITEM.knifetier = 4
+ITEM.knifetier = 3
 ITEM.isPoachKnife = true
 
 ITEM.exRender = true
 ITEM.iconCam = {
-	pos = Vector(-4.43293, -203.62032, -0.50236),
+	pos = Vector(-2.53278, -203.4168, -0.19609),
 	ang = Angle(0, 90, 0),
-	fov = 4.952,
+	fov = 3.308,
 }
 
 ITEM.pacData = {
@@ -36,29 +36,29 @@ ITEM.pacData = {
 					},
 					["self"] = {
 						["Angles"] = Angle(6.663, 15.271, -7.918),
-						["Model"] = "models/cotz/gamma/world/w_knife7.mdl",
+						["Model"] = "models/cotz/gamma/world/w_knife5.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(13.462, -0.277, -4.691),
-						["UniqueID"] = "1817783783",
+						["Position"] = Vector(11.675, -1.018, -4.744),
+						["UniqueID"] = "3803987150",
 						["Bone"] = "right thigh",
-						["Name"] = "knife7",
+						["Name"] = "knife5",
 					},
 				},
 			},
 			["self"] = {
 				["AffectChildrenOnly"] = true,
 				["ClassName"] = "event",
-				["UniqueID"] = "4699710873",
+				["UniqueID"] = "2259997872",
 				["Event"] = "weapon_class",
 				["Invert"] = false,
 				["Name"] = "weapon class find simple\"@@1\"",
-				["Arguments"] = "cw_cotz_gamma_knife7@@0",
+				["Arguments"] = "cw_cotz_gamma_knife5@@0",
 			},
 		},
 	},
 	["self"] = {
 		["ClassName"] = "group",
-		["UniqueID"] = "3330678779",
+		["UniqueID"] = "1494159058",
 	},
 },
 }

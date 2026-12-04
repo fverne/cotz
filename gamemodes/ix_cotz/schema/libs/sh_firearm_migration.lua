@@ -40,6 +40,14 @@ local SUPERSEDED_IDS = {
 
 -- Earlier IDs and merged items that no longer have a separate workshop slot.
 local INTERIM_IDS = {
+	gamma_knife1 = "knife1",
+	gamma_knife2 = "knife2",
+	gamma_knife3 = "knife3",
+	gamma_knife4 = "knife4",
+	gamma_knife5 = "knife5",
+	gamma_knife6 = "knife6",
+	gamma_knife7 = "knife7",
+	gamma_knife8 = "knife8",
 	beretta_m9a3 = "m9a3",
 	grizzly_winmag = "grizzly",
 	m4a1_burst = "m16a4",

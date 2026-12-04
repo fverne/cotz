@@ -46,7 +46,7 @@ These conversations and their follow-up live in [sh_tutorialnpc.lua](../../gamem
 | Conclusion after both branches | OT25 → OT26 → OT27 → OT28 |
 
 Both branches begin after OT04. Direct equipment prerequisites still apply.
-Kitchen Knife at OT03 precedes Survival Knife at OT12; Quartermaster QM11 additionally requires OT12.
+6h4 Bayonet at OT03 precedes Hunting Knife at OT12; Quartermaster QM11 additionally requires OT12.
 Sharpening Stone at OT07 precedes Fine Sharpening Stone at OT19.
 The final keepsake story rewards supplies/recognition rather than an obsolete stronger-knife claim.
 

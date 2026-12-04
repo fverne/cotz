@@ -206,10 +206,10 @@ ix.poaching.MutantParts = {
 
 }
 ix.poaching.KnifeTime = {
-		["tfa_nmrih_combatknife"] =  3,
-		["tfa_nmrih_oldknife"] =  3.5,
-		["tfa_nmrih_shankknife"] = 4,
-		["tfa_nmrih_survivalknife"] = 3,
+	cw_cotz_gamma_knife2 = 4,
+	cw_cotz_gamma_knife = 3.5,
+	cw_cotz_gamma_knife3 = 3,
+	cw_cotz_gamma_knife4 = 3,
 }
 
 local POACH_DISTANCE = 55
@@ -314,7 +314,7 @@ function PLUGIN:OpenPoachMenu(client, mutant, knifeID)
 		return
 	end
 	local weapon = client:GetActiveWeapon()
-	if IsValid(weapon) and weapon:GetClass():find("cw_") and weapon:isReloading() then
+	if IsValid(weapon) and weapon:GetClass():find("cw_") and weapon.isReloading and weapon:isReloading() then
 		client:Notify("You can not poach while you are reloading a weapon!")
 
 		return
