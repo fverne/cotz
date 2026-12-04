@@ -88,10 +88,22 @@ local AIM_TRACE_MASK = bit.bor(MASK_SHOT, CONTENTS_GRATE)
 local hitTrace = {}
 local impactBullet = {Damage = 0, Force = 0, Tracer = 0, Num = 1, Spread = Vector(0, 0, 0)}
 local EFFECTS_ONLY = {effects = true, damage = false}
+local pendingLivingHits = {}
 
 -- Living targets take melee damage from DamageMeleeTarget; their impact bullet only places the model decal.
 local function effectsOnly()
 	return EFFECTS_ONLY
+end
+
+if SERVER then
+	hook.Add("PostEntityTakeDamage", "cotz/melee/confirm-impact", function(entity, damage, wasDamageTaken)
+		if not wasDamageTaken or damage:GetDamage() <= 0 then return end
+
+		local hit = pendingLivingHits[damage:GetInflictor()]
+		if hit and hit.entity == entity then
+			hit.dealtDamage = true
+		end
+	end)
 end
 
 -- Animations, sounds and swing bookkeeping run once per command: on the server, and in the client's first
@@ -405,8 +417,11 @@ function SWEP:ApplyMeleeHit(trace)
 	end
 
 	if living then
-		self:createBloodEffect(entity, trace)
-		self:FireImpactBullet(trace, true)
+		if SERVER then
+			self:DamageMeleeTarget(entity, trace, true)
+		end
+
+		return
 	elseif IsValid(entity) then
 		self:FireImpactBullet(trace, false)
 	elseif SERVER then
@@ -414,7 +429,7 @@ function SWEP:ApplyMeleeHit(trace)
 	end
 
 	if SERVER and IsValid(entity) then
-		self:DamageMeleeTarget(entity, trace, living)
+		self:DamageMeleeTarget(entity, trace, false)
 	end
 end
 
@@ -445,10 +460,21 @@ function SWEP:DamageMeleeTarget(entity, trace, living)
 	damage:SetDamagePosition(trace.HitPos)
 	if living then
 		damage:SetDamageForce(trace.Normal * self.DamageForce)
+		local hit = {entity = entity}
+		local previousHit = pendingLivingHits[self]
+		pendingLivingHits[self] = hit
+		entity:TakeDamageInfo(damage)
+		pendingLivingHits[self] = previousHit
+
+		if hit.dealtDamage then
+			self:createBloodEffect(entity, trace)
+			self:FireImpactBullet(trace, true)
+		end
+
+		return
 	end
 
 	entity:TakeDamageInfo(damage)
-	if living then return end
 
 	local physics = entity:GetPhysicsObject()
 	if IsValid(physics) then

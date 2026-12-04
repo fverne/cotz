@@ -12,6 +12,7 @@ MIGRATION = "gamemodes/ix_cotz/schema/libs/sh_firearm_migration.lua"
 ITEMS = ROOT / "gamemodes/ix_cotz/schema/items/newweapons"
 COMPONENTS = ROOT / "gamemodes/ix_cotz/plugins/weaponservice/items/weaponcomponents"
 AMMO = ITEMS.with_name("newammo")
+MELEE = ITEMS.with_name("miscweapons")
 
 PRINTER = """
 SERVER = true
@@ -100,9 +101,14 @@ class FirearmMigrationSpec(unittest.TestCase):
                 self.assertEqual(rows, [(index, ident, 5, 7, 2, data) for index, ident in enumerate(expected)])
 
         for old, new in renames:
-            directory = AMMO if new.startswith("338lapua") or new == "20x70" else (
-                COMPONENTS if old.startswith("weapon_") else ITEMS
-            )
+            if old.startswith("gamma_knife"):
+                directory = MELEE
+            elif new.startswith("338lapua") or new == "20x70":
+                directory = AMMO
+            elif old.startswith("weapon_"):
+                directory = COMPONENTS
+            else:
+                directory = ITEMS
             self.assertFalse((directory / f"sh_{old}.lua").exists(), old)
             self.assertTrue((directory / f"sh_{new}.lua").is_file(), new)
 

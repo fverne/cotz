@@ -250,7 +250,9 @@ classes for equip, poaching times and PAC events. Primary fire is the only attac
 with the button. Models with `charge_begin`/`charge_loop` sequences play them while held; the others play
 `slash_secondary` at normal speed and the client stops it exactly at `ChargeHoldTime`. The hit trace checks
 the crosshair ray first and uses the swing hull when that ray misses. World hits leave a
-server-side decal (`ImpactDecal` for blades, a material impact for blunt weapons). `PrimaryAttackImpactTime`/`SecondaryAttackImpactTime` count from the
+server-side decal (`ImpactDecal` for blades, a material impact for blunt weapons).
+Living hits produce blood and model decals after the server confirms the target took positive damage.
+`PrimaryAttackImpactTime`/`SecondaryAttackImpactTime` count from the
 start of the swing animation and `*AttackDelay` is the recovery from release. Swings need 20 stamina,
 spend `punchStamina` and record it for the Looted suit perk. Damage also follows the base's backstab and
 movement-speed bonuses and the `sv_tfa_nmrih_melee_multiplier` convar. `cw_cotz_nmrih_melee_base` keeps the
