@@ -29,6 +29,7 @@ local animations = {
 	idle_one = "hip_with_one_shell",
 	idle_aim_one = "aim_with_one_shell",
 	draw_empty = "draw_empty",
+	draw_one = "draw_one",
 	fire = "fire",
 	fire_aim = "fire_aim",
 	fire_last = "fire_last",
@@ -36,6 +37,7 @@ local animations = {
 applyAction(weapon, {action = "break", animations = animations})
 assert(not weapon.Chamberable)
 assert(weapon.Animations ~= animations)
+assert(weapon:GetDrawAnimation() == "draw_one")
 
 weapon:playAnim("idle")
 assert(played == "idle_one")
@@ -44,9 +46,11 @@ assert(played == "idle")
 weapon:fireAnimFunc()
 assert(played == "fire_last")
 weapon.clip = 2
+assert(weapon:GetDrawAnimation() == "draw")
 weapon:fireAnimFunc()
 assert(played == "fire_aim")
 weapon.clip = 0
+assert(weapon:GetDrawAnimation() == "draw_empty")
 weapon:playAnim("draw")
 assert(played == "draw_empty")
 

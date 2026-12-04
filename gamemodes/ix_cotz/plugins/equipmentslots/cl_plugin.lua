@@ -200,9 +200,7 @@ function PANEL:AddEquipmentIcon(card, item, index)
 	local icon = card:Add("ixItemIcon")
 	icon.Icon:SetVisible(false)
 	-- Slot cards own the condition bars and already identify equipped items.
-	icon.PaintOver = function(_, width, height)
-		if item.PaintOverlayIcons then item:PaintOverlayIcons(item, width, height) end
-	end
+	icon.PaintOver = function() end
 	icon.ExtraPaint = function(_, width, height)
 		local slotMaterial = material
 		if useTankIcon then
@@ -304,6 +302,19 @@ function PLUGIN:ReceiveEquipmentDrop(card, index, panels, dropped)
 	if not dropped or not IsValid(icon) then return end
 	local item = icon:GetItemTable()
 	if not item then return end
+	if item.GetAttachmentInstallError then
+		local target = card.item
+		if item:GetAttachmentInstallError(target) then return end
+		if (self.nextAttachmentAction or 0) > RealTime() then return end
+		self.nextAttachmentAction = RealTime() + 0.5
+		net.Start("ixInventoryAction")
+			net.WriteString("use")
+			net.WriteUInt(item.id, 32)
+			net.WriteUInt(item.invID, 32)
+			net.WriteTable({target.id})
+		net.SendToServer()
+		return
+	end
 	if not item.isGasmaskFilter then self:SendEquipmentAction(item, index, true) return end
 	if not ix.util.CanInstallGasmaskFilter(card.item, item, LocalPlayer()) then return end
 	if (self.nextFilterAction or 0) > RealTime() then return end

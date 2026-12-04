@@ -226,6 +226,14 @@ local function addMountedModels(weapon, mounts)
 	end
 end
 
+function SWEP:BuildCotzAttachmentModels(class)
+	if not PROFILES.GetForModel(class, self.ViewModel) then return end
+
+	addModels(self, PROFILES.GetSourceClass(class, self.ViewModel))
+	local mounts = PROFILES.GetExtraMounts(class, self.ViewModel)
+	if mounts then addMountedModels(self, mounts) end
+end
+
 local function setAdditionalSlot(weapon, mounts, header)
 	if not mounts then return end
 
@@ -327,10 +335,7 @@ function SWEP:ApplyCotzAttachmentProfile()
 	end
 
 	if CLIENT then
-		addModels(self, PROFILES.GetSourceClass(class, self.ViewModel))
-		if mounts then
-			addMountedModels(self, mounts)
-		end
+		self:BuildCotzAttachmentModels(class)
 	end
 	if self.ApplyAnomalyAttachments then
 		applyAnomalyAdapters(self, suppressors)

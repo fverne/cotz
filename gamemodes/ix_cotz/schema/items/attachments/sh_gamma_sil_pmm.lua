@@ -6,8 +6,9 @@ ITEM.category = "Attachments"
 ITEM.model = "models/cotz/gamma/attachments/c_hardware_b78a33791989.mdl"
 
 ITEM.price = 1580
-ITEM.width = 1
+ITEM.width = 2
 ITEM.height = 1
+ITEM.legacyAttachmentSize = {1, 1}
 ITEM.weight = 0.2
 
 ITEM.attachName = "md_gamma_sil_pmm"

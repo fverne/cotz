@@ -88,20 +88,6 @@ end
 if (CLIENT) then
 	local Texture2 = Material("cotz/panels/hp1.png", "noclamp smooth") 
 
-	-- Also drawn by equipment slot cards, which omit the rest of PaintOver.
-	function ITEM:PaintOverlayIcons(item, width)
-		local iterator = 1
-		for _, id in ipairs(item:GetData("attachments", {})) do
-			local attachment = getAttachmentItem(id)
-			if attachment and attachment.upgradeIcon then
-				surface.SetDrawColor(ix.cotzIcons.propertyColor)
-				surface.SetMaterial(attachment.upgradeIcon)
-				surface.DrawTexturedRect(width - 2 - 22 * iterator, 4, 19, 19)
-				iterator = iterator + 1
-			end
-		end
-	end
-
 	function ITEM:PaintOver(item, w, h)
 		//Equipsquare
 		if (item:GetData("equip")) then
@@ -170,8 +156,6 @@ if (CLIENT) then
 			surface.SetDrawColor(Color(255, 120, 120, 255))	
 		end
 		surface.DrawTexturedRectUV(5, h - 16, math.Clamp(wear/100, 0, 1)*38, 4.6, 0, 0, math.Clamp(wear/100, 0, 1)*0.2, 1)
-
-		item:PaintOverlayIcons(item, w, h)
 	end
 end
 

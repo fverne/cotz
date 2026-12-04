@@ -6,6 +6,7 @@ Vector = function(...) return {...} end
 Angle = Vector
 IsValid = function(entity) return entity ~= nil end
 istable = function(value) return type(value) == "table" end
+isnumber = function(value) return type(value) == "number" end
 L = function(value) return value end
 include = function(path) return dofile("lua/" .. path) end
 hook = {Add = function() end}
@@ -265,8 +266,8 @@ local retired = {GetData = function() return {"cw_anomaly_kobra"} end}
 assert(base.functions.detach.multiOptions(retired)[1].name == "Retired attachment")
 assert(base.functions.detach.OnCanRun(retired), "retired hardware can be detached without an active attachment slot")
 
-ITEM = loadBase("sh_attachments.lua")
-local install = ITEM.functions.use
+local attachmentBase = loadBase("sh_attachments.lua")
+local install = attachmentBase.functions.use
 
 local commands = {}
 concommand = {Add = function(name, callback) commands[name] = callback end}
@@ -299,7 +300,11 @@ local rifle = {
 	SetData = function(item, key, value) item.data[key] = value end,
 }
 local weapons = {[1] = rifle, [2] = {}}
-local inventory = {GetItems = function() return weapons end}
+local inventory = {
+	GetID = function() return 7 end,
+	GetItems = function() return weapons end,
+	GetItemByID = function(_, id) return weapons[id] end,
+}
 local character = {GetInventory = function() return inventory end}
 local equipped = setmetatable({
 	CW20Weapon = true,
@@ -328,7 +333,10 @@ CustomizableWeaponry = {
 }
 
 local hardware = loadItem(liveAttachments, "sh_gamma_optic_uh2.lua")
+setmetatable(hardware, {__index = attachmentBase})
 hardware.player = client
+hardware.id, hardware.invID = 4, inventory:GetID()
+weapons[hardware.id] = hardware
 equipped:attachSpecificAttachment(OPTIC)
 assert(calls == 0, "The weapon must own the saved attachment before CW applies it.")
 assert(install.OnRun(hardware, {2}) == false)

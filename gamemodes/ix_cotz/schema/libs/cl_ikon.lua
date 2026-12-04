@@ -2,6 +2,7 @@
 -- Helix itself stays unmodified; schema libraries load after it, so these definitions replace the upstream
 -- methods. Differences from upstream:
 --   * renderIcon accepts a trailing material argument and resets it for each request.
+--   * An appearance table may supply draw(entity) for extra parts and frame(entity, view, w, h) to adjust the camera.
 --   * Opacity-weighted blending, so translucent layers keep underlying detail and opaque faces cover earlier draws.
 --     If this changes, bump ICON_CACHE_PREFIX so clients regenerate their cached icons.
 --   * updateCache loads through a uniquely named file on the next tick, and the icon stays pending until then.
@@ -33,6 +34,11 @@ local lightPositions = {
 
 function ikon:renderHook()
 	local entity = ikon.renderEntity
+	local appearance = ikon.appearance
+	local function drawModel()
+		entity:DrawModel()
+		if appearance and appearance.draw then appearance.draw(entity) end
+	end
 
 	if (halo.RenderedEntity() == entity) then
 		return
@@ -56,6 +62,11 @@ function ikon:renderHook()
 		end
 	else
 		tab = PositionSpawnIcon(entity, entity:GetPos(), true)
+	end
+
+	-- An appearance can reframe the camera, e.g. to fit parts drawn beside the model.
+	if (appearance and appearance.frame) then
+		ProtectedCall(function() appearance.frame(entity, tab, w, h) end)
 	end
 
 	-- Taking MDave's Tip
@@ -101,7 +112,7 @@ function ikon:renderHook()
 
 			cam.Start3D(tab.origin, tab.angles, tab.fov, 0, 0, w, h)
 				render.SetBlend(1)
-				entity:DrawModel()
+				drawModel()
 			cam.End3D()
 
 			if (tab.outline) then
@@ -111,7 +122,7 @@ function ikon:renderHook()
 				cam.Start2D()
 					cam.Start3D(tab.origin, tab.angles, tab.fov, 0, 0, w, h)
 							render.SetBlend(0)
-							entity:DrawModel()
+							drawModel()
 
 							render.SetStencilWriteMask(138) -- could you please?
 							render.SetStencilTestMask(1)
@@ -158,7 +169,7 @@ end
 	Renders the Icon with given arguments.
 	returns nothing
 ]]--
-function ikon:renderIcon(name, w, h, mdl, camInfo, updateCache, material)
+function ikon:renderIcon(name, w, h, mdl, camInfo, updateCache, material, appearance)
 	if (#ikon.requestList > 0) then return IKON_BUSY end
 	if (ikon.requestList[name] or ikon.pending[name]) then return IKON_PROCESSING end
 	if (!w or !h or !mdl) then return IKON_SOMETHINGWRONG end
@@ -184,6 +195,8 @@ function ikon:renderIcon(name, w, h, mdl, camInfo, updateCache, material)
 
 	ikon.renderEntity:SetModel(ikon.renderModel)
 	ikon.renderEntity:SetMaterial(material or "")
+	ikon.renderEntity:SetSkin(appearance and appearance.skin or 0)
+	ikon.appearance = appearance
 
 	local bone = ikon.renderEntity:LookupBone("ValveBiped.Bip01_Head1")
 
@@ -209,6 +222,7 @@ function ikon:renderIcon(name, w, h, mdl, camInfo, updateCache, material)
 
 	file.Write(iconPath(name), capturedIcon)
 	ikon.info = nil
+	ikon.appearance = nil
 	render.PopRenderTarget()
 
 	if (updateCache) then

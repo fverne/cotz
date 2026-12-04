@@ -369,7 +369,7 @@ updateGesture(observer)
 assert(observer.sequence == 5 and observer.cycle == 0.5)
 
 -- A confirmed switch can leave the client with the old holster animation on its custom viewmodel.
-for _, method in ipairs({"GetDeployTime", "PlayDrawAnimation", "Deploy"}) do
+for _, method in ipairs({"GetDeployTime", "GetDrawAnimation", "GetDeployReadyTime", "PlayDrawAnimation", "Deploy"}) do
 	local definition = assert(source:match("(function SWEP:" .. method .. "%([^)]*%)\n.-\nend)"))
 	assert(load(definition, nil, "t", environment))()
 end
@@ -452,6 +452,20 @@ assert(weapon.ReloadWait == now + 0.75 and weapon.drawEndsAt == now + 0.75)
 weapon.clip = 1
 weapon:Deploy()
 assert(weapon.ReloadWait == now + 1 and weapon.drawEndsAt == now + 1)
+
+weapon.drawAnimFunc = nil
+weapon.Animations.draw = "draw_loaded_sequence"
+weapon.Animations.draw_empty = "draw_empty_sequence"
+weapon.DeployReadyTimes = {draw_loaded_sequence = 0.6, draw_empty_sequence = 0.4}
+function weapon:GetDrawAnimation()
+	return self:Clip1() == 0 and "draw_empty" or "draw"
+end
+weapon:Deploy()
+assert(weapon.animation == "draw" and weapon.nextPrimaryFire == now + 0.6)
+weapon.clip = 0
+weapon:Deploy()
+assert(weapon.animation == "draw_empty" and weapon.nextPrimaryFire == now + 0.4)
+assert(weapon.ReloadWait == now + 0.4 and weapon.drawEndsAt == now + 0.75)
 
 local playerFile = assert(io.open("gamemodes/helix/gamemode/core/meta/sh_player.lua", "r"))
 local playerSource = playerFile:read("*a")

@@ -6,8 +6,9 @@ ITEM.category = "Attachments"
 ITEM.model = "models/cotz/gamma/attachments/gamma_kemper_kemper_f00152423a.mdl"
 
 ITEM.price = 11500
-ITEM.width = 1
+ITEM.width = 2
 ITEM.height = 1
+ITEM.legacyAttachmentSize = {1, 1}
 ITEM.weight = 0.266
 
 ITEM.attachName = "md_gamma_kemper"

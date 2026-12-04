@@ -33,6 +33,9 @@ When implementing a mutant, complete its harvest items and poaching registration
 - Use `tests/run.sh` for repository tests and follow the verification reference in `cotz-helix`
   to select checks. Verify runtime behavior in multiplayer when applicable. Follow the offline
   workflow in `cotz-assets` for asset validation.
+- Keep script output brief in agent sessions. Use the test runner's summary and read targeted
+  excerpts in `outputs/test-logs/` as needed. For other scripts, capture detailed output to a log
+  and surface progress, exit status, and a short failure excerpt. Preserve stdout used as data.
 - Update nearby documentation when behavior, configuration, loading, or balance policy changes.
   Review the diff for unrelated edits, whitespace errors, and accidental secrets. Report the
   checks actually run and any material limits.

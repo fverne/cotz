@@ -6,8 +6,9 @@ ITEM.category = "Attachments"
 ITEM.model = "models/cotz/gamma/attachments/gamma_mepro_mepro_e21274d95b.mdl"
 
 ITEM.price = 6580
-ITEM.width = 1
+ITEM.width = 2
 ITEM.height = 1
+ITEM.legacyAttachmentSize = {1, 1}
 ITEM.weight = 0.372
 
 ITEM.attachName = "md_gamma_mepro"

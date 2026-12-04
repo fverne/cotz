@@ -221,9 +221,13 @@ The 9A-91 retains its
 
 New GAMMA ports use `lua/cotz_gamma/actions.lua` for weapon-specific reload states and
 `lua/cotz_gamma/melee.lua` to configure melee weapons on `cw_cotz_melee_base`.
-Firearms normally unlock at the end of their draw. The AK5C and SKS families set a `ready` time
-at the start of their final settling motion, and the MP-412 uses its shorter `emptyDeploy` time
-when drawn empty. Raising a CW firearm during a weapon switch uses CW's own deploy lock.
+GAMMA guns and melee weapons use `cotz_gamma/draw_ready_times.lua` to unlock actions once
+the current draw sequence reaches its settling motion. The draw continues if no action interrupts it.
+The table follows the compiled viewmodel and its sequence, including empty and one-round variants.
+GAMMA firearm definitions can override this with `ready`. Sequences without a ready time use
+their full deploy duration. Raising a CW weapon during a weapon switch uses CW's own deploy lock.
+Refresh the table with `measure_ready.py` from the asset repository's GAMMA draw timing task
+after adding or rebuilding draw sequences.
 CW renders a magnified fixed scope as a full-screen reticle using the port's magnification.
 Fixed 1x sights use the viewmodel
 lens. The assets ship in four addons. `cotz_gamma_nato_models` and `cotz_gamma_pact_models` hold each side's gun

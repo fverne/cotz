@@ -129,11 +129,11 @@ PLUGIN:Register("gasket", {
 			terms = {nil, 1, "SELLONLY", 1, 48, 1},
 		},
 		taurusragingbull = {
-			step = "v3/sidearms/taurusragingbull",
+			step = "v3/sidearms/m1911chic",
 			terms = {nil, 1, "SELLONLY", 1, 48, 1},
 		},
 		grizzly = {
-			step = "v3/sidearms/m1911chic",
+			step = "v3/sidearms/taurusragingbull",
 			terms = {nil, 1, "SELLONLY", 1, 48, 1},
 		},
 		fiveseven = {
@@ -1032,11 +1032,11 @@ PLUGIN:Register("gasket", {
 		{
 			id = "v3/sidearms/taurusragingbull",
 			branch = "sidearms",
-			name = "Taurus Raging Bull",
+			name = "Grizzly",
 			kind = "delivery",
 			requires = {"v3/sidearms/swmodel29", "v3/sidearms/taurusragingbull/stock"},
-			briefing = "The Raging Bull comes through this order. Bring the full maintenance request back. I would like a pistol conversation that doesn't become another explanation of why somebody has no room left for the things they promised to carry.",
-			completion = "Raging Bull purchase access is open. There was room for the complete delivery after all.",
+			briefing = "The Grizzly comes through this order. Bring the full maintenance request back. I would like a pistol conversation that doesn't become another explanation of why somebody has no room left for the things they promised to carry.",
+			completion = "Grizzly purchase access is open. There was room for the complete delivery after all.",
 			requirements = {
 				{pool = "town_expansion_e19a010d3045", quantity = 3, mode = "any"},
 				{pool = "town_expansion_95320215b0ba", quantity = 2, mode = "any"},
@@ -1056,18 +1056,18 @@ PLUGIN:Register("gasket", {
 		{
 			id = "v3/sidearms/mateba/stock",
 			branch = "sidearms",
-			name = "Taurus Raging Bull stock increase",
+			name = "Grizzly stock increase",
 			kind = "delivery",
 			requires = {"v3/sidearms/taurusragingbull"},
-			briefing = "Before the Desert Eagle .44, expand the Raging Bull reserve with this list. It increases capacity for the gun already unlocked. I can appreciate a larger allowance without inventing a reason the stock should arrive faster.",
-			completion = "Raging Bull capacity increased. Refill still takes its normal time.",
+			briefing = "Before the Desert Eagle .44, expand the Grizzly reserve with this list. It increases capacity for the gun already unlocked. I can appreciate a larger allowance without inventing a reason the stock should arrive faster.",
+			completion = "Grizzly capacity increased. Refill still takes its normal time.",
 			requirements = {
 				{pool = "town_expansion_e19a010d3045", quantity = 2, mode = "any"},
 				{pool = "town_expansion_95320215b0ba", quantity = 1, mode = "any"},
 				{pool = "town_expansion_a5605073b6ac", quantity = 1, mode = "any"},
 			},
 			stock = {
-				items = {"taurusragingbull"},
+				items = {"grizzly"},
 				bonus = 1,
 			},
 			intermissionFor = "v3/sidearms/mateba",
@@ -1165,7 +1165,7 @@ PLUGIN:Register("gasket", {
 			name = "IMI Desert Eagle .44 stock increase",
 			kind = "delivery",
 			requires = {"v3/sidearms/deagle44"},
-			briefing = "I'd like a larger reserve for the .44 Desert Eagle before the Colt. These materials raise capacity. We can enlarge an allowance without pretending another gun is already sitting in it.",
+			briefing = "I'd like a larger reserve for the .44 Desert Eagle before the Steppe Eagle. These materials raise capacity. We can enlarge an allowance without pretending another gun is already sitting in it.",
 			completion = "Your .44 Desert Eagle allowance is increased. Actual stock still refills normally.",
 			requirements = {
 				{pool = "town_expansion_e19a010d3045", quantity = 2, mode = "any"},
@@ -1191,11 +1191,11 @@ PLUGIN:Register("gasket", {
 		{
 			id = "v3/sidearms/m1911chic",
 			branch = "sidearms",
-			name = "Grizzly",
+			name = "Steppe Eagle",
 			kind = "delivery",
 			requires = {"v3/sidearms/deagle44", "v3/sidearms/m1911chic/stock"},
-			briefing = "For the Grizzly, complete this supply order. I need the list brought back in full. You can save the comparison with the other Colt for the point where we have both names written in front of us.",
-			completion = "Grizzly purchase access is ready. Nothing is missing from this order.",
+			briefing = "For the Steppe Eagle, complete this supply order. I need the list brought back in full before I can offer it for sale.",
+			completion = "Steppe Eagle purchase access is ready. Nothing is missing from this order.",
 			requirements = {
 				{pool = "town_expansion_e19a010d3045", quantity = 3, mode = "any"},
 				{pool = "town_expansion_95320215b0ba", quantity = 2, mode = "any"},
@@ -1215,18 +1215,18 @@ PLUGIN:Register("gasket", {
 		{
 			id = "v3/sidearms/fiveseven/stock",
 			branch = "sidearms",
-			name = "Grizzly stock increase",
+			name = "Steppe Eagle stock increase",
 			kind = "delivery",
 			requires = {"v3/sidearms/m1911chic"},
-			briefing = "The Grizzly reserve needs these materials before the Five-seveN. It increases stock capacity. Another practical arrangement I would rather finish than keep remembering between interruptions.",
-			completion = "Grizzly capacity increased. That request can stop taking up space in my head.",
+			briefing = "The Steppe Eagle reserve needs these materials before the Five-seveN. It increases stock capacity. Another practical arrangement I would rather finish than keep remembering between interruptions.",
+			completion = "Steppe Eagle capacity increased. That request can stop taking up space in my head.",
 			requirements = {
 				{pool = "town_expansion_e19a010d3045", quantity = 2, mode = "any"},
 				{pool = "town_expansion_95320215b0ba", quantity = 1, mode = "any"},
 				{pool = "town_expansion_a5605073b6ac", quantity = 1, mode = "any"},
 			},
 			stock = {
-				items = {"grizzly"},
+				items = {"taurusragingbull"},
 				bonus = 1,
 			},
 			intermissionFor = "v3/sidearms/fiveseven",

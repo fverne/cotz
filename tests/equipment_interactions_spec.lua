@@ -271,4 +271,14 @@ dropPlugin:ReceiveEquipmentDrop(dropCard, 2, {dropIcon}, true)
 check(sent.item == cartridge and sent.slot == 2 and sent.equipping,
 	"ordinary equipment drops retain their original equip request")
 
+function cartridge:GetAttachmentInstallError(target)
+	if target ~= equipped then return "incompatible" end
+end
+dropPlugin:ReceiveEquipmentDrop({}, 2, {dropIcon}, true)
+check(#requests == 2, "a weapon attachment needs a compatible occupied card")
+dropPlugin:ReceiveEquipmentDrop(dropCard, 2, {dropIcon}, true)
+dropPlugin:ReceiveEquipmentDrop(dropCard, 2, {dropIcon}, true)
+check(#requests == 3 and requests[3].fields[1] == "use" and requests[3].fields[4][1] == equipped.id,
+	"attachment drops send one Install request with the equipped item ID")
+
 print("Equipment interactions: " .. checks .. " checks passed")

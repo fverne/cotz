@@ -6,8 +6,9 @@ ITEM.category = "Attachments"
 ITEM.model = "models/cotz/gamma/attachments/gamma_xps3_magnifier_e0t2_magd_f135154135.mdl"
 
 ITEM.price = 22000
-ITEM.width = 1
+ITEM.width = 2
 ITEM.height = 1
+ITEM.legacyAttachmentSize = {1, 1}
 ITEM.weight = 0.560
 
 ITEM.attachName = "md_gamma_xps3_magnifier"

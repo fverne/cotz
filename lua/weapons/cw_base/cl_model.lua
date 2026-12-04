@@ -1821,6 +1821,14 @@ function SWEP:GetViewModelPosition(pos, ang)
 	return pos, ang
 end
 
+local function selectWorldAttachment(weapon, active, name)
+	active[name] = true
+	local attachment = CustomizableWeaponry.registeredAttachmentsSKey[name]
+	if weapon.SightWithRail and attachment and attachment.isSight and not attachment.withoutRail then
+		active.md_rail = true
+	end
+end
+
 local function getWorldAttachmentSelection(weapon)
 	local replicated = weapon:GetWorldAttachments()
 	if replicated == weapon.cotzWorldAttachmentSnapshot then
@@ -1829,13 +1837,8 @@ local function getWorldAttachmentSelection(weapon)
 
 	local active = {}
 	for name in replicated:gmatch("%S+") do
-		active[name] = true
-		local attachment = CustomizableWeaponry.registeredAttachmentsSKey[name]
-		if weapon.SightWithRail and attachment and attachment.isSight and not attachment.withoutRail then
-			active.md_rail = true
-		end
+		selectWorldAttachment(weapon, active, name)
 	end
-
 	weapon.cotzWorldAttachmentSnapshot = replicated
 	weapon.cotzWorldAttachmentSelection = active
 	return active
@@ -1852,10 +1855,10 @@ local function worldAttachmentOffset(default, overrides, name, active)
 	return default
 end
 
-local function drawWorldAttachment(weapon, data, name, active, muzzle, scale)
+local function drawWorldAttachment(weapon, data, name, active, muzzle, scale, previewModels)
 	if data.models then
 		for _, model in ipairs(data.models) do
-			drawWorldAttachment(weapon, model, name, active, muzzle, scale)
+			drawWorldAttachment(weapon, model, name, active, muzzle, scale, previewModels)
 		end
 		return
 	end
@@ -1869,7 +1872,11 @@ local function drawWorldAttachment(weapon, data, name, active, muzzle, scale)
 		if not IsValid(model) then return end
 
 		model:SetNoDraw(true)
-		CustomizableWeaponry.cmodels:add(model, weapon)
+		if previewModels then
+			previewModels[#previewModels + 1] = model
+		else
+			CustomizableWeaponry.cmodels:add(model, weapon)
+		end
 		data.worldEnt = model
 
 		data.worldScale = nil
@@ -1907,16 +1914,31 @@ local function drawWorldAttachment(weapon, data, name, active, muzzle, scale)
 
 	pos, ang = LocalToWorld(pos, ang, muzzle.Pos, muzzle.Ang)
 
+	-- An icon fit pass collects the placed corners instead of drawing.
+	local points = previewModels and previewModels.points
+	if points then
+		local size = data.size and data.size * scale or Vector(scale, scale, scale)
+		local mins, maxs = model:GetModelBounds()
+		for i = 0, 7 do
+			local corner = Vector(
+				(bit.band(i, 1) == 0 and mins.x or maxs.x) * size.x,
+				(bit.band(i, 2) == 0 and mins.y or maxs.y) * size.y,
+				(bit.band(i, 4) == 0 and mins.z or maxs.z) * size.z)
+			points[#points + 1] = LocalToWorld(corner, angle_zero, pos, ang)
+		end
+		return
+	end
+
 	model:SetPos(pos)
 	model:SetAngles(ang)
 	model:DrawModel()
 end
 
-function SWEP:DrawWorldAttachments(worldModel)
+function SWEP:DrawWorldAttachments(worldModel, selection, previewModels)
 	local source = self.cotzWorldAttachmentSource
 	if not source then return end
 
-	local active = getWorldAttachmentSelection(self)
+	local active = selection or getWorldAttachmentSelection(self)
 	if not next(active) then return end
 
 	local muzzle
@@ -1943,8 +1965,51 @@ function SWEP:DrawWorldAttachments(worldModel)
 	for name in pairs(active) do
 		local data = self.AttachmentModelsVM[name]
 		if data then
-			drawWorldAttachment(self, data, name, active, muzzle, scale)
+			drawWorldAttachment(self, data, name, active, muzzle, scale, previewModels)
 		end
+	end
+end
+
+local function sampleIconMount(weapon, mount)
+	mount.origPos, mount.origAng = mount.pos, mount.angle
+	mount._bone = weapon.CW_VM:LookupBone(mount.bone)
+	recordViewmodelMount(weapon, mount)
+end
+
+-- With a points table, appends the world-space corners of each placed attachment instead of drawing them.
+function CustomizableWeaponry:DrawCotzWeaponIconAttachments(class, worldModel, attachments, points)
+	local weapon = weapons.Get(class)
+	if not weapon or not weapon.BuildCotzAttachmentModels or not weapon.ViewModel then return end
+
+	weapon:BuildCotzAttachmentModels(class)
+	if not weapon.AttachmentModelsVM then return end
+
+	local viewModel = ClientsideModel(weapon.ViewModel, RENDERGROUP_BOTH)
+	if not IsValid(viewModel) then return end
+
+	local active = {}
+	for _, name in ipairs(attachments) do
+		selectWorldAttachment(weapon, active, name)
+	end
+
+	local previewModels = {viewModel, points = points}
+	viewModel:SetNoDraw(true)
+	weapon.CW_VM = viewModel
+	ProtectedCall(function()
+		sampleViewmodelMounts(weapon)
+		for name in pairs(active) do
+			local mount = weapon.AttachmentModelsVM[name]
+			if mount then
+				for _, part in ipairs(mount.models or {mount}) do
+					sampleIconMount(weapon, part)
+				end
+			end
+		end
+
+		weapon:DrawWorldAttachments(worldModel, active, previewModels)
+	end)
+	for _, model in ipairs(previewModels) do
+		model:Remove()
 	end
 end
 

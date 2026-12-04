@@ -6,8 +6,9 @@ ITEM.category = "Attachments"
 ITEM.model = "models/cotz/gamma/attachments/gamma_razor_gen2_razorhd_c6d0b18b45.mdl"
 
 ITEM.price = 35000
-ITEM.width = 1
+ITEM.width = 2
 ITEM.height = 1
+ITEM.legacyAttachmentSize = {1, 1}
 ITEM.weight = 0.600
 
 ITEM.attachName = "md_gamma_razor_gen2"

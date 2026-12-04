@@ -580,6 +580,19 @@ function SWEP:GetDeployTime()
 	return self.DeployTime
 end
 
+function SWEP:GetDrawAnimation()
+	return "draw"
+end
+
+function SWEP:GetDeployReadyTime()
+	if self.DeployReadyTime then return self.DeployReadyTime end
+
+	local times = self.DeployReadyTimes
+	if times then
+		return times[self.Animations[self:GetDrawAnimation()]]
+	end
+end
+
 function SWEP:RefreshInventoryAmmo()
 	if not SERVER or self.ixAmmoRestorePending then return end
 	local owner = self:GetOwner()
@@ -601,7 +614,7 @@ function SWEP:PlayDrawAnimation()
 	if self.drawAnimFunc then
 		self:drawAnimFunc()
 	else
-		self:sendWeaponAnim("draw", self.DrawSpeed)
+		self:sendWeaponAnim(self:GetDrawAnimation(), self.DrawSpeed)
 	end
 end
 
@@ -613,7 +626,7 @@ function SWEP:Deploy()
 	self.dt.HolsterDelay = 0
 
 	local CT = CurTime()
-	local deployTime = CT + (self.DeployReadyTime or self:GetDeployTime()) / self.DrawSpeed
+	local deployTime = CT + (self:GetDeployReadyTime() or self:GetDeployTime()) / self.DrawSpeed
 
 	self:SetNextSecondaryFire(deployTime)
 	self:SetNextPrimaryFire(deployTime)

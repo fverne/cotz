@@ -192,6 +192,13 @@ end
 assert(load("cw_cotz_gamma_mp5").Category == "GAMMA Weapons (9x19mm)")
 assert(load("cw_cotz_gamma_toz106").Category == "GAMMA Weapons (20 Gauge)")
 
+local knife = load("cw_cotz_gamma_knife6")
+assert(knife.DeployReadyTimes.draw == 0.8 and knife.DeployTime == 1.1)
+assert(load("cw_cotz_gamma_pm").DeployReadyTimes.draw < 0.8)
+assert(load("cw_cotz_gamma_vityaz").DeployReadyTimes.draw < 28 / 30)
+local rex = load("cw_cotz_gamma_mp412")
+assert(rex.DeployReadyTimes.draw_empty < rex.DeployTime_Empty)
+
 local rechambered = load("cw_cotz_gamma_bizon_762x25")
 assert(rechambered.Primary.Ammo == "7.62x25MM")
 assert(rechambered.Primary.ClipSize == 45 and math.abs(60 / rechambered.FireDelay - 494) < 0.01)
@@ -220,6 +227,7 @@ assert(deagle.Primary.Ammo == ".50 AE" and deagle.Primary.ClipSize == 7 and deag
 assert(load("cw_an94k").FireModes[1] == "2burst", "AN-94 starts in burst")
 local sks = load("cw_sks")
 assert(sks.Primary.Ammo == "7.62x39MM" and sks.Primary.ClipSize == 10)
+assert(sks.DeployReadyTimes.draw < sks.DeployTime)
 local sks545 = load("cw_saigasport545")
 assert(sks545.Primary.Ammo == "5.45x39MM" and sks545.Primary.ClipSize == 10)
 local mts255 = load("cw_lax410s")

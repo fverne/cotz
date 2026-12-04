@@ -1,4 +1,5 @@
 AddCSLuaFile()
+AddCSLuaFile("cotz_gamma/draw_ready_times.lua")
 
 local MODEL_PATH = "models/cotz/gamma/toz106/"
 local SOUND_PATH = "cotz/gamma/toz106/"
@@ -15,6 +16,7 @@ SWEP.AdminOnly = true
 
 SWEP.ViewModel = "models/cotz/gamma/view/c_toz106.mdl"
 SWEP.WorldModel = "models/cotz/gamma/world/w_toz106.mdl"
+SWEP.DeployReadyTimes = include("cotz_gamma/draw_ready_times.lua")[SWEP.ViewModel]
 SWEP.ViewModelFOV = VIEWMODEL_FOV
 SWEP.AimViewModelFOV = VIEWMODEL_FOV
 SWEP.ViewModelFlip = false
@@ -151,8 +153,8 @@ function SWEP:Initialize()
 	end
 end
 
-function SWEP:drawAnimFunc()
-	self:sendWeaponAnim(self:Clip1() == 0 and "draw_empty" or "draw", self.DrawSpeed)
+function SWEP:GetDrawAnimation()
+	return self:Clip1() == 0 and "draw_empty" or "draw"
 end
 
 function SWEP:holsterAnimFunc()

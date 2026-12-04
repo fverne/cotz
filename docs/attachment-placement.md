@@ -113,8 +113,14 @@ collision from the selected model's bounds.
 `cotz_ui` supplies the inventory art and CW customization cards. Each PNG in
 `materials/cotz/attachmenticons/` is named for its CW attachment ID. Inventory items reference the
 PNG through `ITEM.img`. The `cotz_assets` task `2026-12-04-gamma-attachment-icons` records the GAMMA
-sources and caption edits. After regenerating attachment items, restore their image paths with that
-task's `scripts/build_addon.py COTZ COTZ_UI --apply-items`.
+sources and caption edits. New attachment items use the footprint that fits the visible art.
+Already-saved attachments retain their original footprint so loading a full inventory cannot
+overwrite adjacent items. After regenerating attachments, reapply their icon paths and dimensions
+with the task's `scripts/build_addon.py COTZ COTZ_UI --apply-items`.
+
+Drag an attachment onto a weapon in your backpack or onto its occupied equipment card to install it.
+This uses the same inventory action as the **Install** context menu. Weapon previews in the
+backpack, equipment cards and dropped-item tooltips render the CW worldmodel with its saved attachments.
 
 ## Batch generation
 
@@ -194,6 +200,8 @@ come from registering each world mesh onto its viewmodel in the asset repository
 (`work/2026-12-01-gamma-firearm-world-hold`). The world stage (`tools/gamma_world`) rescales them with the world
 model, so rerun both after rebuilding a gun's models; `weapon_fit.py` is not used for them. When the world stage
 moves a muzzle attachment back to the visible barrel, it adds the move to `attachShift` so the attachments stay put.
+For worldmodels built from the idle viewmodel mesh, the world stage records the mesh transform and
+computes the attachment correction in the new muzzle frame. This replaces the fit for the previous mesh.
 
 An `AttachmentModelsVM` entry can also carry `worldShift` (Vector, worldmodel muzzle frame), added after the shared
 fit for that model alone. GAMMA configs set it through `suppressorWorldShift` where the barrel ends at a different

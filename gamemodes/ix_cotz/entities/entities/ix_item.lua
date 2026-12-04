@@ -239,26 +239,12 @@ else
 		-- set the arrow to be the same colour as the title/name row
 		tooltip:SetArrowColor(color)
 
-		local invicon = item.img
-		local exIcon = ikon:GetIcon(item.uniqueID)
 		local iconrow = tooltip:Add("Panel")
-		-- iconrow:SetText("")
-		
-		local icon
-		local iconMaterial = ix.util.GetItemIcon(item)
-
-
-		icon = iconrow:Add("DImage")
-		icon:SetSize(48 * item.width, 48 * item.height)
-		-- Freshly rendered icons load a tick later, so pick the material up once it exists.
-		function icon:Think()
-			if self:GetMaterial() then return end
-			local material = ix.util.GetItemIcon(item)
-			if material then self:SetMaterial(material) end
+		local iconItem = setmetatable({data = item.data}, {__index = item})
+		function iconrow:Paint(width, height)
+			ix.util.DrawItemIcon(iconItem, width, height, 48)
 		end
-		icon:SetMaterial(iconMaterial)
-		iconrow:SetWide(icon:GetWide())
-
+		iconrow:SetWide(item.width * 48)
 		iconrow:Dock(TOP)
 		iconrow:SetTall(item.height * 48)
 
@@ -310,7 +296,6 @@ else
 
 		tooltip:SizeToContents()
 		iconrow:SetWide(tooltip:GetWide())
-		icon:SetPos((tooltip:GetWide() * 0.5) - (icon:GetWide() * 0.5), 0)
 
 		item.entity = nil
 		item.data = oldData

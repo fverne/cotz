@@ -938,6 +938,21 @@ function PANEL:ReceiveDrop(panels, bDropped, menuIndex, x, y)
 		local inventory = ix.item.inventories[self.invID]
 
 		if inventory and panel.OnDrop then
+			local item = panel:GetItemTable()
+			if item and item.GetAttachmentInstallError then
+				local targetX = math.ceil((x - self:GetWide() * 0.002) / self.iconSize)
+				local targetY = math.ceil((y - self:GetPadding(2)) / self.iconSize)
+				local cell = self.slots[targetX] and self.slots[targetX][targetY]
+				local target = IsValid(cell) and IsValid(cell.item) and cell.item:GetItemTable()
+				if target and target.isWeapon then
+					self.previewPanel = nil
+					if not item:GetAttachmentInstallError(target) then
+						inventoryAction("use", item.id, panel:GetInventoryID(), {target.id})
+					end
+					return
+				end
+			end
+
 			local dropX = math.ceil((x - self:GetWide() * 0.002 - (panel.gridW - 1) * 32) / self.iconSize)
 			local dropY = math.ceil((y - self:GetPadding(2) - (panel.gridH - 1) * 32) / self.iconSize)
 

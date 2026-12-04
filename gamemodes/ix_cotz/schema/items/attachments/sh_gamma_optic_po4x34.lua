@@ -6,8 +6,9 @@ ITEM.category = "Attachments"
 ITEM.model = "models/cotz/gamma/attachments/gamma_po4x34_wpn_addon_scope_po4x34_17ae816bdc.mdl"
 
 ITEM.price = 7000
-ITEM.width = 1
+ITEM.width = 2
 ITEM.height = 1
+ITEM.legacyAttachmentSize = {1, 1}
 ITEM.weight = 0.300
 
 ITEM.attachName = "md_gamma_po4x34"

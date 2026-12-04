@@ -74,7 +74,7 @@ end
 local sourceMounts = loadSection("local function getAttachmentPoint", "function SWEP:setupAttachmentModels")
 local sampleViewmodelMounts, recordViewmodelMount = assert(load(sourceMounts
 	.. loadSection("local function offsetAttachment", "function SWEP:_drawAttachmentModel")
-	.. loadSection("local function getWorldAttachmentSelection", "function SWEP:DrawWorldModel")
+	.. loadSection("local function selectWorldAttachment", "function SWEP:DrawWorldModel")
 	.. "return sampleViewmodelMounts, recordViewmodelMount"))()
 
 local angleMethods = getmetatable(Angle()).__index
@@ -190,5 +190,9 @@ drawn = {}
 weapon:SetWorldAttachments("")
 weapon:DrawWorldAttachments(worldModel)
 assert(not next(drawn), "empty server state should hide previously drawn models")
+
+weapon:DrawWorldAttachments(worldModel, {dovetail = true})
+assert(drawn.dovetail_world and not drawn.rail and weapon.snapshot == "",
+	"an item preview uses its saved selection independently of the live weapon snapshot")
 
 print("PASS: CW attachment replication, mount transfer and rail visibility")

@@ -6,8 +6,9 @@ ITEM.category = "Attachments"
 ITEM.model = "models/cotz/gamma/attachments/c_gamma_trihawk_trihawk_0a2fc352cd.mdl"
 
 ITEM.price = 10000
-ITEM.width = 2
+ITEM.width = 1
 ITEM.height = 1
+ITEM.legacyAttachmentSize = {2, 1}
 ITEM.weight = 0.43
 
 ITEM.attachName = "md_gamma_trihawk"

@@ -6,8 +6,9 @@ ITEM.category = "Attachments"
 ITEM.model = "models/cotz/gamma/attachments/gamma_march_f_shorty_alt_march_f_shorty_alt_b249d3e153.mdl"
 
 ITEM.price = 55000
-ITEM.width = 1
+ITEM.width = 2
 ITEM.height = 1
+ITEM.legacyAttachmentSize = {1, 1}
 ITEM.weight = 0.595
 
 ITEM.attachName = "md_gamma_march_f_shorty_alt"

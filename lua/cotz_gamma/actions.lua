@@ -69,6 +69,10 @@ end
 return function(weapon, config)
 	weapon.Animations = table.Copy(config.animations)
 
+	function weapon:GetDrawAnimation()
+		return stateAnimation(self, "draw")
+	end
+
 	local action = config.action
 	if action == "tube" then
 		applyTube(weapon, config)

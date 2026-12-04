@@ -6,8 +6,9 @@ ITEM.category = "Attachments"
 ITEM.model = "models/cotz/gamma/attachments/gamma_specter_specter_c74b58fba9.mdl"
 
 ITEM.price = 24000
-ITEM.width = 1
+ITEM.width = 2
 ITEM.height = 1
+ITEM.legacyAttachmentSize = {1, 1}
 ITEM.weight = 0.660
 
 ITEM.attachName = "md_gamma_specter"

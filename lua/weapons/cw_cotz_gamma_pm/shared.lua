@@ -1,6 +1,7 @@
 AddCSLuaFile()
 AddCSLuaFile("cl_hands.lua")
 AddCSLuaFile("cotz_gamma/ammo.lua")
+AddCSLuaFile("cotz_gamma/draw_ready_times.lua")
 
 local SOUND_PATH = "cotz/gamma/pm/"
 local RELOAD_TIME = 92 / 30
@@ -20,6 +21,7 @@ SWEP.AdminOnly = true
 
 SWEP.ViewModel = "models/cotz/gamma/view/c_pm.mdl"
 SWEP.WorldModel = "models/cotz/gamma/world/w_pm.mdl"
+SWEP.DeployReadyTimes = include("cotz_gamma/draw_ready_times.lua")[SWEP.ViewModel]
 SWEP.ViewModelFOV = 58
 SWEP.AimViewModelFOV = 58
 SWEP.ViewModelFlip = false

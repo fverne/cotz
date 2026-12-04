@@ -52,9 +52,9 @@ include("cotz_gamma/magazine.lua")(SWEP, {
 	aimAng = Vector(-0.01104, 0.00826, -8.17771),
 	holdPos = Vector(0.059, 3.833, -0.65573),
 	holdAng = Angle(-10, 0, 180),
-	attachScale = 1.3521,
-	attachShift = Vector(-8.2393, 0.0356, -0.4582),
-	attachAngle = Angle(0, 0, 0),
+	attachScale = 1.2496,
+	attachShift = Vector(0.05, 0, 0),
+	attachAngle = Angle(-0.0041, -0.0058, 7.8306),
 	hipRoll = -15.66120,
 	hipPivot = Vector(36.54824, -2.10425, -3.71562),
 	shots = {"fire_1", "fire_2", "fire_3", "fire_4"},
@@ -64,7 +64,7 @@ include("cotz_gamma/magazine.lua")(SWEP, {
 	reload = 3.9,
 	emptyReload = 5.16667,
 	suppressor = "md_pbs1",
-	suppressorWorldShift = Vector(6.6369, 0, 0),
+	suppressorWorldShift = Vector(0, 0, 0),
 	optics = {
 		{
 			id = "cw_anomaly_1p29",

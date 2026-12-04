@@ -175,10 +175,11 @@ check(personalVendor:GetStock("unknown", character) == nil, "unknown catalog ent
 
 
 local renderer = {requestList = {}, cache = {}, pending = {}, renderCount = 0}
-local renderedMaterial, renderedCamera, captures, writes = nil, nil, 0, 0
+local renderedMaterial, renderedCamera, renderedSkin, captures, writes = nil, nil, nil, 0, 0
 renderer.renderEntity = {
 	SetModel = function() end,
 	SetMaterial = function(_, material) renderedMaterial = material end,
+	SetSkin = function(_, skin) renderedSkin = skin end,
 	LookupBone = function() return nil end,
 }
 renderer.renderHook = function(self)
@@ -236,12 +237,21 @@ check(renderer:renderIcon("deferred", 1, 1, "model", camera, true) == "processin
 deferredLoads[1]()
 check(renderer:GetIcon("deferred") == "../data/ikon_3_deferred.png",
 	"the deferred load supplies the uniquely named material")
+check(renderer:renderIcon("weapon-preview", 2, 1, "model", camera, false, nil, {skin = 2}),
+	"a mounted weapon preview renders with its world model skin")
+check(renderedSkin == 2 and renderer.appearance == nil, "preview appearance is cleared after capture")
+check(renderer:renderIcon("after-preview", 2, 1, "model", camera, false) and renderedSkin == 0,
+	"the next icon resets the retained model's skin")
 
 local blendCalls = {}
+local cameraOpen, drewAttachments = false, false
 local function noop() end
 rendererEnvironment.halo = {RenderedEntity = noop}
 rendererEnvironment.PositionSpawnIcon = function() return {} end
-rendererEnvironment.cam = {Start3D = noop, End3D = noop}
+rendererEnvironment.cam = {
+	Start3D = function() cameraOpen = true end,
+	End3D = function() cameraOpen = false end,
+}
 rendererEnvironment.lightPositions = {}
 rendererEnvironment.BLEND_ONE = 1
 rendererEnvironment.BLEND_ONE_MINUS_SRC_ALPHA = 2
@@ -255,7 +265,11 @@ renderer.renderEntity.DrawModel = function()
 end
 loadMethod("gamemodes/ix_cotz/schema/libs/cl_ikon.lua",
 	"function ikon:renderHook(", rendererEnvironment)
+renderer.appearance = {draw = function(entity)
+	drewAttachments = cameraOpen and entity == renderer.renderEntity
+end}
 renderer:renderHook()
+check(drewAttachments and not cameraOpen, "weapon attachments draw in the same 3D camera as the icon model")
 local blend = blendCalls[1]
 check(blend and blend[1] and blend[2] == 1 and blend[3] == 2 and blend[4] == 3
 	and blend[5] == 1 and blend[6] == 2 and blend[7] == 3,

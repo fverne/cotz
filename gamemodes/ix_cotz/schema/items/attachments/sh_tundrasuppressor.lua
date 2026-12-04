@@ -3,8 +3,9 @@ ITEM.description = "A compact suppressor for compatible 9mm firearms."
 ITEM.longdesc = "This lightweight suppressor fits compatible pistols and submachine guns. Its cylindrical body houses the chambers that moderate the report."
 ITEM.model = "models/cw2/attachments/9mmsuppressor.mdl"
 
-ITEM.width = 1
+ITEM.width = 2
 ITEM.height = 1
+ITEM.legacyAttachmentSize = {1, 1}
 ITEM.price = 7000
 ITEM.weight = 0.2
 

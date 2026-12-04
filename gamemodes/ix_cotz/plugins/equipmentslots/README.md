@@ -55,6 +55,9 @@ Drag a matching filter from the backpack onto an equipped mask's card or icon to
 Installation takes six seconds and can be cancelled with F. The old cartridge returns to the incoming
 filter's cell, so a full backpack can still swap filters. Filter actions also work through the equipped
 item's context menu; the mask stays equipped.
+Drag a weapon attachment onto a compatible equipped weapon's card or icon to install it. The card
+renders the weapon with its installed hardware using the same model preview as the backpack. That preview
+keeps the item's camera direction and footprint but reframes the camera on the gun and its attachments.
 Section headers use the same plain label and thin divider as the bottom protection header.
 Equipment and inventory icons use the same material cache, including explicit
 `img` overrides and cached model renders. Slot artwork can extend behind the
