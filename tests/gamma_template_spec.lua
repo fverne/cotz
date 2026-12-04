@@ -81,7 +81,7 @@ local function checkAmmo(class, weapon)
 end
 
 local function load(class)
-	SWEP = {}
+	SWEP = {Primary = {}}
 	dofile("lua/weapons/" .. class .. "/shared.lua")
 	return SWEP
 end
@@ -129,8 +129,6 @@ local replacements = {
 		damage = 550, aim = 0.005, hip = 0.1, velocity = 18, maxSpread = 0.9, spreadPerShot = 0.007},
 	{class = "cw_w9422357", donor = "k98", ammo = ".357 Magnum", clip = 5,
 		damage = 160, aim = 0.005, hip = 0.13, velocity = 3, maxSpread = 0.4, spreadPerShot = 0.007},
-	{class = "cw_ragingbull", donor = "desert_eagle_nimble", ammo = ".357 Magnum", clip = 12,
-		damage = 160, aim = 0.009, hip = 0.065, velocity = 3, maxSpread = 0.4, spreadPerShot = 0.02},
 }
 local donorFields = {
 	"ViewModel", "WorldModel", "ReloadTime", "ReloadTime_Empty", "ReloadHalt", "ReloadHalt_Empty",
@@ -209,7 +207,19 @@ assert(math.abs(60 / automatic.FireDelay - 1105) < 0.01)
 local slug = load("cw_cotz_gamma_toz106_12x76")
 assert(slug.Primary.Ammo == "12 Gauge -SG-" and slug.Shots == 1 and slug.FireModes[1] == "bolt")
 
+local includePath = include
+include = function(path)
+	return includePath(path == "sh_sounds.lua" and "weapons/cw_ragingbull/sh_sounds.lua" or path)
+end
+CLIENT = false
+local ragingBull = load("cw_ragingbull")
+CLIENT = true
+include = includePath
+checkAmmo("cw_ragingbull", ragingBull)
+assert(ragingBull.Primary.Ammo == ".44 Magnum" and ragingBull.Primary.ClipSize == 6 and ragingBull.Damage == 160)
+
 local steppeEagle = load("cw_cotz_gamma_desert_eagle_nimble")
+assert(steppeEagle.Primary.Ammo == ".357 Magnum" and steppeEagle.Primary.ClipSize == 12)
 dofile("lua/weapons/cw_base/sh_stats.lua")
 steppeEagle.FireMode = "2burst"
 assert(steppeEagle:GetFireModeDelay() == 60 / 1500)

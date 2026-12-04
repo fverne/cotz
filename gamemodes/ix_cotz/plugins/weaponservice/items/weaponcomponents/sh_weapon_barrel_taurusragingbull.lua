@@ -1,6 +1,6 @@
-ITEM.name = "Desert Eagle “Steppe Eagle” Barrel"
-ITEM.description = "A replacement barrel prepared for the Desert Eagle “Steppe Eagle”."
-ITEM.longdesc = "The mounting surfaces are cut for the Desert Eagle “Steppe Eagle”. A technician fits this barrel together with a matching receiver to rebuild the weapon."
+ITEM.name = "Taurus Raging Bull Barrel"
+ITEM.description = "A replacement barrel prepared for the Taurus Raging Bull."
+ITEM.longdesc = "The mounting surfaces are cut for the Taurus Raging Bull. A technician fits this barrel together with a matching receiver to rebuild the weapon."
 
 ITEM.model = "models/illusion/eftcontainers/weaponparts.mdl"
 

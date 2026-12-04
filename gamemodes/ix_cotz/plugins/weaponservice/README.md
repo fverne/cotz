@@ -30,11 +30,12 @@ buy-only catalogue rows; the workshop prevents vendors selling components to pla
 its vendor restriction. Player transfers remain available. The existing valuable
 `value_weaponparts` and all current weapon IDs and saves retain their existing meanings.
 
-The Mini-14, MSR, Marlin 1894C and Raging Bull item IDs now equip the 15-round ADAR 2-15,
-.338 Lapua DVL-10 M2 Urbana, .357 Magnum Karabiner 98k and .357 Magnum Steppe Eagle respectively.
+The Mini-14, MSR and Marlin 1894C item IDs equip the 15-round ADAR 2-15,
+.338 Lapua DVL-10 M2 Urbana and .357 Magnum Karabiner 98k, respectively.
 Their workshop components use the replacement names and retain the original recipes.
-On equip, the item base unloads saved .44 Magnum rounds from the former Raging Bull and returns
-rounds above the replacement Karabiner's five-round capacity.
+On equip, the item base returns rounds above the replacement Karabiner's five-round capacity.
+The Taurus Raging Bull and its workshop components use the original `taurusragingbull` identity.
+Equipping a saved Raging Bull that was temporarily converted to the Steppe Eagle returns its stored .357 Magnum rounds.
 
 ## Tiers and salvage families
 

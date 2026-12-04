@@ -128,7 +128,7 @@ PLUGIN:Register("gasket", {
 			step = "v3/sidearms/mr96",
 			terms = {nil, 1, "SELLONLY", 1, 48, 1},
 		},
-		taurusragingbull = {
+		gamma_desert_eagle_nimble = {
 			step = "v3/sidearms/m1911chic",
 			terms = {nil, 1, "SELLONLY", 1, 48, 1},
 		},
@@ -1226,7 +1226,7 @@ PLUGIN:Register("gasket", {
 				{pool = "town_expansion_a5605073b6ac", quantity = 1, mode = "any"},
 			},
 			stock = {
-				items = {"taurusragingbull"},
+				items = {"gamma_desert_eagle_nimble"},
 				bonus = 1,
 			},
 			intermissionFor = "v3/sidearms/fiveseven",

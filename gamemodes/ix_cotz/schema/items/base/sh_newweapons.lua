@@ -369,8 +369,10 @@ local function getPreviousAmmo(item)
 	if replaced then return replaced end
 
 	local converted = item:GetData("gammaAmmoConverted")
-	if converted == true then return item.previousConvertedAmmo end
 	if not converted then return item.previousAmmo end
+	if converted == true or converted == item.previousConvertedAmmo then
+		return item.previousConvertedAmmo
+	end
 end
 
 function ITEM:ConvertStoredAmmo(client, weapon)

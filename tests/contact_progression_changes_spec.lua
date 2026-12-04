@@ -15,6 +15,25 @@ local function complete(character, identifier)
 	ix.progression.SetCharacterProgression(character, record)
 end
 
+local gasket = ix.townNPCs.contacts.gasket
+local sidearmBuyer = context.fixture.character()
+local earlySidearm = id("gasket", "sidearms/taurusragingbull")
+local lateSidearm = id("gasket", "sidearms/m1911chic")
+local steppeEagle = "gamma_desert_eagle_nimble"
+local ragingBull = "taurusragingbull"
+check(not ix.progression.CanBuyItem(sidearmBuyer, gasket.name, steppeEagle), "Steppe Eagle starts locked")
+complete(sidearmBuyer, earlySidearm)
+check(not ix.progression.CanBuyItem(sidearmBuyer, gasket.name, steppeEagle), "Steppe Eagle waits for the later stage")
+check(ix.progression.CanBuyItem(sidearmBuyer, gasket.name, "grizzly"), "early stage retains Grizzly access")
+complete(sidearmBuyer, id("gasket", "sidearms/mateba/stock"))
+check(ix.progression.GetStockBonus(sidearmBuyer, gasket.name, "grizzly") == 1, "Grizzly retains its stock bonus")
+complete(sidearmBuyer, lateSidearm)
+check(ix.progression.CanBuyItem(sidearmBuyer, gasket.name, steppeEagle), "later stage sells the original Steppe Eagle")
+check(not ix.progression.CanBuyItem(sidearmBuyer, gasket.name, ragingBull), "Gasket no longer sells the Raging Bull")
+check(ix.progression.GetStockBonus(sidearmBuyer, gasket.name, steppeEagle) == 0, "Steppe Eagle awaits its stock delivery")
+complete(sidearmBuyer, id("gasket", "sidearms/fiveseven/stock"))
+check(ix.progression.GetStockBonus(sidearmBuyer, gasket.name, steppeEagle) == 1, "later stock follows Steppe Eagle")
+
 local technut = ix.townNPCs.contacts.technut
 local suitOwner = context.fixture.character()
 local previousSuit

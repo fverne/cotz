@@ -132,6 +132,31 @@ setmetatable(originalSKS, {__index = base})
 originalSKS:PrepareStoredAmmo(client, sks545)
 assert(returned == 31 and originalSKS:GetAmmoType() == "5.45x39MM -AP-")
 
+local ragingBull = {Primary = {Ammo = ".44 Magnum"}}
+weapons.Get = function() return ragingBull end
+local savedRagingBull = loadItem(PREFIX .. "items/newweapons/", "sh_taurusragingbull.lua")
+local refunded = 0
+inventory.Add = function(_, id, _, data)
+	assert(id == "357magnumap")
+	refunded = refunded + data.quantity
+	return true
+end
+savedRagingBull.GetOwner = oldAmmo.GetOwner
+savedRagingBull.GetData = oldAmmo.GetData
+savedRagingBull.SetData = oldAmmo.SetData
+setmetatable(savedRagingBull, {__index = base})
+for _, marker in ipairs({true, ".357 Magnum"}) do
+	savedRagingBull.data = {ammo = 12, ammoType = "AP", gammaAmmoConverted = marker}
+	savedRagingBull:PrepareStoredAmmo(client, ragingBull)
+	assert(savedRagingBull:GetData("ammo") == 0 and savedRagingBull:GetAmmoType() == ".44 Magnum")
+end
+for _, data in ipairs({{ammo = 6, ammoType = "AP"}, {ammo = 6, ammoType = "AP", gammaAmmoConverted = ".44 Magnum"}}) do
+	savedRagingBull.data = data
+	savedRagingBull:PrepareStoredAmmo(client, ragingBull)
+	assert(savedRagingBull:GetData("ammo") == 6 and savedRagingBull:GetAmmoType() == ".44 Magnum -AP-")
+end
+assert(refunded == 24)
+
 local firearmCount, reskinCount = 0, 0
 local classes, anomalyHardware, standardHardware = {}, {}, {}
 local archivedItems = "archive/items/anomaly/"
