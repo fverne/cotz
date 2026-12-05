@@ -1,4 +1,4 @@
-ITEM.name = "SKS"
+ITEM.name = "SKS (5.45x39mm)"
 ITEM.description = "A semiautomatic SKS adapted to fire 5.45x39mm from a ten-round magazine."
 ITEM.longdesc = "The gas-operated action and receiver sit in a long rifle stock. The stock gives the shooter more room to brace the carbine than a folding stock."
 ITEM.model = "models/cotz/gamma/world/w_sks_b.mdl"

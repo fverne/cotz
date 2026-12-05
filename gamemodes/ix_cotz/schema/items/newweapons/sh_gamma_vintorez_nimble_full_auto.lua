@@ -1,4 +1,4 @@
-ITEM.name = "VSS Vintorez (Nimble) (Full-Auto)"
+ITEM.name = "VSS Vintorez “Nimble” (Full Auto)"
 ITEM.description = "VSS Vintorez (Nimble) fitted with a full-auto selector."
 ITEM.longdesc = "The modified VSS Vintorez (Nimble) can fire a continuous string while the trigger is held. The selector retains the single-shot setting."
 ITEM.category = "GAMMA Weapons (9x39mm)"

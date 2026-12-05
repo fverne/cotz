@@ -1,4 +1,4 @@
-ITEM.name = "Lebedev PL-15 (Full-Auto)"
+ITEM.name = "Lebedev PL-15 (Full Auto)"
 ITEM.description = "Lebedev PL-15 fitted with a full-auto selector."
 ITEM.longdesc = "The modified Lebedev PL-15 can fire a continuous string while the trigger is held. The selector retains the single-shot setting."
 ITEM.category = "GAMMA Weapons (9x19mm)"

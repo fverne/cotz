@@ -1,4 +1,4 @@
-ITEM.name = "Glock 17 \"Bruder\" (Full-Auto)"
+ITEM.name = "Glock 17 \"Bruder\" (Full Auto)"
 ITEM.description = "Glock 17 \"Bruder\" fitted with a full-auto selector."
 ITEM.longdesc = "The modified Glock 17 \"Bruder\" can fire a continuous string while the trigger is held. The selector retains the single-shot setting."
 ITEM.category = "GAMMA Weapons (9x19mm)"

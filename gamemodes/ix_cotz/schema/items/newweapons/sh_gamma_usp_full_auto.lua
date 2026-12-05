@@ -1,4 +1,4 @@
-ITEM.name = "HK MK23 (Full-Auto)"
+ITEM.name = "HK MK23 (Full Auto)"
 ITEM.description = "HK MK23 fitted with a full-auto selector."
 ITEM.longdesc = "The modified HK MK23 can fire a continuous string while the trigger is held. The selector retains the single-shot setting."
 ITEM.category = "GAMMA Weapons (.45 ACP)"

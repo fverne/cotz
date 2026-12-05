@@ -1,4 +1,4 @@
-ITEM.name = "Korth Custom 4 (Full-Auto)"
+ITEM.name = "Korth Custom 4 (Full Auto)"
 ITEM.description = "Korth Custom 4 fitted with a full-auto selector."
 ITEM.longdesc = "The modified Korth Custom 4 can fire a continuous string while the trigger is held. The selector retains the single-shot setting."
 ITEM.category = "GAMMA Weapons (.45 ACP)"

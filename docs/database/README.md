@@ -72,10 +72,15 @@ overwritten with zero needs a known value from a backup or administrator correct
 ## Firearm renames
 
 `gamemodes/ix_cotz/schema/libs/sh_firearm_migration.lua` lists the old and new Helix item IDs.
-On connection it updates only the item definition ID in each affected database row. Item instance
+On connection it updates the item definition ID in each affected database row. Item instance
 IDs, inventory positions, owner fields and item data stay attached to the same row. The same mapping
 updates stored vendor stock, dropped loot and pending rewards as those records load. Workshop
 component IDs stay compatible with components already in circulation.
+
+For the GAMMA catalogue cleanup, retired items map to a variant with matching ammo, fire modes and
+shot timing. When the destination has a smaller magazine, the first equip returns excess rounds as
+an ammo item. The ID and ammo marker are written together, so reconnecting to the database can retry
+the migration safely. Previously owned copies of restored variants keep their original IDs.
 
 Deploy this change to all servers sharing the database at the same time and restart them so the
 connection hook runs against the same set of item definitions on every server.

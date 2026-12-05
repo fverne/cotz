@@ -1,4 +1,4 @@
-ITEM.name = "Steyr AUG A3 9mm"
+ITEM.name = "Steyr AUG A3 (9x19mm)"
 ITEM.description = "Steyr AUG A3 9mm, chambered for 9x19mm."
 ITEM.longdesc = "Chambered in 9x19mm Parabellum. Also known as the Steyr AUG Para. It comes with a different unique barrel, bolt and magazine, although a TMP magazine can fit with it. This weapon was made for, as the name would tell, Paratroopers. It is a reliable sub-machinegun, in bullpup format, which is why it's popular amongst Freedomers."
 ITEM.category = "GAMMA Weapons (9x19mm)"

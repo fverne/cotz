@@ -1,4 +1,4 @@
-ITEM.name = "HK USP Tactical .45 ACP (45)"
+ITEM.name = "HK USP Tactical"
 ITEM.description = "HK USP Tactical (45), chambered for .45 ACP."
 ITEM.longdesc = "A semi-automatic pistol designed as an improvement of the USP featuring a weighted barrel extension, polygonal rifling and an adjustable trigger that improves weapon accuracy and performance. Used by special forces and competitive shooters worldwide, the USP Match considered a top-of-the-line weapon able to compete with the elite. The custom features a threaded barrel and extended 22-round magazine."
 ITEM.category = "GAMMA Weapons (.45 ACP)"

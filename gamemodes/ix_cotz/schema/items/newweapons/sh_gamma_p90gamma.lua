@@ -1,5 +1,5 @@
-ITEM.name = "FN P90 (P90GAMMA)"
-ITEM.description = "FN P90 (P90GAMMA), chambered for 5.7x28mm."
+ITEM.name = "FN P90 (Rail)"
+ITEM.description = "FN P90 (Rail), chambered for 5.7x28mm."
 ITEM.longdesc = "The FN P90 is the sister gun to the FN FiveSeven pistol, developed alongside it and its special cartridge, the 5.7x28mm.\nIntending to replace the classic 9x19mm pistol round, it hasn't quite worked out yet, making this a niche weapon.\nThe weapon is rare and so is its ammo."
 ITEM.category = "GAMMA Weapons (5.7x28mm)"
 

@@ -3,7 +3,7 @@ ITEM.description = "A polymer-frame Ukrainian pistol chambered in 9x18mm."
 ITEM.longdesc = "The Fort-17 carries over the Fort-12's layout in a lighter frame. The backstrap can be removed to adjust the grip."
 ITEM.model = "models/cotz/gamma/world/w_fort.mdl"
 ITEM.exRender = true
-ITEM.class = "cw_cotz_gamma_fort"
+ITEM.class = "cw_cotz_gamma_fort17"
 ITEM.weaponCategory = "secondary"
 ITEM.width = 2
 ITEM.price = 1500
@@ -34,30 +34,30 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(-16.447, -95.444, -31.473),
+						["Angles"] = Angle(-21.645, -95.326, -30.628),
 						["Model"] = "models/cotz/gamma/world/w_fort.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(-8.255, 5.537, 2.335),
-						["UniqueID"] = "686350451",
+						["Position"] = Vector(-8.064, 5.657, 2.541),
+						["UniqueID"] = "4817558045",
 						["Bone"] = "pelvis",
-						["Name"] = "fort",
+						["Name"] = "fort17",
 					},
 				},
 			},
 			["self"] = {
 				["AffectChildrenOnly"] = true,
 				["ClassName"] = "event",
-				["UniqueID"] = "1609552101",
+				["UniqueID"] = "1263202915",
 				["Event"] = "weapon_class",
 				["Invert"] = false,
 				["Name"] = "weapon class find simple\"@@1\"",
-				["Arguments"] = "cw_cotz_gamma_fort@@0",
+				["Arguments"] = "cw_cotz_gamma_fort17@@0",
 			},
 		},
 	},
 	["self"] = {
 		["ClassName"] = "group",
-		["UniqueID"] = "3336995167",
+		["UniqueID"] = "2507747329",
 	},
 },
 }

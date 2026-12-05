@@ -1,4 +1,4 @@
-ITEM.name = "RD Quickhatch 7.62 \"ISG\""
+ITEM.name = "RD Quickhatch 7.62"
 ITEM.description = "RD Quickhatch 7.62 \"ISG\", chambered for 7.62x39mm."
 ITEM.longdesc = "A custom model developed on the basis of the AK-74U by the Las Vegas-based American company Rifle Dynamics. It is one of the most high-tech weapons in the Zone and is built with an unprecedented level of precision and care and is often used by ISG special units. It has been modified to use 5.45x39mm."
 ITEM.category = "GAMMA Weapons (7.62x39mm)"

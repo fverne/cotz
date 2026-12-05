@@ -1,4 +1,4 @@
-ITEM.name = "TOZ-106 (12x76mm)"
+ITEM.name = "TOZ-106 M1 (12x76mm)"
 ITEM.description = "TOZ-106 converted to fire 12x76mm ammunition."
 ITEM.longdesc = "The conversion takes 12x76mm ammunition. Check the chambering before loading rounds intended for a standard TOZ-106."
 ITEM.category = "GAMMA Weapons (12 Gauge)"

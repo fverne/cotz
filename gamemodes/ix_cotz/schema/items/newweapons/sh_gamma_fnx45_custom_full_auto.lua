@@ -1,4 +1,4 @@
-ITEM.name = "FNX-45 [custom] (Full-Auto)"
+ITEM.name = "FNX-45 (Full Auto)"
 ITEM.description = "FNX-45 [custom] fitted with a full-auto selector."
 ITEM.longdesc = "The modified FNX-45 [custom] can fire a continuous string while the trigger is held. The selector retains the single-shot setting."
 ITEM.category = "GAMMA Weapons (.45 ACP)"

@@ -1,4 +1,4 @@
-ITEM.name = "Kimber Rapide .45 ACP (Full-Auto)"
+ITEM.name = "Kimber Rapide (Full Auto)"
 ITEM.description = "Kimber Rapide .45 ACP fitted with a full-auto selector."
 ITEM.longdesc = "The modified Kimber Rapide .45 ACP can fire a continuous string while the trigger is held. The selector retains the single-shot setting."
 ITEM.category = "GAMMA Weapons (.45 ACP)"

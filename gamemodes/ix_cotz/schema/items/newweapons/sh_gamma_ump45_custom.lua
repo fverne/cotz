@@ -1,4 +1,4 @@
-ITEM.name = "UMP45 (Custom)"
+ITEM.name = "H&K UMP (2-round burst)"
 ITEM.description = "UMP45 (Custom), chambered for .45 ACP."
 ITEM.longdesc = "Developed as a more powerful, lighter and cheaper successor to the MP5, the UMP45 provides greater stopping power but also produces more recoil. To mitigate this issue, the UMP's cyclic rate of fire was lowered significantly. Though created to replace the MP5, both submachine guns still see production to this day with the UMP being used in more than 20 countries, worldwide."
 ITEM.category = "GAMMA Weapons (.45 ACP)"

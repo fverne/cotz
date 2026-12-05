@@ -1,4 +1,4 @@
-ITEM.name = "AK74 (5.56x45mm)"
+ITEM.name = "AK-74 (5.56x45mm)"
 ITEM.description = "AK74 converted to fire 5.56x45mm ammunition."
 ITEM.longdesc = "The conversion takes 5.56x45mm ammunition. Check the chambering before loading rounds intended for a standard AK74."
 ITEM.category = "GAMMA Weapons (5.56x45mm)"
