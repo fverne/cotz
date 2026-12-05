@@ -24,14 +24,14 @@ def pages(endpoint):
     return [item for page in json.loads(result) for item in page]
 
 
-def post(url, payload, headers):
-    request = urllib.request.Request(url, data=json.dumps(payload).encode(), headers={"Content-Type": "application/json", **headers}, method="POST")
+def post(url, payload, headers, service):
+    request = urllib.request.Request(url, data=json.dumps(payload).encode(), headers={"Content-Type": "application/json", "User-Agent": "CotZ-WeeklyRelease/1.0", **headers}, method="POST")
     try:
         with urllib.request.urlopen(request, timeout=120) as response:
             return response.read().decode()
     except urllib.error.HTTPError as error:
         # Do not print URLs: the Discord webhook URL contains a secret.
-        raise RuntimeError(f"HTTP {error.code}: {error.read().decode()[:2000]}") from None
+        raise RuntimeError(f"{service} returned HTTP {error.code}: {error.read().decode(errors='replace')[:2000]}") from None
 
 
 def secret(subject):
@@ -64,7 +64,7 @@ def summarize(data, final=False):
     response = json.loads(post("https://api.groq.com/openai/v1/chat/completions", {
         "model": os.environ.get("GROQ_MODEL", "openai/gpt-oss-120b"),
         "messages": [{"role": "user", "content": prompt}]
-    }, {"Authorization": "Bearer " + os.environ["GROQ_API_KEY"]}))
+    }, {"Authorization": "Bearer " + os.environ["GROQ_API_KEY"]}, "Groq"))
     result = response["choices"][0]["message"]["content"].strip()
     if not result:
         raise RuntimeError("Groq returned an empty summary")
@@ -177,7 +177,7 @@ def main():
         if summary != "SKIP":
             if len(summary) > 2000:
                 raise RuntimeError("Groq summary exceeds Discord's 2000-character limit")
-            post(os.environ["DISCORD_WEBHOOK"] + ("&" if "?" in os.environ["DISCORD_WEBHOOK"] else "?") + "wait=true", {"content": summary, "allowed_mentions": {"parse": []}}, {})
+            post(os.environ["DISCORD_WEBHOOK"] + ("&" if "?" in os.environ["DISCORD_WEBHOOK"] else "?") + "wait=true", {"content": summary, "allowed_mentions": {"parse": []}}, {}, "Discord")
         else:
             print("No player-facing changes to post.")
     else:
