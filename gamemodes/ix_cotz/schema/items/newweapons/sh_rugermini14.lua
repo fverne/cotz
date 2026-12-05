@@ -1,4 +1,4 @@
-ITEM.name = "ADAR 2-15"
+ITEM.name = "ADAR 2-15 (15-round)"
 ITEM.description = "A semi-automatic carbine chambered for 5.56x45mm."
 ITEM.longdesc = "This ADAR keeps the controls and upper receiver of the AR-pattern carbine. A short magazine holds fifteen rounds."
 ITEM.category = "GAMMA Weapons (5.56x45mm)"
