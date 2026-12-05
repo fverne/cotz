@@ -110,7 +110,7 @@ jobs:
             messages: [{role: "user", content: $prompt}]
           }')
 
-          SUMMARY=$(curl -s https://groq.com \
+          SUMMARY=$(curl -s https://api.groq.com/openai/v1 \
             -H "Content-Type: application/json" \
             -H "Authorization: Bearer $GROQ_API_KEY" \
             -d "$JSON_PAYLOAD" | jq -r '.choices[0].message.content')
