@@ -1,134 +1,30 @@
-name: Weekly Player Devlog
+name: Weekly production release
 
 on:
   schedule:
-    # Triggers at 03:58 and 04:58 UTC on Fridays to cover 05:58 in both CEST (summer) and CET (winter)
-    - cron: '58 3,4 * * 5'
+    - cron: '58 5 * * 5'
+      timezone: Europe/Copenhagen
   workflow_dispatch:
 
 permissions:
   contents: write
+  pull-requests: read
+
+concurrency:
+  group: weekly-production-release
+  cancel-in-progress: false
 
 jobs:
-  generate-devlog:
+  release:
     runs-on: ubuntu-latest
     steps:
-      - name: Check Copenhagen / CET time
-        id: timecheck
-        run: |
-          CURRENT_HOUR=$(TZ="Europe/Copenhagen" date +%H)
-          if [ "${{ github.event_name }}" = "schedule" ] && [ "$CURRENT_HOUR" != "05" ]; then
-            echo "Not 05:58 in Copenhagen yet (currently $CURRENT_HOUR:58). Skipping."
-            echo "should_run=false" >> $GITHUB_OUTPUT
-          else
-            echo "should_run=true" >> $GITHUB_OUTPUT
-          fi
-
-      - name: Checkout repository
-        if: steps.timecheck.outputs.should_run == 'true'
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
         with:
-          ref: prod
           fetch-depth: 0
-
-      - name: Collect commits, Squash staging into prod, and Post Digest
-        if: steps.timecheck.outputs.should_run == 'true'
+      - name: Merge, summarize and post
         env:
+          GH_TOKEN: ${{ github.token }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@https://github.com"
-
-          git fetch origin staging prod
-
-          # 1. Stop if staging has no new commits ahead of prod
-          NEW_COUNT=$(git rev-list --count origin/prod..origin/staging)
-          if [ "$NEW_COUNT" -eq 0 ]; then
-            echo "Staging has no new commits to release to prod."
-            exit 0
-          fi
-
-          # 2. Scan the ENTIRE commit graph (no --first-parent) for any merge involving secret/ or private/
-          # This catches secret/ -> dev -> staging -> prod regardless of branch depth
-          SECRET_MERGES=$(git log origin/prod..origin/staging --merges \
-            --grep="secret/\|private/" -i --pretty=format:"%H")
-
-          touch /tmp/excluded_hashes.txt
-          for M in $SECRET_MERGES; do
-            echo "$M" >> /tmp/excluded_hashes.txt
-            # Block every commit brought in by that secret merge
-            git rev-list "${M}^1..${M}^2" >> /tmp/excluded_hashes.txt
-          done
-
-          # 3. Collect all non-private commits from staging that aren't in prod yet
-          COMMITS=""
-          while IFS=$'\t' read -r HASH MSG; do
-            [ -z "$HASH" ] && continue
-            if ! grep -qx "$HASH" /tmp/excluded_hashes.txt; then
-              COMMITS="${COMMITS}- ${MSG}"$'\n'
-            fi
-          done < <(git log origin/prod..origin/staging --no-merges \
-            --grep="\[private\]\|secret/\|private/" --invert-grep -i \
-            --pretty=format:"%H%x09%s")
-
-          # 4. Merge staging into prod and preserve its history
-          git merge --no-ff origin/staging \
-            -m "chore: weekly release from staging ($(date +%Y-%m-%d))"
-
-          git push origin prod
-
-          # 5. Stop here if all released commits were private
-          if [ -z "$COMMITS" ]; then
-            echo "No public commits to summarize this week."
-            exit 0
-          fi
-
-          # 6. Ask Groq to summarize ONLY player-facing changes
-          PROMPT="You are a community manager writing weekly patch notes for players of an indie game, based on the post apocalyptic STALKER games. Read these raw developer commits and extract ONLY changes that directly affect the player's experience.
-
-          INCLUDE:
-          - New monsters, enemies, bosses, or NPCs
-          - New items, weapons, gear, or crafting recipes
-          - Item stats, weapon balance, or economy changes
-          - New areas, quests, mechanics, or major visual/audio upgrades
-          - Bug fixes that players actually noticed in-game
-
-          STRICTLY IGNORE & DO NOT MENTION:
-          - Backend changes, database updates, server architecture, or API tweaks
-          - Code refactoring, file cleanup, or engine upgrades
-          - Anything purely technical that doesn't change how the game plays or feels
-
-          If none of the commits contain player-facing changes, reply with ONLY the exact word: SKIP
-
-          Format the valid updates as a clean, exciting, but not cringe, Discord post using bullet points. Group similar items together (e.g., '* Balance & Items', '* New Threats'). Do not include commit hashes, links, or technical jargon. Keep it under 1800 characters.
-
-          Commits:
-          $COMMITS"
-          
-          JSON_PAYLOAD=$(jq -n --arg prompt "$PROMPT" '{
-            model: "openai/gpt-oss-120b",
-            messages: [{role: "user", content: $prompt}]
-          }')
-
-          RESPONSE=$(curl --fail-with-body --silent --show-error \
-            https://api.groq.com/openai/v1/chat/completions \
-            -H "Content-Type: application/json" \
-            -H "Authorization: Bearer $GROQ_API_KEY" \
-            -d "$JSON_PAYLOAD")
-
-          SUMMARY=$(jq -er '.choices[0].message.content | strings | select(length > 0)' \
-            <<< "$RESPONSE")
-
-          # 7. Abort if the AI decided all commits were just backend noise
-          if [ "$SUMMARY" = "SKIP" ]; then
-            echo "No player-facing changes to post this week."
-            exit 0
-          fi
-
-          # 8. Post plain text to Discord
-          DISCORD_PAYLOAD=$(jq -n --arg content "$SUMMARY" '{content: $content}')
-          
-          curl -s -X POST -H "Content-Type: application/json" \
-            -d "$DISCORD_PAYLOAD" \
-            "$DISCORD_WEBHOOK"
+          GROQ_MODEL: openai/gpt-oss-120b
+        run: python3 .github/scripts/weekly_release.py
