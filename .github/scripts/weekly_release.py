@@ -4,6 +4,7 @@ import json
 import os
 import subprocess
 import sys
+import time
 import urllib.error
 import urllib.request
 
@@ -26,12 +27,25 @@ def pages(endpoint):
 
 def post(url, payload, headers, service):
     request = urllib.request.Request(url, data=json.dumps(payload).encode(), headers={"Content-Type": "application/json", "User-Agent": "CotZ-WeeklyRelease/1.0", **headers}, method="POST")
-    try:
-        with urllib.request.urlopen(request, timeout=120) as response:
-            return response.read().decode()
-    except urllib.error.HTTPError as error:
-        # Do not print URLs: the Discord webhook URL contains a secret.
-        raise RuntimeError(f"{service} returned HTTP {error.code}: {error.read().decode(errors='replace')[:2000]}") from None
+    for attempt in range(8):
+        try:
+            with urllib.request.urlopen(request, timeout=120) as response:
+                return response.read().decode()
+        except urllib.error.HTTPError as error:
+            body = error.read().decode(errors="replace")[:2000]
+            # Retry only Groq rate limits; do not retry Discord posts, which
+            # could otherwise produce duplicate messages.
+            if service != "Groq" or error.code != 429 or attempt == 7:
+                raise RuntimeError(f"{service} returned HTTP {error.code}: {body}") from None
+            try:
+                delay = float(error.headers.get("Retry-After", ""))
+                if not 0 < delay <= 300:
+                    raise ValueError("invalid retry delay")
+            except ValueError:
+                delay = min(10 * (2 ** attempt), 60)
+            print(f"Groq rate limit reached; retrying in {delay:g} seconds (attempt {attempt + 2}/8).", flush=True)
+            time.sleep(delay)
+
 
 
 def secret(subject):
