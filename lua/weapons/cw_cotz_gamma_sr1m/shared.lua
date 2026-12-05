@@ -3,7 +3,7 @@ AddCSLuaFile("cotz_gamma/magazine.lua")
 
 include("cotz_gamma/magazine.lua")(SWEP, {
 	slug = "sr1m",
-	name = "Serdyukov SR-1MP Gyurza 9x21 pistol",
+	name = "Serdyukov SR-1MP Gyurza",
 	author = table.concat({
 		"23- THAP Rework - IENCE",
 		"410- 3DSS for GAMMA - Redotix99 & Andtheherois & party50",

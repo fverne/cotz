@@ -1,4 +1,4 @@
-ITEM.name = "Beretta 92F (Modern) (Full-Auto)"
+ITEM.name = "Beretta 92F (Modern) (Full Auto)"
 ITEM.description = "Beretta 92F (Modern) fitted with a full-auto selector."
 ITEM.longdesc = "The modified Beretta 92F (Modern) can fire a continuous string while the trigger is held. The selector retains the single-shot setting."
 ITEM.category = "GAMMA Weapons (9x19mm)"

@@ -1,5 +1,5 @@
-ITEM.name = "Karabiner 98k Forester mk.2 [Kit #1]"
-ITEM.description = "Karabiner 98k Forester mk.2 [Kit #1], chambered for 7.92x33mm."
+ITEM.name = "Karabiner 98k Forester mk.2"
+ITEM.description = "Karabiner 98k Forester mk.2, chambered for 7.92x33mm."
 ITEM.longdesc = "One of the final developments in the long line of Mauser military rifles and the standard service rifle of the German Wehrmacht, the Kar98 was selected by Nazi Germany for its exceptional accuracy and effectiveness in long distance situations. In skilled hands with a ZF39 telescopic sight, these rifles had an effective range of up to 1000 meters. This model has been fitted with a sniper scope by MARCH, Japan."
 ITEM.category = "GAMMA Weapons (7.92x33mm)"
 

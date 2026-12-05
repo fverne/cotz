@@ -1,5 +1,6 @@
 """Run the firearm ID migration against a real SQLite table."""
 
+import json
 import re
 import sqlite3
 import subprocess
@@ -51,7 +52,7 @@ class FirearmMigrationSpec(unittest.TestCase):
             self.assertIn(f'ITEM.class = "{weapon_class}"', source)
             self.assertIn(f'["Arguments"] = "{weapon_class}@@0"', source)
 
-        migration = (ROOT / MIGRATION).read_text().split("local RENAME_TABLES")[0]
+        migration = (ROOT / MIGRATION).read_text().split("local CATALOGUE_RENAMES")[0]
         for item in set(re.findall(r'^\s*\w+ = "(\w+)",$', migration, re.M)):
             if item in {"sks_545", "saiga12"}:
                 continue
@@ -80,11 +81,17 @@ class FirearmMigrationSpec(unittest.TestCase):
         self.assertIn(("glock17_bruder", "glock17"), renames)
         self.assertIn(("glock18", "glock19"), renames)
         self.assertIn(("glock19_hornet", "glock19"), renames)
+        self.assertIn(("gamma_pm_bas", "makarov"), renames)
+        self.assertIn(("gamma_pm_9x19", "gamma_pm_custom_9x19"), renames)
+        self.assertIn(("gamma_ak12_custom_556x45", "gamma_ak12_m1_556x45"), renames)
         for former in ("lax410", "lax410s", "mts255_3", "mts255_4"):
             self.assertIn((former, "mts255"), renames)
         source_ids = {old for old, _ in renames}
         self.assertEqual(len(source_ids), len(renames))
         self.assertTrue(source_ids.isdisjoint(new for _, new in renames))
+        narrower = definitions.split("local SMALLER_MAGAZINES")[1]
+        smaller_magazines = set(re.findall(r"^\s*(\w+) = true,$", narrower, re.M))
+        self.assertTrue(smaller_magazines <= source_ids)
 
         data = '{"ammo":9,"equip":true,"durability":41,"attachments":["md_rmr"]}'
         input_ids = [old for old, _ in renames] + ["ppsh", "weapon_barrel_fort12", "fort17"]
@@ -98,7 +105,13 @@ class FirearmMigrationSpec(unittest.TestCase):
             for _ in range(2):
                 database.execute(query)
                 rows = database.execute("SELECT * FROM ix_items ORDER BY item_id").fetchall()
-                self.assertEqual(rows, [(index, ident, 5, 7, 2, data) for index, ident in enumerate(expected)])
+                self.assertEqual([row[:-1] for row in rows],
+                                 [(index, ident, 5, 7, 2) for index, ident in enumerate(expected)])
+                for row, original in zip(rows, input_ids):
+                    saved = json.loads(data)
+                    if original in smaller_magazines:
+                        saved["limitStoredAmmo"] = True
+                    self.assertEqual(json.loads(row[-1]), saved, original)
 
         for old, new in renames:
             if old.startswith("gamma_knife"):
@@ -114,7 +127,9 @@ class FirearmMigrationSpec(unittest.TestCase):
 
     def test_startup_for_fresh_sqlite_and_mysql(self):
         self.assertEqual(migration_sql("sqlite", "fresh"), "")
-        self.assertIn("UPDATE ix_items SET unique_id = CASE", migration_sql("mysqloo"))
+        query = migration_sql("mysqloo")
+        self.assertIn("CONCAT(", query)
+        self.assertLess(query.index("SET data = CASE"), query.index("unique_id = CASE"))
 
 
 if __name__ == "__main__":

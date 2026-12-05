@@ -1,4 +1,4 @@
-ITEM.name = "VSS Vintorez (N1)"
+ITEM.name = "VSS Vintorez (Semi-Auto)"
 ITEM.description = "VSS Vintorez (N1), chambered for 9x39mm."
 ITEM.longdesc = "Intended for various Spetsnaz troops of the Soviet Army, KGB and MVD, the VSS is quite popular among its users for its stealthy capabilities, integral suppressor and the great lethality of the heavy 9x39mm round."
 ITEM.category = "GAMMA Weapons (9x39mm)"

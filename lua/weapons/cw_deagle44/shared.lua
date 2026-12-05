@@ -1,7 +1,7 @@
 AddCSLuaFile()
 include("weapons/cw_cotz_gamma_desert_eagle_nimble/shared.lua")
 
-SWEP.PrintName = "IMI Desert Eagle .44"
+SWEP.PrintName = "Desert Eagle (.44 Magnum)"
 SWEP.Category = "STALKER Weapons"
 SWEP.CotzGammaHands = true
 

@@ -1,4 +1,4 @@
-ITEM.name = "Colt M45A1 .45 ACP (Full-Auto)"
+ITEM.name = "Colt M45A1 (Full Auto)"
 ITEM.description = "Colt M45A1 .45 ACP fitted with a full-auto selector."
 ITEM.longdesc = "The modified Colt M45A1 .45 ACP can fire a continuous string while the trigger is held. The selector retains the single-shot setting."
 ITEM.category = "GAMMA Weapons (.45 ACP)"

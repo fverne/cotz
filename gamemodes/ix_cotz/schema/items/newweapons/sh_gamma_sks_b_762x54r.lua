@@ -1,4 +1,4 @@
-ITEM.name = "SKS (B) (7.62x54mmR)"
+ITEM.name = "SKS-B (7.62x54mmR)"
 ITEM.description = "SKS (B) converted to fire 7.62x54mmR ammunition."
 ITEM.longdesc = "The conversion takes 7.62x54mmR ammunition. Check the chambering before loading rounds intended for a standard SKS (B)."
 ITEM.category = "GAMMA Weapons (7.62x54mmR)"

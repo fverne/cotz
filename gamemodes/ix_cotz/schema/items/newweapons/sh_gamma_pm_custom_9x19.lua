@@ -1,4 +1,4 @@
-ITEM.name = "Makarov PM (Custom) (9x19mm)"
+ITEM.name = "PM Custom (9x19mm)"
 ITEM.description = "Makarov PM (Custom) converted to fire 9x19mm ammunition."
 ITEM.longdesc = "The conversion takes 9x19mm ammunition. Check the chambering before loading rounds intended for a standard Makarov PM (Custom)."
 ITEM.category = "GAMMA Weapons (9x19mm)"

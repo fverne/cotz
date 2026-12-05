@@ -1,5 +1,5 @@
-ITEM.name = "SIG P220 (Pattern N)"
-ITEM.description = "SIG P220 (Pattern N), chambered for .45 ACP."
+ITEM.name = "SIG P220"
+ITEM.description = "SIG P220, chambered for .45 ACP."
 ITEM.longdesc = "Often considered the best out-of-the-box .45 caliber double-action pistol available, the P220 is known for accuracy that parallels that of competition handguns. An instant success, it has been adopted by the Swiss and Japanese SDF and many European police organizations."
 ITEM.category = "GAMMA Weapons (.45 ACP)"
 

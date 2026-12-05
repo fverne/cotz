@@ -1,4 +1,4 @@
-ITEM.name = "OTs-33 \"Pernach\""
+ITEM.name = "OTs-33"
 ITEM.description = "OTs-33 \"Pernach\", chambered for 9x18mm."
 ITEM.longdesc = "Developed to replace the Stechkin APS in special paramilitary units, the OTs-33 is a blowback-operated pistol capable of automatic and semi-automatic fire. The Pernach was specifically tasked with resolving the difficulty of controlling recoil in full-auto mode present in the Stechkin APS pistol and simplifying it for combat deployment. It is cheaper to manufacture, more controllable and boasts improved recoil."
 ITEM.category = "GAMMA Weapons (9x18mm)"
