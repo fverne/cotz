@@ -72,9 +72,10 @@ jobs:
             --grep="\[private\]\|secret/\|private/" --invert-grep -i \
             --pretty=format:"%H%x09%s")
 
-          # 4. Squash-merge staging into prod and push
-          git merge --squash origin/staging
-          git commit -m "chore: weekly release from staging ($(date +%Y-%m-%d))"
+          # 4. Merge staging into prod and preserve its history
+          git merge --no-ff origin/staging \
+            -m "chore: weekly release from staging ($(date +%Y-%m-%d))"
+
           git push origin prod
 
           # 5. Stop here if all released commits were private
