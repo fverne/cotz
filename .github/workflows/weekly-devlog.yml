@@ -110,13 +110,17 @@ jobs:
             messages: [{role: "user", content: $prompt}]
           }')
 
-          SUMMARY=$(curl -s https://api.groq.com/openai/v1/chat/completions \
+          RESPONSE=$(curl --fail-with-body --silent --show-error \
+            https://api.groq.com/openai/v1/chat/completions \
             -H "Content-Type: application/json" \
             -H "Authorization: Bearer $GROQ_API_KEY" \
-            -d "$JSON_PAYLOAD" | jq -r '.choices[0].message.content')
+            -d "$JSON_PAYLOAD")
+
+          SUMMARY=$(jq -er '.choices[0].message.content | strings | select(length > 0)' \
+            <<< "$RESPONSE")
 
           # 7. Abort if the AI decided all commits were just backend noise
-          if [ "$SUMMARY" = "SKIP" ] || [ -z "$SUMMARY" ] || [ "$SUMMARY" = "null" ]; then
+          if [ "$SUMMARY" = "SKIP" ]; then
             echo "No player-facing changes to post this week."
             exit 0
           fi
