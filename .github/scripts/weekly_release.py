@@ -173,19 +173,32 @@ def main():
                 fragments.append(json.dumps({**metadata, "part": f"{index}/{len(pieces)}",
                                              "diff": piece}, ensure_ascii=False))
         notes = []
-        for fragment in fragments:
+        total_fragments = len(fragments)
+        print(f"Analyzing {total_fragments} pieces.", flush=True)
+        for index, fragment in enumerate(fragments, 1):
+            print(f"Analyzing piece {index}/{total_fragments} ({total_fragments - index + 1} remaining, including this piece).", flush=True)
             result = summarize(fragment)
             if result != "SKIP":
                 notes.append(result)
+            print(f"Completed piece {index}/{total_fragments}; {total_fragments - index} remaining.", flush=True)
         if notes:
             # Repeatedly reduce large sets until a final request fits the limit.
             while len("\n".join(notes).encode("utf-8")) > 4000:
-                reduced = [summarize(group) for group in groups(notes)]
+                batches = list(groups(notes))
+                print(f"Consolidating {len(batches)} groups of notes.", flush=True)
+                reduced = []
+                for index, batch in enumerate(batches, 1):
+                    print(f"Consolidating group {index}/{len(batches)}.", flush=True)
+                    reduced.append(summarize(batch))
                 reduced = [note for note in reduced if note != "SKIP"]
                 if sum(len(n.encode("utf-8")) for n in reduced) >= sum(len(n.encode("utf-8")) for n in notes):
                     raise RuntimeError("Groq could not condense the notes enough for a final summary")
                 notes = reduced
-            summary = summarize("\n".join(notes), final=True) if notes else "SKIP"
+            if notes:
+                print("Writing final Discord summary.", flush=True)
+                summary = summarize("\n".join(notes), final=True)
+            else:
+                summary = "SKIP"
         else:
             summary = "SKIP"
         if summary != "SKIP":
