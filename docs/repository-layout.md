@@ -144,7 +144,7 @@ Paths below are relative to `gamemodes/ix_cotz/plugins/`.
 `items/gasmaskfilters/` definitions. Concrete headgear declares exact compatibility; closed-respiratory
 suit families use small, medium or large air tanks; Technut refills filters and tanks. See the [filter guide](../gamemodes/ix_cotz/plugins/suits/README.md).
 
-`weaponservice/` owns the technician weapon workshop: 260 exact-model barrel/receiver definitions,
+`weaponservice/` owns the technician weapon workshop with 236 exact-model barrel and receiver definitions,
 four salvage families, the reviewed firearm tier catalogue, fixed recipes, durability rebuilding,
 condition-sensitive dismantling and acknowledged pending output delivery. Its two concrete item
 folders remain at immediate discovery depth. Technician dialogue is installed after plugins load;
@@ -209,15 +209,20 @@ select `base_newammo`, `base_newbags`, and `base_newweapons`. Item files retain 
 base relationships. Entity and weapon framework paths likewise remain stable. New organizational
 folders inside `items/` cannot be assumed to load recursively.
 
-Generated GAMMA firearms and launchers load from `newweapons/`. GAMMA melee items load from
-`miscweapons/`, with knives using COTZ's knife slot and poaching system.
+Generated GAMMA firearms and launchers load from `newweapons/`. The GAMMA 0.9.5 catalogue review
+keeps 358 of the 488 audited firearm items. The active catalogue favours variants found in GAMMA's
+starting loadouts, NPC equipment, stashes and authored rewards, with separate items for different
+ammo, fire rates and fire modes. Equivalent variants grouped under the same item share a
+representative, and saved copies migrate through the [firearm ID mapping](database/README.md#firearm-renames).
+Item and SWEP names use the firearm model, with the alternate calibre or fire mode where applicable.
+Variants that differ only in firing cadence can share a display name.
+GAMMA melee items load from `miscweapons/`, with knives using COTZ's knife slot and poaching system.
 The Q menu’s Items and Weapons tabs group active GAMMA and legacy COTZ firearms by ammunition.
 When SWEPs share a world model and the same tuning and attachment choices, one Q-menu entry represents them.
 A different calibre, capacity, fire mode, or handling stat keeps a separate entry.
 Keep item categories aligned with the ammunition categories in `lua/cotz_gamma/categories.lua`.
-The 9A-91 retains its
-`gamma_wpn_9a91` item ID. Both `gamma_pm` and `gamma_pm_custom` use the roster's
-`wpn_pm_custom` source section.
+The 9A-91 uses the existing `9a91` item ID. The 9x18mm PM uses `makarov` and the 9x19mm PM uses
+`gamma_pm_custom_9x19`.
 
 New GAMMA ports use `lua/cotz_gamma/actions.lua` for weapon-specific reload states and
 `lua/cotz_gamma/melee.lua` to configure melee weapons on `cw_cotz_melee_base`.
@@ -301,7 +306,7 @@ a single time; see [database notes](database/README.md#one-time-buyback-of-remov
 A filename can distinguish separately balanced items with the same model name. Their inventory model, icon
 camera and holstered PAC placement use the donor's art, and attachment fitting follows the donor model.
 The former .410 ports fire 20-gauge buckshot (`20x70MM`). The Contender offers 20 gauge in its alternate
-ammo slot. The 6- and 12-round Saiga-12s and the 20-gauge Saiga share the Saiga model and have separate tuning.
+ammo slot. The six- and twelve-round Saiga-12s and the 20-gauge Saiga have separate items.
 Saved .410 boxes migrate to 20 gauge. Saved .300 Winchester Magnum boxes migrate to the corresponding
 .338 Lapua load. For other legacy calibre conversions, the first equip or character load unloads the stored
 rounds as their original ammunition. The two former Henry items converge on one five-shell MTS-255 in the

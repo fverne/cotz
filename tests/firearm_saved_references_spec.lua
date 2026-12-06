@@ -70,9 +70,14 @@ assert(line.completed and line.pendingRewards[1].item == "fort17" and line.pendi
 ix.firearmMigration.MigrateCharacter(character)
 assert(saves == 5, "a second load makes no writes")
 
-local drops = {{"fort12", {ammo = 2}}, {"ppsh", {ammo = 16}}}
+local drops = {{"fort12", {ammo = 2}}, {"ppsh", {ammo = 16}}, {"gamma_ak12_custom", {ammo = 40}}}
 ix.firearmMigration.MigrateDroppedItems(drops)
 assert(drops[1][1] == "fort17" and drops[1][2].ammo == 2 and drops[2][1] == "ppsh")
+assert(drops[3][1] == "gamma_ak12_m1" and drops[3][2].ammo == 40 and drops[3][2].limitStoredAmmo)
+ix.firearmMigration.MigrateDroppedItems(drops)
+assert(drops[3][1] == "gamma_ak12_m1" and drops[3][2].limitStoredAmmo)
+assert(ix.firearmMigration.ResolveID("sks_545") == "sks_545")
+assert(ix.firearmMigration.ResolveID("gamma_pl15_full_auto") == "gamma_pl15_full_auto")
 assert(ix.firearmMigration.OriginalID("fort17") == "fort12", "existing workshop parts use their original IDs")
 assert(ix.firearmMigration.ResolveID("glock17_bruder") == "glock17")
 for i = 1, 8 do
@@ -88,6 +93,17 @@ local ammoDrops = {{"45acp41", {quantity = 14}}, {"gamma_300winmagap", {quantity
 ix.firearmMigration.MigrateDroppedItems(ammoDrops)
 assert(ammoDrops[1][1] == "20x70" and ammoDrops[1][2].quantity == 14)
 assert(ammoDrops[2][1] == "338lapuaap" and ammoDrops[2][2].quantity == 27)
+
+character.stock.vendor.gamma_pm_bas = {count = 1}
+character.workshop.pending[2] = {item = "gamma_ak12_custom_556x45", data = {ammo = 40}, token = "1/2"}
+line.pendingRewards[2] = {item = "gamma_pm_9x19", data = {durability = 37, ammo = 6}}
+ix.firearmMigration.MigrateCharacter(character)
+assert(character.stock.vendor.makarov.count == 1 and not character.stock.vendor.gamma_pm_bas)
+local converted = character.workshop.pending[2]
+assert(converted.item == "gamma_ak12_m1_556x45" and converted.token == "1/2" and converted.data.limitStoredAmmo)
+assert(converted.data.ammo == 40)
+local pmReward = character.progression.lines["v3/sidearms/fort12"].pendingRewards[2]
+assert(pmReward.item == "gamma_pm_custom_9x19" and pmReward.data.ammo == 6 and pmReward.data.durability == 37)
 
 local function equippedItem(id, uniqueID)
 	return {

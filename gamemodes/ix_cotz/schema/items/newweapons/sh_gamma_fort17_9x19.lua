@@ -1,4 +1,4 @@
-ITEM.name = "Fort-17 (FORT17) (9x19mm)"
+ITEM.name = "Fort-17 (9x19mm)"
 ITEM.description = "Fort-17 (FORT17) converted to fire 9x19mm ammunition."
 ITEM.longdesc = "The conversion takes 9x19mm ammunition. Check the chambering before loading rounds intended for a standard Fort-17 (FORT17)."
 ITEM.category = "GAMMA Weapons (9x19mm)"

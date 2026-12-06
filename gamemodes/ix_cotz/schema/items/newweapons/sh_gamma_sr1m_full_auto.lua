@@ -1,4 +1,4 @@
-ITEM.name = "Serdyukov SR-1MP Gyurza 9x21 pistol (Full-Auto)"
+ITEM.name = "Serdyukov SR-1MP Gyurza (Full Auto)"
 ITEM.description = "Serdyukov SR-1MP Gyurza 9x21 pistol fitted with a full-auto selector."
 ITEM.longdesc = "The modified Serdyukov SR-1MP Gyurza 9x21 pistol can fire a continuous string while the trigger is held. The selector retains the single-shot setting."
 ITEM.category = "GAMMA Weapons (9x21mm)"

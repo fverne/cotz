@@ -1,4 +1,4 @@
-ITEM.name = "RD 5.45 Custom \"ISG\" (5.56x45mm)"
+ITEM.name = "RD 5.45 (5.56x45mm)"
 ITEM.description = "RD 5.45 Custom \"ISG\" converted to fire 5.56x45mm ammunition."
 ITEM.longdesc = "The conversion takes 5.56x45mm ammunition. Check the chambering before loading rounds intended for a standard RD 5.45 Custom \"ISG\"."
 ITEM.category = "GAMMA Weapons (5.56x45mm)"

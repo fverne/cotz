@@ -1,4 +1,4 @@
-ITEM.name = "VSS Vintorez (Full-Auto)"
+ITEM.name = "VSS Vintorez (3-round burst)"
 ITEM.description = "VSS Vintorez fitted with a full-auto selector."
 ITEM.longdesc = "The modified VSS Vintorez can fire a continuous string while the trigger is held. The selector retains the single-shot setting."
 ITEM.category = "GAMMA Weapons (9x39mm)"

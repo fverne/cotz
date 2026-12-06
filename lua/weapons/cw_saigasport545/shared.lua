@@ -1,7 +1,7 @@
 AddCSLuaFile()
 include("weapons/cw_cotz_gamma_sks_b/shared.lua")
 
-SWEP.PrintName = "SKS"
+SWEP.PrintName = "SKS (5.45x39mm)"
 SWEP.Category = "STALKER Weapons"
 SWEP.CotzGammaHands = true
 

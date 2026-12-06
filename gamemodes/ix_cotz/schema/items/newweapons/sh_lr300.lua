@@ -2,7 +2,7 @@ ITEM.name = "M4A1"
 ITEM.description = "A selective-fire carbine chambered for 5.56x45mm."
 ITEM.longdesc = "A short carbine with a collapsing stock and a flat-topped receiver for mounted sights. Its compact length suits tight rooms and doorways."
 ITEM.model = "models/cotz/gamma/world/w_lr300.mdl"
-ITEM.class = "cw_lr300"
+ITEM.class = "cw_cotz_gamma_m4a1_siber"
 ITEM.exRender = true
 ITEM.weaponCategory = "primary"
 ITEM.price = 23100
@@ -51,7 +51,7 @@ ITEM.pacData = {
 				["Event"] = "weapon_class",
 				["Invert"] = false,
 				["Name"] = "weapon class find simple\"@@1\"",
-				["Arguments"] = "cw_lr300@@0",
+				["Arguments"] = "cw_cotz_gamma_m4a1_siber@@0",
 			},
 		},
 	},

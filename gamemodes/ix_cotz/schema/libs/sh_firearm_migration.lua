@@ -85,7 +85,150 @@ local AMMO_RENAMES = {
 	gamma_300winmaghp = "338lapuahp",
 }
 
-local RENAME_TABLES = {SUPERSEDED_IDS, INTERIM_IDS, RENAMES, AMMO_RENAMES}
+-- Retired GAMMA catalogue items use the representative with the same ammo and firing behavior.
+local CATALOGUE_RENAMES = {
+	gamma_abakan = "an94",
+	gamma_ace21 = "gamma_ace52",
+	gamma_adar2_15 = "rugermini14",
+	gamma_aek_camo = "gamma_aek",
+	gamma_aek_duty = "gamma_aek",
+	gamma_ak104 = "gamma_ak104_alfa",
+	gamma_ak12_custom = "gamma_ak12_m1",
+	gamma_ak12_custom_556x45 = "gamma_ak12_m1_556x45",
+	gamma_ak74 = "ak74",
+	gamma_ak74_n = "ak74",
+	gamma_ak74_n_556x45 = "gamma_ak74_556x45",
+	gamma_ak74m_camo = "gamma_ak74m",
+	gamma_ak74m_camo_556x45 = "gamma_ak74m_556x45",
+	gamma_ak74u = "aks74u",
+	gamma_akm_bas = "gamma_akm",
+	gamma_akms_bas = "gamma_akms",
+	gamma_aps_bas = "gamma_aps",
+	gamma_beretta = "m9a3",
+	gamma_beretta_alt = "m9a3",
+	gamma_beretta_alt_9x18 = "gamma_beretta_9x18",
+	gamma_beretta_modern = "m9a3",
+	gamma_bizon = "pp19",
+	gamma_colt1911 = "m1911",
+	gamma_colt1911_duty = "m1911",
+	gamma_colt1911_duty_full_auto = "gamma_colt1911_full_auto",
+	gamma_colt1911_n = "m1911",
+	gamma_colt1911_n_full_auto = "gamma_colt1911_full_auto",
+	gamma_dvl10_m1 = "trg42",
+	gamma_eft_rsh12_lazup_pl15 = "gamma_eft_rsh12",
+	gamma_fal_sa58_osw = "sa58",
+	gamma_fn57 = "fiveseven",
+	gamma_fort17 = "fort17",
+	gamma_fort_9x19 = "gamma_fort17_9x19",
+	gamma_fort_snag = "fort17",
+	gamma_fort_snag_9x19 = "gamma_fort17_9x19",
+	gamma_g36k_rwap = "gamma_g36ka4_rwap",
+	gamma_grot_short_tan = "gamma_grot_short",
+	gamma_gsh18 = "fort17",
+	gamma_gsh18_9x19 = "gamma_fort17_9x19",
+	gamma_gsh18_custom = "fort17",
+	gamma_gsh18_custom_9x19 = "gamma_fort17_9x19",
+	gamma_hpsa = "brhp",
+	gamma_ithacam37_mag = "ithaca37",
+	gamma_k98 = "sako85",
+	gamma_l85 = "l85",
+	gamma_l85_m1 = "l85",
+	gamma_l85_m2 = "l85",
+	gamma_l85_m3 = "l85",
+	gamma_l85_modern = "l85",
+	gamma_lr300 = "lr300",
+	gamma_lr300_camo = "lr300",
+	gamma_m16 = "m16a4",
+	gamma_m98b = "barrettm98b",
+	gamma_mosin = "mosin",
+	gamma_mp153 = "mp153",
+	gamma_mp412 = "mp412",
+	gamma_mp5_kurtz = "mp5k",
+	gamma_mp9 = "mp9a1",
+	gamma_pb = "rugermk3",
+	gamma_pb_bas = "rugermk3",
+	gamma_pb_bas_custom = "rugermk3",
+	gamma_pkm = "gamma_pkm_siber",
+	gamma_pkp = "gamma_pkp_siber",
+	gamma_pl15 = "gamma_pl15_tan",
+	gamma_pl15_lazup_pl15 = "gamma_pl15_tan",
+	gamma_pl15_lazup_pl15_full_auto = "gamma_pl15_full_auto",
+	gamma_pl15_pl15_scolaz = "gamma_pl15_tan",
+	gamma_pl15_pl15_scolaz_full_auto = "gamma_pl15_full_auto",
+	gamma_pl15_tan_full_auto = "gamma_pl15_full_auto",
+	gamma_pl15_tan_lazup_pl15 = "gamma_pl15_tan",
+	gamma_pl15_tan_lazup_pl15_full_auto = "gamma_pl15_full_auto",
+	gamma_pl15_tan_pl15_scolaz = "gamma_pl15_tan",
+	gamma_pl15_tan_pl15_scolaz_full_auto = "gamma_pl15_full_auto",
+	gamma_pm = "makarov",
+	gamma_pm_9x19 = "gamma_pm_custom_9x19",
+	gamma_pm_actor = "makarov",
+	gamma_pm_actor_9x19 = "gamma_pm_custom_9x19",
+	gamma_pm_bas = "makarov",
+	gamma_pm_bas_9x19 = "gamma_pm_custom_9x19",
+	gamma_pm_bas_actor = "makarov",
+	gamma_pm_bas_actor_9x19 = "gamma_pm_custom_9x19",
+	gamma_pm_bas_custom = "makarov",
+	gamma_pm_bas_custom_9x19 = "gamma_pm_custom_9x19",
+	gamma_pm_custom = "makarov",
+	gamma_pm_custom_lazup_pl15 = "makarov",
+	gamma_pm_custom_lazup_pl15_9x19 = "gamma_pm_custom_9x19",
+	gamma_ppsh41 = "ppsh",
+	gamma_saiga12s = "saiga12s",
+	gamma_scar_new = "gamma_scar_siber",
+	gamma_scar_siber_black = "gamma_scar_siber",
+	gamma_scar_siber_m1 = "gamma_scar_siber",
+	gamma_scar_siber_m1_black = "gamma_scar_siber",
+	gamma_scar_siber_m2 = "gamma_scar_siber",
+	gamma_sig220 = "gamma_sig220_n",
+	gamma_sig220_n_u2p2g0r = "gamma_sig220_u2p2g0r",
+	gamma_sig220_n_upg220 = "gamma_sig220_n",
+	gamma_sig220_upg220 = "gamma_sig220_n",
+	gamma_sig226 = "brhp",
+	gamma_sig226_226sig_kit = "brhp",
+	gamma_sig550_camo = "sg550",
+	gamma_sig552 = "sg550",
+	gamma_spas12_custom = "gamma_spas12",
+	gamma_spas12_nimble = "gamma_spas12",
+	gamma_sr2_veresk = "sr2",
+	gamma_sv98 = "sv98",
+	gamma_svd_m1 = "svd",
+	gamma_svt40 = "svt40",
+	gamma_svu_alt = "gamma_svu",
+	gamma_toz34_obrez = "toz34short",
+	gamma_tt33 = "tokarev",
+	gamma_tt33_lazup_pl15 = "tokarev",
+	gamma_tt33_modern = "tokarev",
+	gamma_tt33_modern_tt_upgr_kit = "tokarev",
+	gamma_ump45 = "gamma_ump45_custom",
+	gamma_usas12 = "gamma_raptr",
+	gamma_val = "asval",
+	gamma_val_modern = "asval",
+	gamma_val_tac = "asval",
+	gamma_vintorez = "gamma_vintorez_n1",
+	gamma_vintorez_m2 = "gamma_vintorez_m1",
+	gamma_vintorez_n1_full_auto = "gamma_vintorez_full_auto",
+	gamma_vityaz = "pp1901vityaz",
+	gamma_vssk = "vssk",
+	gamma_vz61_alt = "gamma_vz61",
+	gamma_walther = "p99",
+	gamma_walther_mod9 = "p99",
+	gamma_walther_p99 = "p99",
+	gamma_walther_p99_mod9 = "p99",
+	gamma_winchester1873 = "winchester1873",
+	gamma_wpn_9a91 = "9a91",
+}
+
+local SMALLER_MAGAZINES = {
+	gamma_adar2_15 = true,
+	gamma_ak12_custom = true,
+	gamma_ak12_custom_556x45 = true,
+	gamma_sig220_n_upg220 = true,
+	gamma_sig220_upg220 = true,
+	gamma_tt33_modern_tt_upgr_kit = true,
+}
+
+local RENAME_TABLES = {SUPERSEDED_IDS, INTERIM_IDS, RENAMES, AMMO_RENAMES, CATALOGUE_RENAMES}
 local ORIGINAL_IDS = {}
 for oldID, newID in pairs(RENAMES) do
 	ORIGINAL_IDS[newID] = oldID
@@ -171,7 +314,11 @@ local RETURNED_OPTICS_KEY = "cotzReturnedOptics"
 ix.firearmMigration = {}
 
 function ix.firearmMigration.ResolveID(id)
-	return SUPERSEDED_IDS[id] or INTERIM_IDS[id] or RENAMES[id] or AMMO_RENAMES[id] or id
+	for _, renames in ipairs(RENAME_TABLES) do
+		if renames[id] then return renames[id] end
+	end
+
+	return id
 end
 
 function ix.firearmMigration.OriginalID(id)
@@ -263,10 +410,18 @@ function ix.firearmMigration.RemapKeys(rows)
 end
 
 if SERVER then
+	local function resolveSavedItem(id, data)
+		if SMALLER_MAGAZINES[id] and (tonumber(data and data.ammo) or 0) > 0 then
+			data.limitStoredAmmo = true
+		end
+
+		return ix.firearmMigration.ResolveID(id)
+	end
+
 	local function remapRewards(rewards, replaceRemoved)
 		local changed = false
 		for _, reward in ipairs(rewards or {}) do
-			local replacement = ix.firearmMigration.ResolveID(reward.item)
+			local replacement = resolveSavedItem(reward.item, reward.data)
 			if replaceRemoved then
 				replacement = ix.firearmMigration.Replace(replacement, reward.data) or replacement
 				changed = ix.firearmMigration.ConvertAttachments(replacement, reward.data) or changed
@@ -378,7 +533,7 @@ if SERVER then
 	function ix.firearmMigration.MigrateDroppedItems(items)
 		local replaceRemoved = not ix.data.Get(REPLACEMENT_FLAG)
 		for _, item in ipairs(items) do
-			item[1] = ix.firearmMigration.ResolveID(item[1])
+			item[1] = resolveSavedItem(item[1], item[2])
 			if replaceRemoved then
 				item[2] = item[2] or {}
 				item[1] = ix.firearmMigration.Replace(item[1], item[2]) or item[1]
@@ -605,7 +760,17 @@ if SERVER then
 				cases[#cases + 1] = "WHEN '" .. oldID .. "' THEN '" .. newID .. "'"
 			end
 		end
-		mysql:RawQuery("UPDATE ix_items SET unique_id = CASE unique_id " .. table.concat(cases, " ")
+		-- Use the old ID to mark loads that may exceed their new capacity. Update data first for MySQL.
+		local smaller = {}
+		for oldID in SortedPairs(SMALLER_MAGAZINES) do
+			smaller[#smaller + 1] = "'" .. oldID .. "'"
+		end
+		local prefix = "'{\"limitStoredAmmo\":true,'"
+		local withLimit = mysql.module == "sqlite" and prefix .. " || SUBSTR(data, 2)"
+			or "CONCAT(" .. prefix .. ", SUBSTR(data, 2))"
+		local dataUpdate = "data = CASE WHEN unique_id IN (" .. table.concat(smaller, ", ")
+			.. ") AND data LIKE '{\"%' AND data LIKE '%\"ammo\"%' THEN " .. withLimit .. " ELSE data END"
+		mysql:RawQuery("UPDATE ix_items SET " .. dataUpdate .. ", unique_id = CASE unique_id " .. table.concat(cases, " ")
 			.. " END WHERE unique_id IN (" .. table.concat(ids, ", ") .. ")")
 		ix.firearmMigration.ReplaceRemovedItemRows()
 	end

@@ -1,6 +1,6 @@
-ITEM.name = "HK USP Tactical .45 ACP (Full-Auto)"
-ITEM.description = "HK USP Tactical .45 ACP fitted with a full-auto selector."
-ITEM.longdesc = "The modified HK USP Tactical .45 ACP can fire a continuous string while the trigger is held. The selector retains the single-shot setting."
+ITEM.name = "HK USP Tactical (9x19mm, Full Auto)"
+ITEM.description = "HK USP Tactical in 9x19mm with a full-auto selector."
+ITEM.longdesc = "The selector retains the single-shot setting alongside full auto. The extended magazine projects below the grip."
 ITEM.category = "GAMMA Weapons (9x19mm)"
 
 ITEM.model = "models/cotz/gamma/world/w_usp_tac.mdl"

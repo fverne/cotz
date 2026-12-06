@@ -1,4 +1,4 @@
-ITEM.name = "Glock 19"
+ITEM.name = "Glock 19 (Select Fire)"
 ITEM.description = "Glock 19, chambered for 9x19mm."
 ITEM.longdesc = "Reliability, durability and simplicity have made the Glock 19 one of the most widely used sidearms in law enforcement. This example fires in semi-auto or full-auto and takes a 40-round magazine."
 ITEM.model = "models/cotz/gamma/world/w_glock_modern.mdl"

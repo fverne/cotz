@@ -3,7 +3,7 @@ AddCSLuaFile("cotz_gamma/magazine.lua")
 
 include("cotz_gamma/magazine.lua")(SWEP, {
 	slug = "p90",
-	name = "FN P90",
+	name = "FN P90 (3-round burst)",
 	author = table.concat({
 		"23- THAP Rework - IENCE",
 		"69- AWAR - JCesarN",

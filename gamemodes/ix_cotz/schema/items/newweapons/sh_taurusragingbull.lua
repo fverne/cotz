@@ -1,28 +1,28 @@
-ITEM.name = "Taurus Raging Bull"
-ITEM.description = "A double-action revolver chambered for .44 Magnum."
-ITEM.longdesc = "This Brazilian made revolver has somehow made in into the zone. The Raging Bull is a popular hunting weapon, as the great stopping power afforded by the large calibers it fires is handy when hunting bigger game. In the Zone, STALKERs pick up this revolver to have an edge against the dangerous wildlife."
-ITEM.model = "models/weapons/w_raging_bull.mdl"
-ITEM.class = "cw_ragingbull"
+ITEM.name = "Desert Eagle (.44 Magnum)"
+ITEM.description= "A large semi-automatic pistol chambered for .44 Magnum"
+ITEM.longdesc = "The IMI Desert Eagle is a semi-automatic handgun notable for chambering the largest centerfire cartridge of any magazine fed, self-loading pistol.\nThis variant is chambered in .44 Magnum.\nCompared to its larger sibling, this variant has a larger magazine and more controllable recoil.\nMore common than the .50 AE variant, but doesn't hit as hard."
+ITEM.model = "models/cotz/gamma/world/w_desert_eagle_nimble.mdl"
+ITEM.exRender = true
+ITEM.class = "cw_deagle44"
 ITEM.weaponCategory = "secondary"
-ITEM.price = 13500
+ITEM.price = 14000
 ITEM.width = 2
 ITEM.height = 1
-ITEM.canAttach = false
-ITEM.previousConvertedAmmo = ".357 Magnum"
-
-ITEM.exRender = true
 
 ITEM.bulletweight = 0.019
-ITEM.unloadedweight = 2.05
+ITEM.unloadedweight = 1.995
+
+
+
 
 function ITEM:GetWeight()
-	return self:GetData("weight", self.unloadedweight) + (self.bulletweight * self:GetData("ammo", 0))
+  return self:GetData("weight", self.unloadedweight) + (self.bulletweight * self:GetData("ammo", 0))
 end
 
 ITEM.iconCam = {
-	pos = Vector(8, -205, 1.5),
+	pos = Vector(2.98709, -214.43757, 0.56692),
 	ang = Angle(0, 90, 0),
-	fov = 4.2,
+	fov = 3.662,
 }
 
 ITEM.pacData = {
@@ -34,34 +34,30 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Model"] = "models/weapons/w_raging_bull.mdl",
+						["Angles"] = Angle(-16.447, -95.444, -31.473),
+						["Model"] = "models/cotz/gamma/world/w_desert_eagle_nimble.mdl",
 						["ClassName"] = "model",
-						["Translucent"] = true,
-						["Position"] = Vector(-8.929, 9.712, 0.126),
-						["EditorExpand"] = true,
-						["UniqueID"] = "3589648235",
+						["Position"] = Vector(-8.145, 6.404, 1.904),
+						["UniqueID"] = "245178794",
 						["Bone"] = "pelvis",
-						["Name"] = "ragingbull",
-						["Angles"] = Angle(0, 270, -30),
+						["Name"] = "desert_eagle_nimble",
 					},
 				},
 			},
 			["self"] = {
 				["AffectChildrenOnly"] = true,
 				["ClassName"] = "event",
-				["UniqueID"] = "1486277682",
+				["UniqueID"] = "2040140092",
 				["Event"] = "weapon_class",
 				["Invert"] = false,
-				["EditorExpand"] = true,
 				["Name"] = "weapon class find simple\"@@1\"",
-				["Arguments"] = "cw_ragingbull@@0",
+				["Arguments"] = "cw_deagle44@@0",
 			},
 		},
 	},
 	["self"] = {
 		["ClassName"] = "group",
-		["UniqueID"] = "1977895467",
-		["EditorExpand"] = true,
+		["UniqueID"] = "3767746694",
 	},
 },
 }

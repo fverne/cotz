@@ -1,4 +1,4 @@
-ITEM.name = "Colt M45A1 .45 ACP"
+ITEM.name = "Colt M45A1"
 ITEM.description = "Colt M45A1, chambered for .45 ACP."
 ITEM.longdesc = "A modern variant of the M1911 and an improvement of the M45, this is the standard-issue side arm for the Force Recon Element of the United States Marine Corps' Marine Expeditionary Units since 1985. Compared to the M45, the improvements the M45A1 has is the dual recoil spring system that spreads out the recoil force of the .45 ACP round by lowering the peak force of the recoil pulse, the 3-dot red tritium night sights, a 5-inch national match barrel, ambidextrous safety, picatinny rail for the frame and a desert tan Cerakote finish. You wonder how the desert tan Ceratoke finish even fits in The Zone, but it might be a Mercenary's pride."
 ITEM.category = "GAMMA Weapons (.45 ACP)"

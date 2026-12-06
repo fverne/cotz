@@ -1,4 +1,4 @@
-ITEM.name = "Beretta Px4 Storm (Full-Auto)"
+ITEM.name = "Beretta Px4 Storm (Full Auto)"
 ITEM.description = "Beretta Px4 Storm fitted with a full-auto selector."
 ITEM.longdesc = "The modified Beretta Px4 Storm can fire a continuous string while the trigger is held. The selector retains the single-shot setting."
 ITEM.category = "GAMMA Weapons (9x19mm)"

@@ -1,4 +1,4 @@
-ITEM.name = "Desert Eagle"
+ITEM.name = "Desert Eagle (.357 Magnum)"
 ITEM.description = "Desert Eagle, chambered for .357 Magnum."
 ITEM.longdesc = "Gas tapped from the barrel cycles the Desert Eagle's rotating bolt. This .357 Magnum version shares the broad slide and heavy frame of the other variants."
 ITEM.category = "GAMMA Weapons (.357 Magnum)"

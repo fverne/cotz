@@ -1,4 +1,4 @@
-ITEM.name = "FN Five-seveN (Full-Auto)"
+ITEM.name = "FN Five-seveN (Full Auto)"
 ITEM.description = "FN Five-seveN fitted with a full-auto selector."
 ITEM.longdesc = "The modified FN Five-seveN can fire a continuous string while the trigger is held. The selector retains the single-shot setting."
 ITEM.category = "GAMMA Weapons (5.7x28mm)"

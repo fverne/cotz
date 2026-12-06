@@ -1,4 +1,4 @@
-ITEM.name = "HK USP Tactical .45 ACP (45) (Full-Auto)"
+ITEM.name = "HK USP Tactical (Full Auto)"
 ITEM.description = "HK USP Tactical .45 ACP (45) fitted with a full-auto selector."
 ITEM.longdesc = "The modified HK USP Tactical .45 ACP (45) can fire a continuous string while the trigger is held. The selector retains the single-shot setting."
 ITEM.category = "GAMMA Weapons (.45 ACP)"

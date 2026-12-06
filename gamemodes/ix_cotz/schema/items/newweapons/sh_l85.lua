@@ -1,4 +1,4 @@
-ITEM.name = "L85"
+ITEM.name = "L85A2"
 ITEM.description= "A bullpup assault rifle. Fires 5.56x45mm."
 ITEM.longdesc = "The standard rifle for the British armed forces. This rifle was designed to be fitted with various attachments."
 ITEM.model = "models/cotz/gamma/world/w_l85.mdl"

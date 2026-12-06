@@ -1,4 +1,4 @@
-ITEM.name = "Serdyukov SR1M Gyurza Custom [Kit #1] (Full-Auto)"
+ITEM.name = "Serdyukov SR1M Gyurza Custom [Kit #1] (Full Auto)"
 ITEM.description = "Serdyukov SR1M Gyurza Custom [Kit #1] fitted with a full-auto selector."
 ITEM.longdesc = "The modified Serdyukov SR1M Gyurza Custom [Kit #1] can fire a continuous string while the trigger is held. The selector retains the single-shot setting."
 ITEM.category = "GAMMA Weapons (9x21mm)"

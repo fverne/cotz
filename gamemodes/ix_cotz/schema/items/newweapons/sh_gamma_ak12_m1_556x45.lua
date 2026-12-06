@@ -1,4 +1,4 @@
-ITEM.name = "AK-12 (5.56x45mm)"
+ITEM.name = "AK-12 M1 (5.56x45mm, 2-round burst)"
 ITEM.description = "AK-12 converted to fire 5.56x45mm ammunition."
 ITEM.longdesc = "The conversion takes 5.56x45mm ammunition. Check the chambering before loading rounds intended for a standard AK-12."
 ITEM.category = "GAMMA Weapons (5.56x45mm)"

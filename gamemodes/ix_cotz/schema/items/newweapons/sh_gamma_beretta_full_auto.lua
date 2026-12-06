@@ -1,4 +1,4 @@
-ITEM.name = "Beretta M9A3 (Full-Auto)"
+ITEM.name = "Beretta M9A3 (Full Auto)"
 ITEM.description = "Beretta M9A3 fitted with a full-auto selector."
 ITEM.longdesc = "The modified Beretta M9A3 can fire a continuous string while the trigger is held. The selector retains the single-shot setting."
 ITEM.category = "GAMMA Weapons (9x19mm)"

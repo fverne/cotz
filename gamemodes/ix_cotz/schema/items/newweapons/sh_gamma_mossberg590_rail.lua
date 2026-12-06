@@ -1,5 +1,5 @@
-ITEM.name = "Mossberg 590A1 [rail]"
-ITEM.description = "Mossberg 590A1 [rail], chambered for 12 Gauge."
+ITEM.name = "Mossberg 590A1"
+ITEM.description = "Mossberg 590A1, chambered for 12 Gauge."
 ITEM.longdesc = "Developed as a modification of the Mossberg model 500 shotgun for adoption by the US Military, this was the standard shotgun of the US Armed forces until being officially replaced by the Benelli M1014. Modifications included strengthening of the receiver, installation of a vented heatshield around the barrel, a bayonet lug, extended magazine and an aluminium trigger guard. Since 1987, Mossberg 590A1 shotguns are still used by the US Navy and US Marine Corp."
 ITEM.category = "GAMMA Weapons (12 Gauge)"
 

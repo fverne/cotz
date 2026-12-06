@@ -2,7 +2,7 @@ AddCSLuaFile()
 AddCSLuaFile("cotz_gamma/conversion.lua")
 
 include("cotz_gamma/conversion.lua")(SWEP, "cw_cotz_gamma_pl15", {
-	name = "Lebedev PL-15 (Full-Auto)",
+	name = "Lebedev PL-15 (Full Auto)",
 	fireModes = {"semi", "auto"},
 	fireDelay = 0.0923077,
 })

@@ -1,4 +1,4 @@
-ITEM.name = "M1911 (Full-Auto)"
+ITEM.name = "M1911 (Full Auto)"
 ITEM.description = "M1911 fitted with a full-auto selector."
 ITEM.longdesc = "The modified M1911 can fire a continuous string while the trigger is held. The selector retains the single-shot setting."
 ITEM.category = "GAMMA Weapons (.45 ACP)"
