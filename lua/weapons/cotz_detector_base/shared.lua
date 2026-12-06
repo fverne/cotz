@@ -116,6 +116,9 @@ local ARTIFACT_MODELS = {
 	["models/lostsignalproject/items/artefacts/bat.mdl"] = true, -- Gaia
 	["models/jessev92/stalker/weapons/bolt_w.mdl"] = true, -- Bolt
 	["models/lostsignalproject/items/artefacts/grapes.mdl"] = true, -- Grapes
+	["models/lostsignalproject/items/artefacts/serofim.mdl"] = true, -- Seraphim
+	["models/lostsignalproject/items/artefacts/peas.mdl"] = true, -- Moon	
+	["models/artefacts/helium.mdl"] = true, -- Storm
 }
 
 -- The workshop addon registers these from its own autorun file, which only runs when the

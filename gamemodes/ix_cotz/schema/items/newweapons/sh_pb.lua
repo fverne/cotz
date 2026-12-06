@@ -2,7 +2,7 @@ ITEM.name = "PB"
 ITEM.description = "An integrally suppressed pistol chambered for 9x18mm."
 ITEM.longdesc = "The PB (Pistolet Besshumnyj or Silent Pistol) was developed in 1967 for Spetsnaz units of the Soviet Army and KGB operatives. The pistol is based on a modified Makarov PM and features a unique integrated two-part suppressor that reduces bullet velocity to below subsonic levels."
 ITEM.model = "models/cotz/gamma/world/w_pb.mdl"
-ITEM.class = "cw_rugermk3"
+ITEM.class = "cw_cotz_gamma_pb"
 ITEM.limitStoredAmmo = true
 ITEM.previousAmmo = ".22LR"
 ITEM.exRender = true
@@ -54,7 +54,7 @@ ITEM.pacData = {
 				["Event"] = "weapon_class",
 				["Invert"] = false,
 				["Name"] = "weapon class find simple\"@@1\"",
-				["Arguments"] = "cw_rugermk3@@0",
+				["Arguments"] = "cw_cotz_gamma_pb@@0",
 			},
 		},
 	},
