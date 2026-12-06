@@ -145,7 +145,7 @@ local function ingredientAvailable(id, tier)
 	return false
 end
 workshop:AuditCatalogue()
-local expectedCounts = {11, 10, 12, 17, 53, 7, 8}
+local expectedCounts = {11, 10, 12, 17, 52, 7, 8}
 for tier, count in ipairs(expectedCounts) do check(counts[tier] == count, "reviewed tier distribution") end
 check(workshop.catalogue.f2000.tier == 5, "F2000 uses its highest-weight occurrence")
 check(workshop.catalogue.sa58.family == "long_rifle", "full-power battle rifle uses long rifle salvage")

@@ -36,7 +36,6 @@ PLUGIN.catalogue = {
 	c96carbine = {tier = 1, family = "pistol_smg"},
 	cz52 = {tier = 1, family = "pistol_smg"},
 	deagle = {tier = 5, family = "pistol_smg"},
-	deagle44 = {tier = 5, family = "pistol_smg"},
 	f2000 = {tier = 5, family = "intermediate"},
 	famas = {tier = 4, family = "intermediate"},
 	fiveseven = {tier = 5, family = "pistol_smg"},

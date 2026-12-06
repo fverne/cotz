@@ -22,7 +22,7 @@ progression unlock is required. Restart the server and reconnect clients to load
 - Outputs awaiting inventory space remain saved. Collect them through either technician or let the
   character-load retry deliver them. Collect outstanding workshop items before starting another action.
 
-There are 118 supported firearms, 236 exact-model components and four salvage items. Components
+There are 117 supported firearms, 234 exact-model components and four salvage items. Components
 for merged firearms migrate to their surviving counterparts. Components
 use the existing loose-mechanism model with explicit names and compatibility. Component item values
 range from 20–200 RU, separately from technician exchange costs. Town vendors buy components through
@@ -34,15 +34,15 @@ The Mini-14, MSR and Marlin 1894C item IDs equip the 15-round ADAR 2-15,
 .338 Lapua DVL-10 M2 Urbana and .357 Magnum Karabiner 98k, respectively.
 Their workshop components use the replacement names and retain the original recipes.
 On equip, the item base returns rounds above the replacement Karabiner's five-round capacity.
-The Taurus Raging Bull and its workshop components use the original `taurusragingbull` identity.
-Equipping a saved Raging Bull that was temporarily converted to the Steppe Eagle returns its stored .357 Magnum rounds.
+The Desert Eagle (.44 Magnum) uses item ID `taurusragingbull` for the workshop catalogue.
+Saved `deagle44` barrels and receivers migrate to the corresponding `taurusragingbull` components.
 
 ## Tiers and salvage families
 
 The reviewed catalogue in `sh_catalogue.lua` was seeded from highest-weight occurrences in
 `task_rewards_weapons`, merging low/high variants and excluding melee tier 00 and commented tier 08.
 Firearms removed from reward pools while awaiting a replacement retain their workshop tiers.
-Counts for tiers 1–7 are 11, 10, 12, 17, 53, 7 and 8. F2000 resolves to tier 5.
+Counts for tiers 1–7 are 11, 10, 12, 17, 52, 7 and 8. F2000 resolves to tier 5.
 Runtime audits warn about changed or conflicting loot tiers; they do not silently retune the catalogue.
 
 Families follow cartridge and mechanism class, not primary/secondary equipment slots:

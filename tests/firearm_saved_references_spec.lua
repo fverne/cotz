@@ -152,6 +152,13 @@ assert(owner.stock.vendor.lugerp08 and not owner.stock.vendor.p99, "replacements
 local data = {ammo = 32}
 assert(ix.firearmMigration.Replace("mp40", data) == "mp34" and data.limitStoredAmmo)
 assert(not ix.firearmMigration.Replace("p99", {}))
+assert(ix.firearmMigration.Replace("swmodel29", {}) == "taurusragingbull")
+assert(ix.firearmMigration.Replace("weapon_receiver_mateba", {}) == "weapon_receiver_taurusragingbull")
+
+owner.workshop.pending = {{item = "weapon_barrel_deagle44", token = "1/1"}}
+ix.firearmMigration.MigrateCharacter(owner)
+assert(owner.workshop.pending[1].item == "weapon_barrel_taurusragingbull")
+assert(owner.workshop.pending[1].token == "1/1")
 
 stored = {}
 drops = {{"taurusjudge", {ammo = 5}}, {"dp28"}}

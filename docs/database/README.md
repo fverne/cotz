@@ -76,6 +76,7 @@ On connection it updates the item definition ID in each affected database row. I
 IDs, inventory positions, owner fields and item data stay attached to the same row. The same mapping
 updates stored vendor stock, dropped loot and pending rewards as those records load. Workshop
 component IDs stay compatible with components already in circulation.
+Saved `deagle44` firearms, barrels and receivers migrate to their `taurusragingbull` item IDs.
 
 For the GAMMA catalogue cleanup, retired items map to a variant with matching ammo, fire modes and
 shot timing. When the destination has a smaller magazine, the first equip returns excess rounds as
@@ -138,7 +139,7 @@ similar gun instead:
 | `lugerp08` | `p99` |
 | `m1917` | `tokarev` |
 | `mr96`, `swr8` | `mp412` |
-| `swmodel29`, `mateba` | `deagle44` |
+| `swmodel29`, `mateba` | `taurusragingbull` |
 | `taurusjudge` | `grizzly` |
 | `sw500` | `deagle` |
 | `kp31` | `skorpion_9x19` |

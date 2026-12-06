@@ -64,6 +64,10 @@ class FirearmMigrationSpec(unittest.TestCase):
             if not match:
                 continue
             weapon_class = match[1]
+            if item == "taurusragingbull" and weapon_class == "cw_deagle44":
+                # This .44 Magnum variant shares the donor's model and keeps its own SWEP.
+                self.assertIn('["Arguments"] = "cw_deagle44@@0"', source)
+                continue
             weapon = ROOT / "lua/weapons" / weapon_class / "shared.lua"
             if weapon.exists() and re.search(r'include\("weapons/cw_cotz_gamma_\w+/shared.lua"\)',
                                               weapon.read_text()):
@@ -84,6 +88,8 @@ class FirearmMigrationSpec(unittest.TestCase):
         self.assertIn(("gamma_pm_bas", "makarov"), renames)
         self.assertIn(("gamma_pm_9x19", "gamma_pm_custom_9x19"), renames)
         self.assertIn(("gamma_ak12_custom_556x45", "gamma_ak12_m1_556x45"), renames)
+        for prefix in ("", "weapon_barrel_", "weapon_receiver_"):
+            self.assertIn((prefix + "deagle44", prefix + "taurusragingbull"), renames)
         for former in ("lax410", "lax410s", "mts255_3", "mts255_4"):
             self.assertIn((former, "mts255"), renames)
         source_ids = {old for old, _ in renames}

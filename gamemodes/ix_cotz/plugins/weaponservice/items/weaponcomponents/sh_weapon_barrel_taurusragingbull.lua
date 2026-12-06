@@ -1,6 +1,6 @@
-ITEM.name = "Taurus Raging Bull Barrel"
-ITEM.description = "A replacement barrel prepared for the Taurus Raging Bull."
-ITEM.longdesc = "The mounting surfaces are cut for the Taurus Raging Bull. A technician fits this barrel together with a matching receiver to rebuild the weapon."
+ITEM.name = "IMI Desert Eagle .44 Barrel"
+ITEM.description = "A replacement barrel prepared for the IMI Desert Eagle .44."
+ITEM.longdesc = "The mounting surfaces are cut for the IMI Desert Eagle .44. A technician fits this barrel together with a matching receiver to rebuild the weapon."
 
 ITEM.model = "models/illusion/eftcontainers/weaponparts.mdl"
 
