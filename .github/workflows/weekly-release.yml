@@ -2,29 +2,69 @@ name: Weekly production release
 
 on:
   schedule:
-    - cron: '58 5 * * 5'
+    - cron: '59 5 * * 5'
       timezone: Europe/Copenhagen
   workflow_dispatch:
 
 permissions:
-  contents: write
-  pull-requests: read
+  contents: read
 
 concurrency:
   group: weekly-production-release
   cancel-in-progress: false
 
 jobs:
-  release:
+  merge:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    outputs:
+      release_sha: ${{ steps.merge.outputs.release_sha }}
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: prod
           fetch-depth: 0
-      - name: Merge, summarize and post
+      - name: Merge staging into prod
+        id: merge
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch --no-tags origin \
+            +refs/heads/prod:refs/remotes/origin/prod \
+            +refs/heads/staging:refs/remotes/origin/staging
+          git switch --detach origin/prod
+          git merge --no-ff origin/staging -m "chore: merge staging into prod"
+          git push origin HEAD:refs/heads/prod
+          echo "release_sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+  notify:
+    needs: merge
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - name: Start the T3 Code writeup
+        shell: bash
         env:
-          GH_TOKEN: ${{ github.token }}
-          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
-          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
-          GROQ_MODEL: openai/gpt-oss-120b
-        run: python3 .github/scripts/weekly_release.py
+          T3_RELEASE_WEBHOOK: ${{ secrets.T3_RELEASE_WEBHOOK }}
+          RELEASE_SHA: ${{ needs.merge.outputs.release_sha }}
+        run: |
+          if [[ -z "$T3_RELEASE_WEBHOOK" ]]; then
+            echo "::error::Set the T3_RELEASE_WEBHOOK repository secret."
+            exit 1
+          fi
+          if [[ ! "$RELEASE_SHA" =~ ^[0-9a-f]{40}$ ]]; then
+            echo "::error::The merge job did not return a valid release commit."
+            exit 1
+          fi
+          payload=$(printf '{"release_sha":"%s"}' "$RELEASE_SHA")
+          status=$(curl --silent --output /dev/null --write-out '%{http_code}' \
+            --connect-timeout 10 --max-time 30 --json "$payload" "$T3_RELEASE_WEBHOOK") || {
+              echo "::error::T3 Code webhook request failed. Check T3 deliveries before retrying."
+              exit 1
+            }
+          if [[ "$status" != 2?? ]]; then
+            echo "::error::T3 Code webhook returned HTTP $status."
+            exit 1
+          fi
