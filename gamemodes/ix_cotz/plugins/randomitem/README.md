@@ -12,6 +12,8 @@ their previous durability. Run
 
 The weapon reward kit pools and `reward_generic_valuable` omit legacy firearms awaiting a GAMMA
 replacement. The item IDs remain available for saved inventories and existing world loot.
+The tier 3 pistol cache, generic valuable rewards, Owl's pistol special sales and tier 3–5 task
+weapon rewards use `taurusragingbull` for the former `deagle44` entries.
 
 Worldspawn pool ownership is Swamps 1/2, Garbage regular/rare, Waystation 3/4, and Pripyat 5/6.
 The randomitem library explicitly includes all eight pools on both realms. Map spawn definitions

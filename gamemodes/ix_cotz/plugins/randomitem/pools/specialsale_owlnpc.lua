@@ -29,7 +29,7 @@ ix.randomitems.tables["specialsale_owlnpc_weapon_pistol"] = {
   {200,  {"deagle"}},
   {100,  {"fiveseven"}},
   {100,  {"g2contender500"}},
-  {200,  {"deagle44"}},
+  {200,  {"taurusragingbull"}},
   {100,  {"glock17"}},
   {100,  {"p99"}},
   {100,  {"mp412"}},

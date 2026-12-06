@@ -425,10 +425,10 @@ existing catalogue compiler. The eight reserved guns remain outside these five c
 The orders below name milestone positions, which keep their original IDs so saved progress survives.
 Removed guns (Luger P08, M1917, MR96, R8, Model 29, Mateba, Taurus Judge, .500, KP-31, MP40, Winchester
 1895, DP-28) are no longer sold. Their positions now sell or stock the replacement, or nothing when the
-replacement is already sold earlier. The current sales are in `definitions/`. Gasket's earlier
-`taurusragingbull` milestone sells the Grizzly. The later `m1911chic` milestone sells the Steppe Eagle
-(`gamma_desert_eagle_nimble`) in place of the Taurus Raging Bull. The stock deliveries following each
-milestone expand the corresponding reserves. Saved completion uses the existing milestone IDs.
+replacement is already sold earlier. Gasket's `swmodel29` milestone sells the Desert Eagle (.44 Magnum)
+under item ID `taurusragingbull`. The `taurusragingbull` milestone sells the Grizzly, and the later
+`m1911chic` milestone sells the Steppe Eagle (`gamma_desert_eagle_nimble`). Stock deliveries expand the
+corresponding reserves. Saved completion uses the existing milestone IDs.
 
 Sidearm order (item IDs):
 

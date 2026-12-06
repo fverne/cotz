@@ -17,10 +17,21 @@ end
 
 local gasket = ix.townNPCs.contacts.gasket
 local sidearmBuyer = context.fixture.character()
+local desertEagle44 = "taurusragingbull"
+local desertEagle44Step = id("gasket", "sidearms/swmodel29")
 local earlySidearm = id("gasket", "sidearms/taurusragingbull")
 local lateSidearm = id("gasket", "sidearms/m1911chic")
 local steppeEagle = "gamma_desert_eagle_nimble"
-local ragingBull = "taurusragingbull"
+check(not ix.progression.CanBuyItem(sidearmBuyer, gasket.name, desertEagle44), "Desert Eagle .44 starts locked")
+complete(sidearmBuyer, desertEagle44Step)
+check(ix.progression.CanBuyItem(sidearmBuyer, gasket.name, desertEagle44), "Model 29 stage opens Desert Eagle .44 sales")
+for _, step in ipairs({"taurusragingbull", "deagle44", "m1911chic"}) do
+	local stockBuyer = context.fixture.character()
+	complete(stockBuyer, desertEagle44Step)
+	complete(stockBuyer, id("gasket", "sidearms/" .. step .. "/stock"))
+	check(ix.progression.GetStockBonus(stockBuyer, gasket.name, desertEagle44) == 1,
+		step .. " stock delivery expands the Desert Eagle .44 reserve")
+end
 check(not ix.progression.CanBuyItem(sidearmBuyer, gasket.name, steppeEagle), "Steppe Eagle starts locked")
 complete(sidearmBuyer, earlySidearm)
 check(not ix.progression.CanBuyItem(sidearmBuyer, gasket.name, steppeEagle), "Steppe Eagle waits for the later stage")
@@ -29,7 +40,6 @@ complete(sidearmBuyer, id("gasket", "sidearms/mateba/stock"))
 check(ix.progression.GetStockBonus(sidearmBuyer, gasket.name, "grizzly") == 1, "Grizzly retains its stock bonus")
 complete(sidearmBuyer, lateSidearm)
 check(ix.progression.CanBuyItem(sidearmBuyer, gasket.name, steppeEagle), "later stage sells the original Steppe Eagle")
-check(not ix.progression.CanBuyItem(sidearmBuyer, gasket.name, ragingBull), "Gasket no longer sells the Raging Bull")
 check(ix.progression.GetStockBonus(sidearmBuyer, gasket.name, steppeEagle) == 0, "Steppe Eagle awaits its stock delivery")
 complete(sidearmBuyer, id("gasket", "sidearms/fiveseven/stock"))
 check(ix.progression.GetStockBonus(sidearmBuyer, gasket.name, steppeEagle) == 1, "later stock follows Steppe Eagle")

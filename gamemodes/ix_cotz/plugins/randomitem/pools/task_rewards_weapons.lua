@@ -189,7 +189,7 @@ ix.randomitems.tables["task_reward_weapon_03_low"] = {
     {250, {"w9422357", {["durability"] = 5, ["wear"] = 80}}},
 
     {100, {"glock17", {["durability"] = 5, ["wear"] = 80}}},
-    {100, {"deagle44", {["durability"] = 5, ["wear"] = 80}}},
+    {100, {"taurusragingbull", {["durability"] = 5, ["wear"] = 80}}},
     {100, {"gepardpdw", {["durability"] = 5, ["wear"] = 80}}},
     {100, {"pp2000", {["durability"] = 5, ["wear"] = 80}}},
     {100, {"skorpion_9x19", {["durability"] = 5, ["wear"] = 80}}},
@@ -242,7 +242,7 @@ ix.randomitems.tables["task_reward_weapon_03_high"] = {
     {250, {"w9422357", {["durability"] = 5, ["wear"] = 80}}},
 
     {100, {"glock17", {["durability"] = 5, ["wear"] = 80}}},
-    {100, {"deagle44", {["durability"] = 5, ["wear"] = 80}}},
+    {100, {"taurusragingbull", {["durability"] = 5, ["wear"] = 80}}},
     {100, {"gepardpdw", {["durability"] = 5, ["wear"] = 80}}},
     {100, {"pp2000", {["durability"] = 5, ["wear"] = 80}}},
     {100, {"skorpion_9x19", {["durability"] = 5, ["wear"] = 80}}},
@@ -283,7 +283,7 @@ ix.randomitems.tables["task_reward_weapon_04_low"] = {
     {500, {"w9422357", {["durability"] = 5, ["wear"] = 80}}},
 
     {250, {"glock17", {["durability"] = 5, ["wear"] = 80}}},
-    {450, {"deagle44", {["durability"] = 5, ["wear"] = 80}}},
+    {450, {"taurusragingbull", {["durability"] = 5, ["wear"] = 80}}},
     {250, {"gepardpdw", {["durability"] = 5, ["wear"] = 80}}},
     {250, {"pp2000", {["durability"] = 5, ["wear"] = 80}}},
     {250, {"skorpion_9x19", {["durability"] = 5, ["wear"] = 80}}},
@@ -338,7 +338,7 @@ ix.randomitems.tables["task_reward_weapon_04_high"] = {
     {500, {"w9422357", {["durability"] = 5, ["wear"] = 80}}},
 
     {250, {"glock17", {["durability"] = 5, ["wear"] = 80}}},
-    {450, {"deagle44", {["durability"] = 5, ["wear"] = 80}}},
+    {450, {"taurusragingbull", {["durability"] = 5, ["wear"] = 80}}},
     {250, {"gepardpdw", {["durability"] = 5, ["wear"] = 80}}},
     {250, {"pp2000", {["durability"] = 5, ["wear"] = 80}}},
     {250, {"skorpion_9x19", {["durability"] = 5, ["wear"] = 80}}},
@@ -376,7 +376,7 @@ ix.randomitems.tables["task_reward_weapon_04_high"] = {
 ix.randomitems.tables["task_reward_weapon_05_low"] = { 
     {500, {"glock17", {["durability"] = 5, ["wear"] = 80}}},
     {600, {"mp412", {["durability"] = 5, ["wear"] = 80}}},
-    {1250, {"deagle44", {["durability"] = 5, ["wear"] = 80}}},
+    {1250, {"taurusragingbull", {["durability"] = 5, ["wear"] = 80}}},
     {500, {"gepardpdw", {["durability"] = 5, ["wear"] = 80}}},
     {500, {"pp2000", {["durability"] = 5, ["wear"] = 80}}},
     {500, {"skorpion_9x19", {["durability"] = 5, ["wear"] = 80}}},
@@ -436,7 +436,7 @@ ix.randomitems.tables["task_reward_weapon_05_low"] = {
 ix.randomitems.tables["task_reward_weapon_05_high"] = { 
     {500, {"glock17", {["durability"] = 5, ["wear"] = 80}}},
     {600, {"mp412", {["durability"] = 5, ["wear"] = 80}}},
-    {1250, {"deagle44", {["durability"] = 5, ["wear"] = 80}}},
+    {1250, {"taurusragingbull", {["durability"] = 5, ["wear"] = 80}}},
     {500, {"gepardpdw", {["durability"] = 5, ["wear"] = 80}}},
     {500, {"pp2000", {["durability"] = 5, ["wear"] = 80}}},
     {500, {"skorpion_9x19", {["durability"] = 5, ["wear"] = 80}}},

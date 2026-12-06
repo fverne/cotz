@@ -36,7 +36,7 @@ ix.randomitems.tables["reward_generic_valuable"] = {
   {1000, {"drug_cigar"}},
   {1000, {"udp9", {["durability"] = 5}}},
   {1000, {"p99", {["durability"] = 5}}},
-  {2000, {"deagle44", {["durability"] = 5}}},
+  {2000, {"taurusragingbull", {["durability"] = 5}}},
   {1000, {"mp34", {["durability"] = 5}}},
   {1000, {"ppsh", {["durability"] = 5}}},
   {1000, {"stechaps", {["durability"] = 5}}},

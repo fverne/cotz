@@ -55,7 +55,7 @@ ix.randomitems.tables["cache_weapons_pistol_tier3"] = {
   {500,  {"glock19",            {["durability"] = 5}}},
   {500,  {"fiveseven",          {["durability"] = 5}}},
   {300,  {"deagle",              {["durability"] = 5}}},
-  {500,  {"deagle44",          {["durability"] = 5}}},
+  {500,  {"taurusragingbull",    {["durability"] = 5}}},
   {500,  {"mp412",               {["durability"] = 5}}},
 }
 
