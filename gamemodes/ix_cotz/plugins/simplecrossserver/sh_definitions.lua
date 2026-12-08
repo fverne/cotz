@@ -15,7 +15,7 @@
 
 PLUGIN.mapdata["rp_marsh_cs"] = {}
 PLUGIN.mapdata["rp_marsh_cs"].name = "Swamps"
-PLUGIN.mapdata["rp_marsh_cs"].serverip = "93.163.14.129:27015"
+PLUGIN.mapdata["rp_marsh_cs"].serverip = "82.211.217.46:10100"
 PLUGIN.mapdata["rp_marsh_cs"].loadzones = PLUGIN.mapdata["rp_marsh_cs"].loadzones or {}
 
 PLUGIN.mapdata["rp_marsh_cs"].loadzones["fromoutskirts"] = {
@@ -61,7 +61,7 @@ PLUGIN.mapdata["rp_salvation_2_haven"].loadzones["frommarsh"] = {
 
 PLUGIN.mapdata["rp_waystation"] = {}
 PLUGIN.mapdata["rp_waystation"].name = "Waystation"
-PLUGIN.mapdata["rp_waystation"].serverip = "93.163.14.129:27017"
+PLUGIN.mapdata["rp_waystation"].serverip = "82.211.217.46:10102"
 PLUGIN.mapdata["rp_waystation"].loadzones = PLUGIN.mapdata["rp_waystation"].loadzones or {}
 
 PLUGIN.mapdata["rp_waystation"].loadzones["fromoutskirts"] = {
@@ -98,7 +98,7 @@ PLUGIN.mapdata["rp_waystation"].loadzones["base"] = {
 
 PLUGIN.mapdata["rp_pripyat_remaster"] = {}
 PLUGIN.mapdata["rp_pripyat_remaster"].name = "Pripyat"
-PLUGIN.mapdata["rp_pripyat_remaster"].serverip = "93.163.14.129:27016"
+PLUGIN.mapdata["rp_pripyat_remaster"].serverip = "82.211.217.46:10103"
 PLUGIN.mapdata["rp_pripyat_remaster"].loadzones = PLUGIN.mapdata["rp_pripyat_remaster"].loadzones or {}
 
 PLUGIN.mapdata["rp_pripyat_remaster"].loadzones["fromwaystation"] = {
@@ -116,7 +116,7 @@ PLUGIN.mapdata["rp_pripyat_remaster"].loadzones["base"] = {
 
 PLUGIN.mapdata["rp_garbage_cotz"] = {}
 PLUGIN.mapdata["rp_garbage_cotz"].name = "Garbage"
-PLUGIN.mapdata["rp_garbage_cotz"].serverip = "93.163.14.129:27018"
+PLUGIN.mapdata["rp_garbage_cotz"].serverip = "82.211.217.46:10101"
 PLUGIN.mapdata["rp_garbage_cotz"].loadzones = PLUGIN.mapdata["rp_garbage_cotz"].loadzones or {}
 
 PLUGIN.mapdata["rp_garbage_cotz"].loadzones["easternroad"] = {
