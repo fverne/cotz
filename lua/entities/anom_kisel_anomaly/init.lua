@@ -43,6 +43,7 @@ function ENT:Initialize()
 end
 
 function ENT:Touch(ent)
+	if not fx.CanTrigger(self, ent) then return end
 	if not self.Active then return end
 	if timer.Exists(self:EntIndex().."_kisel_activated_"..ent:EntIndex()) then return end
 	if self.ActiveOnce then 

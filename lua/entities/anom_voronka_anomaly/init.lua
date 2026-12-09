@@ -69,6 +69,7 @@ function ENT:Think()
 end
 
 function ENT:StartTouch(ent)
+	if not fx.CanTrigger(self, ent) then return end
 	if not self.Active then return end
 	timer.Create("voronka_activated_once" .. self:EntIndex(), 0.01, 1, function()
 		if not IsValid(self) then return end
