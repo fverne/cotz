@@ -153,6 +153,8 @@ local function creature(kind, position)
 	victim.SetVelocity = function(_, velocity) victim.velocity = velocity end
 	victim.EmitSound = function() end
 	victim.GetPhysicsObject = function() return nil end
+	victim.IsWorld = function() return false end
+	victim.GetClass = function() return kind end
 
 	return victim
 end
@@ -249,6 +251,27 @@ check(jumper.velocity.z == springboard.LaunchSpeed and jumper.velocity.x == spri
 springboard:StartTouch(jumper)
 check(runTimer("cotz/anomalies/springboard/7") == springboard.BalanceCooldown and springboard.Active,
 	"the springboard ignores contact until it recovers")
+
+-- The world and other anomalies overlap a fresh anomaly and must not set it off.
+newState()
+local idle = spawn("anom_springboard")
+local world = creature("worldspawn")
+world.IsWorld = function() return true end
+world.GetPhysicsObject = function() return {} end
+idle:StartTouch(world)
+idle:StartTouch(creature("anom_jarka"))
+idle:StartTouch(idle)
+check(idle.Active and state.timers["cotz/anomalies/springboard/" .. idle:EntIndex()] == nil,
+	"the world and other anomalies never trigger an anomaly")
+
+-- Nothing triggers an anomaly while no player is near it, such as one only a map scene camera can see.
+environment.ix = {eventController = {HasPlayerNear = function() return false end}}
+idle:StartTouch(creature("player"))
+check(idle.Active, "a field with no player near ignores contact")
+environment.ix = {eventController = {HasPlayerNear = function() return true end}}
+idle:StartTouch(creature("player"))
+check(not idle.Active, "a field with a player near reacts to contact")
+environment.ix = nil
 
 -- Comets fly a closed loop and scorch what they pass.
 newState()

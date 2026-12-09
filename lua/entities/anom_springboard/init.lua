@@ -71,6 +71,7 @@ function ENT:Release()
 end
 
 function ENT:StartTouch(entity)
+	if not fx.CanTrigger(self, entity) then return end
 	if not self.Active then return end
 	if not fx.IsCreature(entity) and not IsValid(entity:GetPhysicsObject()) then return end
 

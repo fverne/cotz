@@ -44,6 +44,8 @@ for _, definition in ipairs(definitions) do
 		EntIndex = function() return 20 end,
 		IsRagdoll = function() return false end,
 		IsPlayer = function() return false end,
+		IsWorld = function() return false end,
+		GetClass = function() return "prop_physics" end,
 		IsNPC = function() return false end,
 		IsNextBot = function() return false end,
 		TakeDamageInfo = function(_, info) received[#received + 1] = info end,
