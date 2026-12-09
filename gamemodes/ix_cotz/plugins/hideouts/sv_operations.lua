@@ -83,18 +83,23 @@ function PLUGIN:InitializeOperations()
 	treasury:Create("squad", "VARCHAR(20) NOT NULL")
 	treasury:Create("balance", "BIGINT NOT NULL DEFAULT 0")
 	treasury:PrimaryKey({"scope", "squad"})
+	local function abort(step, failure)
+		ErrorNoHalt("[Hideouts] Persistence stayed disabled; " .. step .. " failed"
+			.. (failure and (": " .. tostring(failure)) or "") .. ".\n")
+	end
 	read(operations, function(_, failure)
-		if failure then return end
+		if failure then abort("creating ix_hideout_operations", failure) return end
 		read(treasury, function(_, treasuryFailure)
-			if treasuryFailure then return end
+			if treasuryFailure then abort("creating ix_hideout_treasuries", treasuryFailure) return end
 			self:CheckTransactionalTables(function(supported)
-				if supported then
-					self:InitializeSquadHomes(function(owned)
-						if owned then
-							self:RecoverUpgradeEntitlements(function(ok) self.operationsReady = ok end)
-						end
+				if not supported then abort("the transactional table check (see the message above)") return end
+				self:InitializeSquadHomes(function(owned)
+					if not owned then abort("creating ix_hideout_homes") return end
+					self:RecoverUpgradeEntitlements(function(ok)
+						if not ok then abort("recovering upgrade entitlements") end
+						self.operationsReady = ok
 					end)
-				end
+				end)
 			end)
 		end)
 	end)
@@ -102,7 +107,12 @@ end
 
 function PLUGIN:CheckTransactionalTables(callback)
 	if mysql.module == "sqlite" then callback(true) return end
-	if mysql.module ~= "mysqloo" or not mysql.connection.createTransaction then callback(false) return end
+	if mysql.module ~= "mysqloo" or not mysql.connection.createTransaction then
+		ErrorNoHalt("[Hideouts] Economic transactions need the mysqloo module; found "
+			.. tostring(mysql.module) .. ".\n")
+		callback(false)
+		return
+	end
 	local query = mysql.connection:query("SELECT TABLE_NAME, ENGINE FROM information_schema.TABLES "
 		.. "WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME IN "
 		.. "('ix_items', 'ix_characters', 'ix_hideout_operations', 'ix_hideout_treasuries')")
@@ -110,7 +120,10 @@ function PLUGIN:CheckTransactionalTables(callback)
 	query.onSuccess = function(_, rows)
 		local supported = #rows == 4
 		for _, row in ipairs(rows) do supported = supported and row.ENGINE == "InnoDB" end
-		if not supported then ErrorNoHalt("[Hideouts] Economic tables require InnoDB; no engine changes were made.\n") end
+		if not supported then
+				ErrorNoHalt("[Hideouts] Economic tables must all exist and use InnoDB (found " .. #rows
+					.. " of 4); no engine changes were made.\n")
+			end
 		callback(supported)
 	end
 	query.onError = function(_, failure) ErrorNoHalt("[Hideouts] " .. failure .. "\n") callback(false) end
