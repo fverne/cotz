@@ -83,6 +83,7 @@ function ENT:Think()
 end
 
 function ENT:StartTouch(ent)
+	if not fx.CanTrigger(self, ent) then return end
 	if not self.Active == true then self:StartBlastCycle(ent) end
 end
 
@@ -137,6 +138,8 @@ function ENT:StartBlastCycle(ent)
 end
 
 function ENT:OnRemove()
+	-- Release attached effects so clients never keep a system on a removed anomaly.
+	self:StopParticles()
 	timer.Remove("tramplin_activated_once" .. self:EntIndex())
 	self.Timer = "tramplin_" .. self:EntIndex()
 	self:StopSound("tramplin_idle")

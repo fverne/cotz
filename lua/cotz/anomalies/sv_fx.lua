@@ -59,6 +59,30 @@ function fx.IsCreature(entity)
 	return entity:IsNPC() or entity:IsNextBot()
 end
 
+-- Matches the wake distance of the anomalies that already sleep while nobody is near.
+local PLAYER_RANGE = 2500
+
+-- Whether any player is close enough for the anomaly to matter. Map scenes add far-off camera positions to
+-- a client's PVS, so a sleeping field must stay quiet instead of playing out where nobody can reach it.
+function fx.HasPlayerNear(anomaly)
+	if ix and ix.eventController then
+		return ix.eventController:HasPlayerNear(anomaly:GetPos(), PLAYER_RANGE)
+	end
+
+	return true
+end
+
+-- Whether a touching entity may set a trigger anomaly off. The world and other anomalies overlap a field the
+-- moment it spawns, so they never count as contact, and nothing triggers a field no player is near.
+function fx.CanTrigger(anomaly, entity)
+	if not IsValid(entity) or entity == anomaly or entity:IsWorld() then return false end
+
+	local class = entity:GetClass()
+	if string.sub(class, 1, 5) == "anom_" or string.sub(class, 1, 12) == "cotz_anomaly" then return false end
+
+	return fx.HasPlayerNear(anomaly)
+end
+
 function fx.Clear(anomaly)
 	timer.Remove("cotz/anomalies/flash/" .. anomaly:EntIndex())
 end
