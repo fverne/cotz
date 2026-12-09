@@ -153,6 +153,30 @@ Test("schema inventory action override removes consumed floor items", function()
 	client.useEntity = NewEntity(nil, instance.origin)
 	assert(not ix.item.PerformInventoryAction(client, "consume", entity))
 	assert(entity.valid and DB.rows[item.id], "another use target blocks world item actions")
+	-- The crosshair item menu aims at a button, so its actions rely on a clear line to the item instead.
+	function entity:OBBCenter()
+		return Vector()
+	end
+	function entity:LocalToWorld(position)
+		return position
+	end
+	local sightEntity
+	function util.TraceLine()
+		return {Hit = sightEntity ~= nil, Entity = sightEntity}
+	end
+	client.cotzItemMenuEntity = entity
+	sightEntity = NewEntity(nil, instance.origin)
+	assert(not ix.item.PerformInventoryAction(client, "consume", entity))
+	assert(entity.valid and DB.rows[item.id], "menu actions are blocked when another entity is in the way")
+	sightEntity = nil
+	assert(ix.item.PerformInventoryAction(client, "consume", entity))
+	assert(not entity.valid and not DB.rows[item.id], "menu actions work without a matching use target")
+	client.cotzItemMenuEntity = nil
+	item = NewItem({ quantity = 1 })
+	AttachCore(item)
+	item.functions, item.hooks, item.postHooks = { consume = { OnRun = function() return true end } }, {}, {}
+	entity = item:Spawn(instance.origin, Angle())
+	PLUGIN:SaveFloorItem(instance, entity)
 	client.useEntity = entity
 	assert(ix.item.PerformInventoryAction(client, "consume", entity))
 	assert(not entity.valid and not DB.rows[item.id] and not instance.items[item.id])
