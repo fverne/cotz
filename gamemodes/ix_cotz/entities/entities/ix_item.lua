@@ -209,7 +209,12 @@ if (SERVER) then
 	end
 
 	net.Receive("ixItemEntityAction", function(length, client)
-		ix.item.PerformInventoryAction(client, net.ReadString(), net.ReadEntity())
+		local action, entity = net.ReadString(), net.ReadEntity()
+
+		-- The crosshair item menu cannot satisfy the dispatcher's use-target check; see its line-of-sight rule.
+		client.cotzItemMenuEntity = entity
+		ix.item.PerformInventoryAction(client, action, entity)
+		client.cotzItemMenuEntity = nil
 	end)
 else
 	ENT.PopulateEntityInfo = true

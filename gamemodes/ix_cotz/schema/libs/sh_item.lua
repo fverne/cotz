@@ -236,9 +236,26 @@ if SERVER then
 				return
 			end
 
-			local useEntity = client:GetUseEntity()
-			if IsValid(useEntity) and item.entity ~= useEntity then
-				return
+			if client.cotzItemMenuEntity == item.entity then
+				-- COTZ's crosshair item menu is drawn beside the item, so the player aims at a menu button
+				-- and the use target is another entity or none. Require a clear line to the item instead.
+				local trace = util.TraceLine({
+					start = client:GetShootPos(),
+					endpos = item.entity:LocalToWorld(item.entity:OBBCenter()),
+					filter = client,
+				})
+
+				if trace.Hit and trace.Entity ~= item.entity then
+					item.entity = nil
+					item.player = nil
+
+					return
+				end
+			else
+				local useEntity = client:GetUseEntity()
+				if IsValid(useEntity) and item.entity ~= useEntity then
+					return
+				end
 			end
 		elseif not inventory:GetItemByID(item.id) then
 			return
