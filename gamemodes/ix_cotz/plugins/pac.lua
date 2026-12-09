@@ -170,7 +170,15 @@ if (SERVER) then
 		end
 	end
 
-	function PLUGIN:PlayerSwitchWeapon(client, oldWeapon, newWeapon)
+	-- Moves the holstered PAC models once the active weapon has actually changed.
+	local function syncWeaponPAC(client)
+		if not IsValid(client) then return end
+
+		local newWeapon = client:GetActiveWeapon()
+		local oldWeapon = client.ixPACActiveWeapon
+		if newWeapon == oldWeapon then return end
+		client.ixPACActiveWeapon = newWeapon
+
 		local oldItem = IsValid(oldWeapon) and oldWeapon.ixItem
 		local newItem = IsValid(newWeapon) and newWeapon.ixItem
 
@@ -181,6 +189,18 @@ if (SERVER) then
 		if (newItem and newItem.isWeapon and newItem.pacData) then
 			newItem:RemovePAC(client)
 		end
+	end
+
+	function PLUGIN:PlayerSwitchWeapon(client, oldWeapon)
+		if client.ixPACActiveWeapon == nil then
+			client.ixPACActiveWeapon = oldWeapon
+		end
+
+		-- CW guns refuse the switch until their holster animation ends, and the engine retries every tick. Wearing
+		-- and removing the outfits on each refused attempt made both guns flicker in third person.
+		timer.Create("ixPACWeaponSwitch" .. client:EntIndex(), 0, 1, function()
+			syncWeaponPAC(client)
+		end)
 	end
 
 	-- Hides PAC parts when a player enters observer.
