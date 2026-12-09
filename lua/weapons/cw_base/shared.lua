@@ -323,6 +323,10 @@ SWEP.BurstCooldownMul = 1.75
 SWEP.BurstSpreadIncMul = 0.5
 SWEP.BurstRecoilMul = 0.85
 SWEP.DeployTime = 1
+-- The engine deploy locks attacks on the client for the weapon's current sequence divided by the deploy speed.
+-- Models without an ACT_VM_DRAW sequence fall back to their idle loop (7s on the VSS, 1.75s at the default 4).
+-- CW times its own deploy, so a high speed leaves the engine lock negligible.
+SWEP.m_WeaponDeploySpeed = 1000
 SWEP.Shots = 1
 SWEP.Shots_Base = 1
 SWEP.FromActionToNormalWait = 0
