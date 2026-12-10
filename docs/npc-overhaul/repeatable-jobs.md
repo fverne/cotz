@@ -32,13 +32,14 @@ research defence, Egghead requests Garbage/Waystation/Pripyat specimens, and Int
 | 15 | Egghead | Specific mutant specimens | Garbage / Waystation / Pripyat species |
 | 16 | Wake | Information courier and return | Swamps settlement / Waystation / Eco Bunker or Waystation |
 | 17 | Spoor | Mutant category hunting | Garbage / Waystation / Pripyat |
-| 18 | Boss | Hostile-human kills | Garbage / Garbage / Pripyat |
+| 18 | Boss | Hostile-human kills | Swamps or Garbage / Waystation / Pripyat |
 | 22 | Spool | Triangulation | Garbage 3 / Waystation 4 / Pripyat 5 readings |
 | Additional | Mute | Triangulation | Swamps 3 / Waystation 4 / Pripyat 5 readings |
 | 23 | Atlas | Mutant photography | Any supported map; 3 / 5 / 7 distinct living species |
 | 24 | Atlas | Anomaly photography | Any supported map; 3 / 5 / 7 actual registered anomaly types |
 
-Medium regional/field assignments leave the issuer's home map; hard assignments target Pripyat.
+Most medium regional and field assignments leave the issuer's home map. Boss's medium orders
+stay in Waystation. Hard regional and field assignments target Pripyat.
 Cleaner's circuits apply this to the delivery endpoint. Superseded hard circuit routes stay
 completion-only so accepted parcels keep their saved destination. Removed regional targets also keep
 completion-only identities, and saved kill orders retain their target map in dialogue and the journal. Existing saved field assignments
@@ -66,7 +67,8 @@ data solely to complete accepted work and preserve existing thematic receiver ca
 are marked `completionOnly`, removed from ordinary categories, and rejected on new acceptance.
 Reputation terms for accepted old work remain 15 / 30 / 45; its cargo and assignment progress are retained. Unpaid item hand-ins use the current cash formula;
 old acceptance-time reward reservations migrate to completion-time choices.
-New IDs are `cotz/town/v2/<contact>/<difficulty>/<target>`. Finite commission IDs are unchanged.
+New IDs are `cotz/town/v2/<contact>/<difficulty>/<target>`. Tiers with multiple regional target
+maps include the map before the target in the ID. Finite commission IDs are unchanged.
 The Original's `retiredRegionalJob` also retains the superseded v2 specimen definitions without
 offering them. Existing assignment identities are not erased or silently transferred between characters
 or issuers. This compatibility data does not restore The Original's world placement.

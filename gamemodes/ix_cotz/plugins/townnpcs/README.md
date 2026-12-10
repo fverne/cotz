@@ -277,9 +277,10 @@ Beanstalk retains research defence; Egghead retains Garbage/Waystation/Pripyat s
 All three declare `bunker = true`, excluding them from Brass's easy couriers and including them in hard
 couriers. Saved incoming deliveries resolve their current Swamps home without rerolling assignments.
 
-New regional/field routes require travel away from the issuer on medium and target Pripyat on hard.
-Ballast's medium recoveries and Beanstalk's medium defence runs choose Garbage or Waystation. Boss's
-medium orders target Garbage. Cleaner's hard delivery endpoint is Pripyat; old hard routes remain
+Most medium regional and field routes require travel away from the issuer. Boss's medium orders stay
+in Waystation, and his easy offers cover Swamps and Garbage. Ballast's medium recoveries and
+Beanstalk's medium defence runs choose Garbage or Waystation. Hard regional and field routes target
+Pripyat, including Cleaner's hard delivery endpoint. Old hard circuit routes remain
 completion-only. Assigned field sites and legacy jobs stay saved. Spoken work explanations and offer
 previews name the new destinations. See the current [route table](../../../../docs/npc-overhaul/repeatable-jobs.md).
 
@@ -637,7 +638,8 @@ usually require 2/5/9/14/20/27/35 completed jobs with that contact. Finite commi
 as ordinary repeatable work and do not award an extra repeatable cash/reward/restock payout.
 
 job.kind selects one repeatable specialty. Its category must be unique on the home map. Delivery
-pools, quantities and minimumValue tune hand-ins. job.maps selects field destinations per difficulty.
+pools, quantities and minimumValue tune hand-ins. `job.maps` selects field and regional destinations
+per difficulty. A tier with `job.mapChoices` can offer regional targets from multiple maps.
 job.rewards can override money/reputation per difficulty; defaults live in sh_config.lua.
 contact.supplyStock can override initial, maximum, interval and amount for that NPC.
 Only delivery jobs declare pools and delivery tiers. Quantities apply to deliveries, eliminations and
