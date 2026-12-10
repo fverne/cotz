@@ -3,12 +3,15 @@ AddCSLuaFile("cotz_gamma/actions.lua")
 AddCSLuaFile("cotz_gamma/ammo.lua")
 AddCSLuaFile("cotz_gamma/model_setup.lua")
 AddCSLuaFile("cotz_gamma/ads_recoil.lua")
+AddCSLuaFile("cotz_gamma/hip_pose.lua")
 
 local weaponCategory = include("cotz_gamma/categories.lua")
 local applyAction = include("cotz_gamma/actions.lua")
 local applyAmmoVariants = include("cotz_gamma/ammo.lua")
 local applyModels = include("cotz_gamma/model_setup.lua")
 local applyAdsRecoil = include("cotz_gamma/ads_recoil.lua")
+-- Per-gun hip placement matching the ZONA viewmodels (cotz_assets work/2026-12-10-weapon-unification).
+local applyHipPose = include("cotz_gamma/hip_pose.lua")
 
 local ANIMATIONS = {
 	idle = "idle",
@@ -182,7 +185,8 @@ return function(weapon, config)
 			end
 		end
 
-		if config.hipRoll then
+		-- The fitted hip pose replaces the older hipRoll; guns without one keep it.
+		if not applyHipPose(weapon, config.slug) and config.hipRoll then
 			function weapon:applyOffsetToVM()
 				baseclass.Get("cw_base").applyOffsetToVM(self)
 
