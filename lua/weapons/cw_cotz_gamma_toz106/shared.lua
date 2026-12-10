@@ -1,4 +1,5 @@
 AddCSLuaFile()
+AddCSLuaFile("cotz_gamma/ads_recoil.lua")
 AddCSLuaFile("cotz_gamma/draw_ready_times.lua")
 
 local MODEL_PATH = "models/cotz/gamma/toz106/"
@@ -167,3 +168,5 @@ function SWEP:fireAnimFunc()
 	local sequence = aim and (last and "fire_aim_empty" or "fire_aim") or (last and "fire_empty" or "fire")
 	self:sendWeaponAnim(sequence, self.FireAnimSpeed)
 end
+
+include("cotz_gamma/ads_recoil.lua")(SWEP)

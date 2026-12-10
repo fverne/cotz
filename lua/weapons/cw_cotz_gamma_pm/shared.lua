@@ -1,6 +1,7 @@
 AddCSLuaFile()
 AddCSLuaFile("cl_hands.lua")
 AddCSLuaFile("cotz_gamma/ammo.lua")
+AddCSLuaFile("cotz_gamma/ads_recoil.lua")
 AddCSLuaFile("cotz_gamma/draw_ready_times.lua")
 
 local SOUND_PATH = "cotz/gamma/pm/"
@@ -151,3 +152,5 @@ function SWEP:fireAnimFunc()
 	local sequence = aim and (last and "fire_aim_empty" or "fire_aim") or (last and "fire_dry" or "fire")
 	self:sendWeaponAnim(sequence, self.FireAnimSpeed)
 end
+
+include("cotz_gamma/ads_recoil.lua")(SWEP)

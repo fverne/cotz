@@ -94,6 +94,7 @@ AddCSLuaFile("cotz/attachment_policy.lua")
 AddCSLuaFile("cotz/firearm_spawnmenu.lua")
 AddCSLuaFile("cotz/weapon_attachment_profiles.lua")
 AddCSLuaFile("cotz_gamma/attachment_mounts.lua")
+AddCSLuaFile("cotz_zona/attachment_mounts.lua")
 AddCSLuaFile("cotz_gamma/model_variants.lua")
 AddCSLuaFile("cotz/weapon_attachment_poses.lua")
 AddCSLuaFile("cotz/optic_apertures.lua")
@@ -326,7 +327,7 @@ SWEP.DeployTime = 1
 -- The engine deploy locks attacks on the client for the weapon's current sequence divided by the deploy speed.
 -- Models without an ACT_VM_DRAW sequence fall back to their idle loop (7s on the VSS, 1.75s at the default 4).
 -- CW times its own deploy, so a high speed leaves the engine lock negligible.
-SWEP.m_WeaponDeploySpeed = 1000
+SWEP.m_WeaponDeploySpeed = 12
 SWEP.Shots = 1
 SWEP.Shots_Base = 1
 SWEP.FromActionToNormalWait = 0

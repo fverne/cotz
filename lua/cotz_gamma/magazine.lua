@@ -2,11 +2,13 @@ AddCSLuaFile("cotz_gamma/categories.lua")
 AddCSLuaFile("cotz_gamma/actions.lua")
 AddCSLuaFile("cotz_gamma/ammo.lua")
 AddCSLuaFile("cotz_gamma/model_setup.lua")
+AddCSLuaFile("cotz_gamma/ads_recoil.lua")
 
 local weaponCategory = include("cotz_gamma/categories.lua")
 local applyAction = include("cotz_gamma/actions.lua")
 local applyAmmoVariants = include("cotz_gamma/ammo.lua")
 local applyModels = include("cotz_gamma/model_setup.lua")
+local applyAdsRecoil = include("cotz_gamma/ads_recoil.lua")
 
 local ANIMATIONS = {
 	idle = "idle",
@@ -128,6 +130,8 @@ return function(weapon, config)
 	function weapon:fireAnimFunc()
 		self:sendWeaponAnim(self.dt.State == CW_AIMING and "fire_aim" or "fire", self.FireAnimSpeed)
 	end
+
+	applyAdsRecoil(weapon)
 
 	if CLIENT then
 		weapon.IronsightPos = config.aimPos

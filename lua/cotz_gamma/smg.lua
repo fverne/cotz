@@ -1,10 +1,12 @@
 AddCSLuaFile("cotz_gamma/categories.lua")
 AddCSLuaFile("cotz_gamma/ammo.lua")
 AddCSLuaFile("cotz_gamma/model_setup.lua")
+AddCSLuaFile("cotz_gamma/ads_recoil.lua")
 
 local weaponCategory = include("cotz_gamma/categories.lua")
 local applyAmmoVariants = include("cotz_gamma/ammo.lua")
 local applyModels = include("cotz_gamma/model_setup.lua")
+local applyAdsRecoil = include("cotz_gamma/ads_recoil.lua")
 
 -- Sound levels (dB) of COTZ's other CW weapons, so GAMMA shots carry as far; suppressed shots carry less far.
 local FIRE_SOUND_LEVEL = 105
@@ -101,6 +103,8 @@ return function(weapon, config)
 	function weapon:fireAnimFunc()
 		self:sendWeaponAnim(self.dt.State == CW_AIMING and "fire_aim" or "fire", self.FireAnimSpeed)
 	end
+
+	applyAdsRecoil(weapon)
 
 	if CLIENT then
 		weapon.IronsightPos = config.aimPos

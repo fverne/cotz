@@ -81,6 +81,7 @@ function SWEP:_attach(cur, curPos, inherit)
 				self.AimPos = self[att.aimPos[1]]
 				self.AimAng = self[att.aimPos[2]]
 				self.ZoomAmount = att.FOVModifier or self.ZoomAmount
+				self.cotzSightMagnification = self:GetCotzAttachmentMagnification(att)
 
 				--if the current attachment has backup sights, we can swap to them
 
@@ -162,6 +163,7 @@ function SWEP:resetPostDetach(att, attCategory)
 	if att.isSight then
 		self.ZoomAmount = self.ZoomAmount_Orig
 		self.cotzAimModel = nil
+		self.cotzSightMagnification = nil
 		self.reticleFunc = nil
 		self.renderTargetFunc = nil
 

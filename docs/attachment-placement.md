@@ -87,6 +87,14 @@ rolled into position. Otherwise CW uses the weapon's authored `SightBackUpPos` w
 fallback adds 45° of roll to the iron-sight pose and shifts the gun aside so the player can see
 past the scope. It uses the mounted optic's bounds to allow extra room for wider housings.
 
+Magnified sights lower the mouse sensitivity while aiming. `SWEP:GetCotzScopeSensitivity()`
+(`cl_cotzintegratedscope.lua`) returns `1 / sqrt(magnification)`, not below 0.1, and `cl_calcview.lua` uses it in place of the
+generic zoom-based reduction. An integrated scope uses its `CotzFixedScope.zoom` or `AnomalyScopeZoom`, overlay or
+render target alike. A mounted optic uses `att.magnification` or the magnification its description states ("Provides 4x
+magnification.", "Magnification: 4.0x"); an optic's own `OverrideAimMouseSens` applies when it is lower, except the generated
+`1 / magnification`, which this curve replaces. Iron sights,
+red dots and the backup aim keep full sensitivity.
+
 GAMMA firearm weights, magazine capacities and fire rates follow the enabled GAMMA configuration
 where the source data resolves. Burst overrides apply only in their configured selector mode,
 and CW applies fire-delay modifiers to those rates as well. The source
