@@ -85,7 +85,8 @@ savedProgress.lines[retainedSuit] = {
 savedProgress.lines[retiredStock] = {active = true, complexData = {value_bolts = 1}}
 ix.progression.SetCharacterProgression(returningSuitOwner, savedProgress)
 ix.progression.AssignActiveRequirements(returningSuitOwner)
-check(ix.progression.IsActive(returningSuitOwner, retainedSuit), "saved unfinished suits no longer wait for stock")
+check(ix.progression.IsCompleted(returningSuitOwner, retainedSuit),
+	"saved suits no longer wait for stock and complete when credit meets the lower target")
 check(ix.progression.GetComplexProgressionValue(returningSuitOwner, retainedSuit).value_nuts == 1,
 	"retained suits preserve partial contributions")
 check(not ix.progression.definitions[retiredStock]

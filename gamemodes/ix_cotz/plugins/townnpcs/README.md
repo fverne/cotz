@@ -20,7 +20,7 @@ A personal room claim completes step 01 with its free starter crate. The first i
 container at each later level completes that local milestone and opens the next crate level. Crafting
 pays the full cost; installation has no second cash charge. Old saved unfinished supply requests remain
 an alternative completion route with their choices and contributions retained. New hideout requests do
-not assign duplicate supply deliveries. Other contact deliveries retain their existing multipliers.
+not assign duplicate supply deliveries.
 
 The squad leader's hideout-properties setting permits treasury-first squad crate/prop funding, with
 the managing character paying any remainder. It defaults off. Squad crafting follows the crafter's
@@ -68,12 +68,12 @@ connected chain are category-only; shared labels do not join independent capacit
 inherit the following unlock's position and always use category
 totals. Later ordinary requests use a specific-item final slot with category totals in earlier slots.
 One-step branches stay category-only. See the [mode and migration policy](../../../../docs/npc-overhaul/progression-overhaul.md#category-totals-and-specific-requests).
-Category requests now save 3–4 accepted item types per character, allowing any mixture. New totals
-require at least 3–4 supply batches. Three nuts or four bolts count as one batch; category offers
+Category requests save 3–4 accepted item types per character, allowing any mixture. The slot's
+`quantity` sets the number of supply batches. Three nuts or four bolts count as one batch. Category offers
 always contain both fasteners or neither. Other quantity-bearing valuables use their natural spawn
 minimum. Specific requests display raw quantities after batch scaling. Catalogue pools may overlap;
 the saved accepted subsets do not. `settings.progressionCategoryChoices` configures the subset range.
-Mode version 2 replaces old full-category lists once and raises outstanding category totals below three.
+Mode version 2 replaces old full-category lists once.
 Canonical keys, delivered credit and money remain; fulfilled categories, completed milestones and old
 specific targets are retained. Choices and batch costs are unaffected by subsequent definition edits. Dialogue, journal search and
 inventory highlights use the saved choices. Restart map servers together; do not reset saves or run FTS.
@@ -87,7 +87,7 @@ locally; later low-quantity slots gradually allow Swamps/Garbage, Waystation and
 Swamps branches keep their first two original milestones and all work below 45% fully Swamps-obtainable,
 including stock preparation. Valid saved requests are not rerolled to impose the new specialties. Requests use valuables and artifacts, except for the initial hideout tool hand-ins. Completion pays accumulated hand-in
 value at 60%, with no flat cash. Stock bonuses increase personal capacity and add the capacity increase to current stock once, preserving any existing deficit.
-Ledger uses 3× difficulty. Policy 4 converts outstanding invalid or out-of-region saved inputs while preserving credited
+Ledger uses 3× difficulty for specific-item slots and applicable milestones. Policy 4 converts outstanding invalid or out-of-region saved inputs while preserving credited
 contributions and completed unlocks. Inserted stages gate unfinished unlocks; Mute's redundant directory
 maintenance is removed. See the authoritative guide for regional thresholds and save handling.
 Old Timer now unlocks Cutlery before Cleaning kit, followed by Shovel. Existing completed unlocks remain saved.
@@ -99,8 +99,8 @@ contact difficulty multipliers. Existing rooms/upgrades remain saved and usable.
 Haggler's first four weapon unlocks and their two stock intermissions request ordinary shop supplies
 from regular Swamps loot: workshop consumables, adhesives and cleaning supplies. The generator reads
 `progressionIdentity.opening` for these opening categories; later requests retain his resale specialty.
-Their mode version 3 refreshes unfinished saved categories once, preserving targets, delivered units,
-earned credit and completed unlocks. Subsequent assignments keep their saved choices.
+Their mode version 3 refreshes unfinished saved categories once, preserving delivered units, earned
+credit and completed unlocks. Subsequent assignments keep their saved choices.
 All progression briefings in the dialogue menu include assigned item names and remaining quantities.
 Stock-capacity milestones use "<item> stock increase" as their title in dialogue and the progression menu.
 
@@ -306,8 +306,8 @@ starting-supply and reward-allocation descriptions below. The optional workbook 
 There are 25 finite contact trees and 600 active milestones. The Original and Arena Master remain
 contacts with ordinary work, but neither has finite progression or progression purchase routes.
 
-Concrete contacts declare `difficultyMultiplier`. Compilation multiplies delivery quantities and
-cumulative job targets, rounding up to whole units. Field milestones require that many separate trips.
+Concrete contacts declare `difficultyMultiplier`. Compilation multiplies specific-item delivery
+quantities and cumulative job targets, rounding up to whole units. Field milestones require that many separate trips.
 Repeatable job quantities, combat strength, recording duration, cash and item prices are unchanged.
 Existing assigned requirements and partial contributions keep their saved values. Completed milestones
 remain completed. Commission counts and pending completion values are saved with the existing claim journal.
@@ -654,6 +654,19 @@ See the jobsystem README for budgets, bonus banking, gate rules and claim recove
 Spoken task text stays in the contact's dialogue and progression fields. step.objective separately
 explains the actual field interaction. Mute communicates through written lists and gestures.
 Flavour stays under **Can I ask you something?**; actions and services stay at the root.
+
+### Changing a category hand-in
+
+Find the delivery by its stable step ID in `definitions/sh_<contact>.lua`. Edit the slot in
+`step.requirements`. In a category slot (`mode = "any"`), set `quantity = 2` for exactly two
+batches with the usual 3–4 accepted item types. The quantity is independent of the contact's
+difficulty multiplier and the number of accepted types. Each accepted item keeps its own batch size.
+
+Lowering `quantity` also lowers matching unfinished targets on active requests at character load.
+Keep the affected slots in the same positions and keep their pool IDs to apply the reduction to
+saved requests. Players keep their accepted choices, batch sizes, delivered credit, and accrued
+rewards. If that credit meets all targets, the delivery completes and pays through the usual
+progression path. Higher quantities apply to new assignments.
 
 ### FTS delivery balance
 

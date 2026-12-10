@@ -41,10 +41,14 @@ for slug, contact in pairs(ix.townNPCs.contacts) do
 				"cross-branch prerequisites belong to the explicitly linked contacts")
 		end
 		for index, slot in ipairs(step.requirements) do
-			local quantity = step.id == "v3/hideout/access" and 1
-				or math.ceil(slot.quantity * contact.difficultyMultiplier)
+			local quantity = math.ceil(slot.quantity * contact.difficultyMultiplier)
+			if step.id == "v3/hideout/access" then
+				quantity = 1
+			elseif slot.mode == "any" and not step.hideoutLevel then
+				quantity = slot.quantity
+			end
 			check(ix.progression.definitions[id].requirementSlots[index].quantity
-				== quantity, "delivery effort scales once while initial access takes exactly one tool")
+				== quantity, "category delivery targets use authored quantities and initial access takes one tool")
 		end
 	end
 	for _, item in ipairs(contact.supplies) do

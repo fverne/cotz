@@ -73,6 +73,22 @@ class ProgressionExpansionTests(unittest.TestCase):
         self.assertEqual(actual, {key: value for key, value in expected.items()
                                   if key not in MERGED_FIREARM_STOCK_STEPS})
 
+    def test_exact_stock_batch_target_survives_regeneration(self):
+        data = deepcopy(self.data)
+        stock_id = "v3/sidearms/beretta92/stock"
+
+        def find_step():
+            return next(step for step in data["contacts"]["gasket"]["progression"] if step["id"] == stock_id)
+
+        step = find_step()
+        step["requirements"][0].update(quantity=2, exactBatches=True)
+        expansion.expand_contacts(data["contacts"])
+        sources = expansion.build_sources(data, self.rates, self.families)
+        expansion.author_requirements(data, self.rates, sources)
+        step = find_step()
+        self.assertEqual(step["requirements"][0]["quantity"], 2)
+        self.assertTrue(step["requirements"][0]["exactBatches"])
+
     def test_technut_suit_route_survives_regeneration_without_intermissions(self):
         contacts = deepcopy(self.data["contacts"])
         expected = deepcopy(contacts["technut"]["progression"])

@@ -116,11 +116,16 @@ function PLUGIN:BuildProgressions()
 			if step.kind == "delivery" then
 				definition.requirementSlots = {}
 				for _, slot in ipairs(step.requirements) do
+					local exactBatches = slot.exactBatches
+					if exactBatches == nil and slot.mode == "any" and definition.categoryChoiceRange
+						and not definition.hideoutLevel then
+						exactBatches = true
+					end
 					-- Initial access takes one tool regardless of the contact's delivery difficulty.
-					local quantity = step.id == "v3/hideout/access" and slot.quantity
+					local quantity = (exactBatches or step.id == "v3/hideout/access") and slot.quantity
 						or self:ScaleProgressionEffort(contact, slot.quantity)
 					definition.requirementSlots[#definition.requirementSlots + 1] = {
-						pool = slot.pool, quantity = quantity, mode = slot.mode,
+						pool = slot.pool, quantity = quantity, mode = slot.mode, exactBatches = exactBatches,
 					}
 				end
 			else

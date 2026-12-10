@@ -37,6 +37,17 @@ check(contacts == 25 and branches == 54, "all finite town contacts and independe
 ix.progression.AuditDefinitions()
 local fresh = context.fixture.character()
 ix.progression.AssignActiveRequirements(fresh)
+local headlamp = ix.townNPCs:StepID("atlas", "v3/headlamp/headlamp")
+local headlampLine = ix.progression.GetLine(fresh, headlamp)
+local headlampKey = headlampLine.selections[1].item
+check(headlampLine.requirements[headlampKey] == 1 and #headlampLine.selections[1].choices >= 3,
+	"Atlas's one-batch headlamp request still offers several accepted item types")
+local record = ix.progression.GetCharacterProgression(fresh)
+record.lines[headlamp].requirements[headlampKey] = 3
+ix.progression.SetCharacterProgression(fresh, record)
+ix.progression.InitializeCharacterProgression(fresh)
+check(ix.progression.GetLine(fresh, headlamp).requirements[headlampKey] == 1,
+	"character loading lowers Atlas's previously assigned three-batch headlamp request")
 local mail = ix.townNPCs:StepID("technut", "v3/suits/suit_mailjacket")
 local line = ix.progression.GetLine(fresh, mail)
 check(line.selections[1].mode == "any" and #line.selections[1].choices > 1,
@@ -44,4 +55,12 @@ check(line.selections[1].mode == "any" and #line.selections[1].choices > 1,
 for _, itemID in ipairs(line.selections[1].choices) do
 	check(not itemID:match("^value_techtool_"), "introductory workshop stock avoids rare toolbox requirements")
 end
+local brass = ix.townNPCs.contacts.brass
+local firstStep = brass.progression[1]
+firstStep.requirements[1].quantity = 2
+ix.townNPCs:BuildProgressions()
+local exact = ix.progression.definitions[ix.townNPCs:StepID("brass", firstStep.id)]
+check(brass.difficultyMultiplier == 2 and exact.requirementSlots[1].quantity == 2
+	and exact.requirementSlots[1].exactBatches,
+	"the compiler carries the exact target through without contact difficulty scaling")
 print("PASS: " .. checks .. " compiled town requirement mode checks")
