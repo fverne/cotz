@@ -13,7 +13,7 @@ ITEM.overlayPath = "vgui/overlays/hud_sci"
 ITEM.weight = 3.900
 ITEM.newSkin = 2
 
-ITEM.price = 143000
+ITEM.price = 157300
 ITEM.repairCost = ITEM.price/100*1 -- cost to repair from 0% durability
 ITEM.fullRepairCost = 9160
 
