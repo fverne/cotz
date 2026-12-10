@@ -66,9 +66,6 @@ include("cotz_zona/magazine.lua")(SWEP, {
 	backupAimPos = Vector(-3.5464, -0.2952, -0.5812),
 	backupAimAng = Vector(4.0954, -0.575, -39.62),
 	backupSights = {
-		md_aimpoint = {Vector(-3.5464, -0.2952, -0.5812), Vector(4.0954, -0.575, -39.62)},
-		md_cmore = {Vector(-3.5464, -0.2952, -0.5812), Vector(4.0954, -0.575, -39.62)},
-		md_eotech = {Vector(-3.5464, -0.2952, -0.5812), Vector(4.0954, -0.575, -39.62)},
 		md_gamma_0kp2 = {Vector(-3.5464, -0.2952, -0.5812), Vector(4.0954, -0.575, -39.62)},
 		md_gamma_ekp8_18 = {Vector(-3.5464, -0.2952, -0.5812), Vector(4.0954, -0.575, -39.62)},
 		md_gamma_he510 = {Vector(-3.5464, -0.2952, -0.5812), Vector(4.0954, -0.575, -39.62)},
@@ -76,5 +73,11 @@ include("cotz_zona/magazine.lua")(SWEP, {
 		md_gamma_leupold = {Vector(-3.5464, -0.2952, -0.5812), Vector(4.0954, -0.575, -39.62)},
 		md_gamma_mepro = {Vector(-3.5464, -0.2952, -0.5812), Vector(4.0954, -0.575, -39.62)},
 		md_gamma_point_aimpro = {Vector(-3.5464, -0.2952, -0.5812), Vector(4.0954, -0.575, -39.62)},
+		md_zona_ac10632 = {Vector(-3.5464, -0.2952, -0.5812), Vector(4.0954, -0.575, -39.62)},
+		md_zona_aimpoint = {Vector(-3.5464, -0.2952, -0.5812), Vector(4.0954, -0.575, -39.62)},
+		md_zona_cmore = {Vector(-3.5464, -0.2952, -0.5812), Vector(4.0954, -0.575, -39.62)},
+		md_zona_compm4s = {Vector(-3.5464, -0.2952, -0.5812), Vector(4.0954, -0.575, -39.62)},
+		md_zona_e0t2 = {Vector(-3.5464, -0.2952, -0.5812), Vector(4.0954, -0.575, -39.62)},
+		md_zona_eot = {Vector(-3.5464, -0.2952, -0.5812), Vector(4.0954, -0.575, -39.62)},
 	},
 })

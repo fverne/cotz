@@ -246,19 +246,19 @@ legacy.simple = true
 renderScene(origin, angles, 75)
 assert(draws == 3 and attachmentLens.base:GetName() == "cw2/gui/lense")
 
--- Magnified optics lower the mouse sensitivity to 1/sqrt(zoom); irons and red dots keep it.
+-- Magnified optics lower the mouse sensitivity to 1/zoom; irons and red dots keep it.
 local function sensitivity(fields)
 	return setmetatable(fields, {__index = SWEP}):GetCotzScopeSensitivity()
 end
 local irons = {}
 assert(sensitivity({AimPos = irons, CurIronsightPos = irons}) == nil)
 assert(sensitivity({AimPos = irons, ActualSightPos = irons, cotzSightMagnification = 1}) == nil)
-assert(sensitivity({AimPos = irons, ActualSightPos = irons, cotzSightMagnification = 4}) == 0.5)
-assert(sensitivity({AimPos = irons, ActualSightPos = irons, cotzSightMagnification = 100}) == 0.1)
+assert(sensitivity({AimPos = irons, ActualSightPos = irons, cotzSightMagnification = 4}) == 0.25)
+assert(sensitivity({AimPos = irons, ActualSightPos = irons, cotzSightMagnification = 20}) == 0.1)
 assert(sensitivity({AimPos = {}, ActualSightPos = irons, cotzSightMagnification = 4}) == nil, "backup irons keep full sensitivity")
 local fixed = {}
 local kar98 = {AimPos = fixed, CurIronsightPos = fixed, AnomalyState = {}, cotzIntegratedScope = {zoom = 5, overlay = false}}
-assert(math.abs(sensitivity(kar98) - 5 ^ -0.5) < 1e-9, "a render-target integrated scope slows the mouse by its zoom")
+assert(sensitivity(kar98) == 0.2, "a render-target integrated scope slows the mouse by its zoom")
 
 local function magnification(description)
 	return SWEP:GetCotzAttachmentMagnification({description = description})

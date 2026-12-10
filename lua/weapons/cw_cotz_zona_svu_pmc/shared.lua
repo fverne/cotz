@@ -85,8 +85,6 @@ include("cotz_zona/magazine.lua")(SWEP, {
 	backupAimPos = Vector(-5.3808, -3.1821, 1.0427),
 	backupAimAng = Vector(0.5763, -0.9311, -42.9745),
 	backupSights = {
-		cw_anomaly_1p29 = {Vector(-5.3808, -3.1821, 1.0427), Vector(0.5763, -0.9311, -42.9745)},
-		md_acog = {Vector(-5.3808, -3.1821, 1.0427), Vector(0.5763, -0.9311, -42.9745)},
 		md_gamma_1p59 = {Vector(-5.3808, -3.1821, 1.0427), Vector(0.5763, -0.9311, -42.9745)},
 		md_gamma_1pn93 = {Vector(-5.3808, -3.1821, 1.0427), Vector(0.5763, -0.9311, -42.9745)},
 		md_gamma_gauss_sight = {Vector(-5.3808, -3.1821, 1.0427), Vector(0.5763, -0.9311, -42.9745)},
@@ -95,6 +93,9 @@ include("cotz_zona/magazine.lua")(SWEP, {
 		md_gamma_pn23 = {Vector(-5.3808, -3.1821, 1.0427), Vector(0.5763, -0.9311, -42.9745)},
 		md_gamma_posp = {Vector(-5.3808, -3.1821, 1.0427), Vector(0.5763, -0.9311, -42.9745)},
 		md_gamma_specter = {Vector(-5.3808, -3.1821, 1.0427), Vector(0.5763, -0.9311, -42.9745)},
-		md_pso1 = {Vector(-5.3808, -3.1821, 1.0427), Vector(0.5763, -0.9311, -42.9745)},
+		md_zona_1p29 = {Vector(-5.3808, -3.1821, 1.0427), Vector(0.5763, -0.9311, -42.9745)},
+		md_zona_acog = {Vector(-5.3808, -3.1821, 1.0427), Vector(0.5763, -0.9311, -42.9745)},
+		md_zona_ps01 = {Vector(-5.3808, -3.1821, 1.0427), Vector(0.5763, -0.9311, -42.9745)},
+		md_zona_pso2 = {Vector(-5.3808, -3.1821, 1.0427), Vector(0.5763, -0.9311, -42.9745)},
 	},
 })

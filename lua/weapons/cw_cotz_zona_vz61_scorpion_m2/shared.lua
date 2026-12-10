@@ -60,8 +60,8 @@ include("cotz_zona/magazine.lua")(SWEP, {
 	backupAimAng = Vector(0.5367, -0.6027, -37.6181),
 	backupSights = {
 		md_gamma_d0cter = {Vector(-1.4601, 0.7622, -0.8076), Vector(0.5367, -0.6027, -37.6181)},
-		md_microt1 = {Vector(-1.4601, 0.7622, -0.8076), Vector(0.5367, -0.6027, -37.6181)},
-		md_reflex = {Vector(-1.4601, 0.7622, -0.8076), Vector(0.5367, -0.6027, -37.6181)},
-		md_rmr = {Vector(-1.4601, 0.7622, -0.8076), Vector(0.5367, -0.6027, -37.6181)},
+		md_zona_aim_low = {Vector(-1.4601, 0.7622, -0.8076), Vector(0.5367, -0.6027, -37.6181)},
+		md_zona_deltapoint = {Vector(-1.4601, 0.7622, -0.8076), Vector(0.5367, -0.6027, -37.6181)},
+		md_zona_rmr = {Vector(-1.4601, 0.7622, -0.8076), Vector(0.5367, -0.6027, -37.6181)},
 	},
 })

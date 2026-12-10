@@ -1,6 +1,11 @@
 AddCSLuaFile("cotz_gamma/attachment_definitions.lua")
+AddCSLuaFile("cotz_zona/attachment_definitions.lua")
 
 local DEFINITIONS = include("cotz_gamma/attachment_definitions.lua")
+-- ZONA's own sights (cotz_assets tools/zona_weapons/zona_optic_items.py) register the same way.
+for _, definition in ipairs(include("cotz_zona/attachment_definitions.lua")) do
+	DEFINITIONS[#DEFINITIONS + 1] = definition
+end
 local BASE_SCOPE_FOV = 90
 local BASE_OPTIC_ZOOM = 15
 local BASE_RETICLE = "cw2/reticles/scope_leo"

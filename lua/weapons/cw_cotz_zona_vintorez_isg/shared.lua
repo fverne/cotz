@@ -73,7 +73,6 @@ include("cotz_zona/magazine.lua")(SWEP, {
 	},
 	scope = {zoom = 1, reticle = "models/cotz/zona/vintorez_isg/cotz/reticle"},
 	backupSights = {
-		md_acog = {Vector(-3.643, -1.1685, 1.346), Vector(-0.0992, -1.1947, -44.8666)},
 		md_gamma_1p59 = {Vector(-3.7745, -1.168, 1.3657), Vector(-0.0991, -1.1542, -44.8671)},
 		md_gamma_1pn93 = {Vector(-3.7916, -0.7252, 1.5671), Vector(-0.0992, -1.1947, -44.8666)},
 		md_gamma_1pn93n2_1gs = {Vector(-3.8869, -1.1048, 1.2512), Vector(-0.0584, -1.0733, -44.8683)},
@@ -83,6 +82,8 @@ include("cotz_zona/magazine.lua")(SWEP, {
 		md_gamma_pn23 = {Vector(-3.7622, -1.0303, 1.5155), Vector(-0.0789, -1.1745, -44.867)},
 		md_gamma_posp = {Vector(-3.9694, -1.171, 1.3931), Vector(-0.0991, -1.1542, -44.8671)},
 		md_gamma_specter = {Vector(-3.478, -1.1605, 0.9817), Vector(-0.0992, -1.1947, -44.8666)},
-		md_pso1 = {Vector(-3.9694, -1.171, 1.3931), Vector(-0.0991, -1.1542, -44.8671)},
+		md_zona_acog = {Vector(-3.643, -1.1685, 1.346), Vector(-0.0992, -1.1947, -44.8666)},
+		md_zona_ps01 = {Vector(-3.9694, -1.171, 1.3931), Vector(-0.0991, -1.1542, -44.8671)},
+		md_zona_pso2 = {Vector(-3.7745, -1.168, 1.3657), Vector(-0.0991, -1.1542, -44.8671)},
 	},
 })

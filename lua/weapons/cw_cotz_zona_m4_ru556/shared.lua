@@ -80,9 +80,6 @@ include("cotz_zona/magazine.lua")(SWEP, {
 	},
 	scope = {zoom = 1, reticle = "models/cotz/zona/m4_ru556/cotz/reticle"},
 	backupSights = {
-		md_acog = {Vector(-3.3241, 1.0511, 0.8222), Vector(0, 0, -41.253)},
-		md_cmore = {Vector(-3.2667, -0.9843, 0.8908), Vector(0, 0, -41.253)},
-		md_eotech = {Vector(-3.2667, -0.9843, 0.8908), Vector(0, 0, -41.253)},
 		md_gamma_0kp2 = {Vector(-3.2667, -0.9843, 0.8908), Vector(0, 0, -41.253)},
 		md_gamma_ekp8_18 = {Vector(-3.2667, -0.9843, 0.8908), Vector(0, 0, -41.253)},
 		md_gamma_gauss_sight = {Vector(-3.3137, -0.1415, 0.8279), Vector(0, 0, -41.253)},
@@ -91,6 +88,12 @@ include("cotz_zona/magazine.lua")(SWEP, {
 		md_gamma_marchf = {Vector(-3.308, 0.3432, 0.8339), Vector(0, 0, -41.253)},
 		md_gamma_mepro = {Vector(-3.2667, -0.9843, 0.8908), Vector(0, 0, -41.253)},
 		md_gamma_pn23 = {Vector(-3.3304, 2.0028, 0.8055), Vector(0, 0, -41.253)},
+		md_gamma_point_aimpro = {Vector(-3.2667, -0.9843, 0.8908), Vector(0, 0, -41.253)},
 		md_gamma_specter = {Vector(-3.3154, 0.0206, 0.8259), Vector(0, 0, -41.253)},
+		md_zona_acog = {Vector(-3.3241, 1.0511, 0.8222), Vector(0, 0, -41.253)},
+		md_zona_cmore = {Vector(-3.2667, -0.9843, 0.8908), Vector(0, 0, -41.253)},
+		md_zona_compm4s = {Vector(-3.2667, -0.9843, 0.8908), Vector(0, 0, -41.253)},
+		md_zona_e0t2 = {Vector(-3.2667, -0.9843, 0.8908), Vector(0, 0, -41.253)},
+		md_zona_eot = {Vector(-3.2667, -0.9843, 0.8908), Vector(0, 0, -41.253)},
 	},
 })

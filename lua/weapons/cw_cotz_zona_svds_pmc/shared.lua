@@ -73,11 +73,11 @@ include("cotz_zona/magazine.lua")(SWEP, {
 	},
 	scope = {zoom = 1, reticle = "models/cotz/zona/svds_pmc/cotz/reticle"},
 	backupSights = {
-		md_acog = {Vector(-3.9391, 0.1356, 0.6487), Vector(0.8066, -3.5237, -45.1696)},
 		md_gamma_gauss_sight = {Vector(-3.9468, 0.1348, 0.6293), Vector(0.8369, -3.5194, -45.1708)},
 		md_gamma_leupold = {Vector(-3.9538, 0.1347, 0.622), Vector(0.8369, -3.5194, -45.1708)},
 		md_gamma_marchf = {Vector(-3.9508, 0.1345, 0.6309), Vector(0.8369, -3.5194, -45.1708)},
 		md_gamma_pn23 = {Vector(-3.951, 0.1247, 0.9269), Vector(0.8369, -3.5194, -45.1708)},
 		md_gamma_specter = {Vector(-3.9553, 0.1347, 0.618), Vector(0.8369, -3.5194, -45.1708)},
+		md_zona_acog = {Vector(-3.9391, 0.1356, 0.6487), Vector(0.8066, -3.5237, -45.1696)},
 	},
 })

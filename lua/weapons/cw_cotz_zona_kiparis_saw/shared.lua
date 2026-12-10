@@ -58,6 +58,6 @@ include("cotz_zona/magazine.lua")(SWEP, {
 	emptyReload = 3,
 	readyTimes = {draw = 0.3},
 	backupSights = {
-		md_acog = {Vector(-3.7648, -2.4066, 0.414), Vector(5.6685, 0.099, -42.6755)},
+		md_zona_acog = {Vector(-3.7648, -2.4066, 0.414), Vector(5.6685, 0.099, -42.6755)},
 	},
 })

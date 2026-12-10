@@ -64,5 +64,6 @@ include("cotz_zona/magazine.lua")(SWEP, {
 	backupSights = {
 		md_gamma_mark8_rmr = {Vector(-3.4602, 1.7585, 1.029), Vector(-0.0475, -0.9052, -44.6867)},
 		md_gamma_spec_alt = {Vector(-3.4539, 1.4512, 0.792), Vector(-0.0429, -0.9055, -44.9731)},
+		md_zona_triji = {Vector(-3.4318, 1.633, 0.7973), Vector(-0.0429, -0.9055, -44.9731)},
 	},
 })
