@@ -1,7 +1,7 @@
 AddCSLuaFile()
-AddCSLuaFile("cotz_gamma/magazine.lua")
+AddCSLuaFile("cotz_weapons/firearm.lua")
 
-include("cotz_gamma/magazine.lua")(SWEP, {
+include("cotz_weapons/firearm.lua")(SWEP, {
 	slug = "tt33_tt_upgr_kit",
 	name = "Mangun's TT-33",
 	author = table.concat({

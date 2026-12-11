@@ -499,21 +499,21 @@ PLUGIN:Register("carbon", {
 		{
 			id = "v3/ap-ammo/145x114ap",
 			branch = "ap-ammo",
-			name = "14.5x114mm B-32",
+			name = "12.7x99mm M2 AP",
 			kind = "delivery",
 			requires = {"v3/ap-ammo/57x28ap"},
 			crossRequires = {
 				{contact = "brass", step = "v3/hp-ammo/145x114hp"},
 			},
-			briefing = "The final exchange is for the 14.5 armour-piercing load. Complete this technical-record delivery first. Afterwards two standard boxes' worth of regular 14.5 pay for one special box. Finishing a long set of agreements is satisfying; I will try not to bury that observation beneath another question about the papers.",
-			completion = "The 14.5 AP barter is open. That's the exchange line complete, at two regular boxes' worth per special box. Thank you for the deliveries.",
+			briefing = "The final exchange is for the 12.7x99 armour-piercing load. Complete this technical-record delivery first. Afterwards two standard boxes' worth of regular 12.7x99 pay for one special box. Finishing a long set of agreements is satisfying; I will try not to bury that observation beneath another question about the papers.",
+			completion = "The 12.7x99 AP barter is open. That's the exchange line complete, at two regular boxes' worth per special box. Thank you for the deliveries.",
 			requirements = {
 				{pool = "town_expansion_5eeeea7bc9ae", quantity = 4, mode = "any"},
 				{pool = "town_expansion_09610a098c14", quantity = 3, mode = "any"},
 				{pool = "town_expansion_c368aedd068c", quantity = 2, mode = "any"},
 				{pool = "town_expansion_fc09dd38d32c", quantity = 1, mode = "random"},
 			},
-			ammoExchange = {boxes = 2, input = "145x114", output = "145x114ap"},
+			ammoExchange = {boxes = 2, input = "127x99", output = "127x99ap"},
 			branchIndex = 19,
 			branchLength = 19,
 			acquisitionMaps = {

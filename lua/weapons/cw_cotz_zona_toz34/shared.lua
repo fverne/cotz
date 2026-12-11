@@ -1,7 +1,8 @@
 AddCSLuaFile()
-AddCSLuaFile("cotz_zona/magazine.lua")
+AddCSLuaFile("cotz_weapons/firearm.lua")
+AddCSLuaFile("cotz_gamma/double_barrel.lua")
 
-include("cotz_zona/magazine.lua")(SWEP, {
+include("cotz_weapons/firearm.lua")(SWEP, {
 	slug = "toz34",
 	pack = "zona",
 	category = "ZONA Weapons (12 Gauge)",
@@ -26,14 +27,14 @@ include("cotz_zona/magazine.lua")(SWEP, {
 		Recoil = 4.7,
 		HipSpread = 0.06,
 		AimSpread = 0.006,
-		VelocitySensitivity = 6,
+		VelocitySensitivity = 7,
 		MaxSpreadInc = 0.4,
 		SpreadPerShot = 0.3,
 		SpreadCooldown = 0.2,
 		WearDamage = 0.33,
 		WearEffect = 0.005,
 		Chamberable = false,
-		ClumpSpread = 0.0425,
+		ClumpSpread = 0.035,
 	},
 	primary = {
 		ClipSize = 2,
@@ -41,7 +42,7 @@ include("cotz_zona/magazine.lua")(SWEP, {
 		Automatic = false,
 		Ammo = "12 Gauge",
 	},
-	fireModes = {"break"},
+	fireModes = {"break", "2burst"},
 	fov = 73.5,
 	muzzleEffect = "muzzleflash_m3",
 	shell = "shotshell",
@@ -84,3 +85,5 @@ include("cotz_zona/magazine.lua")(SWEP, {
 		reload_empty = "reload_empty",
 	},
 })
+
+include("cotz_gamma/double_barrel.lua")(SWEP)

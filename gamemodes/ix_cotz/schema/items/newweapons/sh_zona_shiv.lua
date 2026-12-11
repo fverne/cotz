@@ -6,7 +6,7 @@ ITEM.category = "ZONA Weapons (7.62x54mmR)"
 ITEM.model = "models/cotz/zona/shiv/w_shiv.mdl"
 
 ITEM.price = 7350
-ITEM.width = 3
+ITEM.width = 6
 ITEM.height = 1
 ITEM.unloadedweight = 2
 ITEM.bulletweight = 0.022

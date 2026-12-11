@@ -2,7 +2,7 @@ ITEM.name = "DVL-10 M1 Saboteur"
 ITEM.description = "A bolt-action sniper rifle chambered for .338 Lapua."
 ITEM.longdesc = "A modular bolt-action rifle built to be compact for its class. The Saboteur configuration carries its suppressor and long-range cartridge for work where the shooter would rather not be located."
 ITEM.model = "models/cotz/gamma/world/w_dvl10_m1.mdl"
-ITEM.class = "cw_trg42"
+ITEM.class = "cw_cotz_gamma_dvl10_m1"
 ITEM.exRender = true
 ITEM.weaponCategory = "primary"
 ITEM.price = 32000
@@ -51,7 +51,7 @@ ITEM.pacData = {
 				["Event"] = "weapon_class",
 				["Invert"] = false,
 				["Name"] = "weapon class find simple\"@@1\"",
-				["Arguments"] = "cw_trg42@@0",
+				["Arguments"] = "cw_cotz_gamma_dvl10_m1@@0",
 			},
 		},
 	},

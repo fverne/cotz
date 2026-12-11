@@ -6,7 +6,7 @@ ITEM.category = "ZONA Weapons (5.56x45mm)"
 ITEM.model = "models/cotz/zona/aug_a1_custom_bas/w_aug_a1_custom_bas.mdl"
 
 ITEM.price = 28500
-ITEM.width = 4
+ITEM.width = 5
 ITEM.height = 2
 ITEM.unloadedweight = 3.2
 ITEM.bulletweight = 0.01133

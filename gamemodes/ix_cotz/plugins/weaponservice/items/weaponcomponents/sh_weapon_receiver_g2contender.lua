@@ -1,6 +1,6 @@
-ITEM.name = "G2 Contender Receiver"
-ITEM.description = "A replacement receiver prepared for the G2 Contender."
-ITEM.longdesc = "The action housing and its fitted mechanism are matched to the G2 Contender. A technician fits this receiver together with a matching barrel to rebuild the weapon."
+ITEM.name = "Baikal IZH 18 (.45 ACP / 20 gauge) Receiver"
+ITEM.description = "A replacement receiver prepared for the Baikal IZH 18 (.45 ACP / 20 gauge)."
+ITEM.longdesc = "The action housing and its fitted mechanism are matched to the Baikal IZH 18 (.45 ACP / 20 gauge). A technician fits this receiver together with a matching barrel to rebuild the weapon."
 
 ITEM.model = "models/illusion/eftcontainers/weaponparts.mdl"
 

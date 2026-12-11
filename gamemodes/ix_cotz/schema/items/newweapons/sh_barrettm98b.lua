@@ -3,7 +3,7 @@ ITEM.description = "A bolt-action rifle chambered for .338 Lapua Magnum."
 ITEM.longdesc = "The Barrett M98b builds a long bolt-action rifle around a substantial metal chassis. Its stock, barrel and optical mounting space favour a deliberate firing position. The heavy assembly takes up considerable room in a travelling load, well before a sight and ammunition are added."
 ITEM.model = "models/cotz/gamma/world/w_m98b.mdl"
 ITEM.exRender = true
-ITEM.class = "cw_barrettm98b"
+ITEM.class = "cw_cotz_gamma_m98b"
 ITEM.weaponCategory = "primary"
 ITEM.price = 98000
 ITEM.width = 6
@@ -52,7 +52,7 @@ ITEM.pacData = {
 				["Event"] = "weapon_class",
 				["Invert"] = false,
 				["Name"] = "weapon class find simple\"@@1\"",
-				["Arguments"] = "cw_barrettm98b@@0",
+				["Arguments"] = "cw_cotz_gamma_m98b@@0",
 			},
 		},
 	},

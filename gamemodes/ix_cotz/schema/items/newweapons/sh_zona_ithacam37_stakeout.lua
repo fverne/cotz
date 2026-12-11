@@ -6,7 +6,7 @@ ITEM.category = "ZONA Weapons (12 Gauge)"
 ITEM.model = "models/cotz/zona/ithacam37_stakeout/w_ithacam37_stakeout.mdl"
 
 ITEM.price = 10200
-ITEM.width = 5
+ITEM.width = 6
 ITEM.height = 1
 ITEM.unloadedweight = 2.6
 ITEM.bulletweight = 0.045

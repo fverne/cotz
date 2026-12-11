@@ -6,7 +6,7 @@ ITEM.category = "GAMMA Weapons (12 Gauge)"
 ITEM.model = "models/cotz/gamma/world/w_mossberg590_rail.mdl"
 
 ITEM.price = 10200
-ITEM.width = 4
+ITEM.width = 6
 ITEM.height = 1
 ITEM.unloadedweight = 3.2
 ITEM.bulletweight = 0.045

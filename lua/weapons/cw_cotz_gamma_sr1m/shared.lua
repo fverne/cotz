@@ -1,7 +1,7 @@
 AddCSLuaFile()
-AddCSLuaFile("cotz_gamma/magazine.lua")
+AddCSLuaFile("cotz_weapons/firearm.lua")
 
-include("cotz_gamma/magazine.lua")(SWEP, {
+include("cotz_weapons/firearm.lua")(SWEP, {
 	slug = "sr1m",
 	name = "Serdyukov SR-1MP Gyurza",
 	author = table.concat({
@@ -18,14 +18,14 @@ include("cotz_gamma/magazine.lua")(SWEP, {
 		NormalHoldType = "pistol",
 		RunHoldType = "normal",
 		SpeedDec = 0,
-		Damage = 58,
+		Damage = 75,
 		Shots = 1,
 		FireDelay = 0.08,
 		Recoil = 1.2,
-		HipSpread = 0.05,
-		AimSpread = 0.02,
+		HipSpread = 0.055,
+		AimSpread = 0.025,
 		VelocitySensitivity = 2,
-		MaxSpreadInc = 0.075,
+		MaxSpreadInc = 0.16,
 		SpreadPerShot = 0.02,
 		SpreadCooldown = 0.2,
 		DurabilityDamage = 0.01,

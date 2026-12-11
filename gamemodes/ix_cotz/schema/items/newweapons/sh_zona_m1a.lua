@@ -6,8 +6,8 @@ ITEM.category = "ZONA Weapons (7.62x51mm)"
 ITEM.model = "models/cotz/zona/m1a/w_m1a.mdl"
 
 ITEM.price = 36000
-ITEM.width = 6
-ITEM.height = 2
+ITEM.width = 5
+ITEM.height = 1
 ITEM.unloadedweight = 5.1
 ITEM.bulletweight = 0.02533
 

@@ -6,8 +6,8 @@ ITEM.category = "GAMMA Weapons (20 Gauge)"
 ITEM.model = "models/cotz/gamma/world/w_raptr.mdl"
 
 ITEM.price = 28400
-ITEM.width = 5
-ITEM.height = 2
+ITEM.width = 6
+ITEM.height = 1
 ITEM.unloadedweight = 4.3
 ITEM.bulletweight = 0.031
 

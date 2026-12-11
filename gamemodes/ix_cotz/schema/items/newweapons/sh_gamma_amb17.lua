@@ -6,7 +6,7 @@ ITEM.category = "GAMMA Weapons (9x39mm)"
 ITEM.model = "models/cotz/gamma/world/w_amb17.mdl"
 
 ITEM.price = 39500
-ITEM.width = 5
+ITEM.width = 3
 ITEM.height = 2
 ITEM.unloadedweight = 3.0
 ITEM.bulletweight = 0.026428571

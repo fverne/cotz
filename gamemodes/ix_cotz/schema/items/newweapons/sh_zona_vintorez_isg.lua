@@ -6,8 +6,8 @@ ITEM.category = "ZONA Weapons (9x39mm)"
 ITEM.model = "models/cotz/zona/vintorez_isg/w_vintorez_isg.mdl"
 
 ITEM.price = 45000
-ITEM.width = 5
-ITEM.height = 1
+ITEM.width = 3
+ITEM.height = 2
 ITEM.unloadedweight = 3.1
 ITEM.bulletweight = 0.02467
 
@@ -20,9 +20,9 @@ ITEM.validAttachments = {}
 ITEM.anomalyInventoryAttachments = true
 
 ITEM.iconCam = {
-	pos = Vector(11.60548, -205.17829, 0.29607),
+	pos = Vector(12.81814, -204.99019, 0.9317),
 	ang = Angle(0, 90, 0),
-	fov = 8.525,
+	fov = 11.195,
 }
 
 ITEM.pacData = {
@@ -37,7 +37,7 @@ ITEM.pacData = {
 						["Angles"] = Angle(6.327, -179.251, -178.795),
 						["Model"] = "models/cotz/zona/vintorez_isg/w_vintorez_isg.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(16.329, -3.866, -3.31),
+						["Position"] = Vector(17.466, -4.026, -2.54),
 						["UniqueID"] = "2068269698",
 						["Bone"] = "spine 2",
 						["Name"] = "vintorez_isg",

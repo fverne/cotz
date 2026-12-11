@@ -1,6 +1,6 @@
-ITEM.name = "G2 Contender (.500 Magnum) Barrel"
-ITEM.description = "A replacement barrel prepared for the G2 Contender (.500 Magnum)."
-ITEM.longdesc = "The mounting surfaces are cut for the G2 Contender (.500 Magnum). A technician fits this barrel together with a matching receiver to rebuild the weapon."
+ITEM.name = "Baikal IZH 18 (23x75mm) Barrel"
+ITEM.description = "A replacement barrel prepared for the Baikal IZH 18 (23x75mm)."
+ITEM.longdesc = "The mounting surfaces are cut for the Baikal IZH 18 (23x75mm). A technician fits this barrel together with a matching receiver to rebuild the weapon."
 
 ITEM.model = "models/illusion/eftcontainers/weaponparts.mdl"
 

@@ -70,7 +70,7 @@ ix.randomitems.tables["worldspawn_5"] = {
  {31, {"mp5k", {["durability"] = 5, ["ammo"] = 2}}},
  {33, {"toz34", {["durability"] = 5, ["ammo"] = 1}}},
  {33, {"toz66", {["durability"] = 5, ["ammo"] = 1}}},
- {27, {"stoegerdd", {["durability"] = 5, ["ammo"] = 4}}},
+ {27, {"zona_mp43_long", {["durability"] = 5, ["ammo"] = 4}}},
 
  {102, {"45acpap", {["quantity"] = 25}}},
  {148, {"556x45", {["quantity"] = 30}}},

@@ -6,8 +6,8 @@ ITEM.category = "GAMMA Weapons (12 Gauge)"
 ITEM.model = "models/cotz/gamma/world/w_saiga12s_isg.mdl"
 
 ITEM.price = 20600
-ITEM.width = 5
-ITEM.height = 2
+ITEM.width = 6
+ITEM.height = 1
 ITEM.unloadedweight = 3.200
 ITEM.bulletweight = 0.045
 

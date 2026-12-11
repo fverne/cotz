@@ -18,6 +18,7 @@ MELEE = ITEMS.with_name("miscweapons")
 PRINTER = """
 SERVER = true
 ix, Schema = {}, {}
+include = function(path) return dofile("lua/" .. path) end
 ix.data = {Get = function() end, Set = function() end}
 mysql = {module = arg[1], RawQuery = function(_, query, callback) if not callback then print(query) end end}
 sql = {TableExists = function() return arg[2] == "existing" end}
@@ -40,15 +41,15 @@ def migration_sql(adapter, database="existing"):
 
 
 class FirearmMigrationSpec(unittest.TestCase):
-    def test_replacements_use_gamma_classes_for_equipment_and_pac(self):
+    def test_replacements_use_selected_classes_for_equipment_and_pac(self):
         replacements = {
-            "uzi_micro": "uzi_micro", "uzi_mini": "uzi_mini", "udp9": "udp9",
-            "sks": "sks_b", "grizzly": "colt1911_camo",
-            "awsm": "l96a1m", "mac10": "mac10", "toz106": "toz106",
+            "uzi_micro": "zona_uzi_micro", "uzi_mini": "gamma_uzi_mini", "udp9": "gamma_udp9",
+            "sks": "gamma_sks_b", "grizzly": "gamma_colt1911_camo",
+            "awsm": "gamma_l96a1m", "mac10": "gamma_mac10", "toz106": "zona_toz106",
         }
         for item, donor in replacements.items():
             source = (ITEMS / f"sh_{item}.lua").read_text()
-            weapon_class = "cw_cotz_gamma_" + donor
+            weapon_class = "cw_cotz_" + donor
             self.assertIn(f'ITEM.class = "{weapon_class}"', source)
             self.assertIn(f'["Arguments"] = "{weapon_class}@@0"', source)
 
@@ -76,10 +77,13 @@ class FirearmMigrationSpec(unittest.TestCase):
                 self.assertIn(f'["Arguments"] = "{weapon_class}@@0"', source, item)
 
     def test_existing_item_rows_keep_their_state(self):
-        definitions = (ROOT / MIGRATION).read_text().split("local RENAME_TABLES")[0]
+        definitions = (ROOT / MIGRATION).read_text()
+        table_names = re.search(r"local RENAME_TABLES = \{([^}]+)}", definitions)[1].split(", ")
+        tables = "\n".join(re.search(rf"local {name} = \{{\n(.*?)\n}}", definitions, re.S)[1]
+                           for name in table_names)
         renames = [
             (bare or quoted, new)
-            for bare, quoted, new in re.findall(r'^\t(?:(\w+)|\["(\w+)"\]) = "(\w+)",$', definitions, re.M)
+            for bare, quoted, new in re.findall(r'^\t(?:(\w+)|\["(\w+)"\]) = "(\w+)",$', tables, re.M)
         ]
         self.assertIn(("fort12", "fort17"), renames)
         self.assertIn(("glock17_bruder", "glock17"), renames)
@@ -95,17 +99,27 @@ class FirearmMigrationSpec(unittest.TestCase):
         source_ids = {old for old, _ in renames}
         self.assertEqual(len(source_ids), len(renames))
         self.assertTrue(source_ids.isdisjoint(new for _, new in renames))
-        narrower = definitions.split("local SMALLER_MAGAZINES")[1]
+        narrower = re.search(r"local SMALLER_MAGAZINES = \{(.*?)\n}", definitions, re.S)[1]
         smaller_magazines = set(re.findall(r"^\s*(\w+) = true,$", narrower, re.M))
+        finishes = set(re.findall(r"^\s*(\w+) = true,$",
+                                  re.search(r"local FINISHES = \{(.*?)\n}", definitions, re.S)[1], re.M))
         self.assertTrue(smaller_magazines <= source_ids)
+        converted = definitions.split("local CONVERTED_AMMO")[1].split("}")[0]
+        converted_ammo = dict(re.findall(r'^\t(\w+) = "([^"]+)",$', converted, re.M))
+        self.assertEqual(converted_ammo, {"ruger1022": ".22LR", "tkpd": "9.3x64MM"})
+        self.assertTrue(set(converted_ammo) <= source_ids)
 
         data = '{"ammo":9,"equip":true,"durability":41,"attachments":["md_rmr"]}'
+        legacy_sight_data = data.replace("md_rmr", "md_eotech")
         input_ids = [old for old, _ in renames] + ["ppsh", "weapon_barrel_fort12", "fort17"]
         expected = [new for _, new in renames] + input_ids[-3:]
         with sqlite3.connect(":memory:") as database:
             database.execute("CREATE TABLE ix_items (item_id INTEGER PRIMARY KEY, unique_id TEXT, "
                              "inventory_id INTEGER, character_id INTEGER, x INTEGER, data TEXT)")
-            originals = [(index, ident, 5, 7, 2, data) for index, ident in enumerate(input_ids)]
+            originals = [
+                (index, ident, 5, 7, 2, legacy_sight_data if ident == "gamma_ak5c_isg" else data)
+                for index, ident in enumerate(input_ids)
+            ]
             database.executemany("INSERT INTO ix_items VALUES (?, ?, ?, ?, ?, ?)", originals)
             query = migration_sql("sqlite")
             for _ in range(2):
@@ -117,12 +131,19 @@ class FirearmMigrationSpec(unittest.TestCase):
                     saved = json.loads(data)
                     if original in smaller_magazines:
                         saved["limitStoredAmmo"] = True
+                    if original in converted_ammo:
+                        saved["convertedFromAmmo"] = converted_ammo[original]
+                    if original in finishes:
+                        saved["cotzFinish"] = original
+                    if original == "gamma_ak5c_isg":
+                        saved["attachments"] = ["md_eotech"]
+                        saved["cotzLegacyWeaponID"] = original
                     self.assertEqual(json.loads(row[-1]), saved, original)
 
         for old, new in renames:
             if old.startswith("gamma_knife"):
                 directory = MELEE
-            elif new.startswith("338lapua") or new == "20x70":
+            elif new.startswith(("338lapua", "127x99")) or new == "20x70":
                 directory = AMMO
             elif old.startswith("weapon_"):
                 directory = COMPONENTS

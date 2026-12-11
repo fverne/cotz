@@ -7,7 +7,7 @@ ITEM.model = "models/cotz/zona/svu/w_svu.mdl"
 
 ITEM.price = 76000
 ITEM.width = 5
-ITEM.height = 2
+ITEM.height = 1
 ITEM.unloadedweight = 3.81
 ITEM.bulletweight = 0.022
 

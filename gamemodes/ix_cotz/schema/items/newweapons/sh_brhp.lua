@@ -1,8 +1,8 @@
 ITEM.name = "SIG P226R"
 ITEM.description = "A semi-automatic pistol chambered for 9x19mm."
 ITEM.longdesc = "The P226 set the standard by which all other combat handguns are measured. Serving alongside the U.S. Navy SEALs for decades and seeing action around the globe, its accuracy and reliability have earned its reputation as the premiere combat pistol."
-ITEM.model = "models/cotz/gamma/world/w_sig226.mdl"
-ITEM.class = "cw_brhp"
+ITEM.model = "models/cotz/gamma/world/w_hpsa.mdl"
+ITEM.class = "cw_cotz_gamma_hpsa"
 ITEM.exRender = true
 ITEM.weaponCategory = "secondary"
 ITEM.price = 1200
@@ -20,9 +20,9 @@ function ITEM:GetWeight()
 end
 
 ITEM.iconCam = {
-	pos = Vector(2.52127, -271.57091, 0.74697),
+	pos = Vector(2.55401, -203.61865, 0.75667),
 	ang = Angle(0, 90, 0),
-	fov = 2.187,
+	fov = 2.950,
 }
 
 ITEM.pacData = {
@@ -35,9 +35,9 @@ ITEM.pacData = {
 					},
 					["self"] = {
 						["Angles"] = Angle(-21.645, -95.326, -30.628),
-						["Model"] = "models/cotz/gamma/world/w_sig226.mdl",
+						["Model"] = "models/cotz/gamma/world/w_hpsa.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(-8.234, 6.046, 2.14),
+						["Position"] = Vector(-8.251, 6.078, 2.129),
 						["UniqueID"] = "4681696964",
 						["Bone"] = "pelvis",
 						["Name"] = "sig226",
@@ -51,7 +51,7 @@ ITEM.pacData = {
 				["Event"] = "weapon_class",
 				["Invert"] = false,
 				["Name"] = "weapon class find simple\"@@1\"",
-				["Arguments"] = "cw_brhp@@0",
+				["Arguments"] = "cw_cotz_gamma_hpsa@@0",
 			},
 		},
 	},

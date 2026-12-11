@@ -7,7 +7,7 @@ ITEM.model = "models/cotz/zona/eft_trg_black/w_eft_trg_black.mdl"
 
 ITEM.price = 65000
 ITEM.width = 6
-ITEM.height = 2
+ITEM.height = 1
 ITEM.unloadedweight = 6.3
 ITEM.bulletweight = 0.044
 
@@ -20,9 +20,9 @@ ITEM.validAttachments = {}
 ITEM.anomalyInventoryAttachments = true
 
 ITEM.iconCam = {
-	pos = Vector(12.42011, -205.25169, 0.87705),
+	pos = Vector(16.70135, -205.11981, 1.79603),
 	ang = Angle(0, 90, 0),
-	fov = 8.506,
+	fov = 14.032,
 }
 
 ITEM.pacData = {
@@ -37,7 +37,7 @@ ITEM.pacData = {
 						["Angles"] = Angle(6.327, -179.251, -178.795),
 						["Model"] = "models/cotz/zona/eft_trg_black/w_eft_trg_black.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(17.073, -3.771, -2.644),
+						["Position"] = Vector(21.229, -3.829, -1.264),
 						["UniqueID"] = "2302066447",
 						["Bone"] = "spine 2",
 						["Name"] = "eft_trg_black",

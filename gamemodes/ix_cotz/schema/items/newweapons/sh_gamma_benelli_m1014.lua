@@ -6,7 +6,7 @@ ITEM.category = "GAMMA Weapons (12 Gauge)"
 ITEM.model = "models/cotz/gamma/world/w_benelli_m1014.mdl"
 
 ITEM.price = 11500
-ITEM.width = 4
+ITEM.width = 6
 ITEM.height = 1
 ITEM.unloadedweight = 4.13
 ITEM.bulletweight = 0.045

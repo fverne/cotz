@@ -548,9 +548,9 @@ identified the object adequately. “Rewritten” identifies prose changed in th
 | [x] [`12gaugemg`](../gamemodes/ix_cotz/schema/items/newammo/sh_12gaugemg.lua) | protected | protected |
 | [x] [`12gaugesg`](../gamemodes/ix_cotz/schema/items/newammo/sh_12gaugesg.lua) | protected | protected |
 | [x] [`12gaugetr`](../gamemodes/ix_cotz/schema/items/newammo/sh_12gaugetr.lua) | protected | protected |
-| [x] [`145x114`](../gamemodes/ix_cotz/schema/items/newammo/sh_145x114.lua) | protected | protected |
-| [x] [`145x114ap`](../gamemodes/ix_cotz/schema/items/newammo/sh_145x114ap.lua) | protected | protected |
-| [x] [`145x114hp`](../gamemodes/ix_cotz/schema/items/newammo/sh_145x114hp.lua) | protected | protected |
+| [x] [`127x99`](../gamemodes/ix_cotz/schema/items/newammo/sh_127x99.lua) | protected | rewritten (14.5x114 became 12.7x99, 2026-12-10) |
+| [x] [`127x99ap`](../gamemodes/ix_cotz/schema/items/newammo/sh_127x99ap.lua) | protected | rewritten (14.5x114 became 12.7x99, 2026-12-10) |
+| [x] [`127x99hp`](../gamemodes/ix_cotz/schema/items/newammo/sh_127x99hp.lua) | protected | rewritten (14.5x114 became 12.7x99, 2026-12-10) |
 | [x] [`22lr`](../gamemodes/ix_cotz/schema/items/newammo/sh_22lr.lua) | protected | protected |
 | [x] [`22lrap`](../gamemodes/ix_cotz/schema/items/newammo/sh_22lrap.lua) | protected | protected |
 | [x] [`22lrhp`](../gamemodes/ix_cotz/schema/items/newammo/sh_22lrhp.lua) | protected | protected |
@@ -653,8 +653,8 @@ identified the object adequately. “Rewritten” identifies prose changed in th
 | [x] [`barrettm98b`](../gamemodes/ix_cotz/schema/items/newweapons/sh_barrettm98b.lua) | protected | rewritten — missing/placeholder at cutoff |
 | [x] [`beretta92`](../gamemodes/ix_cotz/schema/items/newweapons/sh_beretta92.lua) | protected | protected |
 | [x] [`brhp`](../gamemodes/ix_cotz/schema/items/newweapons/sh_brhp.lua) | protected | protected |
-| [x] [`c96`](../gamemodes/ix_cotz/schema/items/newweapons/sh_c96.lua) | protected | protected |
-| [x] [`c96carbine`](../gamemodes/ix_cotz/schema/items/newweapons/sh_c96carbine.lua) | protected | protected |
+| [x] [`c96`](../gamemodes/ix_cotz/schema/items/newweapons/sh_c96.lua) | rewritten (now the TT-33 (Modern) kit, 2026-12-10) | rewritten (now the TT-33 (Modern) kit, 2026-12-10) |
+| [x] [`c96carbine`](../gamemodes/ix_cotz/schema/items/newweapons/sh_c96carbine.lua) | rewritten (now a 7.62x25 APS conversion, 2026-12-10) | rewritten (now a 7.62x25 APS conversion, 2026-12-10) |
 | [x] [`cz52`](../gamemodes/ix_cotz/schema/items/newweapons/sh_cz52.lua) | protected | protected |
 | [x] [`deagle`](../gamemodes/ix_cotz/schema/items/newweapons/sh_deagle.lua) | protected | protected |
 | [x] [`deagle44`](../gamemodes/ix_cotz/schema/items/newweapons/sh_deagle44.lua) | protected | protected |
@@ -664,8 +664,8 @@ identified the object adequately. “Rewritten” identifies prose changed in th
 | [x] [`fiveseven`](../gamemodes/ix_cotz/schema/items/newweapons/sh_fiveseven.lua) | protected | protected |
 | [x] [`fnfal`](../gamemodes/ix_cotz/schema/items/newweapons/sh_fnfal.lua) | protected | protected |
 | [x] [`fort12`](../gamemodes/ix_cotz/schema/items/newweapons/sh_fort12.lua) | protected | protected |
-| [x] [`g2contender`](../gamemodes/ix_cotz/schema/items/newweapons/sh_g2contender.lua) | protected | protected |
-| [x] [`g2contender500`](../gamemodes/ix_cotz/schema/items/newweapons/sh_g2contender500.lua) | protected | protected |
+| [x] [`g2contender`](../gamemodes/ix_cotz/schema/items/newweapons/sh_g2contender.lua) | rewritten (now a .45 ACP IZH-18 conversion, 2026-12-10) | rewritten (now a .45 ACP IZH-18 conversion, 2026-12-10) |
+| [x] [`g2contender500`](../gamemodes/ix_cotz/schema/items/newweapons/sh_g2contender500.lua) | rewritten (now a 23x75 IZH-18 conversion, 2026-12-10) | rewritten (now a 23x75 IZH-18 conversion, 2026-12-10) |
 | [x] [`g36c`](../gamemodes/ix_cotz/schema/items/newweapons/sh_g36c.lua) | protected | protected |
 | [x] [`g3a3`](../gamemodes/ix_cotz/schema/items/newweapons/sh_g3a3.lua) | protected | protected |
 | [x] [`gepardpdw`](../gamemodes/ix_cotz/schema/items/newweapons/sh_gepardpdw.lua) | protected | rewritten — missing/placeholder at cutoff |
@@ -698,7 +698,7 @@ identified the object adequately. “Rewritten” identifies prose changed in th
 | [x] [`mosin`](../gamemodes/ix_cotz/schema/items/newweapons/sh_mosin.lua) | protected | protected |
 | [x] [`mossberg500`](../gamemodes/ix_cotz/schema/items/newweapons/sh_mossberg500.lua) | protected | protected |
 | [x] [`mp153`](../gamemodes/ix_cotz/schema/items/newweapons/sh_mp153.lua) | protected | protected |
-| [x] [`mp18`](../gamemodes/ix_cotz/schema/items/newweapons/sh_mp18.lua) | protected | protected |
+| [x] `mp18` (merged into [`zona_mp18`](../gamemodes/ix_cotz/schema/items/newweapons/sh_zona_mp18.lua), 2026-12-10) | removed | removed |
 | [x] [`mp27`](../gamemodes/ix_cotz/schema/items/newweapons/sh_mp27.lua) | protected | protected |
 | [x] [`mp34`](../gamemodes/ix_cotz/schema/items/newweapons/sh_mp34.lua) | protected | protected |
 | [x] [`mp40`](../gamemodes/ix_cotz/schema/items/newweapons/sh_mp40.lua) | protected | protected |
@@ -707,8 +707,8 @@ identified the object adequately. “Rewritten” identifies prose changed in th
 | [x] [`mp9a1`](../gamemodes/ix_cotz/schema/items/newweapons/sh_mp9a1.lua) | protected | protected |
 | [x] [`mr96`](../gamemodes/ix_cotz/schema/items/newweapons/sh_mr96.lua) | protected | protected |
 | [x] [`nagantrev`](../gamemodes/ix_cotz/schema/items/newweapons/sh_nagantrev.lua) | protected | protected |
-| [x] [`nitro`](../gamemodes/ix_cotz/schema/items/newweapons/sh_nitro.lua) | protected | protected |
-| [x] [`obrez`](../gamemodes/ix_cotz/schema/items/newweapons/sh_obrez.lua) | protected | protected |
+| [x] [`nitro`](../gamemodes/ix_cotz/schema/items/newweapons/sh_nitro.lua) | rewritten (now a .700 Nitro TOZ-34 conversion, 2026-12-10) | rewritten (now a .700 Nitro TOZ-34 conversion, 2026-12-10) |
+| [x] `obrez` (merged into [`zona_eft_obrez`](../gamemodes/ix_cotz/schema/items/newweapons/sh_zona_eft_obrez.lua), 2026-12-10) | removed | removed |
 | [x] [`obrezmalfunction`](../gamemodes/ix_cotz/schema/items/newweapons/sh_obrezmalfunction.lua) | protected | protected |
 | [x] [`p90`](../gamemodes/ix_cotz/schema/items/newweapons/sh_p90.lua) | protected | protected |
 | [x] [`p99`](../gamemodes/ix_cotz/schema/items/newweapons/sh_p99.lua) | protected | protected |
@@ -717,12 +717,12 @@ identified the object adequately. “Rewritten” identifies prose changed in th
 | [x] [`pp1901vityaz`](../gamemodes/ix_cotz/schema/items/newweapons/sh_pp1901vityaz.lua) | protected | protected |
 | [x] [`pp2000`](../gamemodes/ix_cotz/schema/items/newweapons/sh_pp2000.lua) | protected | protected |
 | [x] [`ppsh`](../gamemodes/ix_cotz/schema/items/newweapons/sh_ppsh.lua) | protected | protected |
-| [x] [`ptrs`](../gamemodes/ix_cotz/schema/items/newweapons/sh_ptrs.lua) | protected | protected |
+| [x] `ptrs` (merged into [`zona_m82a2`](../gamemodes/ix_cotz/schema/items/newweapons/sh_zona_m82a2.lua), 2026-12-10) | removed | removed |
 | [x] [`rem870ae`](../gamemodes/ix_cotz/schema/items/newweapons/sh_rem870ae.lua) | protected | protected |
 | [x] [`remmsr`](../gamemodes/ix_cotz/schema/items/newweapons/sh_remmsr.lua) | protected | rewritten — missing/placeholder at cutoff |
 | [x] [`rk95`](../gamemodes/ix_cotz/schema/items/newweapons/sh_rk95.lua) | protected | protected |
 | [x] [`rpk`](../gamemodes/ix_cotz/schema/items/newweapons/sh_rpk.lua) | protected | protected |
-| [x] [`ruger1022`](../gamemodes/ix_cotz/schema/items/newweapons/sh_ruger1022.lua) | protected | protected |
+| [x] `ruger1022` (merged into [`zona_eft_saiga9`](../gamemodes/ix_cotz/schema/items/newweapons/sh_zona_eft_saiga9.lua), 2026-12-10) | removed | removed |
 | [x] [`rugermini14`](../gamemodes/ix_cotz/schema/items/newweapons/sh_rugermini14.lua) | protected | protected |
 | [x] [`rugermk3`](../gamemodes/ix_cotz/schema/items/newweapons/sh_rugermk3.lua) | protected | protected |
 | [x] [`saiga12`](../gamemodes/ix_cotz/schema/items/newweapons/sh_saiga12.lua) | protected | protected |
@@ -740,8 +740,8 @@ identified the object adequately. “Rewritten” identifies prose changed in th
 | [x] [`stechaps`](../gamemodes/ix_cotz/schema/items/newweapons/sh_stechaps.lua) | protected | protected |
 | [x] [`sten`](../gamemodes/ix_cotz/schema/items/newweapons/sh_sten.lua) | protected | protected |
 | [x] [`sterling`](../gamemodes/ix_cotz/schema/items/newweapons/sh_sterling.lua) | protected | protected |
-| [x] [`stoegerdd`](../gamemodes/ix_cotz/schema/items/newweapons/sh_stoegerdd.lua) | protected | protected |
-| [x] [`stoegerddshort`](../gamemodes/ix_cotz/schema/items/newweapons/sh_stoegerddshort.lua) | protected | protected |
+| [x] `stoegerdd` (merged into [`zona_mp43_long`](../gamemodes/ix_cotz/schema/items/newweapons/sh_zona_mp43_long.lua), 2026-12-10) | removed | removed |
+| [x] `stoegerddshort` (merged into [`zona_mp43`](../gamemodes/ix_cotz/schema/items/newweapons/sh_zona_mp43.lua), 2026-12-10) | removed | removed |
 | [x] [`striker`](../gamemodes/ix_cotz/schema/items/newweapons/sh_striker.lua) | protected | protected |
 | [x] [`sv98`](../gamemodes/ix_cotz/schema/items/newweapons/sh_sv98.lua) | protected | protected |
 | [x] [`svd`](../gamemodes/ix_cotz/schema/items/newweapons/sh_svd.lua) | protected | protected |
@@ -752,7 +752,7 @@ identified the object adequately. “Rewritten” identifies prose changed in th
 | [x] [`swr8`](../gamemodes/ix_cotz/schema/items/newweapons/sh_swr8.lua) | protected | protected |
 | [x] [`taurusjudge`](../gamemodes/ix_cotz/schema/items/newweapons/sh_taurusjudge.lua) | protected | protected |
 | [x] [`taurusragingbull`](../gamemodes/ix_cotz/schema/items/newweapons/sh_taurusragingbull.lua) | protected | protected |
-| [x] [`tkpd`](../gamemodes/ix_cotz/schema/items/newweapons/sh_tkpd.lua) | protected | protected |
+| [x] `tkpd` (merged into [`zona_eft_ak50`](../gamemodes/ix_cotz/schema/items/newweapons/sh_zona_eft_ak50.lua), 2026-12-10) | removed | removed |
 | [x] [`tokarev`](../gamemodes/ix_cotz/schema/items/newweapons/sh_tokarev.lua) | protected | protected |
 | [x] [`toz106`](../gamemodes/ix_cotz/schema/items/newweapons/sh_toz106.lua) | protected | protected |
 | [x] [`toz194`](../gamemodes/ix_cotz/schema/items/newweapons/sh_toz194.lua) | protected | protected |
@@ -768,7 +768,7 @@ identified the object adequately. “Rewritten” identifies prose changed in th
 | [x] [`vss`](../gamemodes/ix_cotz/schema/items/newweapons/sh_vss.lua) | protected | protected |
 | [x] [`vssk`](../gamemodes/ix_cotz/schema/items/newweapons/sh_vssk.lua) | protected | protected |
 | [x] [`w1895`](../gamemodes/ix_cotz/schema/items/newweapons/sh_w1895.lua) | protected | protected |
-| [x] [`w9422`](../gamemodes/ix_cotz/schema/items/newweapons/sh_w9422.lua) | protected | protected |
+| [x] [`w9422`](../gamemodes/ix_cotz/schema/items/newweapons/sh_w9422.lua) | rewritten (now a 7.62x25 Winchester 1873 conversion, 2026-12-10) | rewritten (now a 7.62x25 Winchester 1873 conversion, 2026-12-10) |
 | [x] [`w9422357`](../gamemodes/ix_cotz/schema/items/newweapons/sh_w9422357.lua) | protected | protected |
 
 ### pda

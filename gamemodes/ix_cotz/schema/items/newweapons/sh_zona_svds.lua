@@ -6,7 +6,7 @@ ITEM.category = "ZONA Weapons (7.62x54mmR)"
 ITEM.model = "models/cotz/zona/svds/w_svds.mdl"
 
 ITEM.price = 44000
-ITEM.width = 6
+ITEM.width = 5
 ITEM.height = 1
 ITEM.unloadedweight = 4.4
 ITEM.bulletweight = 0.022

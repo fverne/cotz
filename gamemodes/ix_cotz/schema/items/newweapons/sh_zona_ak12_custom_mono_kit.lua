@@ -6,7 +6,7 @@ ITEM.category = "ZONA Weapons (5.45x39mm)"
 ITEM.model = "models/cotz/zona/ak12_custom_mono_kit/w_ak12_custom_mono_kit.mdl"
 
 ITEM.price = 24000
-ITEM.width = 4
+ITEM.width = 5
 ITEM.height = 2
 ITEM.unloadedweight = 3.655
 ITEM.bulletweight = 0.01067

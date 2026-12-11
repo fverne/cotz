@@ -1,7 +1,7 @@
 AddCSLuaFile()
-AddCSLuaFile("cotz_gamma/magazine.lua")
+AddCSLuaFile("cotz_weapons/firearm.lua")
 
-include("cotz_gamma/magazine.lua")(SWEP, {
+include("cotz_weapons/firearm.lua")(SWEP, {
 	slug = "vz61",
 	name = "Skorpion vz.68",
 	author = table.concat({
@@ -18,15 +18,15 @@ include("cotz_gamma/magazine.lua")(SWEP, {
 		NormalHoldType = "smg",
 		RunHoldType = "passive",
 		SpeedDec = 5,
-		Damage = 40,
+		Damage = 39,
 		Shots = 1,
 		FireDelay = 0.0705882,
 		Recoil = 1.4,
-		HipSpread = 0.06,
+		HipSpread = 0.065,
 		AimSpread = 0.025,
-		VelocitySensitivity = 5,
-		MaxSpreadInc = 0.05,
-		SpreadPerShot = 0.01,
+		VelocitySensitivity = 3,
+		MaxSpreadInc = 0.08,
+		SpreadPerShot = 0.006,
 		SpreadCooldown = 0.2,
 		DurabilityDamage = 0.005,
 		WearDamage = 0.05,

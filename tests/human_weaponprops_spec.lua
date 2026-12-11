@@ -59,7 +59,8 @@ for id in pairs(used) do
 		"Item class has no SWEP: " .. class)
 	local hold = swep:match('\n%s*SWEP.HoldType%s*=%s*"([^"]+)"')
 	if not hold then hold = swep:match('\n%s*HoldType%s*=%s*"([^"]+)"') end
-	local donor = swep:match('include%("weapons/(cw_cotz_gamma_[%w_]+)/shared%.lua"%)')
+	local donor = swep:match('include%("weapons/(cw_[%w_]+)/shared%.lua"%)')
+		or swep:match('include%("cotz_gamma/conversion%.lua"%)%(SWEP, "(cw_[%w_]+)"')
 	if not hold and donor then
 		local source = assert(read("lua/weapons/" .. donor .. "/shared.lua"))
 		hold = source:match('SWEP.HoldType%s*=%s*"([^"]+)"') or source:match('HoldType%s*=%s*"([^"]+)"')

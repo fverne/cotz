@@ -6,7 +6,7 @@ ITEM.category = "ZONA Weapons (5.56x45mm)"
 ITEM.model = "models/cotz/zona/sig552_tac_siber/w_sig552_tac_siber.mdl"
 
 ITEM.price = 24900
-ITEM.width = 4
+ITEM.width = 5
 ITEM.height = 2
 ITEM.unloadedweight = 3.7
 ITEM.bulletweight = 0.01133

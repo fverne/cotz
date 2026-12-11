@@ -1,6 +1,6 @@
-ITEM.name = "Mauser C96 Receiver"
-ITEM.description = "A replacement receiver prepared for the Mauser C96."
-ITEM.longdesc = "The action housing and its fitted mechanism are matched to the Mauser C96. A technician fits this receiver together with a matching barrel to rebuild the weapon."
+ITEM.name = "Mangun's TT-33 (Modern) Receiver"
+ITEM.description = "A replacement receiver prepared for Mangun's TT-33 (Modern)."
+ITEM.longdesc = "The action housing and its fitted mechanism are matched to Mangun's TT-33 (Modern). A technician fits this receiver together with a matching barrel to rebuild the weapon."
 
 ITEM.model = "models/illusion/eftcontainers/weaponparts.mdl"
 

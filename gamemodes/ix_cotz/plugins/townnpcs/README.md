@@ -44,7 +44,7 @@ item in the Mutant Parts category independently of unlocks; his 0.15 buying scal
 Existing town placements receive their current buying scales and assortments through normal reconciliation.
 
 Intermediate rifle ammunition and larger cartridges cost 67% of their previous prices: 5.45x39,
-5.56x45, 7.62x39, 9x39, 7.62x51, 7.62x54, 9.3x64, .338 Lapua, 12.7x55, 14.5x114 and .700 Nitro,
+5.56x45, 7.62x39, 9x39, 7.62x51, 7.62x54, 9.3x64, .338 Lapua, 12.7x55, 12.7x99 and .700 Nitro,
 including existing HP/AP variants. The 27 prices remain explicit in their concrete item definitions.
 Restart matching code on all map servers; no save reset or first-time setup is required.
 
@@ -445,7 +445,7 @@ Eastern close-range order (item IDs):
 
 ```text
 toz106 → toz34short → ppsh → toz66short → skorpion →
-kiparis → obrez → obrezmalfunction → toz34 → toz66 → toz194 →
+kiparis → zona_eft_obrez → obrezmalfunction → toz34 → toz66 → toz194 →
 mp153 → pp2000 → gepardpdw → pp19 → pp1901vityaz → sr2 →
 saiga12 → saiga410 → toz34special
 ```
@@ -463,16 +463,16 @@ Western close-range order (item IDs):
 
 ```text
 sten → ij600 → mac11 → mp34 → c96carbine → mp40 →
-m3supershort → uzi → mp18 → mp5k → m1887 → stoegerddshort →
+m3supershort → uzi → zona_mp18 → mp5k → m1887 → zona_mp43 →
 mossberg500 → kp31 → sterling → mp9a1 → m3super90 →
-stoegerdd → mp5 → ithaca37 → ump45 → ar159mm →
+zona_mp43_long → mp5 → ithaca37 → ump45 → ar159mm →
 m1928 → p90 → striker
 ```
 
 Western rifles order (item IDs):
 
 ```text
-sako85varmint → w9422 → ruger1022 → rugermini14 → sako85nato → w1895 →
+sako85varmint → w9422 → zona_eft_saiga9 → rugermini14 → sako85nato → w1895 →
 w9422357 → m16a4 → lr300 → famas → sg552 → l85 →
 g36c → aug → lax44 → sako85 → f2000 → hk416 →
 trg42 → g3a3 → fnfal → m14 → l115
@@ -522,7 +522,7 @@ descriptive text is not used to infer a gun's cartridge.
 
 The chain covers all 24 regular loads. AP, HP and special 12-gauge loads are excluded. Standard
 12-gauge buckshot and .410 bore (`45acp41`) are included as separate regular cartridges. The four
-loads without a default user in these gun chains are appended alphabetically: `127x55`, `145x114`,
+loads without a default user in these gun chains are appended alphabetically: `127x55`, `127x99`,
 `700nitro` and `93x64`. Appending an unstocked load does not create a new vendor purchase route.
 
 Each seller follows the regular chain through the calibres it actually stocks; missing calibres are

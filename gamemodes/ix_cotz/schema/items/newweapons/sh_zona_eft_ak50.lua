@@ -1,7 +1,7 @@
 ITEM.name = "AK-50"
-ITEM.description = "AK-50, chambered for .338 Lapua."
+ITEM.description = "AK-50, chambered for 12.7x99mm."
 ITEM.longdesc = "The AK-50 semi-automatic anti-materiel rifle is an experimental first-of-a-kind project that adapts the Kalashnikov platform to use the .50 BMG cartridge. The AK-50 has outstanding penetration and range, making it a very powerful sniper rifle. This prototype was developed by a firearms manufacturer and YouTube blogger Brandon Herrera and co. as part of The AK Guy LTD."
-ITEM.category = "ZONA Weapons (.338 Lapua)"
+ITEM.category = "ZONA Weapons (12.7x99mm)"
 
 ITEM.model = "models/cotz/zona/eft_ak50/w_eft_ak50.mdl"
 
@@ -12,6 +12,7 @@ ITEM.unloadedweight = 13.07
 ITEM.bulletweight = 0.022
 
 ITEM.class = "cw_cotz_zona_eft_ak50"
+ITEM.previousAmmo = ".338 Lapua"
 ITEM.weaponCategory = "primary"
 ITEM.noBusiness = true
 ITEM.canRepair = true

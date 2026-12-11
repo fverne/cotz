@@ -25,6 +25,7 @@ end
 ix.util.PlayerActionInterrupt = function(client) client:SetNetVar("IsPoaching", false) end
 ix.util.GetMutantMeatWeight = function(_, tier) return tier + 1 end
 local pluginPath = "gamemodes/ix_cotz/plugins/mutantpoaching/"
+include = function(path) return dofile("lua/" .. path) end
 dofile("gamemodes/ix_cotz/schema/libs/sh_weapontables.lua")
 dofile(pluginPath .. "sh_sharpness.lua")
 dofile(pluginPath .. "sv_plugin.lua")

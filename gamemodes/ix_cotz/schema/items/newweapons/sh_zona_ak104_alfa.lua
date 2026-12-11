@@ -6,7 +6,7 @@ ITEM.category = "ZONA Weapons (7.62x39mm)"
 ITEM.model = "models/cotz/zona/ak104_alfa/w_ak104_alfa.mdl"
 
 ITEM.price = 20500
-ITEM.width = 4
+ITEM.width = 5
 ITEM.height = 2
 ITEM.unloadedweight = 2.5
 ITEM.bulletweight = 0.016

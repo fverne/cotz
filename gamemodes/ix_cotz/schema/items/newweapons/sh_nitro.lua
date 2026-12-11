@@ -1,30 +1,29 @@
-ITEM.name = "Accurate Reloading .700 Nitro Express"
-ITEM.description= "Big game hunting rifle for big targets."
-ITEM.longdesc = "The .700 Nitro Express rifle is primarily designed for taking on big game, and has found practical application in the Zone. The .700 Nitro Express develops an approximate average of 12,100 J force of muzzle energy with a 1,000 gr bullet at 610 m/s."
-ITEM.model = ("models/weapons/w_fc4_700nitro_fixed.mdl")
-ITEM.class = "cw_ne700"
-ITEM.weaponCategory = "primary"
+ITEM.name = "TOZ-34 (decorated) (.700 Nitro Express)"
+ITEM.description = "TOZ-34 (decorated) converted to fire .700 Nitro Express ammunition."
+ITEM.longdesc = "The conversion takes .700 Nitro Express ammunition. Check the chambering before loading rounds intended for a standard TOZ-34 (decorated)."
+ITEM.category = "ZONA Weapons (.700 Nitro Express)"
+
+ITEM.model = "models/cotz/zona/toz34_decor/w_toz34_decor.mdl"
+
 ITEM.price = 800000
-ITEM.width = 7
-ITEM.height = 2
-ITEM.canAttach = false
-
+ITEM.width = 6
+ITEM.height = 1
+ITEM.unloadedweight = 3.2
 ITEM.bulletweight = 0.12
-ITEM.unloadedweight = 8.2
 
-
-
-
-function ITEM:GetWeight()
-  return self:GetData("weight", self.unloadedweight) + (self.bulletweight * self:GetData("ammo", 0))
-end
+ITEM.class = "cw_cotz_zona_toz34_decor_700nitro"
+ITEM.weaponCategory = "primary"
+ITEM.noBusiness = true
+ITEM.canRepair = true
+ITEM.canAttach = false
+ITEM.validAttachments = {}
+ITEM.anomalyInventoryAttachments = true
 
 ITEM.iconCam = {
-	pos = Vector(-13.83, -740.09, 131.76),
-	ang = Angle(9.95, 88.04, 0),
-	fov = 3.69
+	pos = Vector(11.20136, -204.86011, -1.71378),
+	ang = Angle(0, 90, 0),
+	fov = 12.252,
 }
-
 
 ITEM.pacData = {
 [1] = {
@@ -35,34 +34,30 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(0, 180, 180),
-						["Position"] = Vector(11.8, -4, -2.1),
-						["Model"] = "models/weapons/w_fc4_700nitro_fixed.mdl",
+						["Angles"] = Angle(6.327, -179.251, -178.795),
+						["Model"] = "models/cotz/zona/toz34_decor/w_toz34_decor.mdl",
 						["ClassName"] = "model",
-						["Translucent"] = true,
-						["EditorExpand"] = true,
-						["UniqueID"] = "6782786768",
+						["Position"] = Vector(16.153, -4.229, -5.345),
+						["UniqueID"] = "541556491",
 						["Bone"] = "spine 2",
-						["Name"] = "700nit",
+						["Name"] = "toz34_decor",
 					},
 				},
 			},
 			["self"] = {
 				["AffectChildrenOnly"] = true,
 				["ClassName"] = "event",
-				["UniqueID"] = "264687267",
+				["UniqueID"] = "1463832477",
 				["Event"] = "weapon_class",
 				["Invert"] = false,
-				["EditorExpand"] = true,
 				["Name"] = "weapon class find simple\"@@1\"",
-				["Arguments"] = "cw_ne700@@0",
+				["Arguments"] = "cw_cotz_zona_toz34_decor_700nitro@@0",
 			},
 		},
 	},
 	["self"] = {
 		["ClassName"] = "group",
-		["UniqueID"] = "6827782676",
-		["EditorExpand"] = true,
+		["UniqueID"] = "3460898343",
 	},
 },
 }

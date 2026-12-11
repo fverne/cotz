@@ -214,7 +214,7 @@ true 0.84 to 0.90), a weapon can name its own fit:
   ways (the CZ-52 and AN-94 pairs, whose sights otherwise landed beyond the muzzle).
 
 The GAMMA firearms set all three: config SWEPs through `attachScale`, `attachShift` and `attachAngle`
-(read by `cotz_gamma/magazine.lua` and `smg.lua`), the PM and TOZ-106 through the `SWEP` fields. The world stage
+(read by `cotz_weapons/firearm.lua` and `smg.lua`), the PM and TOZ-106 through the `SWEP` fields. The world stage
 (`tools/gamma_world` in the asset repository) measures them each time it installs models, in
 `gamma_world_attachments.py`, so a rebuilt or newly imported gun never keeps a fit made for another mesh or muzzle
 point; `weapon_fit.py` is not used for them. For worldmodels built from the idle viewmodel mesh it uses the
@@ -243,6 +243,19 @@ it aligns the barrel and the top of the gun before computing the shift and angle
 no muzzle attachment and a distinguishable barrel tip, it uses the configured `WorldAttachmentBone`
 to follow the worldmodel. Add `--write` to update the accepted fields. Skipped models use the
 shared estimate and may need manual measurements. Check the resulting positions and size in multiplayer.
+
+## Shared attachment IDs for GAMMA and ZONA
+
+The ports use pack-neutral CW names such as `md_cotz_e0t2` and matching Helix items such as `attachment_e0t2`.
+`lua/cotz/attachment_registry.lua` lists the definitions and migration aliases. The asset workspace generates it with
+`work/2026-12-10-weapon-unification/scripts/stage_attachment_registry.py`. The two mount tables and generated
+SWEP configs retain their source names and placement data. `weapon_attachment_profiles.lua` resolves those fits to
+the shared IDs, including old names that stood for different sights on different guns.
+
+Keep the source section in a replacement optic's model filename or set `sourceSection` on its fitted entry
+so the registry can resolve it on restage.
+Reuse a compiled mesh only when the transform preserves the fitted position, scale and recorded aperture.
+Run `tests/run.sh attachment_registry firearm_saved_references weapon_world_attachments` after changing the mapping.
 
 ## Attachment bones
 

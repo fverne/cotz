@@ -1,7 +1,7 @@
 AddCSLuaFile()
-AddCSLuaFile("cotz_zona/magazine.lua")
+AddCSLuaFile("cotz_weapons/firearm.lua")
 
-include("cotz_zona/magazine.lua")(SWEP, {
+include("cotz_weapons/firearm.lua")(SWEP, {
 	slug = "eft_saiga_12k",
 	pack = "zona",
 	category = "ZONA Weapons (12 Gauge)",
@@ -18,22 +18,22 @@ include("cotz_zona/magazine.lua")(SWEP, {
 		NormalHoldType = "smg",
 		RunHoldType = "passive",
 		SpeedDec = 20,
-		Damage = 42,
+		Damage = 45,
 		Shots = 9,
 		FireDelay = 0.266667,
 		Recoil = 3,
-		HipSpread = 0.07,
-		AimSpread = 0.025,
+		HipSpread = 0.08,
+		AimSpread = 0.005,
 		VelocitySensitivity = 0.5,
-		MaxSpreadInc = 0.4,
-		SpreadPerShot = 0.007,
+		MaxSpreadInc = 0.1,
+		SpreadPerShot = 0.06,
 		SpreadCooldown = 0.2,
 		DurabilityDamage = 0.005,
 		WearDamage = 0.05,
 		WearEffect = 0.007,
 		Chamberable = false,
 		AmmoPerShot = 1,
-		ClumpSpread = 0.035,
+		ClumpSpread = 0.014,
 	},
 	primary = {
 		ClipSize = 20,

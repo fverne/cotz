@@ -1,7 +1,7 @@
 AddCSLuaFile()
-AddCSLuaFile("cotz_zona/magazine.lua")
+AddCSLuaFile("cotz_weapons/firearm.lua")
 
-include("cotz_zona/magazine.lua")(SWEP, {
+include("cotz_weapons/firearm.lua")(SWEP, {
 	slug = "mp9_j",
 	pack = "zona",
 	category = "ZONA Weapons (9x19mm)",
@@ -19,12 +19,12 @@ include("cotz_zona/magazine.lua")(SWEP, {
 		NormalHoldType = "pistol",
 		RunHoldType = "passive",
 		SpeedDec = 5,
-		Damage = 41,
+		Damage = 58,
 		Shots = 1,
 		FireDelay = 0.0545455,
 		Recoil = 1.4,
-		HipSpread = 0.085,
-		AimSpread = 0.025,
+		HipSpread = 0.065,
+		AimSpread = 0.015,
 		VelocitySensitivity = 1,
 		MaxSpreadInc = 0.07,
 		SpreadPerShot = 0.007,

@@ -6,7 +6,7 @@ ITEM.category = "ZONA Weapons (7.62x54mmR)"
 ITEM.model = "models/cotz/zona/eft_sv98_custom/w_eft_sv98_custom.mdl"
 
 ITEM.price = 7350
-ITEM.width = 3
+ITEM.width = 6
 ITEM.height = 1
 ITEM.unloadedweight = 6.2
 ITEM.bulletweight = 0.022

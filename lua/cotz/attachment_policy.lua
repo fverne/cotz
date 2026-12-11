@@ -18,7 +18,7 @@ end
 return {
 	-- Ranked donors. For each sight, the first donor that shares the anchor model in the same slot and
 	-- places the sight on the anchor's bone supplies its relative placement and aim.
-	donors = {"cw_ak74", "cw_dragunov", "cw_sks", "cw_toz34"},
+	donors = {"cw_cotz_gamma_ak74", "cw_cotz_zona_svd_m1", "cw_sks", "cw_cotz_zona_toz34"},
 
 	families = {
 		rifle = {sights = ALL_SIGHTS},
@@ -43,8 +43,6 @@ return {
 	mounts = {
 		cw_rem870ae = "rail",
 		cw_saiga12 = "dovetail",
-		cw_toz34 = "rail",
-		cw_toz34short = "rail",
 	},
 
 	weapons = {
@@ -57,47 +55,31 @@ return {
 		cw_taurusjudge = "revolver",
 
 		cw_ij600 = "shotgun",
-		cw_ithaca37 = "shotgun",
 		cw_lax410s = "shotgun",
 		cw_m1887 = "shotgun",
 		cw_m3super90 = "shotgun",
 		cw_m3supershort = "shotgun",
 		cw_mossberg500 = "shotgun",
-		cw_mp153 = "shotgun",
 		cw_rem870ae = "shotgun",
 		cw_saiga12 = "shotgun",
 		cw_saiga410 = "shotgun",
-		cw_stoegerdd = "shotgun",
-		cw_stoegerddshort = "shotgun",
 		cw_striker = "shotgun",
 		cw_toz106 = "shotgun",
 		cw_toz194 = "shotgun",
-		cw_toz34 = "shotgun",
-		cw_toz34short = "shotgun",
 		cw_toz34special = "shotgun",
-		cw_toz66 = "shotgun",
-		cw_toz66short = "shotgun",
 
-		cw_c96 = "period",
-		cw_c96carbine = "period",
 		cw_cz52 = "period",
 		cw_dp28 = "period",
 		cw_m1911chic = "period",
 		cw_m1917 = "period",
 		cw_m1928a1 = "period",
-		cw_mp34 = "period",
 		cw_mp40 = "period",
 		cw_nagantrev = "period",
-		cw_obrez = "period",
 		cw_obrezmalfunction = "period",
 		cw_p08 = "period",
-		cw_ppsh = "period",
-		cw_ptrs = "period",
 		cw_sten = "period",
 		cw_sterling = "period",
-		cw_svt40 = "period",
 		cw_tokarev = "period",
 		cw_w1895 = "period",
-		cw_ws_mosin = "period",
 	},
 }

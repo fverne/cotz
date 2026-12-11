@@ -1,7 +1,7 @@
 AddCSLuaFile()
-AddCSLuaFile("cotz_gamma/magazine.lua")
+AddCSLuaFile("cotz_weapons/firearm.lua")
 
-include("cotz_gamma/magazine.lua")(SWEP, {
+include("cotz_weapons/firearm.lua")(SWEP, {
 	slug = "mp7",
 	name = "MP7",
 	author = table.concat({
@@ -17,14 +17,14 @@ include("cotz_gamma/magazine.lua")(SWEP, {
 		NormalHoldType = "smg",
 		RunHoldType = "passive",
 		SpeedDec = 0,
-		Damage = 54,
+		Damage = 80,
 		Shots = 1,
 		FireDelay = 0.0631579,
 		Recoil = 1.1,
-		HipSpread = 0.065,
+		HipSpread = 0.1,
 		AimSpread = 0.015,
 		VelocitySensitivity = 1,
-		MaxSpreadInc = 0.07,
+		MaxSpreadInc = 0.4,
 		SpreadPerShot = 0.007,
 		SpreadCooldown = 0.2,
 		DurabilityDamage = 0.005,

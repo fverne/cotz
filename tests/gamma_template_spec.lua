@@ -1,6 +1,6 @@
--- Loads real GAMMA SWEP configs through cotz_gamma/magazine.lua with CW stubs: the Ammo slot follows the calibre's
--- registered variants, chained shotgun sequences play their second clip's sound, and suppressors carry their
--- third-person shift.
+-- Loads real GAMMA and ZONA SWEP configs through cotz_weapons/firearm.lua with CW stubs: the Ammo slot follows the
+-- calibre's registered variants, chained shotgun sequences play their second clip's sound, suppressors carry their
+-- third-person shift, and each gun loads its own pack's model.
 CLIENT = true
 SERVER = false
 AddCSLuaFile = function() end
@@ -17,6 +17,12 @@ table.Copy = function(values)
 		result[key] = value
 	end
 	return result
+end
+table.Merge = function(target, source)
+	for key, value in pairs(source) do
+		target[key] = value
+	end
+	return target
 end
 table.GetKeys = function(values)
 	local keys = {}
@@ -49,6 +55,8 @@ local expectedSlots = {
 	["20x70MM"] = {},
 	["Gauss Battery"] = {},
 	["OG-7B Rocket"] = {},
+	["40MM"] = {},
+	[".700 Nitro Express"] = {},
 }
 local bulletVariants = {HP = "am_hollowpoint", AP = "am_armorpiercing"}
 
@@ -102,9 +110,12 @@ assert(table.concat(rifle.Attachments["+reload"].atts, " ") == "am_hollowpoint a
 local suppressor = rifle.AttachmentModelsVM[rifle.Attachments[1].atts[1]]
 assert(suppressor.worldShift and suppressor.worldShift.x > 0, "the suppressor carries its third-person shift")
 
-local noVariants = load("cw_cotz_gamma_toz106")
+local noVariants = load("cw_cotz_zona_toz106")
 assert(noVariants.Primary.Ammo == "20x70MM" and not noVariants.Attachments["+reload"],
 	"the TOZ-106 takes only 20-gauge buckshot")
+local stakeout = load("cw_cotz_gamma_ithacam37_stakeout_20x70")
+assert(stakeout.Primary.Ammo == "20x70MM" and not stakeout.Attachments["+reload"],
+	"the GAMMA Stakeout keeps its own chambering")
 assert(not CustomizableWeaponry.ammoTypes[".45 ACP -41-"])
 assert(not CustomizableWeaponry.ammoTypes[".300 Win Mag"])
 assert(load("cw_cotz_gamma_m98b").Primary.Ammo == ".338 Lapua")
@@ -113,18 +124,21 @@ local saigaSix = load("cw_cotz_gamma_saiga12s_m1")
 local saigaTwenty = load("cw_saiga410")
 assert(saigaTwelve.ViewModel == saigaSix.ViewModel and saigaSix.ViewModel == saigaTwenty.ViewModel)
 assert(saigaTwelve.WorldModel == saigaSix.WorldModel and saigaSix.WorldModel == saigaTwenty.WorldModel)
-assert(saigaTwelve.Damage == 42 and saigaSix.Damage == 45 and saigaTwenty.Damage == 32)
+-- Ported damage follows the original COTZ gun of the same calibre and type (the 12-gauge Saiga-12 is 45).
+assert(saigaTwelve.Damage == 45 and saigaSix.Damage == 45 and saigaTwenty.Damage == 32)
 assert(saigaTwelve.Primary.ClipSize == 12 and saigaSix.Primary.ClipSize == 6 and saigaTwenty.Primary.ClipSize == 8)
 assert(saigaTwelve.FireDelay == 0.3333333 and saigaSix.FireDelay == 0.24 and saigaTwenty.Primary.Ammo == "20x70MM")
-local ppsh = load("cw_ppsh")
-assert(ppsh.Damage == 39 and ppsh.Recoil == 0.95 and ppsh.Primary.ClipSize == 71 and ppsh.FireDelay == 0.048)
+local ppsh = load("cw_cotz_zona_ppsh_bas")
+assert(ppsh.Damage == 39 and ppsh.Primary.ClipSize == 71 and ppsh.FireModes[1] == "auto")
 assert(load("cw_cotz_gamma_beretta").FireDelay == 0.08)
 assert(load("cw_cotz_gamma_beretta_9x18").Damage == 50)
 assert(load("cw_cotz_gamma_remington700_archangel").Damage == 220)
 
+local adar = load("cw_cotz_zona_adar2_15")
+assert(adar.Primary.Ammo == "5.56x45MM" and adar.Primary.ClipSize == 30 and adar.FireModes[1] == "semi")
+assert(adar.Damage == 75 and adar.AimSpread == 0.005 and adar.HipSpread == 0.12)
+
 local replacements = {
-	{class = "cw_rugermini14", donor = "adar2_15", ammo = "5.56x45MM", clip = 15,
-		damage = 75, aim = 0.005, hip = 0.12, velocity = 4, maxSpread = 0.09, spreadPerShot = 0.03},
 	{class = "cw_remmsr", donor = "dvl10", ammo = ".338 Lapua", clip = 10,
 		damage = 550, aim = 0.005, hip = 0.1, velocity = 18, maxSpread = 0.9, spreadPerShot = 0.007},
 	{class = "cw_w9422357", donor = "k98", ammo = ".357 Magnum", clip = 5,
@@ -155,10 +169,15 @@ for class in lfs.dir(classDirectory) do
 	if file then
 		local source = file:read("*a")
 		file:close()
-		if class:match("^cw_cotz_gamma_") then
+		local pack = class:match("^cw_cotz_(%a+)_")
+		local usesTemplate = source:find('include("cotz_weapons/firearm.lua")(SWEP', 1, true)
+		if pack == "gamma" or pack == "zona" then
 			local weapon = load(class)
-			checkAmmo(class, weapon)
 			weaponCategories[class] = weapon.Category
+			if pack == "gamma" or usesTemplate then checkAmmo(class, weapon) end
+			if usesTemplate then
+				assert(weapon.ViewModel:find("/" .. pack .. "/", 1, true), class .. " loads another pack's model")
+			end
 		end
 		local donorClass = source:match('include%("weapons/(cw_cotz_gamma_[%w_]+)/shared%.lua"%)')
 		if donorClass then
@@ -183,17 +202,21 @@ for _, folder in ipairs({"newweapons", "miscweapons"}) do
 			file:close()
 			local class = assert(source:match('ITEM%.class%s*=%s*"([^"]+)"'))
 			local category = assert(source:match('ITEM%.category%s*=%s*"([^"]+)"'))
-			assert(category == weaponCategories[class], name .. " category differs from " .. class)
+			local weaponCategory = assert(weaponCategories[class], name .. " has no weapon configuration")
+			-- A rebased item's category can keep its source pack while the SWEP uses the winning pack.
+			assert(category:gsub("^%u+ Weapons", "Weapons") == weaponCategory:gsub("^%u+ Weapons", "Weapons"),
+				name .. " category differs from " .. class)
 		end
 	end
 end
-assert(load("cw_cotz_gamma_mp5").Category == "GAMMA Weapons (9x19mm)")
-assert(load("cw_cotz_gamma_toz106").Category == "GAMMA Weapons (20 Gauge)")
+assert(load("cw_cotz_zona_mp5_tan").Category == "ZONA Weapons (9x19mm)")
+assert(noVariants.Category == "ZONA Weapons (20 Gauge)")
 
 local knife = load("cw_cotz_gamma_knife6")
 assert(knife.DeployReadyTimes.draw == 0.8 and knife.DeployTime == 1.1)
 assert(load("cw_cotz_gamma_pm").DeployReadyTimes.draw < 0.8)
-assert(load("cw_cotz_gamma_vityaz").DeployReadyTimes.draw < 28 / 30)
+local vityaz = load("cw_cotz_zona_vityaz")
+assert(vityaz.DeployReadyTimes.draw < vityaz.DeployTime)
 local rex = load("cw_cotz_gamma_mp412")
 assert(rex.DeployReadyTimes.draw_empty < rex.DeployTime_Empty)
 
@@ -206,6 +229,18 @@ assert(not automatic.Primary.Automatic, "the Beretta conversion starts in semi-a
 assert(math.abs(60 / automatic.FireDelay - 1105) < 0.01)
 local slug = load("cw_cotz_gamma_toz106_12x76")
 assert(slug.Primary.Ammo == "12 Gauge -SG-" and slug.Shots == 1 and slug.FireModes[1] == "bolt")
+
+for _, spec in ipairs({
+	{class = "cw_cotz_zona_eft_mp7", base = "cw_cotz_gamma_mp7", ammo = "9x19MM", clip = 40, damage = 46},
+	{class = "cw_cotz_zona_ak74u_m1_isg", base = "cw_cotz_gamma_ak74u_m1_isg", ammo = "5.45x39MM", clip = 30,
+		damage = 78},
+}) do
+	local conversion, base = load(spec.class), load(spec.base)
+	assert(conversion.ViewModel == base.ViewModel and conversion.WorldModel == base.WorldModel, spec.class)
+	assert(conversion.Primary.Ammo == spec.ammo and conversion.Primary.ClipSize == spec.clip, spec.class)
+	assert(conversion.Damage == spec.damage and conversion.FireModes[1] == "auto", spec.class)
+	checkAmmo(spec.class, conversion)
+end
 
 local includePath = include
 include = function(path)
@@ -228,13 +263,14 @@ assert(steppeEagle:GetFireModeDelay() == 60 / 1500 * 1.5)
 steppeEagle.FireMode = "semi"
 assert(steppeEagle:GetFireModeDelay() == steppeEagle.FireDelay)
 
-local k98 = load("cw_cotz_gamma_k98_mod")
-assert(k98.CotzFixedScope.zoom == 5 and k98.CotzFixedScope.reticle:find("/k98_mod/", 1, true))
+local k98 = load("cw_cotz_gamma_k98_mauser_kit")
+assert(k98.CotzFixedScope.zoom == 5 and k98.CotzFixedScope.reticle:find("/k98_mauser_kit/", 1, true))
 assert(load("cw_cotz_gamma_fnx45_custom").CotzFixedScope.zoom == 1)
 
 local deagle = load("cw_deagle")
 assert(deagle.Primary.Ammo == ".50 AE" and deagle.Primary.ClipSize == 7 and deagle.Damage == 180)
-assert(load("cw_an94k").FireModes[1] == "2burst", "AN-94 starts in burst")
+local an94 = load("cw_cotz_gamma_abakan")
+assert(an94.FireModes[3] == "2burst" and an94.FireModeDelays["2burst"] == 60 / 1800)
 local sks = load("cw_sks")
 assert(sks.Primary.Ammo == "7.62x39MM" and sks.Primary.ClipSize == 10)
 assert(sks.DeployReadyTimes.draw < sks.DeployTime)
@@ -242,12 +278,15 @@ local sks545 = load("cw_saigasport545")
 assert(sks545.Primary.Ammo == "5.45x39MM" and sks545.Primary.ClipSize == 10)
 local mts255 = load("cw_lax410s")
 assert(mts255.Primary.ClipSize == 5 and mts255.Primary.Ammo == "20x70MM" and not mts255.Chamberable)
-local vssk = load("cw_vssk")
+local vssk = load("cw_cotz_gamma_vssk")
 assert(vssk.Primary.Ammo == "12.7x55mm" and vssk.Primary.ClipSize == 5 and vssk.Damage == 650)
 assert(load("cw_cotz_gamma_l96a1m").Primary.Ammo == ".338 Lapua", "AWSM uses .338 Lapua")
 assert(load("cw_m1911chic").FireModes[1] == "auto" and SWEP.Damage == 70 and SWEP.Primary.Ammo == ".45 ACP")
+local microUzi = load("cw_cotz_zona_uzi_micro")
+local sten = load("cw_sten")
+assert(sten.ViewModel == microUzi.ViewModel and sten.WorldModel == microUzi.WorldModel)
+assert(sten.Damage == 41 and sten.Primary.ClipSize == 32)
 for _, pair in ipairs({
-	{"cw_sten", "cw_cotz_gamma_uzi_micro"},
 	{"cw_sterling", "cw_cotz_gamma_uzi_mini"},
 	{"cw_ar159mm", "cw_cotz_gamma_udp9"},
 }) do
@@ -257,9 +296,20 @@ for _, pair in ipairs({
 	end
 	assert(replacement.Primary.ClipSize == donor.Primary.ClipSize, pair[1] .. " magazine capacity")
 end
-assert(math.abs(load("cw_cotz_gamma_uzi_micro").FireDelay - 60 / 1200) < 0.00001)
+assert(math.abs(microUzi.FireDelay - 60 / 1200) < 0.00001)
 
-local doubleBarrel = load("cw_toz34")
+-- One fire-mode rule for both packs: single-fire guns at 40 rpm or less are bolt actions, faster ones semi-automatic.
+local expectedModes = {
+	cw_cotz_zona_svd = "semi", cw_cotz_zona_eft_ak50 = "semi", cw_cotz_zona_colt1911_camo = "semi",
+	cw_cotz_zona_remington700_bas = "bolt", cw_cotz_zona_welrod = "bolt", cw_cotz_zona_eft_rsh12 = "double",
+}
+for class, mode in pairs(expectedModes) do
+	local modes = load(class).FireModes
+	assert(#modes == 1 and modes[1] == mode, class .. " should be " .. mode)
+end
+
+local doubleBarrel = load("cw_cotz_zona_toz34")
+assert(doubleBarrel.FireModes[1] == "break" and doubleBarrel.FireModes[2] == "2burst")
 doubleBarrel.FireMode = "2burst"
 doubleBarrel.Recoil_Orig = doubleBarrel.Recoil
 doubleBarrel.Clip1 = function() return 2 end

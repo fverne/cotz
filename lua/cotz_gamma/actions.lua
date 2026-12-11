@@ -1,4 +1,4 @@
--- Action-specific behaviour for generated GAMMA SWEPs, applied after magazine.lua's common setup.
+-- Action-specific behaviour for generated GAMMA SWEPs, applied after cotz_weapons/firearm.lua's common setup.
 -- config.animations maps CW's logical names to compiled sequences; GAMMA weapons that share a clip
 -- between two names compile it once. Engine references: xray-monolith WeaponMagazined, WeaponShotgun,
 -- weaponBM16 and WeaponRPG7.

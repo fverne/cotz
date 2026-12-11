@@ -6,8 +6,8 @@ ITEM.category = "ZONA Weapons (7.62x51mm)"
 ITEM.model = "models/cotz/zona/g28/w_g28.mdl"
 
 ITEM.price = 42000
-ITEM.width = 6
-ITEM.height = 2
+ITEM.width = 5
+ITEM.height = 1
 ITEM.unloadedweight = 4
 ITEM.bulletweight = 0.02533
 

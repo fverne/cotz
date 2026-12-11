@@ -30,6 +30,6 @@ ix.npctemplates.templates["tradernpc"] = {
 		["makarov"] = {nil, 1, SELLANDBUY, 1, 48, 1},
 		["tokarev"] = {nil, 1, SELLANDBUY, 1, 48, 1},
 		["skorpion"] = {nil, 1, SELLANDBUY, 1, 48, 1},
-		["obrez"] = {nil, 1, SELLANDBUY, 1, 48, 1},
+		["zona_eft_obrez"] = {nil, 1, SELLANDBUY, 1, 48, 1},
 	},
 }

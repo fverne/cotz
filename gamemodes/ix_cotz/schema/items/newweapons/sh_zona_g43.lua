@@ -6,7 +6,7 @@ ITEM.category = "ZONA Weapons (7.92x33mm)"
 ITEM.model = "models/cotz/zona/g43/w_g43.mdl"
 
 ITEM.price = 19000
-ITEM.width = 6
+ITEM.width = 5
 ITEM.height = 1
 ITEM.unloadedweight = 4.33
 ITEM.bulletweight = 0.02467

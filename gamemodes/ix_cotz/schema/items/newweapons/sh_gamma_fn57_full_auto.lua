@@ -3,7 +3,7 @@ ITEM.description = "FN Five-seveN fitted with a full-auto selector."
 ITEM.longdesc = "The modified FN Five-seveN can fire a continuous string while the trigger is held. The selector retains the single-shot setting."
 ITEM.category = "GAMMA Weapons (5.7x28mm)"
 
-ITEM.model = "models/cotz/gamma/world/w_fn57.mdl"
+ITEM.model = "models/cotz/zona/fn57/w_fn57.mdl"
 
 ITEM.price = 17500
 ITEM.width = 2
@@ -20,9 +20,9 @@ ITEM.validAttachments = {}
 ITEM.anomalyInventoryAttachments = true
 
 ITEM.iconCam = {
-	pos = Vector(2.35292, -241.25641, 0.84682),
+	pos = Vector(2.62684, -204.80458, -0.2294),
 	ang = Angle(0, 90, 0),
-	fov = 2.515,
+	fov = 3.147,
 }
 
 ITEM.pacData = {
@@ -34,11 +34,11 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(-16.447, -95.444, -31.473),
-						["Model"] = "models/cotz/gamma/world/w_fn57.mdl",
+						["Angles"] = Angle(-21.647, -95.327, -30.627),
+						["Model"] = "models/cotz/zona/fn57/w_fn57.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(-8.414, 5.761, 1.89),
-						["UniqueID"] = "3263313236",
+						["Position"] = Vector(-6.72, 6.095, 2.328),
+						["UniqueID"] = "4482425866",
 						["Bone"] = "pelvis",
 						["Name"] = "fn57",
 					},
@@ -47,7 +47,7 @@ ITEM.pacData = {
 			["self"] = {
 				["AffectChildrenOnly"] = true,
 				["ClassName"] = "event",
-				["UniqueID"] = "2614185859",
+				["UniqueID"] = "1598401652",
 				["Event"] = "weapon_class",
 				["Invert"] = false,
 				["Name"] = "weapon class find simple\"@@1\"",
@@ -57,7 +57,7 @@ ITEM.pacData = {
 	},
 	["self"] = {
 		["ClassName"] = "group",
-		["UniqueID"] = "2797286894",
+		["UniqueID"] = "2975823382",
 	},
 },
 }

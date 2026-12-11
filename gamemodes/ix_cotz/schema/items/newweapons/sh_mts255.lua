@@ -7,7 +7,7 @@ ITEM.previousAmmo = ".45 ACP"
 ITEM.class = "cw_cotz_gamma_eft_mts_255"
 ITEM.weaponCategory = "secondary"
 ITEM.price = 11000
-ITEM.width = 4
+ITEM.width = 6
 ITEM.height = 1
 
 ITEM.bulletweight = 0.031

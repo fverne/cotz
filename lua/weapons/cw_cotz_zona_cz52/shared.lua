@@ -1,7 +1,7 @@
 AddCSLuaFile()
-AddCSLuaFile("cotz_zona/magazine.lua")
+AddCSLuaFile("cotz_weapons/firearm.lua")
 
-include("cotz_zona/magazine.lua")(SWEP, {
+include("cotz_weapons/firearm.lua")(SWEP, {
 	slug = "cz52",
 	pack = "zona",
 	category = "ZONA Weapons (7.62x25mm)",
@@ -20,15 +20,15 @@ include("cotz_zona/magazine.lua")(SWEP, {
 		NormalHoldType = "pistol",
 		RunHoldType = "normal",
 		SpeedDec = 0,
-		Damage = 43,
+		Damage = 38,
 		Shots = 1,
 		FireDelay = 0.196721,
 		Recoil = 1.55,
-		HipSpread = 0.055,
+		HipSpread = 0.06,
 		AimSpread = 0.025,
 		VelocitySensitivity = 3,
-		MaxSpreadInc = 0.07,
-		SpreadPerShot = 0.03,
+		MaxSpreadInc = 0.16,
+		SpreadPerShot = 0.02,
 		SpreadCooldown = 0.2,
 		WearDamage = 0.14,
 		WearEffect = 0.05,

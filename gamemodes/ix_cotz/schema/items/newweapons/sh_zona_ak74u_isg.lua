@@ -6,7 +6,7 @@ ITEM.category = "ZONA Weapons (5.45x39mm)"
 ITEM.model = "models/cotz/zona/ak74u_isg/w_ak74u_isg.mdl"
 
 ITEM.price = 12750
-ITEM.width = 4
+ITEM.width = 5
 ITEM.height = 2
 ITEM.unloadedweight = 2.5
 ITEM.bulletweight = 0.01067

@@ -7,7 +7,7 @@ ITEM.class = "cw_cotz_gamma_uzi_mini"
 ITEM.weaponCategory = "primary"
 ITEM.price = 9600
 ITEM.width = 3
-ITEM.height = 2
+ITEM.height = 1
 
 ITEM.bulletweight = 0.012
 ITEM.unloadedweight = 2.7

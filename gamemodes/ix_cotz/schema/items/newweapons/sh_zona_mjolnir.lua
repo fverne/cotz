@@ -6,8 +6,8 @@ ITEM.category = "ZONA Weapons (.338 Lapua)"
 ITEM.model = "models/cotz/zona/mjolnir/w_mjolnir.mdl"
 
 ITEM.price = 65000
-ITEM.width = 6
-ITEM.height = 2
+ITEM.width = 5
+ITEM.height = 1
 ITEM.unloadedweight = 7.8
 ITEM.bulletweight = 0.044
 

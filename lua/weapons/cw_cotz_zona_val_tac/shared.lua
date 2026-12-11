@@ -1,7 +1,7 @@
 AddCSLuaFile()
-AddCSLuaFile("cotz_zona/magazine.lua")
+AddCSLuaFile("cotz_weapons/firearm.lua")
 
-include("cotz_zona/magazine.lua")(SWEP, {
+include("cotz_weapons/firearm.lua")(SWEP, {
 	slug = "val_tac",
 	pack = "zona",
 	category = "ZONA Weapons (9x39mm)",
@@ -23,11 +23,11 @@ include("cotz_zona/magazine.lua")(SWEP, {
 		Shots = 1,
 		FireDelay = 0.0666667,
 		Recoil = 2.3,
-		HipSpread = 0.1,
+		HipSpread = 0.15,
 		AimSpread = 0.005,
-		VelocitySensitivity = 6,
-		MaxSpreadInc = 0.4,
-		SpreadPerShot = 0.02,
+		VelocitySensitivity = 3,
+		MaxSpreadInc = 0.09,
+		SpreadPerShot = 0.014,
 		SpreadCooldown = 0.2,
 		DurabilityDamage = 0.005,
 		WearDamage = 0.05,

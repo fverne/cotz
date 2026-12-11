@@ -3,7 +3,7 @@ ITEM.description= "A Russian assault rifle. Fires 5.45x39mm."
 ITEM.longdesc = "The AK-12, also known as the AK-200, is the newest member of the AK family.\nWhile the Russian army had no interest in purchasing any of these because of their massive supply of AK-74's, the AK-12 is still a highly modular and effective weapon platform.\nThis rifle is rare to find, but easy to keep in good condition and easy to find ammunition for."
 ITEM.model = "models/cotz/gamma/world/w_ak12_m1.mdl"
 ITEM.exRender = true
-ITEM.class = "cw_ak12"
+ITEM.class = "cw_cotz_gamma_ak12_m1"
 ITEM.weaponCategory = "primary"
 ITEM.price = 29600
 ITEM.width = 5
@@ -52,7 +52,7 @@ ITEM.pacData = {
 				["Event"] = "weapon_class",
 				["Invert"] = false,
 				["Name"] = "weapon class find simple\"@@1\"",
-				["Arguments"] = "cw_ak12@@0",
+				["Arguments"] = "cw_cotz_gamma_ak12_m1@@0",
 			},
 		},
 	},

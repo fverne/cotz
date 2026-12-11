@@ -221,9 +221,23 @@ The Q menu’s Items and Weapons tabs group active GAMMA and legacy COTZ firearm
 When SWEPs share a world model and the same tuning and attachment choices, one Q-menu entry represents them.
 A different calibre, capacity, fire mode, or handling stat keeps a separate entry.
 Keep item categories aligned with the ammunition categories in `lua/cotz_gamma/categories.lua`.
+GAMMA and ZONA damage and spread follow the original COTZ gun (its `master` values) of the same calibre and
+weapon type, preferring one of the same name and then the nearest fire rate; fire rate, recoil and capacity stay
+the port's. A port hosting an original COTZ gun carries that gun's values. Every 12.7x99 gun shares the PTRS's.
+Calibre conversions set their own damage and spread in their `cotz_gamma/conversion.lua` config.
+Every firearm item uses a GAMMA or ZONA model. Guns that were still on their `master` models were merged into
+their GAMMA/ZONA equivalent (`RENAMES`) or kept their item ID on a GAMMA/ZONA gun or conversion.
+Item width and height follow the equivalent `master` item (the item it replaced or the original of the same name,
+when it is the same kind of gun), else the most common `master` size of its class (SMGs 3x2, rifles 5x2 and so on);
+variants of one gun share a size.
+The values come from `balance.py` in the asset repository's weapon-unification task.
 The 9A-91 uses the existing `9a91` item ID. The 9x18mm PM uses `makarov` and the 9x19mm PM uses
 `gamma_pm_custom_9x19`.
 
+GAMMA and ZONA firearm SWEPs share one template, `lua/cotz_weapons/firearm.lua`; a config's `pack` ("gamma" unless
+set) only chooses where the gun's models and sounds live and which per-gun hold data applies. The asset repository's
+staging script keeps its source in `templates/firearm.lua`. A single-fire gun is labelled a bolt action when it
+fires at 40 rpm or less, else semi-automatic, unless its action is a break, pump, lever or revolver.
 New GAMMA ports use `lua/cotz_gamma/actions.lua` for weapon-specific reload states and
 `lua/cotz_gamma/melee.lua` to configure melee weapons on `cw_cotz_melee_base`.
 GAMMA guns and melee weapons use `cotz_gamma/draw_ready_times.lua` to unlock actions once
@@ -276,11 +290,11 @@ launchers and built-in suppressors that only the world model has sit in its `add
 guns whose world mesh bakes a detachable suppressor or optic into the gun (the MP5K, Vepr-12, AK-105, SVD family
 and others listed in the tool's `VIEW_WORLD`) get world models made from their viewmodels. Viewmodels that drew a
 detachable suppressor all the time have it stripped, so only fixed suppressors and fixed scopes stay on by default. Viewmodels with 3DSS iron sights carry an `irons` bodygroup: option 0 shows the
-sights, option 1 the folded sights or none. Their config's `ironsBodygroup` makes `cotz_gamma/magazine.lua` and
+sights, option 1 the folded sights or none. Their config's `ironsBodygroup` makes `cotz_weapons/firearm.lua` and
 `smg.lua` set `SWEP.SightBGs`, so CW switches it while an optic is attached. Each GAMMA item's `ITEM.pacData` draws
 the holstered weapon on the player at its slot's shared anchor (back, hip, thigh or chest). The asset tool
 `tools/gamma_world/gamma_world.sh` generates these models and values; rerun it after rebuilding a GAMMA gun.
-GAMMA shots register at sound level 105 like COTZ's other weapons (suppressed 95), and `magazine.lua` gives the
+GAMMA shots register at sound level 105 like COTZ's other weapons (suppressed 95), and `firearm.lua` gives the
 `_empty` and `_one` variants of a handling animation their base animation's sound. Loudness lives in the WAVs, which
 the asset tool `tools/gamma_audio` levels: a sound's Lua volume cannot exceed 1.0. A config's `cueEvents` play a
 second sound inside a sequence that chains two GAMMA clips, such as a shotgun's first shell after an empty start.

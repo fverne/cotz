@@ -1,7 +1,7 @@
 AddCSLuaFile()
-AddCSLuaFile("cotz_gamma/magazine.lua")
+AddCSLuaFile("cotz_weapons/firearm.lua")
 
-include("cotz_gamma/magazine.lua")(SWEP, {
+include("cotz_weapons/firearm.lua")(SWEP, {
 	slug = "sig226_226sig_kit",
 	name = "SIG P226R Custom [Kit #2]",
 	author = table.concat({
@@ -21,15 +21,15 @@ include("cotz_gamma/magazine.lua")(SWEP, {
 		NormalHoldType = "pistol",
 		RunHoldType = "normal",
 		SpeedDec = 0,
-		Damage = 60,
+		Damage = 58,
 		Shots = 1,
 		FireDelay = 0.08,
 		Recoil = 1.4,
-		HipSpread = 0.05,
+		HipSpread = 0.06,
 		AimSpread = 0.025,
-		VelocitySensitivity = 1.5,
-		MaxSpreadInc = 0.05,
-		SpreadPerShot = 0.017,
+		VelocitySensitivity = 3,
+		MaxSpreadInc = 0.075,
+		SpreadPerShot = 0.02,
 		SpreadCooldown = 0.2,
 		DurabilityDamage = 0.01,
 		WearDamage = 0.14,

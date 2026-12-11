@@ -11,7 +11,7 @@ ITEM.height = 1
 ITEM.unloadedweight = 1.13
 ITEM.bulletweight = 0.020714286
 
-ITEM.class = "cw_cotz_gamma_sig220_n"
+ITEM.class = "cw_cotz_gamma_sig220"
 ITEM.weaponCategory = "secondary"
 ITEM.noBusiness = true
 ITEM.canRepair = true
@@ -51,7 +51,7 @@ ITEM.pacData = {
 				["Event"] = "weapon_class",
 				["Invert"] = false,
 				["Name"] = "weapon class find simple\"@@1\"",
-				["Arguments"] = "cw_cotz_gamma_sig220_n@@0",
+				["Arguments"] = "cw_cotz_gamma_sig220@@0",
 			},
 		},
 	},

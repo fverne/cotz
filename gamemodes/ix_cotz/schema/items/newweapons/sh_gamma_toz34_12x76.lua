@@ -3,7 +3,7 @@ ITEM.description = "TOZ-34 converted to fire 12x76mm ammunition."
 ITEM.longdesc = "The conversion takes 12x76mm ammunition. Check the chambering before loading rounds intended for a standard TOZ-34."
 ITEM.category = "GAMMA Weapons (12 Gauge)"
 
-ITEM.model = "models/cotz/gamma/world/w_toz34.mdl"
+ITEM.model = "models/cotz/zona/toz34/w_toz34.mdl"
 
 ITEM.price = 7500
 ITEM.width = 6
@@ -20,9 +20,9 @@ ITEM.validAttachments = {}
 ITEM.anomalyInventoryAttachments = true
 
 ITEM.iconCam = {
-	pos = Vector(9.37452, -224.26757, -1.20605),
+	pos = Vector(11.20136, -204.86011, -1.71378),
 	ang = Angle(0, 90, 0),
-	fov = 11.131,
+	fov = 12.252,
 }
 
 ITEM.pacData = {
@@ -34,11 +34,11 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/w_toz34.mdl",
+						["Angles"] = Angle(6.327, -179.251, -178.795),
+						["Model"] = "models/cotz/zona/toz34/w_toz34.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(14.272, -5.687, -4.886),
-						["UniqueID"] = "492498210",
+						["Position"] = Vector(16.153, -4.229, -5.345),
+						["UniqueID"] = "3964129838",
 						["Bone"] = "spine 2",
 						["Name"] = "toz34",
 					},
@@ -47,7 +47,7 @@ ITEM.pacData = {
 			["self"] = {
 				["AffectChildrenOnly"] = true,
 				["ClassName"] = "event",
-				["UniqueID"] = "3117517959",
+				["UniqueID"] = "2553363024",
 				["Event"] = "weapon_class",
 				["Invert"] = false,
 				["Name"] = "weapon class find simple\"@@1\"",
@@ -57,7 +57,7 @@ ITEM.pacData = {
 	},
 	["self"] = {
 		["ClassName"] = "group",
-		["UniqueID"] = "4216786346",
+		["UniqueID"] = "1184041010",
 	},
 },
 }

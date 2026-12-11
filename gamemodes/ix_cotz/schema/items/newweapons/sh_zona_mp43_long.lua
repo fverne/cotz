@@ -6,7 +6,7 @@ ITEM.category = "ZONA Weapons (12 Gauge)"
 ITEM.model = "models/cotz/zona/mp43_long/w_mp43_long.mdl"
 
 ITEM.price = 4400
-ITEM.width = 3
+ITEM.width = 4
 ITEM.height = 1
 ITEM.unloadedweight = 3.4
 ITEM.bulletweight = 0.045

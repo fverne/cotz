@@ -1,7 +1,7 @@
 AddCSLuaFile()
-AddCSLuaFile("cotz_gamma/magazine.lua")
+AddCSLuaFile("cotz_weapons/firearm.lua")
 
-include("cotz_gamma/magazine.lua")(SWEP, {
+include("cotz_weapons/firearm.lua")(SWEP, {
 	slug = "wincheaster1300",
 	name = "TOZ-194",
 	author = table.concat({
@@ -50,8 +50,8 @@ include("cotz_gamma/magazine.lua")(SWEP, {
 	aimAng = Vector(-0.00195, -0.00556, 0),
 	holdPos = Vector(0.059, 3.833, -0.65573),
 	holdAng = Angle(-10, 0, 180),
-	attachScale = 1.3388,
-	attachShift = Vector(-0.0961, -0.0028, -0.5918),
+	attachScale = 1.0128,
+	attachShift = Vector(-0.0727, -0.0021, -0.4477),
 	attachAngle = Angle(0, 0, 0),
 	shots = {"fire_1", "fire_2", "fire_3", "fire_4"},
 	cues = {"draw", "holster", "insert", "reload_end", "reload_start", "reload_start_empty"},

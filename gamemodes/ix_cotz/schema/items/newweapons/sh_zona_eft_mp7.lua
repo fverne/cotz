@@ -1,9 +1,9 @@
-ITEM.name = "HK MP7A1"
+ITEM.name = "MP7 (9x19mm)"
 ITEM.description = "HK MP7A1, chambered for 9x19MM."
 ITEM.longdesc = "The HK MP7 submachine gun is extremely compact, lightweight, can be used in very confined spaces, and is practically recoil-free. It can be carried continuously, making it the ideal personal weapon for the soldier of today. Those who carry it will be suitably armed for the broadest range of operations. Manufactured by Heckler & Koch."
 ITEM.category = "ZONA Weapons (9x19mm)"
 
-ITEM.model = "models/cotz/zona/eft_mp7/w_eft_mp7.mdl"
+ITEM.model = "models/cotz/gamma/world/w_mp7.mdl"
 
 ITEM.price = 9600
 ITEM.width = 3
@@ -20,9 +20,9 @@ ITEM.validAttachments = {}
 ITEM.anomalyInventoryAttachments = true
 
 ITEM.iconCam = {
-	pos = Vector(-9.09665, -205.19142, -2.7991),
+	pos = Vector(2.26258, -56.52129, 0.31396),
 	ang = Angle(0, 90, 0),
-	fov = 8.531,
+	fov = 21.483,
 }
 
 ITEM.pacData = {
@@ -34,20 +34,20 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(6.327, -179.251, -178.795),
-						["Model"] = "models/cotz/zona/eft_mp7/w_eft_mp7.mdl",
+						["Angles"] = Angle(6.329, -179.248, -178.796),
+						["Model"] = "models/cotz/gamma/world/w_mp7.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(-3.903, -4.183, -8.667),
-						["UniqueID"] = "4282723476",
+						["Position"] = Vector(7.047, -4.433, -4.312),
+						["UniqueID"] = "2845250614",
 						["Bone"] = "spine 2",
-						["Name"] = "eft_mp7",
+						["Name"] = "mp7",
 					},
 				},
 			},
 			["self"] = {
 				["AffectChildrenOnly"] = true,
 				["ClassName"] = "event",
-				["UniqueID"] = "1798038762",
+				["UniqueID"] = "3177315400",
 				["Event"] = "weapon_class",
 				["Invert"] = false,
 				["Name"] = "weapon class find simple\"@@1\"",
@@ -57,7 +57,7 @@ ITEM.pacData = {
 	},
 	["self"] = {
 		["ClassName"] = "group",
-		["UniqueID"] = "3046776456",
+		["UniqueID"] = "4618208810",
 	},
 },
 }

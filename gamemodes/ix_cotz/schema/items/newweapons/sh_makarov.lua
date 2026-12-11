@@ -1,9 +1,9 @@
 ITEM.name = "Makarov"
 ITEM.description= "A Russian steel-framed police pistol that fires 9x18 rounds."
 ITEM.longdesc = "The Makarov is the replacement for the Tokarev pistol.\nIt's a cheap, compact and reliable choice, but it's not very comfortable and has a smaller magazine than other handguns of same weight category."
-ITEM.model = "models/cotz/gamma/world/w_pm.mdl"
+ITEM.model = "models/cotz/zona/eft_pm/w_eft_pm.mdl"
 ITEM.exRender = true
-ITEM.class = "cw_makarov"
+ITEM.class = "cw_cotz_zona_eft_pm"
 ITEM.weaponCategory = "secondary"
 ITEM.price = 900
 ITEM.width = 2
@@ -20,9 +20,9 @@ function ITEM:GetWeight()
 end
 
 ITEM.iconCam = {
-	pos = Vector(1.20839, -175.22016, 0.28587),
+	pos = Vector(5.66795, -204.93197, 0.71156),
 	ang = Angle(0, 90, 0),
-	fov = 3.1,
+	fov = 2.318,
 }
 
 ITEM.pacData = {
@@ -34,30 +34,30 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(-16.447, -95.444, -31.473),
-						["Model"] = "models/cotz/gamma/world/w_pm.mdl",
+						["Angles"] = Angle(-21.647, -95.327, -30.627),
+						["Model"] = "models/cotz/zona/eft_pm/w_eft_pm.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(-7.927, 4.717, 2.511),
-						["UniqueID"] = "2921773141",
+						["Position"] = Vector(-6.856, 8.623, 0.393),
+						["UniqueID"] = "2125955859",
 						["Bone"] = "pelvis",
-						["Name"] = "pm",
+						["Name"] = "eft_pm",
 					},
 				},
 			},
 			["self"] = {
 				["AffectChildrenOnly"] = true,
 				["ClassName"] = "event",
-				["UniqueID"] = "3642853571",
+				["UniqueID"] = "3938618221",
 				["Event"] = "weapon_class",
 				["Invert"] = false,
 				["Name"] = "weapon class find simple\"@@1\"",
-				["Arguments"] = "cw_makarov@@0",
+				["Arguments"] = "cw_cotz_zona_eft_pm@@0",
 			},
 		},
 	},
 	["self"] = {
 		["ClassName"] = "group",
-		["UniqueID"] = "1076418937",
+		["UniqueID"] = "5182347535",
 	},
 },
 }

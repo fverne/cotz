@@ -3,7 +3,7 @@ ITEM.description = "PP-19-01 Vityaz converted to fire 9x18mm ammunition."
 ITEM.longdesc = "The conversion takes 9x18mm ammunition. Check the chambering before loading rounds intended for a standard PP-19-01 Vityaz."
 ITEM.category = "GAMMA Weapons (9x18mm)"
 
-ITEM.model = "models/cotz/gamma/world/w_vityaz.mdl"
+ITEM.model = "models/cotz/zona/vityaz/w_vityaz.mdl"
 
 ITEM.price = 17500
 ITEM.width = 3
@@ -20,9 +20,9 @@ ITEM.validAttachments = {"md_eotech", "md_acog", "md_tundra9mm"}
 ITEM.anomalyInventoryAttachments = true
 
 ITEM.iconCam = {
-	pos = Vector(-3.73267, -243.29888, 4.80072),
+	pos = Vector(8.56147, -207.34248, -4.80593),
 	ang = Angle(0, 90, 0),
-	fov = 9,
+	fov = 8.422,
 }
 
 ITEM.pacData = {
@@ -34,11 +34,11 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/w_vityaz.mdl",
+						["Angles"] = Angle(6.327, -179.251, -178.795),
+						["Model"] = "models/cotz/zona/vityaz/w_vityaz.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(7.444, -5.419, -3.968),
-						["UniqueID"] = "3432288481",
+						["Position"] = Vector(13.844, -1.842, -8.76),
+						["UniqueID"] = "2222711813",
 						["Bone"] = "spine 2",
 						["Name"] = "vityaz",
 					},
@@ -47,7 +47,7 @@ ITEM.pacData = {
 			["self"] = {
 				["AffectChildrenOnly"] = true,
 				["ClassName"] = "event",
-				["UniqueID"] = "3616498962",
+				["UniqueID"] = "3765775483",
 				["Event"] = "weapon_class",
 				["Invert"] = false,
 				["Name"] = "weapon class find simple\"@@1\"",
@@ -57,7 +57,7 @@ ITEM.pacData = {
 	},
 	["self"] = {
 		["ClassName"] = "group",
-		["UniqueID"] = "2868667522",
+		["UniqueID"] = "5071894041",
 	},
 },
 }

@@ -7,7 +7,7 @@ ITEM.model = "models/cotz/gamma/world/w_ash12_sup.mdl"
 
 ITEM.price = 48000
 ITEM.width = 5
-ITEM.height = 2
+ITEM.height = 1
 ITEM.unloadedweight = 4.5
 ITEM.bulletweight = 0.044
 
@@ -20,7 +20,7 @@ ITEM.validAttachments = {}
 ITEM.anomalyInventoryAttachments = true
 
 ITEM.iconCam = {
-	pos = Vector(1.81116, -351.18398, 0.39393),
+	pos = Vector(1.34572, -260.93565, 0.2927),
 	ang = Angle(0, 90, 0),
 	fov = 9.565,
 }
@@ -37,7 +37,7 @@ ITEM.pacData = {
 						["Angles"] = Angle(6.329, -179.248, -178.796),
 						["Model"] = "models/cotz/gamma/world/w_ash12_sup.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(3.525, -5.22, -4.262),
+						["Position"] = Vector(3.86, -4.958, -4.421),
 						["UniqueID"] = "3143737306",
 						["Bone"] = "spine 2",
 						["Name"] = "ash12_sup",

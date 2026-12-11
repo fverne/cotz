@@ -1,6 +1,6 @@
-ITEM.name = "Mauser C96 Carbine Barrel"
-ITEM.description = "A replacement barrel prepared for the Mauser C96 Carbine."
-ITEM.longdesc = "The mounting surfaces are cut for the Mauser C96 Carbine. A technician fits this barrel together with a matching receiver to rebuild the weapon."
+ITEM.name = "APS Stechkin (7.62x25mm) Barrel"
+ITEM.description = "A replacement barrel prepared for the APS Stechkin (7.62x25mm)."
+ITEM.longdesc = "The mounting surfaces are cut for the APS Stechkin (7.62x25mm). A technician fits this barrel together with a matching receiver to rebuild the weapon."
 
 ITEM.model = "models/illusion/eftcontainers/weaponparts.mdl"
 

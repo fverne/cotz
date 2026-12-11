@@ -1,7 +1,7 @@
 AddCSLuaFile()
-AddCSLuaFile("cotz_zona/magazine.lua")
+AddCSLuaFile("cotz_weapons/firearm.lua")
 
-include("cotz_zona/magazine.lua")(SWEP, {
+include("cotz_weapons/firearm.lua")(SWEP, {
 	slug = "svd",
 	pack = "zona",
 	category = "ZONA Weapons (7.62x54mmR)",
@@ -18,15 +18,15 @@ include("cotz_zona/magazine.lua")(SWEP, {
 		NormalHoldType = "ar2",
 		RunHoldType = "passive",
 		SpeedDec = 5,
-		Damage = 210,
+		Damage = 190,
 		Shots = 1,
 		FireDelay = 1,
 		Recoil = 3.8,
-		HipSpread = 0.045,
-		AimSpread = 0.01,
-		VelocitySensitivity = 4,
-		MaxSpreadInc = 0.5,
-		SpreadPerShot = 0.025,
+		HipSpread = 0.12,
+		AimSpread = 0.003,
+		VelocitySensitivity = 6,
+		MaxSpreadInc = 0.1,
+		SpreadPerShot = 0.02,
 		SpreadCooldown = 0.2,
 		WearDamage = 0.33,
 		WearEffect = 0.005,
@@ -38,7 +38,7 @@ include("cotz_zona/magazine.lua")(SWEP, {
 		Automatic = false,
 		Ammo = "7.62x54MMR",
 	},
-	fireModes = {"bolt"},
+	fireModes = {"semi"},
 	fov = 73.5,
 	muzzleEffect = "muzzleflash_ak74",
 	shell = "mainshell",

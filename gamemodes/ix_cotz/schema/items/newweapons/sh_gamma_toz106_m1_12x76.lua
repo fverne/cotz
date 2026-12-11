@@ -6,7 +6,7 @@ ITEM.category = "GAMMA Weapons (12 Gauge)"
 ITEM.model = "models/cotz/gamma/world/w_toz106_m1.mdl"
 
 ITEM.price = 4000
-ITEM.width = 4
+ITEM.width = 6
 ITEM.height = 1
 ITEM.unloadedweight = 2.6
 ITEM.bulletweight = 0.045

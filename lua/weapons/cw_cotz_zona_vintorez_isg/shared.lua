@@ -1,7 +1,7 @@
 AddCSLuaFile()
-AddCSLuaFile("cotz_zona/magazine.lua")
+AddCSLuaFile("cotz_weapons/firearm.lua")
 
-include("cotz_zona/magazine.lua")(SWEP, {
+include("cotz_weapons/firearm.lua")(SWEP, {
 	slug = "vintorez_isg",
 	pack = "zona",
 	category = "ZONA Weapons (9x39mm)",
@@ -24,11 +24,11 @@ include("cotz_zona/magazine.lua")(SWEP, {
 		Shots = 1,
 		FireDelay = 0.075,
 		Recoil = 2.3,
-		HipSpread = 0.1,
+		HipSpread = 0.15,
 		AimSpread = 0.005,
-		VelocitySensitivity = 6,
-		MaxSpreadInc = 0.4,
-		SpreadPerShot = 0.02,
+		VelocitySensitivity = 3,
+		MaxSpreadInc = 0.09,
+		SpreadPerShot = 0.014,
 		SpreadCooldown = 0.2,
 		DurabilityDamage = 0.005,
 		WearDamage = 0.05,
@@ -49,8 +49,8 @@ include("cotz_zona/magazine.lua")(SWEP, {
 	aimAng = Vector(-0.09918, -1.19472, -44.8666),
 	holdPos = Vector(-0.7247, -3.92157, 1.06671),
 	holdAng = Angle(-10, 0, 180),
-	attachScale = 0.9995,
-	attachShift = Vector(7.13055, 0.00173, -0.00299),
+	attachScale = 1.3142,
+	attachShift = Vector(9.37573, 0.00237, -0.00383),
 	attachAngle = Angle(0, 0, 0),
 	ironsBodygroup = 1,
 	shots = {"fire_1"},

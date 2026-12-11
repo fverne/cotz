@@ -1,7 +1,7 @@
 AddCSLuaFile()
-AddCSLuaFile("cotz_gamma/magazine.lua")
+AddCSLuaFile("cotz_weapons/firearm.lua")
 
-include("cotz_gamma/magazine.lua")(SWEP, {
+include("cotz_weapons/firearm.lua")(SWEP, {
 	slug = "mac10",
 	name = "Ingram MAC-18",
 	author = table.concat({
@@ -18,15 +18,15 @@ include("cotz_gamma/magazine.lua")(SWEP, {
 		NormalHoldType = "pistol",
 		RunHoldType = "normal",
 		SpeedDec = 0,
-		Damage = 39,
+		Damage = 68,
 		Shots = 1,
 		FireDelay = 0.0550459,
 		Recoil = 1.6,
-		HipSpread = 0.055,
+		HipSpread = 0.05,
 		AimSpread = 0.025,
-		VelocitySensitivity = 2,
-		MaxSpreadInc = 0.08,
-		SpreadPerShot = 0.016,
+		VelocitySensitivity = 1.5,
+		MaxSpreadInc = 0.05,
+		SpreadPerShot = 0.017,
 		SpreadCooldown = 0.2,
 		DurabilityDamage = 0.005,
 		WearDamage = 0.05,

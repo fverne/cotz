@@ -405,7 +405,7 @@ ix.progression.itemPools = {
 			.. "weights within 2x."
 		),
 		candidates = {
-			{ item = "ruger1022" },
+			{ item = "zona_eft_saiga9" },
 			{ item = "sako85varmint" },
 			{ item = "w9422" },
 		},
@@ -417,8 +417,8 @@ ix.progression.itemPools = {
 			"reward_generic_valuable: CMore and RMR both weight 2000."
 		),
 		candidates = {
-			{ item = "gamma_optic_he510" },
-			{ item = "gamma_optic_d0cter" },
+			{ item = "attachment_he510" },
+			{ item = "attachment_d0cter" },
 		},
 	},
 	attachments = {
@@ -429,8 +429,8 @@ ix.progression.itemPools = {
 		),
 		candidates = {
 			{ item = "foregrip" },
-			{ item = "gamma_optic_romeo8" },
-			{ item = "gamma_optic_ekp8_18" },
+			{ item = "attachment_romeo8" },
+			{ item = "attachment_ekp8_18" },
 		},
 	},
 	suppressors = {

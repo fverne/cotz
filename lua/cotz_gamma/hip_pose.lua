@@ -307,7 +307,7 @@ local POSES = {
 	["walther_mod9"] = {yaw = 0.3742, pitch = 0.2623, roll = 0.6056, offset = Vector(0.0054, 0.6201, -0.1946)},
 	["walther_p99"] = {yaw = 0.0661, pitch = 0.2291, roll = -0.1257, offset = Vector(0.9037, -0.0514, -0.8485)},
 	["walther_p99_mod9"] = {yaw = 0.3742, pitch = 0.2623, roll = 0.6056, offset = Vector(0.0054, 0.6201, -0.1946)},
-	["wincheaster1300"] = {yaw = -0.0051, pitch = -0.0013, roll = 0.0138, offset = Vector(11.5132, -0.1059, -1.3796)},
+	["wincheaster1300"] = {yaw = -0.0051, pitch = -0.0013, roll = 0.0138, offset = Vector(2.3928, -0.1059, -1.3796)},
 	["winchester1873"] = {yaw = 0.2981, pitch = 0.3611, roll = -7.1709, offset = Vector(-0.6371, -0.4175, 0.0791)},
 	["wpn_9a91"] = {yaw = 0.2981, pitch = 0.3611, roll = -2.9221, offset = Vector(-0.6789, -0.4663, 0.1565)},
 	["xm4"] = {yaw = 0.2981, pitch = 0.3611, roll = -3.8863, offset = Vector(-0.6091, -0.428, 0.2)},

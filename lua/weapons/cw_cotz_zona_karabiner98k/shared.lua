@@ -1,7 +1,7 @@
 AddCSLuaFile()
-AddCSLuaFile("cotz_zona/magazine.lua")
+AddCSLuaFile("cotz_weapons/firearm.lua")
 
-include("cotz_zona/magazine.lua")(SWEP, {
+include("cotz_weapons/firearm.lua")(SWEP, {
 	slug = "karabiner98k",
 	pack = "zona",
 	category = "ZONA Weapons (7.92x33mm)",
@@ -24,12 +24,12 @@ include("cotz_zona/magazine.lua")(SWEP, {
 		Shots = 1,
 		FireDelay = 2.14286,
 		Recoil = 2.2,
-		HipSpread = 0.15,
-		AimSpread = 0.005,
-		VelocitySensitivity = 9,
-		MaxSpreadInc = 0.9,
-		SpreadPerShot = 0.09,
-		SpreadCooldown = 0.25,
+		HipSpread = 0.055,
+		AimSpread = 0.025,
+		VelocitySensitivity = 5,
+		MaxSpreadInc = 0.5,
+		SpreadPerShot = 0.025,
+		SpreadCooldown = 0.2,
 		DurabilityDamage = 0.01,
 		WearDamage = 0.33,
 		WearEffect = 0.005,

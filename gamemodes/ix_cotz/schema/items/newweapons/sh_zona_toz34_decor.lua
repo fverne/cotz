@@ -6,7 +6,7 @@ ITEM.category = "ZONA Weapons (12 Gauge)"
 ITEM.model = "models/cotz/zona/toz34_decor/w_toz34_decor.mdl"
 
 ITEM.price = 4400
-ITEM.width = 3
+ITEM.width = 6
 ITEM.height = 1
 ITEM.unloadedweight = 3.2
 ITEM.bulletweight = 0.045

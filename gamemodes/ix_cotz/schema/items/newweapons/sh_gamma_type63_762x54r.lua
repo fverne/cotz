@@ -3,7 +3,7 @@ ITEM.description = "Type 63 converted to fire 7.62x54mmR ammunition."
 ITEM.longdesc = "The conversion takes 7.62x54mmR ammunition. Check the chambering before loading rounds intended for a standard Type 63."
 ITEM.category = "GAMMA Weapons (7.62x54mmR)"
 
-ITEM.model = "models/cotz/gamma/world/w_type63.mdl"
+ITEM.model = "models/cotz/zona/type63/w_type63.mdl"
 
 ITEM.price = 17800
 ITEM.width = 5
@@ -20,9 +20,9 @@ ITEM.validAttachments = {}
 ITEM.anomalyInventoryAttachments = true
 
 ITEM.iconCam = {
-	pos = Vector(7.66164, -186.37688, -0.32351),
+	pos = Vector(16.18861, -205.18669, -4.38504),
 	ang = Angle(0, 90, 0),
-	fov = 13.029,
+	fov = 11.266,
 }
 
 ITEM.pacData = {
@@ -34,11 +34,11 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/w_type63.mdl",
+						["Angles"] = Angle(6.327, -179.251, -178.795),
+						["Model"] = "models/cotz/zona/type63/w_type63.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(12.493, -4.925, -4.144),
-						["UniqueID"] = "2223132752",
+						["Position"] = Vector(21.401, -3.89, -7.456),
+						["UniqueID"] = "4343096635",
 						["Bone"] = "spine 2",
 						["Name"] = "type63",
 					},
@@ -47,7 +47,7 @@ ITEM.pacData = {
 			["self"] = {
 				["AffectChildrenOnly"] = true,
 				["ClassName"] = "event",
-				["UniqueID"] = "2659103517",
+				["UniqueID"] = "1729342789",
 				["Event"] = "weapon_class",
 				["Invert"] = false,
 				["Name"] = "weapon class find simple\"@@1\"",
@@ -57,7 +57,7 @@ ITEM.pacData = {
 	},
 	["self"] = {
 		["ClassName"] = "group",
-		["UniqueID"] = "3147783558",
+		["UniqueID"] = "3098638119",
 	},
 },
 }

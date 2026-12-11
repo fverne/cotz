@@ -1,9 +1,9 @@
 ITEM.name = "PPSh-41"
 ITEM.description= "A heavy submachinegun with a wooden stock. Fires 7.62x25mm."
 ITEM.longdesc = "The PPSh is a Soviet submachinegun that gained a fearful reputation in World War II as a fast and effective weapon. \nIt's substantial weight coupled with a gas compensator grants it low recoil in bursts and automatic fire. It fires from the open bolt. \nThese have been a popular choice with rookies compared to western, newer submachineguns because of the price and ammunition accessibility."
-ITEM.model = "models/cotz/gamma/world/w_ppsh41.mdl"
+ITEM.model = "models/cotz/zona/ppsh_bas/w_ppsh_bas.mdl"
 ITEM.exRender = true
-ITEM.class = "cw_ppsh"
+ITEM.class = "cw_cotz_zona_ppsh_bas"
 ITEM.weaponCategory = "primary"
 ITEM.price = 4200
 ITEM.width = 3
@@ -22,9 +22,9 @@ function ITEM:GetWeight()
 end
 
 ITEM.iconCam = {
-	pos = Vector(5.36688, -204.21786, 1.21875),
+	pos = Vector(5.78769, -204.99447, -0.01159),
 	ang = Angle(0, 90, 0),
-	fov = 9.23,
+	fov = 9.230,
 }
 
 ITEM.pacData = {
@@ -36,33 +36,30 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Position"] = Vector(10.09, -4.947, -2.776),
-						["Name"] = "ppsh",
+						["Angles"] = Angle(6.327, -179.251, -178.795),
+						["Model"] = "models/cotz/zona/ppsh_bas/w_ppsh_bas.mdl",
 						["ClassName"] = "model",
-						["UniqueID"] = "3544245692",
-						["Angles"] = Angle(4.247, -179.51, -179.139),
+						["Position"] = Vector(10.583, -4.132, -4.253),
+						["UniqueID"] = "2153453279",
 						["Bone"] = "spine 2",
-						["Model"] = "models/cotz/gamma/world/w_ppsh41.mdl",
-						["EditorExpand"] = true,
+						["Name"] = "ppsh_bas",
 					},
 				},
 			},
 			["self"] = {
 				["AffectChildrenOnly"] = true,
 				["ClassName"] = "event",
-				["UniqueID"] = "1044232402",
+				["UniqueID"] = "3835035297",
 				["Event"] = "weapon_class",
 				["Invert"] = false,
-				["EditorExpand"] = true,
 				["Name"] = "weapon class find simple\"@@1\"",
-				["Arguments"] = "cw_ppsh@@0",
+				["Arguments"] = "cw_cotz_zona_ppsh_bas@@0",
 			},
 		},
 	},
 	["self"] = {
 		["ClassName"] = "group",
-		["UniqueID"] = "1513321183",
-		["EditorExpand"] = true,
+		["UniqueID"] = "5271209155",
 	},
 },
 }

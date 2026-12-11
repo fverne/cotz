@@ -1,10 +1,10 @@
 AddCSLuaFile()
-AddCSLuaFile("cotz_zona/magazine.lua")
+AddCSLuaFile("cotz_weapons/firearm.lua")
 
-include("cotz_zona/magazine.lua")(SWEP, {
+include("cotz_weapons/firearm.lua")(SWEP, {
 	slug = "hecate_2",
 	pack = "zona",
-	category = "ZONA Weapons (.338 Lapua)",
+	category = "ZONA Weapons (12.7x99mm)",
 	name = "Hecate II",
 	author = table.concat({
 		"v1.33 M.H.P. [Hands pack] Wrist Arm Overhaul",
@@ -19,13 +19,13 @@ include("cotz_zona/magazine.lua")(SWEP, {
 		NormalHoldType = "ar2",
 		RunHoldType = "passive",
 		SpeedDec = 35,
-		Damage = 450,
+		Damage = 1750,
 		Shots = 1,
 		FireDelay = 1.5,
 		Recoil = 4.8,
-		HipSpread = 0.05,
+		HipSpread = 0.04,
 		AimSpread = 0.005,
-		VelocitySensitivity = 10,
+		VelocitySensitivity = 30,
 		MaxSpreadInc = 0.4,
 		SpreadPerShot = 0.007,
 		SpreadCooldown = 0.2,
@@ -36,7 +36,7 @@ include("cotz_zona/magazine.lua")(SWEP, {
 		ClipSize = 4,
 		DefaultClip = 0,
 		Automatic = false,
-		Ammo = ".338 Lapua",
+		Ammo = "12.7x99MM",
 	},
 	fireModes = {"bolt"},
 	fov = 73.5,
@@ -47,8 +47,8 @@ include("cotz_zona/magazine.lua")(SWEP, {
 	aimAng = Vector(-0.2749, 0.37018, 2.66246),
 	holdPos = Vector(-1.01923, 11.79251, 1.23017),
 	holdAng = Angle(-10, 0, 180),
-	attachScale = 0.9993,
-	attachShift = Vector(-8.29302, 0.00119, 0.26578),
+	attachScale = 1.3111,
+	attachShift = Vector(-10.88134, 0.00147, 0.34874),
 	attachAngle = Angle(0, 0, 0),
 	ironsBodygroup = 1,
 	shots = {"fire_1"},

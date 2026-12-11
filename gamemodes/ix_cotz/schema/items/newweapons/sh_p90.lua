@@ -3,7 +3,7 @@ ITEM.description= "A sub machine gun chambered in 5.7x28mm."
 ITEM.longdesc = "The FN P90 is the sister gun to the FN FiveSeven pistol, developed alongside it and its special cartridge, the 5.7x28mm.\nIntending to replace the classic 9x19mm pistol round, it hasn't quite worked out yet, making this a niche weapon.\nThe weapon is rare and so is its ammo."
 ITEM.model = "models/cotz/gamma/world/w_p90.mdl"
 ITEM.exRender = true
-ITEM.class = "cw_p90"
+ITEM.class = "cw_cotz_gamma_p90"
 ITEM.weaponCategory = "primary"
 ITEM.price = 19000
 ITEM.width = 3
@@ -51,7 +51,7 @@ ITEM.pacData = {
 				["Event"] = "weapon_class",
 				["Invert"] = false,
 				["Name"] = "weapon class find simple\"@@1\"",
-				["Arguments"] = "cw_p90@@0",
+				["Arguments"] = "cw_cotz_gamma_p90@@0",
 			},
 		},
 	},

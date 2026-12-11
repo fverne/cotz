@@ -1,7 +1,7 @@
 AddCSLuaFile()
-AddCSLuaFile("cotz_zona/magazine.lua")
+AddCSLuaFile("cotz_weapons/firearm.lua")
 
-include("cotz_zona/magazine.lua")(SWEP, {
+include("cotz_weapons/firearm.lua")(SWEP, {
 	slug = "remington700_bas_magpul_pro",
 	pack = "zona",
 	category = "ZONA Weapons (7.62x51mm)",
@@ -24,11 +24,11 @@ include("cotz_zona/magazine.lua")(SWEP, {
 		Shots = 1,
 		FireDelay = 1.5,
 		Recoil = 4.6,
-		HipSpread = 0.12,
+		HipSpread = 0.1,
 		AimSpread = 0.005,
-		VelocitySensitivity = 15,
-		MaxSpreadInc = 0.4,
-		SpreadPerShot = 0.1,
+		VelocitySensitivity = 12,
+		MaxSpreadInc = 0.9,
+		SpreadPerShot = 0.007,
 		SpreadCooldown = 0.2,
 		DurabilityDamage = 0.01,
 		WearDamage = 0.33,
@@ -42,7 +42,7 @@ include("cotz_zona/magazine.lua")(SWEP, {
 		Automatic = false,
 		Ammo = "7.62x51MM",
 	},
-	fireModes = {"semi"},
+	fireModes = {"bolt"},
 	fov = 73.5,
 	muzzleEffect = "muzzleflash_ak74",
 	shell = "mainshell",

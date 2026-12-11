@@ -5,5 +5,9 @@ include("cotz_gamma/conversion.lua")(SWEP, "cw_cotz_gamma_mp5_kurtz", {
 	name = "MP5K (9x18mm)",
 	ammo = "9x18MM",
 	damage = 40,
-	aimSpread = 0.02,
+	aimSpread = 0.025,
+	hipSpread = 0.06,
+	velocitySensitivity = 5,
+	maxSpread = 0.05,
+	spreadPerShot = 0.01,
 })

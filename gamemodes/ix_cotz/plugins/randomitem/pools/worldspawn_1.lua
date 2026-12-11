@@ -91,10 +91,10 @@ ix.randomitems.tables["worldspawn_1"] = {
   {16, {"skorpion", {["durability"] = 5, ["ammo"] = 6}}},
   {15, {"c96carbine", {["durability"] = 5, ["ammo"] = 4}}},
   {23, {"toz106", {["durability"] = 5, ["ammo"] = 1}}},
-  {15, {"ruger1022", {["durability"] = 5, ["ammo"] = 4}}},
+  {15, {"zona_eft_saiga9", {["durability"] = 5, ["ammo"] = 4}}},
   {21, {"sako85varmint", {["durability"] = 5, ["ammo"] = 3}}},
   {19, {"w9422", {["durability"] = 5, ["ammo"] = 5}}},
-  {11, {"mp18", {["durability"] = 5, ["ammo"] = 1}}},
+  {11, {"zona_mp18", {["durability"] = 5, ["ammo"] = 1}}},
 
   {69, {"9x18", {["quantity"] = 17}}},
   {75, {"22lr", {["quantity"] = 18}}},

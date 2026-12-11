@@ -6,7 +6,7 @@ ITEM.category = "GAMMA Weapons (7.62x54mmR)"
 ITEM.model = "models/cotz/gamma/world/w_svds_pmc.mdl"
 
 ITEM.price = 44000
-ITEM.width = 6
+ITEM.width = 5
 ITEM.height = 1
 ITEM.unloadedweight = 4.800
 ITEM.bulletweight = 0.022

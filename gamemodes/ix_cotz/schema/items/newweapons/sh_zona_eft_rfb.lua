@@ -6,8 +6,8 @@ ITEM.category = "ZONA Weapons (7.62x51mm)"
 ITEM.model = "models/cotz/zona/eft_rfb/w_eft_rfb.mdl"
 
 ITEM.price = 40000
-ITEM.width = 6
-ITEM.height = 2
+ITEM.width = 5
+ITEM.height = 1
 ITEM.unloadedweight = 3.77
 ITEM.bulletweight = 0.02533
 

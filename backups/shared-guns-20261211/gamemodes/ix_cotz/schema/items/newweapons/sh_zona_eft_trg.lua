@@ -1,0 +1,63 @@
+ITEM.name = "Sako TRG M10"
+ITEM.description = "Sako TRG M10, chambered for .338 Lapua."
+ITEM.longdesc = "The TRG M10 is a precision bolt-action sniper rifle chambered for the .338 Lapua Magnum cartridge. The TRG M10 is an extremely versatile platform: it easily converts from a proper long-range rifle to a more compact weapon. The rifle is designed to be used by army, police and various special forces of several countries. Manufactured by Sako, which is part of Beretta Defense Technologies holding company."
+ITEM.category = "ZONA Weapons (.338 Lapua)"
+
+ITEM.model = "models/cotz/zona/eft_trg/w_eft_trg.mdl"
+
+ITEM.price = 65000
+ITEM.width = 6
+ITEM.height = 1
+ITEM.unloadedweight = 6.3
+ITEM.bulletweight = 0.044
+
+ITEM.class = "cw_cotz_zona_eft_trg"
+ITEM.weaponCategory = "primary"
+ITEM.noBusiness = true
+ITEM.canRepair = true
+ITEM.canAttach = false
+ITEM.validAttachments = {}
+ITEM.anomalyInventoryAttachments = true
+
+ITEM.iconCam = {
+	pos = Vector(12.42011, -205.25169, 0.87705),
+	ang = Angle(0, 90, 0),
+	fov = 8.506,
+}
+
+ITEM.pacData = {
+[1] = {
+	["children"] = {
+		[1] = {
+			["children"] = {
+				[1] = {
+					["children"] = {
+					},
+					["self"] = {
+						["Angles"] = Angle(6.327, -179.251, -178.795),
+						["Model"] = "models/cotz/zona/eft_trg/w_eft_trg.mdl",
+						["ClassName"] = "model",
+						["Position"] = Vector(17.073, -3.771, -2.644),
+						["UniqueID"] = "3721675380",
+						["Bone"] = "spine 2",
+						["Name"] = "eft_trg",
+					},
+				},
+			},
+			["self"] = {
+				["AffectChildrenOnly"] = true,
+				["ClassName"] = "event",
+				["UniqueID"] = "2308753930",
+				["Event"] = "weapon_class",
+				["Invert"] = false,
+				["Name"] = "weapon class find simple\"@@1\"",
+				["Arguments"] = "cw_cotz_zona_eft_trg@@0",
+			},
+		},
+	},
+	["self"] = {
+		["ClassName"] = "group",
+		["UniqueID"] = "1409751144",
+	},
+},
+}

@@ -3,7 +3,7 @@ ITEM.description= "A German submachine gun, firing the .45ACP cartridge."
 ITEM.longdesc = "The UMP is a blowback operated, magazine-fed submachine gun firing from a closed bolt.\nAs originally designed, the UMP is chambered for larger cartridges than other submachine guns like the MP5, to provide more stopping power against unarmored targets."
 ITEM.model = "models/cotz/gamma/world/w_ump45.mdl"
 ITEM.exRender = true
-ITEM.class = "cw_ump45"
+ITEM.class = "cw_cotz_gamma_ump45"
 ITEM.weaponCategory = "primary"
 ITEM.price = 14700
 ITEM.width = 3
@@ -51,7 +51,7 @@ ITEM.pacData = {
 				["Event"] = "weapon_class",
 				["Invert"] = false,
 				["Name"] = "weapon class find simple\"@@1\"",
-				["Arguments"] = "cw_ump45@@0",
+				["Arguments"] = "cw_cotz_gamma_ump45@@0",
 			},
 		},
 	},

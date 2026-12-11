@@ -1,7 +1,7 @@
 AddCSLuaFile()
-AddCSLuaFile("cotz_gamma/magazine.lua")
+AddCSLuaFile("cotz_weapons/firearm.lua")
 
-include("cotz_gamma/magazine.lua")(SWEP, {
+include("cotz_weapons/firearm.lua")(SWEP, {
 	slug = "vintorez_isg",
 	name = "RD-939",
 	author = table.concat({
@@ -25,11 +25,11 @@ include("cotz_gamma/magazine.lua")(SWEP, {
 		Shots = 1,
 		FireDelay = 0.075,
 		Recoil = 2.3,
-		HipSpread = 0.1,
+		HipSpread = 0.15,
 		AimSpread = 0.005,
-		VelocitySensitivity = 6,
-		MaxSpreadInc = 0.4,
-		SpreadPerShot = 0.02,
+		VelocitySensitivity = 3,
+		MaxSpreadInc = 0.09,
+		SpreadPerShot = 0.014,
 		SpreadCooldown = 0.2,
 		DurabilityDamage = 0.005,
 		WearDamage = 0.05,
@@ -51,8 +51,8 @@ include("cotz_gamma/magazine.lua")(SWEP, {
 	holdPos = Vector(0.059, 3.833, -0.65573),
 	holdAng = Angle(-10, 0, 180),
 	ironsBodygroup = 2,
-	attachScale = 1.0958,
-	attachShift = Vector(-0.1887, -0.1222, -0.1006),
+	attachScale = 1.4419,
+	attachShift = Vector(-0.2483, -0.1608, -0.1324),
 	attachAngle = Angle(0, 0, 0),
 	hipRoll = -12.42791,
 	hipPivot = Vector(24.12904, -1.63439, -4.01768),

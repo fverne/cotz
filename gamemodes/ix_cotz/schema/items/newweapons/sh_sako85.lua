@@ -6,7 +6,7 @@ ITEM.longdesc = "One of the final developments in the long line of Mauser milita
 	.. "Ammo: 7.62x51mm\n"
 	.. "Magazine Capacity: 5"
 ITEM.model = "models/cotz/gamma/world/w_k98.mdl"
-ITEM.class = "cw_sako85"
+ITEM.class = "cw_cotz_gamma_k98"
 ITEM.previousAmmo = "7.62x51MM"
 ITEM.exRender = true
 ITEM.weaponCategory = "primary"
@@ -56,7 +56,7 @@ ITEM.pacData = {
 				["Event"] = "weapon_class",
 				["Invert"] = false,
 				["Name"] = "weapon class find simple\"@@1\"",
-				["Arguments"] = "cw_sako85@@0",
+				["Arguments"] = "cw_cotz_gamma_k98@@0",
 			},
 		},
 	},

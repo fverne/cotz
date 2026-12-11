@@ -5,7 +5,7 @@ ITEM.category = "Knife"
 
 ITEM.model = "models/cotz/gamma/world/w_knife8.mdl"
 
-ITEM.price = 111550
+ITEM.price = 341550
 ITEM.width = 2
 ITEM.height = 1
 ITEM.weight = 1.9

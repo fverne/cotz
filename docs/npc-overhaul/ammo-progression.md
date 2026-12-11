@@ -13,10 +13,11 @@ Brass also starts with buckshot and slugs; special loads unlock as exchanges in 
 Listed starter ammunition is ungated. Box prices, round counts and damage values are unchanged.
 
 Brass stocks 20-gauge buckshot under `20x70`. Its existing progression step IDs still use `45acp41`.
+The 14.5x114 boxes became 12.7x99 (`127x99`, 2026-12-10); their progression step IDs still use `145x114`.
 
 ## Regular chain
 
-22lr → 762x25 → 20x70 → 9x19 → 45acp → 545x39 → 12gauge → 762x39 → 556x45 → 9x18 → 762x54 → 357magnum → 9x39 → 44magnum → 9x21 → 762x51 → 500magnum → 338lapua → 50ae → 57x28 → 127x55 → 145x114 → 700nitro → 93x64
+22lr → 762x25 → 20x70 → 9x19 → 45acp → 545x39 → 12gauge → 762x39 → 556x45 → 9x18 → 762x54 → 357magnum → 9x39 → 44magnum → 9x21 → 762x51 → 500magnum → 338lapua → 50ae → 57x28 → 127x55 → 127x99 → 700nitro → 93x64
 
 | Regular load | First gun | Position |
 | --- | --- | ---: |
@@ -41,7 +42,7 @@ Brass stocks 20-gauge buckshot under `20x70`. Its existing progression step IDs 
 | 50ae | deagle | 20 |
 | 57x28 | fiveseven | 19 |
 | 127x55 | No gun in upgrade chains | — |
-| 145x114 | No gun in upgrade chains | — |
+| 127x99 | No gun in upgrade chains | — |
 | 700nitro | No gun in upgrade chains | — |
 | 93x64 | No gun in upgrade chains | — |
 
@@ -110,8 +111,8 @@ Brass stocks 20-gauge buckshot under `20x70`. Its existing progression step IDs 
 | 57x28ap | 850 | 100 | 8.5000 | 57x28 | carbon: v3/ap-ammo/57x28ap (barter 2:1) |
 | 57x28hp | 850 | 100 | 8.5000 | 57x28 | brass: v3/hp-ammo/57x28hp (barter 2:1) |
 | 127x55 | 2345 | 30 | 78.1667 | 127x55 | brass: v3/regular-ammo/127x55 |
-| 145x114ap | 5360 | 60 | 89.3333 | 145x114 | carbon: v3/ap-ammo/145x114ap (barter 2:1) |
-| 145x114hp | 5360 | 60 | 89.3333 | 145x114 | brass: v3/hp-ammo/145x114hp (barter 2:1) |
-| 145x114 | 5360 | 30 | 178.6667 | 145x114 | brass: v3/regular-ammo/145x114 |
+| 127x99ap | 5360 | 60 | 89.3333 | 127x99 | carbon: v3/ap-ammo/145x114ap (barter 2:1) |
+| 127x99hp | 5360 | 60 | 89.3333 | 127x99 | brass: v3/hp-ammo/145x114hp (barter 2:1) |
+| 127x99 | 5360 | 30 | 178.6667 | 127x99 | brass: v3/regular-ammo/145x114 |
 | 700nitro | 2345 | 16 | 146.5625 | 700nitro | brass: v3/regular-ammo/700nitro |
 | 93x64 | 2345 | 30 | 78.1667 | 93x64 | brass: v3/regular-ammo/93x64 |

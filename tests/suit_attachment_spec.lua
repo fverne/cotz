@@ -27,6 +27,7 @@ AngleRand = function() return {} end
 local now = 0
 CurTime = function() return now end
 ix = {item = {}, weight = {Update = function() end}}
+include = function(path) return dofile("lua/" .. path) end
 dofile(root .. "libs/sh_weapontables.lua")
 
 local items = {}

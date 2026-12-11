@@ -374,8 +374,8 @@ check(physicsRebuilt, "template model changes rebuild vendor collision physics")
 check(templateShop.items["22lr"][VENDOR_MAXSTOCK] == 4
 	and templateShop.items["22lr"][VENDOR_RESTOCK_AMOUNT] == 1,
 	"template loading does not multiply consumable stock")
-check(templateShop.items.ruger1022[VENDOR_MAXSTOCK] == 1
-	and templateShop.items.ruger1022[VENDOR_RESTOCK_INTERVAL] == 48,
+check(templateShop.items.zona_eft_saiga9[VENDOR_MAXSTOCK] == 1
+	and templateShop.items.zona_eft_saiga9[VENDOR_RESTOCK_INTERVAL] == 48,
 	"template loading enforces equipment limits")
 -- Personal capacity adds only the upgrade quantity without mutating the shared catalogue.
 local ranked = character()

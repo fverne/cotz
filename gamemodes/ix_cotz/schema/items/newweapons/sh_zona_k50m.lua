@@ -7,7 +7,7 @@ ITEM.model = "models/cotz/zona/k50m/w_k50m.mdl"
 
 ITEM.price = 6200
 ITEM.width = 3
-ITEM.height = 1
+ITEM.height = 2
 ITEM.unloadedweight = 3.4
 ITEM.bulletweight = 0.01063
 

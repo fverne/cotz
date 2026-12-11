@@ -6,7 +6,7 @@ ITEM.category = "ZONA Weapons (9x39mm)"
 ITEM.model = "models/cotz/zona/eft_vsk94/w_eft_vsk94.mdl"
 
 ITEM.price = 38000
-ITEM.width = 4
+ITEM.width = 3
 ITEM.height = 2
 ITEM.unloadedweight = 2.8
 ITEM.bulletweight = 0.02467
@@ -20,9 +20,9 @@ ITEM.validAttachments = {}
 ITEM.anomalyInventoryAttachments = true
 
 ITEM.iconCam = {
-	pos = Vector(10.19546, -208.06339, -4.39975),
+	pos = Vector(10.00822, -207.37672, -4.13286),
 	ang = Angle(0, 90, 0),
-	fov = 6.282,
+	fov = 11.769,
 }
 
 ITEM.pacData = {
@@ -37,7 +37,7 @@ ITEM.pacData = {
 						["Angles"] = Angle(6.327, -179.251, -178.795),
 						["Model"] = "models/cotz/zona/eft_vsk94/w_eft_vsk94.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(15.415, -1.092, -8.192),
+						["Position"] = Vector(15.204, -1.776, -7.929),
 						["UniqueID"] = "1910109513",
 						["Bone"] = "spine 2",
 						["Name"] = "eft_vsk94",

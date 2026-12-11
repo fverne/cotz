@@ -1,9 +1,9 @@
 ITEM.name = "OTs-02 Kiparis"
 ITEM.description= "A submachinegun with a folded stock. Fires 9x18mm."
 ITEM.longdesc = "A russian submachinegun, the OTS-02 is a blowback-operated weapon of a conventional design chambered in 9×18mm Makarov."
-ITEM.model = "models/cotz/gamma/world/w_kiparis.mdl"
+ITEM.model = "models/cotz/zona/kiparis/w_kiparis.mdl"
 ITEM.exRender = true
-ITEM.class = "cw_kiparis"
+ITEM.class = "cw_cotz_zona_kiparis"
 ITEM.weaponCategory = "primary"
 ITEM.price = 6300
 ITEM.width = 3
@@ -20,9 +20,9 @@ function ITEM:GetWeight()
 end
 
 ITEM.iconCam = {
-	pos = Vector(2.82625, -204.09564, 0.05114),
+	pos = Vector(-0.85706, -205.26081, -0.87638),
 	ang = Angle(0, 90, 0),
-	fov = 7.8,
+	fov = 7.793,
 }
 
 ITEM.pacData = {
@@ -34,11 +34,11 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/w_kiparis.mdl",
+						["Angles"] = Angle(6.327, -179.251, -178.795),
+						["Model"] = "models/cotz/zona/kiparis/w_kiparis.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(3.787, -4.879, -4.293),
-						["UniqueID"] = "1218482025",
+						["Position"] = Vector(4.072, -3.969, -5.85),
+						["UniqueID"] = "1770885270",
 						["Bone"] = "spine 2",
 						["Name"] = "kiparis",
 					},
@@ -47,17 +47,17 @@ ITEM.pacData = {
 			["self"] = {
 				["AffectChildrenOnly"] = true,
 				["ClassName"] = "event",
-				["UniqueID"] = "1067958271",
+				["UniqueID"] = "4251224296",
 				["Event"] = "weapon_class",
 				["Invert"] = false,
 				["Name"] = "weapon class find simple\"@@1\"",
-				["Arguments"] = "cw_kiparis@@0",
+				["Arguments"] = "cw_cotz_zona_kiparis@@0",
 			},
 		},
 	},
 	["self"] = {
 		["ClassName"] = "group",
-		["UniqueID"] = "2796482117",
+		["UniqueID"] = "3544365706",
 	},
 },
 }

@@ -1,6 +1,6 @@
-ITEM.name = "Winchester 9422 Receiver"
-ITEM.description = "A replacement receiver prepared for the Winchester 9422."
-ITEM.longdesc = "The action housing and its fitted mechanism are matched to the Winchester 9422. A technician fits this receiver together with a matching barrel to rebuild the weapon."
+ITEM.name = "Winchester Model 1873 (7.62x25mm) Receiver"
+ITEM.description = "A replacement receiver prepared for the Winchester Model 1873 (7.62x25mm)."
+ITEM.longdesc = "The action housing and its fitted mechanism are matched to the Winchester Model 1873 (7.62x25mm). A technician fits this receiver together with a matching barrel to rebuild the weapon."
 
 ITEM.model = "models/illusion/eftcontainers/weaponparts.mdl"
 

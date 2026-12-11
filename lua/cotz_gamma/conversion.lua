@@ -35,8 +35,22 @@ return function(weapon, source, config)
 		weapon.Damage = config.damage
 	end
 
-	if config.aimSpread then
-		weapon.AimSpread = config.aimSpread
+	-- Damage and spread follow the original COTZ gun of the conversion's calibre and type
+	-- (cotz_assets weapon-unification balance.py writes them where they differ from the base gun).
+	local tuning = {
+		shots = "Shots",
+		hipSpread = "HipSpread",
+		aimSpread = "AimSpread",
+		velocitySensitivity = "VelocitySensitivity",
+		maxSpread = "MaxSpreadInc",
+		spreadPerShot = "SpreadPerShot",
+		spreadCooldown = "SpreadCooldown",
+		clumpSpread = "ClumpSpread",
+	}
+	for key, field in pairs(tuning) do
+		if config[key] then
+			weapon[field] = config[key]
+		end
 	end
 
 	if config.ammo == "12 Gauge -SG-" then

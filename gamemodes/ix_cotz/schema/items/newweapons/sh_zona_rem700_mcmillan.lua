@@ -7,7 +7,7 @@ ITEM.model = "models/cotz/zona/rem700_mcmillan/w_rem700_mcmillan.mdl"
 
 ITEM.price = 65000
 ITEM.width = 6
-ITEM.height = 2
+ITEM.height = 1
 ITEM.unloadedweight = 7.6
 ITEM.bulletweight = 0.044
 

@@ -7,7 +7,7 @@ ITEM.model = "models/cotz/zona/arbiter_bushmaster/w_arbiter_bushmaster.mdl"
 
 ITEM.price = 28500
 ITEM.width = 5
-ITEM.height = 2
+ITEM.height = 1
 ITEM.unloadedweight = 1.85
 ITEM.bulletweight = 0.01133
 

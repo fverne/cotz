@@ -7,7 +7,7 @@ ITEM.model = "models/cotz/zona/remington700_bas_lapua700/w_remington700_bas_lapu
 
 ITEM.price = 65000
 ITEM.width = 6
-ITEM.height = 2
+ITEM.height = 1
 ITEM.unloadedweight = 3.95
 ITEM.bulletweight = 0.044
 

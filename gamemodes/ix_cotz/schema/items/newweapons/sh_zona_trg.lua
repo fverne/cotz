@@ -7,7 +7,7 @@ ITEM.model = "models/cotz/zona/trg/w_trg.mdl"
 
 ITEM.price = 65000
 ITEM.width = 6
-ITEM.height = 2
+ITEM.height = 1
 ITEM.unloadedweight = 4.68
 ITEM.bulletweight = 0.044
 

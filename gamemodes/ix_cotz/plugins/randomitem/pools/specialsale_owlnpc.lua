@@ -96,5 +96,5 @@ ix.randomitems.tables["specialsale_owlnpc_weapon_sniper"] = {
   {100, {"svt40"}},
   {100, {"w9422357"}},
   {100, {"vssk"}},
-  {100, {"tkpd"}},
+  {100, {"zona_eft_ak50"}},
 }

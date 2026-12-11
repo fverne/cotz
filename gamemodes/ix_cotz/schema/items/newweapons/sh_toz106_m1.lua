@@ -6,7 +6,7 @@ ITEM.exRender = true
 ITEM.class = "cw_cotz_gamma_toz106_m1"
 ITEM.weaponCategory = "primary"
 ITEM.price = 5800
-ITEM.width = 4
+ITEM.width = 6
 ITEM.height = 1
 
 ITEM.bulletweight = 0.031

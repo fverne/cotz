@@ -8,8 +8,8 @@ ix.randomitems.tables["cache_weapons_shotgun_tier1"] = {
   {2000, {"toz66short",     {["durability"] = 5}}},
   {1200, {"toz66",          {["durability"] = 5}}},
   {2000, {"m3supershort",   {["durability"] = 5}}},
-  {750,  {"stoegerdd",      {["durability"] = 5}}},
-  {1000, {"stoegerddshort", {["durability"] = 5}}},
+  {750,  {"zona_mp43_long",      {["durability"] = 5}}},
+  {1000, {"zona_mp43", {["durability"] = 5}}},
   {750,  {"m1887",          {["durability"] = 5}}},
   {550,  {"mp153",          {["durability"] = 5}}},
   {350,  {"saiga12",        {["durability"] = 5}}},
@@ -18,8 +18,8 @@ ix.randomitems.tables["cache_weapons_shotgun_tier1"] = {
 
 ix.randomitems.tables["cache_weapons_shotgun_tier2"] = {
   {400,  {"protecta",        {["durability"] = 5}}},
-  {750,  {"stoegerdd",      {["durability"] = 5}}},
-  {1000, {"stoegerddshort", {["durability"] = 5}}},
+  {750,  {"zona_mp43_long",      {["durability"] = 5}}},
+  {1000, {"zona_mp43", {["durability"] = 5}}},
   {550,  {"mp153",          {["durability"] = 5}}},
   {350,  {"saiga12",        {["durability"] = 5}}},
   {350,  {"ithaca37",       {["durability"] = 5}}},
@@ -34,7 +34,7 @@ ix.randomitems.tables["cache_weapons_pistol_tier1"] = {
   {500,  {"brhp",           {["durability"] = 5}}},
   {800,  {"cz52", {["durability"] = 5}}},
   {800,  {"fort17", {["durability"] = 5}}},
-  {300,  {"obrez",          {["durability"] = 5}}},
+  {300,  {"zona_eft_obrez",          {["durability"] = 5}}},
   {300,  {"skorpion",       {["durability"] = 5}}},
   {800,  {"tokarev",          {["durability"] = 5}}},
   {800,  {"makarov",        {["durability"] = 5}}},
@@ -42,8 +42,8 @@ ix.randomitems.tables["cache_weapons_pistol_tier1"] = {
 }
 
 ix.randomitems.tables["cache_weapons_pistol_tier2"] = {
-  {250,  {"c96",              {["durability"] = 5, ["attachments"] = { "md_tundra9mm" }}}},
-  {500,  {"obrez",            {["durability"] = 5}}},
+  {250,  {"c96",              {["durability"] = 5}}},
+  {500,  {"zona_eft_obrez",            {["durability"] = 5}}},
   {300,  {"mp412",             {["durability"] = 5}}},
   {500,  {"p99",              {["durability"] = 5}}},
   {500,  {"m1911",            {["durability"] = 5, ["attachments"] = { "md_cobram2" }}}},
@@ -66,7 +66,7 @@ ix.randomitems.tables["cache_weapons_smg_tier1"] = {
   {300,  {"udp9",              {["durability"] = 5, ["attachments"] = { "md_tundra", "md_gamma_xps3_magnifier" }}}},
   {500,  {"udp9",              {["durability"] = 5, ["attachments"] = { "md_gamma_uh2" }}}},
   {500,  {"c96carbine",           {["durability"] = 5}}},
-  {250,  {"c96carbine",           {["durability"] = 5, ["attachments"] = { "md_tundra9mm" }}}},
+  {250,  {"c96carbine",           {["durability"] = 5}}},
   {300,  {"pp1901vityaz",         {["durability"] = 5, ["attachments"] = { "md_gamma_romeo8" }}}},
   {300,  {"pp1901vityaz",         {["durability"] = 5, ["attachments"] = { "md_tundra9mm" }}}},
   {700,  {"mac10",                {["durability"] = 5}}},
@@ -173,9 +173,9 @@ ix.randomitems.tables["cache_weapons_rifle_tier3"] = {
 -- Special stash definitions
 -----------------------------------------------------------------------------------
 ix.randomitems.tables["cache_weapons_contender"] = {
-  {50,  {"g2contender",       {["durability"] = 5, ["attachments"] = { "md_saker" }}}},
-  {50,  {"g2contender",       {["durability"] = 5, ["attachments"] = { "md_saker" }}}},
-  {50,  {"g2contender",       {["durability"] = 5, ["attachments"] = { "md_saker" }}}},
+  {50,  {"g2contender",       {["durability"] = 5}}},
+  {50,  {"g2contender",       {["durability"] = 5}}},
+  {50,  {"g2contender",       {["durability"] = 5}}},
 }
 ix.randomitems.tables["cache_ammo_contender"] = {
   {50,  {"45acphp"}},

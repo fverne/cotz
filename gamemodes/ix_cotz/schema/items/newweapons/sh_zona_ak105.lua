@@ -6,7 +6,7 @@ ITEM.category = "ZONA Weapons (5.45x39mm)"
 ITEM.model = "models/cotz/zona/ak105/w_ak105.mdl"
 
 ITEM.price = 14500
-ITEM.width = 4
+ITEM.width = 5
 ITEM.height = 2
 ITEM.unloadedweight = 3.2
 ITEM.bulletweight = 0.01067

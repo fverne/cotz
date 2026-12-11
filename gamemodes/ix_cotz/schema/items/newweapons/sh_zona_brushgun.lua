@@ -6,8 +6,8 @@ ITEM.category = "ZONA Weapons (.700 Nitro Express)"
 ITEM.model = "models/cotz/zona/brushgun/w_brushgun.mdl"
 
 ITEM.price = 800000
-ITEM.width = 7
-ITEM.height = 2
+ITEM.width = 6
+ITEM.height = 1
 ITEM.unloadedweight = 4.3
 ITEM.bulletweight = 0.03
 

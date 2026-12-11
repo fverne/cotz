@@ -1,7 +1,7 @@
 AddCSLuaFile()
-AddCSLuaFile("cotz_zona/magazine.lua")
+AddCSLuaFile("cotz_weapons/firearm.lua")
 
-include("cotz_zona/magazine.lua")(SWEP, {
+include("cotz_weapons/firearm.lua")(SWEP, {
 	slug = "mp133",
 	pack = "zona",
 	category = "ZONA Weapons (12 Gauge)",
@@ -24,17 +24,17 @@ include("cotz_zona/magazine.lua")(SWEP, {
 		FireDelay = 0.923077,
 		Recoil = 4.5,
 		HipSpread = 0.06,
-		AimSpread = 0.015,
-		VelocitySensitivity = 4,
-		MaxSpreadInc = 0.35,
-		SpreadPerShot = 0.19,
+		AimSpread = 0.005,
+		VelocitySensitivity = 0.5,
+		MaxSpreadInc = 0.4,
+		SpreadPerShot = 0.2,
 		SpreadCooldown = 0.2,
 		DurabilityDamage = 0.01,
 		WearDamage = 0.33,
 		WearEffect = 0.005,
 		Chamberable = false,
 		AmmoPerShot = 1,
-		ClumpSpread = 0.03,
+		ClumpSpread = 0.018,
 	},
 	primary = {
 		ClipSize = 6,

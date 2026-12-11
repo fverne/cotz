@@ -3,7 +3,7 @@ ITEM.description = "SVT-40 converted to fire 7.62x39mm ammunition."
 ITEM.longdesc = "The conversion takes 7.62x39mm ammunition. Check the chambering before loading rounds intended for a standard SVT-40."
 ITEM.category = "GAMMA Weapons (7.62x39mm)"
 
-ITEM.model = "models/cotz/gamma/world/w_svt40.mdl"
+ITEM.model = "models/cotz/zona/svt40/w_svt40.mdl"
 
 ITEM.price = 33000
 ITEM.width = 6
@@ -20,9 +20,9 @@ ITEM.validAttachments = {}
 ITEM.anomalyInventoryAttachments = true
 
 ITEM.iconCam = {
-	pos = Vector(12.94788, -235.24414, 0.86866),
+	pos = Vector(16.23862, -205.24156, -3.78678),
 	ang = Angle(0, 90, 0),
-	fov = 12.353,
+	fov = 14.535,
 }
 
 ITEM.pacData = {
@@ -34,11 +34,11 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/w_svt40.mdl",
+						["Angles"] = Angle(6.327, -179.251, -178.795),
+						["Model"] = "models/cotz/zona/svt40/w_svt40.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(17.674, -4.612, -2.568),
-						["UniqueID"] = "2207132078",
+						["Position"] = Vector(21.384, -3.823, -6.857),
+						["UniqueID"] = "2952792855",
 						["Bone"] = "spine 2",
 						["Name"] = "svt40",
 					},
@@ -47,7 +47,7 @@ ITEM.pacData = {
 			["self"] = {
 				["AffectChildrenOnly"] = true,
 				["ClassName"] = "event",
-				["UniqueID"] = "1347552101",
+				["UniqueID"] = "3556311913",
 				["Event"] = "weapon_class",
 				["Invert"] = false,
 				["Name"] = "weapon class find simple\"@@1\"",
@@ -57,7 +57,7 @@ ITEM.pacData = {
 	},
 	["self"] = {
 		["ClassName"] = "group",
-		["UniqueID"] = "906977666",
+		["UniqueID"] = "4459282699",
 	},
 },
 }

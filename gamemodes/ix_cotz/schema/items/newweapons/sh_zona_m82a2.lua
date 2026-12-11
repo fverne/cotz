@@ -1,17 +1,18 @@
 ITEM.name = "Barrett M82A2"
-ITEM.description = "Barrett M82A2, chambered for .338 Lapua."
+ITEM.description = "Barrett M82A2, chambered for 12.7x99mm."
 ITEM.longdesc = "The M82A2 is a rare, prototype bullpup version of the Barrett M82A1, an Anti-Materiel Rifle (AMR), designed for shoulder firing to compensate for heavy recoil. It features a pistol grip and trigger ahead of the magazine, hence the bullpup design, it also has a buttpad below the receiver and a forward grip. Only a small number were ever manufactured, primarily for testing. Comes with a 29-inch (73cm) barrel."
-ITEM.category = "ZONA Weapons (.338 Lapua)"
+ITEM.category = "ZONA Weapons (12.7x99mm)"
 
 ITEM.model = "models/cotz/zona/m82a2/w_m82a2.mdl"
 
 ITEM.price = 65000
-ITEM.width = 6
+ITEM.width = 7
 ITEM.height = 2
 ITEM.unloadedweight = 10.7
 ITEM.bulletweight = 0.022
 
 ITEM.class = "cw_cotz_zona_m82a2"
+ITEM.previousAmmo = ".338 Lapua"
 ITEM.weaponCategory = "primary"
 ITEM.noBusiness = true
 ITEM.canRepair = true

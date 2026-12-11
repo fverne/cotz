@@ -1,7 +1,7 @@
 AddCSLuaFile()
-AddCSLuaFile("cotz_zona/magazine.lua")
+AddCSLuaFile("cotz_weapons/firearm.lua")
 
-include("cotz_zona/magazine.lua")(SWEP, {
+include("cotz_weapons/firearm.lua")(SWEP, {
 	slug = "ks23_vorkuta",
 	pack = "zona",
 	category = "ZONA Weapons (23x75mm)",
@@ -26,14 +26,14 @@ include("cotz_zona/magazine.lua")(SWEP, {
 		Recoil = 4.2,
 		HipSpread = 0.06,
 		AimSpread = 0.005,
-		VelocitySensitivity = 4,
+		VelocitySensitivity = 0.5,
 		MaxSpreadInc = 0.4,
-		SpreadPerShot = 0.16,
+		SpreadPerShot = 0.2,
 		SpreadCooldown = 0.2,
 		WearDamage = 0.33,
 		WearEffect = 0.005,
 		Chamberable = true,
-		ClumpSpread = 0.03,
+		ClumpSpread = 0.018,
 	},
 	primary = {
 		ClipSize = 6,
