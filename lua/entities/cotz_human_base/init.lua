@@ -53,15 +53,15 @@ ENT.FlinchChance = 0.25
 
 -- Additive m_anm gestures from the extra animation library (docs/human-npc-animations.md), by where the hit landed.
 local FLINCH_GESTURES = {
-	[HITGROUP_HEAD] = {"cotz_flinch_head_01", "cotz_flinch_head_02"},
-	[HITGROUP_NECK] = {"cotz_flinch_head_01", "cotz_flinch_head_02"},
-	[HITGROUP_STOMACH] = {"cotz_flinch_stomach_01", "cotz_flinch_stomach_02"},
-	[HITGROUP_LEFTARM] = {"cotz_flinch_shoulder_l"},
-	[HITGROUP_RIGHTARM] = {"cotz_flinch_shoulder_r"},
+	[HITGROUP_HEAD] = {"cotz_flinchhead", "cotz_flinch_head_02"},
+	[HITGROUP_NECK] = {"cotz_flinchhead", "cotz_flinch_head_02"},
+	[HITGROUP_STOMACH] = {"cotz_flinchgut"},
+	[HITGROUP_LEFTARM] = {"cotz_flinchleft"},
+	[HITGROUP_RIGHTARM] = {"cotz_flinchright"},
 }
-local FLINCH_GENERIC = {"cotz_flinch_01", "cotz_flinch_02"}
-local FLINCH_BACK = {"cotz_flinch_back_01"}
-local FLINCH_BLAST = {"cotz_flinch_phys_01", "cotz_flinch_phys_02"}
+local FLINCH_GENERIC = {"cotz_flinchbig", "cotz_flinchsmall"}
+local FLINCH_BACK = {"cotz_flinchgut"}
+local FLINCH_BLAST = {"cotz_physflinch1", "cotz_physflinch2"}
 
 -- Bullet hits report their hit group here, in the same tick and just before the damage reaches OnTakeDamage.
 hook.Add("ScaleNPCDamage", "cotz/humanNPC/flinch-hit-group", function(npc, hitGroup)
