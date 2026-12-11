@@ -240,9 +240,9 @@ The first 20% of actual unlocks in each branch, rounded up, are category-only. S
 | brass | v3/regular-ammo/127x55 | Purchase: 127x55 | — | 60% of accepted hand-in value on completion; Sources: rp_marsh_cs, rp_garbage_cotz, rp_waystation, rp_pripyat_remaster |
 | brass | v3/regular-ammo/145x114/stock | Stock: 127x55 +3 total | — | 60% of accepted hand-in value on completion; Sources: rp_marsh_cs, rp_garbage_cotz, rp_waystation, rp_pripyat_remaster |
 | brass | v3/regular-ammo/127x55/stock-2 | Stock: 127x55 +6 total | — | 60% of accepted hand-in value on completion; Sources: rp_marsh_cs, rp_garbage_cotz, rp_waystation, rp_pripyat_remaster |
-| brass | v3/regular-ammo/145x114 | Purchase: 145x114 | — | 60% of accepted hand-in value on completion; Sources: rp_marsh_cs, rp_garbage_cotz, rp_waystation, rp_pripyat_remaster |
-| brass | v3/regular-ammo/700nitro/stock | Stock: 145x114 +3 total | — | 60% of accepted hand-in value on completion; Sources: rp_marsh_cs, rp_garbage_cotz, rp_waystation, rp_pripyat_remaster |
-| brass | v3/regular-ammo/145x114/stock-2 | Stock: 145x114 +6 total | — | 60% of accepted hand-in value on completion; Sources: rp_marsh_cs, rp_garbage_cotz, rp_waystation, rp_pripyat_remaster |
+| brass | v3/regular-ammo/145x114 | Purchase: 127x99 | — | 60% of accepted hand-in value on completion; Sources: rp_marsh_cs, rp_garbage_cotz, rp_waystation, rp_pripyat_remaster |
+| brass | v3/regular-ammo/700nitro/stock | Stock: 127x99 +3 total | — | 60% of accepted hand-in value on completion; Sources: rp_marsh_cs, rp_garbage_cotz, rp_waystation, rp_pripyat_remaster |
+| brass | v3/regular-ammo/145x114/stock-2 | Stock: 127x99 +6 total | — | 60% of accepted hand-in value on completion; Sources: rp_marsh_cs, rp_garbage_cotz, rp_waystation, rp_pripyat_remaster |
 | brass | v3/regular-ammo/700nitro | Purchase: 700nitro | — | 60% of accepted hand-in value on completion; Sources: rp_marsh_cs, rp_garbage_cotz, rp_waystation, rp_pripyat_remaster |
 | brass | v3/regular-ammo/93x64/stock | Stock: 700nitro +3 total | — | 60% of accepted hand-in value on completion; Sources: rp_marsh_cs, rp_garbage_cotz, rp_waystation, rp_pripyat_remaster |
 | brass | v3/regular-ammo/700nitro/stock-2 | Stock: 700nitro +6 total | — | 60% of accepted hand-in value on completion; Sources: rp_marsh_cs, rp_garbage_cotz, rp_waystation, rp_pripyat_remaster |
@@ -267,7 +267,7 @@ The first 20% of actual unlocks in each branch, rounded up, are category-only. S
 | brass | v3/hp-ammo/338lapuahp | Barter: 2 boxes 338lapua for one box 338lapuahp | — | 60% of accepted hand-in value on completion; Sources: rp_marsh_cs, rp_garbage_cotz, rp_waystation, rp_pripyat_remaster |
 | brass | v3/hp-ammo/50aehp | Barter: 2 boxes 50ae for one box 50aehp | — | 60% of accepted hand-in value on completion; Sources: rp_marsh_cs, rp_garbage_cotz, rp_waystation, rp_pripyat_remaster |
 | brass | v3/hp-ammo/57x28hp | Barter: 2 boxes 57x28 for one box 57x28hp | — | 60% of accepted hand-in value on completion; Sources: rp_marsh_cs, rp_garbage_cotz, rp_waystation, rp_pripyat_remaster |
-| brass | v3/hp-ammo/145x114hp | Barter: 2 boxes 145x114 for one box 145x114hp | — | 60% of accepted hand-in value on completion; Sources: rp_marsh_cs, rp_garbage_cotz, rp_waystation, rp_pripyat_remaster |
+| brass | v3/hp-ammo/145x114hp | Barter: 2 boxes 127x99 for one box 127x99hp | — | 60% of accepted hand-in value on completion; Sources: rp_marsh_cs, rp_garbage_cotz, rp_waystation, rp_pripyat_remaster |
 | brass | v3/shotgun-loads/12gaugetr | Barter: 1 box 12gauge and 1 box 12gaugesg for one box 12gaugetr | — | 60% of accepted hand-in value on completion; Sources: rp_garbage_cotz |
 | brass | v3/shotgun-loads/12gaugedt | Barter: 2 boxes 12gaugesg for one box 12gaugedt | — | 60% of accepted hand-in value on completion; Sources: rp_marsh_cs, rp_garbage_cotz, rp_waystation |
 | brass | v3/shotgun-loads/12gaugemg | Barter: 2 boxes 12gauge for one box 12gaugemg | — | 60% of accepted hand-in value on completion; Sources: rp_marsh_cs, rp_garbage_cotz, rp_waystation, rp_pripyat_remaster |
@@ -289,7 +289,7 @@ The first 20% of actual unlocks in each branch, rounded up, are category-only. S
 | carbon | v3/ap-ammo/338lapuaap | Barter: 2 boxes 338lapua for one box 338lapuaap | — | 60% of accepted hand-in value on completion; Sources: rp_marsh_cs, rp_garbage_cotz, rp_waystation, rp_pripyat_remaster |
 | carbon | v3/ap-ammo/50aeap | Barter: 2 boxes 50ae for one box 50aeap | — | 60% of accepted hand-in value on completion; Sources: rp_marsh_cs, rp_garbage_cotz, rp_waystation, rp_pripyat_remaster |
 | carbon | v3/ap-ammo/57x28ap | Barter: 2 boxes 57x28 for one box 57x28ap | — | 60% of accepted hand-in value on completion; Sources: rp_marsh_cs, rp_garbage_cotz, rp_waystation, rp_pripyat_remaster |
-| carbon | v3/ap-ammo/145x114ap | Barter: 2 boxes 145x114 for one box 145x114ap | — | 60% of accepted hand-in value on completion; Sources: rp_marsh_cs, rp_garbage_cotz, rp_waystation, rp_pripyat_remaster |
+| carbon | v3/ap-ammo/145x114ap | Barter: 2 boxes 127x99 for one box 127x99ap | — | 60% of accepted hand-in value on completion; Sources: rp_marsh_cs, rp_garbage_cotz, rp_waystation, rp_pripyat_remaster |
 | cleaner | v3/hideout/access | Initial hideout access at Cleaner | — | 60% of accepted hand-in value on completion; Sources: rp_garbage_cotz |
 | cleaner | v3/hideout/01 | Hideout improvements 1 | — | 60% of accepted hand-in value on completion; Sources: rp_garbage_cotz |
 | cleaner | v3/hideout/02 | Hideout improvements 2 | — | 60% of accepted hand-in value on completion; Sources: rp_marsh_cs, rp_garbage_cotz |
@@ -835,7 +835,7 @@ The first 20% of actual unlocks in each branch, rounded up, are category-only. S
 | helm_sphere08 | boss | v3/helmets/helm_sphere08 | boss |
 | helm_sphere12 | boss | v3/helmets/helm_sphere12 | boss |
 | 127x55 | brass | v3/regular-ammo/127x55 | brass |
-| 145x114 | brass | v3/regular-ammo/145x114 | brass |
+| 127x99 | brass | v3/regular-ammo/145x114 | brass |
 | 338lapua | brass | v3/regular-ammo/338lapua | brass |
 | 357magnum | brass | v3/regular-ammo/357magnum | brass |
 | 44magnum | brass | v3/regular-ammo/44magnum | brass |

@@ -1,7 +1,7 @@
 AddCSLuaFile()
-AddCSLuaFile("cotz_gamma/magazine.lua")
+AddCSLuaFile("cotz_weapons/firearm.lua")
 
-include("cotz_gamma/magazine.lua")(SWEP, {
+include("cotz_weapons/firearm.lua")(SWEP, {
 	slug = "ak105_shakal",
 	name = "AK-105 \"Shakal\"",
 	author = table.concat({
@@ -22,15 +22,15 @@ include("cotz_gamma/magazine.lua")(SWEP, {
 		NormalHoldType = "ar2",
 		RunHoldType = "passive",
 		SpeedDec = 10,
-		Damage = 74,
+		Damage = 78,
 		Shots = 1,
 		FireDelay = 0.0857143,
 		Recoil = 1.45,
-		HipSpread = 0.08,
-		AimSpread = 0.025,
-		VelocitySensitivity = 4,
-		MaxSpreadInc = 0.05,
-		SpreadPerShot = 0.01,
+		HipSpread = 0.1,
+		AimSpread = 0.005,
+		VelocitySensitivity = 8,
+		MaxSpreadInc = 0.11,
+		SpreadPerShot = 0.011,
 		SpreadCooldown = 0.2,
 		DurabilityDamage = 0.005,
 		WearDamage = 0.05,

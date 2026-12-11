@@ -143,7 +143,8 @@ PLUGIN:Register("brass", {
 			step = "v3/regular-ammo/127x55",
 			terms = {nil, 4, "SELLONLY", 4, 48, 1},
 		},
-		["145x114"] = {
+		-- The step IDs keep the retired 14.5x114 name so saved progress carries over to 12.7x99.
+		["127x99"] = {
 			step = "v3/regular-ammo/145x114",
 			terms = {nil, 4, "SELLONLY", 4, 48, 1},
 		},
@@ -1424,11 +1425,11 @@ PLUGIN:Register("brass", {
 		{
 			id = "v3/regular-ammo/145x114",
 			branch = "regular-ammo",
-			name = "14.5x114mm",
+			name = "12.7x99mm",
 			kind = "delivery",
 			requires = {"v3/regular-ammo/127x55"},
-			briefing = "For regular 14.5x114, bring this supply order. Read all the entries before deciding how to carry them. I can wait for a proper delivery more easily than I can account for something still described as nearly here.",
-			completion = "Regular 14.5x114 purchase access is ready. Nothing in the order remains nearly delivered.",
+			briefing = "For regular 12.7x99, bring this supply order. Read all the entries before deciding how to carry them. I can wait for a proper delivery more easily than I can account for something still described as nearly here.",
+			completion = "Regular 12.7x99 purchase access is ready. Nothing in the order remains nearly delivered.",
 			requirements = {
 				{pool = "town_expansion_e5d6c53061f3", quantity = 3, mode = "any"},
 				{pool = "town_expansion_df7b8b770885", quantity = 2, mode = "any"},
@@ -1448,11 +1449,11 @@ PLUGIN:Register("brass", {
 		{
 			id = "v3/regular-ammo/700nitro/stock",
 			branch = "regular-ammo",
-			name = "14.5x114mm stock increase",
+			name = "12.7x99mm stock increase",
 			kind = "delivery",
 			requires = {"v3/regular-ammo/145x114"},
-			briefing = "The 14.5 reserve needs these supplies. Capacity increases with the full request. I would rather state the exact arrangement than let the next impressive name do the explaining.",
-			completion = "Your 14.5 stock allowance is larger. Normal refill applies to that allowance.",
+			briefing = "The 12.7x99 reserve needs these supplies. Capacity increases with the full request. I would rather state the exact arrangement than let the next impressive name do the explaining.",
+			completion = "Your 12.7x99 stock allowance is larger. Normal refill applies to that allowance.",
 			requirements = {
 				{pool = "town_expansion_e5d6c53061f3", quantity = 2, mode = "any"},
 				{pool = "town_expansion_df7b8b770885", quantity = 1, mode = "any"},
@@ -1460,7 +1461,7 @@ PLUGIN:Register("brass", {
 			},
 			stock = {
 				bonus = 3,
-				items = {"145x114"},
+				items = {"127x99"},
 			},
 			intermissionFor = "v3/regular-ammo/145x114",
 			branchIndex = 22,
@@ -1477,11 +1478,11 @@ PLUGIN:Register("brass", {
 		{
 			id = "v3/regular-ammo/145x114/stock-2",
 			branch = "regular-ammo",
-			name = "14.5x114mm stock increase",
+			name = "12.7x99mm stock increase",
 			kind = "delivery",
 			requires = {"v3/regular-ammo/700nitro/stock"},
-			briefing = "This is the second 14.5 reserve order. A cartridge that size takes real room on a shelf, and I'd like the supplies that justify giving it more.",
-			completion = "The 14.5 reserve is at its full allowance. The room is set aside; refill does the rest.",
+			briefing = "This is the second 12.7x99 reserve order. A cartridge that size takes real room on a shelf, and I'd like the supplies that justify giving it more.",
+			completion = "The 12.7x99 reserve is at its full allowance. The room is set aside; refill does the rest.",
 			requirements = {
 				{pool = "town_expansion_e5d6c53061f3", quantity = 2, mode = "any"},
 				{pool = "town_expansion_df7b8b770885", quantity = 1, mode = "any"},
@@ -1489,7 +1490,7 @@ PLUGIN:Register("brass", {
 			},
 			stock = {
 				bonus = 6,
-				items = {"145x114"},
+				items = {"127x99"},
 			},
 			intermissionFor = "v3/regular-ammo/145x114",
 			branchIndex = 22,
@@ -2091,21 +2092,21 @@ PLUGIN:Register("brass", {
 		{
 			id = "v3/hp-ammo/145x114hp",
 			branch = "hp-ammo",
-			name = "14.5x114mm BZT",
+			name = "12.7x99mm Mk 211",
 			kind = "delivery",
 			requires = {"v3/hp-ammo/57x28hp"},
 			crossRequires = {
 				{contact = "brass", step = "v3/regular-ammo/145x114"},
 			},
-			briefing = "The BZT exchange is the last special-load agreement here. Complete this bench-supply request, then the barter uses two standard boxes' worth of regular 14.5 for one special box. A long line still deserves clear final terms.",
-			completion = "BZT barter access is ready. The special-load agreements are complete, with the usual two-for-one regular-ammunition terms.",
+			briefing = "The Mk 211 exchange is the last special-load agreement here. Complete this bench-supply request, then the barter uses two standard boxes' worth of regular 12.7x99 for one special box. A long line still deserves clear final terms.",
+			completion = "Mk 211 barter access is ready. The special-load agreements are complete, with the usual two-for-one regular-ammunition terms.",
 			requirements = {
 				{pool = "town_expansion_e5d6c53061f3", quantity = 4, mode = "any"},
 				{pool = "town_expansion_dd5ba6faf7e5", quantity = 3, mode = "any"},
 				{pool = "town_expansion_2ef4539083ea", quantity = 2, mode = "any"},
 				{pool = "town_expansion_4edbd45ed05d", quantity = 1, mode = "random"},
 			},
-			ammoExchange = {boxes = 2, input = "145x114", output = "145x114hp"},
+			ammoExchange = {boxes = 2, input = "127x99", output = "127x99hp"},
 			branchIndex = 19,
 			branchLength = 19,
 			acquisitionMaps = {

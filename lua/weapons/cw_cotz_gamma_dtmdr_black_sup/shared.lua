@@ -1,7 +1,7 @@
 AddCSLuaFile()
-AddCSLuaFile("cotz_gamma/magazine.lua")
+AddCSLuaFile("cotz_weapons/firearm.lua")
 
-include("cotz_gamma/magazine.lua")(SWEP, {
+include("cotz_weapons/firearm.lua")(SWEP, {
 	slug = "dtmdr_black_sup",
 	name = "Desert Tech MDR (Suppressed)",
 	author = table.concat({
@@ -24,15 +24,15 @@ include("cotz_gamma/magazine.lua")(SWEP, {
 		NormalHoldType = "ar2",
 		RunHoldType = "passive",
 		SpeedDec = 30,
-		Damage = 135,
+		Damage = 130,
 		Shots = 1,
 		FireDelay = 0.0923077,
 		Recoil = 1.5,
 		HipSpread = 0.13,
-		AimSpread = 0.005,
-		VelocitySensitivity = 5,
+		AimSpread = 0.004,
+		VelocitySensitivity = 4,
 		MaxSpreadInc = 0.1,
-		SpreadPerShot = 0.012,
+		SpreadPerShot = 0.014,
 		SpreadCooldown = 0.2,
 		DurabilityDamage = 0.005,
 		WearDamage = 0.05,

@@ -11,6 +11,7 @@ math.Round = function(value) return math.floor(value + 0.5) end
 local now = 100
 CurTime = function() return now end
 ix = {item = {list = {}}, currency = {Get = function(amount) return amount .. " RU" end}}
+include = function(path) return dofile("lua/" .. path) end
 dofile("gamemodes/ix_cotz/schema/libs/sh_weapontables.lua")
 ix.armortables.attachments.hide_boar = {name = "Boar Hide"}
 ix.armortables.attachments.hide_flesh = {name = "Flesh Hide"}

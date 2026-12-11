@@ -3,7 +3,7 @@ ITEM.description = "MP-443 Grach converted to fire 9x18mm ammunition."
 ITEM.longdesc = "The conversion takes 9x18mm ammunition. Check the chambering before loading rounds intended for a standard MP-443 Grach."
 ITEM.category = "GAMMA Weapons (9x18mm)"
 
-ITEM.model = "models/cotz/gamma/world/w_mp443.mdl"
+ITEM.model = "models/cotz/zona/mp443/w_mp443.mdl"
 
 ITEM.price = 3400
 ITEM.width = 2
@@ -20,9 +20,9 @@ ITEM.validAttachments = {}
 ITEM.anomalyInventoryAttachments = true
 
 ITEM.iconCam = {
-	pos = Vector(2.45975, -253.64068, 0.83478),
+	pos = Vector(2.30266, -204.94248, -0.66392),
 	ang = Angle(0, 90, 0),
-	fov = 2.311,
+	fov = 3.196,
 }
 
 ITEM.pacData = {
@@ -34,11 +34,11 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(-16.447, -95.444, -31.473),
-						["Model"] = "models/cotz/gamma/world/w_mp443.mdl",
+						["Angles"] = Angle(-21.647, -95.327, -30.627),
+						["Model"] = "models/cotz/zona/mp443/w_mp443.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(-8.446, 5.879, 1.899),
-						["UniqueID"] = "3166252514",
+						["Position"] = Vector(-6.399, 5.875, 2.73),
+						["UniqueID"] = "2786889991",
 						["Bone"] = "pelvis",
 						["Name"] = "mp443",
 					},
@@ -47,7 +47,7 @@ ITEM.pacData = {
 			["self"] = {
 				["AffectChildrenOnly"] = true,
 				["ClassName"] = "event",
-				["UniqueID"] = "3383338755",
+				["UniqueID"] = "3260385657",
 				["Event"] = "weapon_class",
 				["Invert"] = false,
 				["Name"] = "weapon class find simple\"@@1\"",
@@ -57,7 +57,7 @@ ITEM.pacData = {
 	},
 	["self"] = {
 		["ClassName"] = "group",
-		["UniqueID"] = "2193537372",
+		["UniqueID"] = "4503616283",
 	},
 },
 }

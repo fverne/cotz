@@ -1,7 +1,7 @@
 AddCSLuaFile()
-AddCSLuaFile("cotz_gamma/magazine.lua")
+AddCSLuaFile("cotz_weapons/firearm.lua")
 
-include("cotz_gamma/magazine.lua")(SWEP, {
+include("cotz_weapons/firearm.lua")(SWEP, {
 	slug = "dvl10",
 	name = "DVL-10 M2 Urbana",
 	author = table.concat({
@@ -20,14 +20,14 @@ include("cotz_gamma/magazine.lua")(SWEP, {
 		NormalHoldType = "ar2",
 		RunHoldType = "passive",
 		SpeedDec = 25,
-		Damage = 210,
+		Damage = 220,
 		Shots = 1,
 		FireDelay = 1.5,
 		Recoil = 6,
 		HipSpread = 0.1,
 		AimSpread = 0.005,
 		VelocitySensitivity = 12,
-		MaxSpreadInc = 0.4,
+		MaxSpreadInc = 0.9,
 		SpreadPerShot = 0.007,
 		SpreadCooldown = 0.2,
 		WearDamage = 0.1,

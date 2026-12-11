@@ -1,7 +1,7 @@
 AddCSLuaFile()
-AddCSLuaFile("cotz_gamma/magazine.lua")
+AddCSLuaFile("cotz_weapons/firearm.lua")
 
-include("cotz_gamma/magazine.lua")(SWEP, {
+include("cotz_weapons/firearm.lua")(SWEP, {
 	slug = "aug_merc",
 	name = "Thales EF88",
 	author = table.concat({
@@ -24,7 +24,7 @@ include("cotz_gamma/magazine.lua")(SWEP, {
 		Shots = 1,
 		FireDelay = 0.0833333,
 		Recoil = 1.1,
-		HipSpread = 0.09,
+		HipSpread = 0.1,
 		AimSpread = 0.005,
 		VelocitySensitivity = 3,
 		MaxSpreadInc = 0.1,

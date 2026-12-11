@@ -6,4 +6,6 @@ include("cotz_gamma/conversion.lua")(SWEP, "cw_cotz_gamma_beretta_alt", {
 	ammo = "9x18MM",
 	fireDelay = 0.08,
 	damage = 50,
+	maxSpread = 0.12,
+	spreadPerShot = 0.015,
 })

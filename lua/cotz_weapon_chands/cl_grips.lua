@@ -63,47 +63,6 @@ return {
 		left = Vector(-0.18, -0.12, 0.02),
 		right = Vector(-0.07, -0.07, -0.04),
 	},
-	["models/cotz/chands/675694415c.mdl"] = {
-		right = Vector(-0.03, 0, -0.09),
-		-- FingerN is a palm bone. Source leaves FingerN3 unflagged, so the fingertips follow FingerN2.
-		-- The conversion laid both upper arms along the forearms, covering them; these follow the rig's upper arms.
-		pose = {
-			left = {
-				Clavicle = pose("Bip01 L UpperArm", Angle(0, 0, -21.67), Vector(-4.039, 0, 0)),
-				UpperArm = pose("Bip01 L UpperArm", Angle(0, 0, -118.339), Vector(-2.039, 0, 0)),
-				Hand = pose("Bip01 L Hand", Angle(0.699, -4.105, -169.804), Vector(0.084, -0.041, -0.097)),
-				Finger1 = pose("Bip01 L Finger11", Angle(0, 0, -167.485), Vector(-0.015, 0.025, -0.017)),
-				Finger11 = pose("Bip01 L Finger12", Angle(-4.729, 4.872, -161.827), Vector(-0.018, 0.084, -0.031)),
-				Finger12 = pose("Bip01 L Finger12", Angle(0, 44.765, -158.47), Vector(0.546, 0.132, 0.016)),
-				Finger2 = pose("Bip01 L Finger21", Angle(0, 0, -178.525), Vector(-0.022, 0.046, -0.031)),
-				Finger21 = pose("Bip01 L Finger22", Angle(-9.377, 22.693, -177.131), Vector(-0.072, 0.175, -0.055)),
-				Finger22 = pose("Bip01 L Finger22", Angle(0, 15.301, -172.838), Vector(0.404, 0.373, 0.031)),
-				Finger3 = pose("Bip01 L Finger31", Angle(0, 0, 178.205), Vector(-0.036, 0.052, -0.033)),
-				Finger31 = pose("Bip01 L Finger32", Angle(-2.159, 21.857, 178.105), Vector(-0.029, 0.207, -0.073)),
-				Finger32 = pose("Bip01 L Finger32", Angle(-4.712, 25.71, -178.834), Vector(0.502, 0.42, -0.051)),
-				Finger4 = pose("Bip01 L Finger41", Angle(0, 0, 159.643), Vector(-0.039, 0.075, -0.048)),
-				Finger41 = pose("Bip01 L Finger42", Angle(5.409, 19.181, 162.023), Vector(0.048, 0.246, -0.131)),
-				Finger42 = pose("Bip01 L Finger42", Angle(1.608, 44.245, 169.077), Vector(0.604, 0.439, -0.186)),
-			},
-			right = {
-				Clavicle = pose("Bip01 R UpperArm", Angle(0, 0, -63.702), Vector(-4.039, 0, 0)),
-				UpperArm = pose("Bip01 R UpperArm", Angle(0, 0, 47.309), Vector(-2.039, 0, 0)),
-			},
-		},
-	},
-	-- The conversion laid both upper arms along the forearms, covering them; these follow the rig's upper arms.
-	["models/cotz/chands/a1c272eedb.mdl"] = {
-		pose = {
-			left = {
-				Clavicle = pose("Bip01 L UpperArm", Angle(0, 0, 81.843), Vector(-4.039, 0, 0)),
-				UpperArm = pose("Bip01 L UpperArm", Angle(0, 0, -14.417), Vector(-2.039, 0, 0)),
-			},
-			right = {
-				Clavicle = pose("Bip01 R UpperArm", Angle(0, 0, -69.261), Vector(-4.039, 0, 0)),
-				UpperArm = pose("Bip01 R UpperArm", Angle(0, 0, 36.502), Vector(-2.039, 0, 0)),
-			},
-		},
-	},
 	["models/cotz/chands/a5cd11e4c7.mdl"] = {
 		pose = {
 			left = {
@@ -113,18 +72,6 @@ return {
 			right = {
 				Clavicle = pose("Bip01 R UpperArm", Angle(0, 0, -35.334), Vector(-4.039, 0, 0)),
 				UpperArm = pose("Bip01 R UpperArm", Angle(0, 0, 66.441), Vector(-2.039, 0, 0)),
-			},
-		},
-	},
-	-- The conversion hung the right arm from the wrist joint, pointing the forearm past the muzzle.
-	["models/cotz/chands/5b1bec8286.mdl"] = {
-		pose = {
-			right = {
-				Clavicle = pose("j_shoulder_ri", Angle(0.002, 180, -82.483), Vector(2, 0, 0)),
-				UpperArm = pose("j_shoulder_ri", Angle(0.002, 180, -122.034), Vector(0, 0, 0)),
-				Forearm = pose("j_elbow_ri", Angle(0.002, -179.999, -156.963), Vector(0, 0, 0)),
-				Ulna = pose("j_elbow_ri", Angle(0.002, -179.999, -156.959), Vector(-5.781, 0, 0)),
-				Wrist = pose("j_wrist_ri", Angle(14.027, -168.427, -165.682), Vector(1.251, -0.018, 0.258)),
 			},
 		},
 	},
@@ -139,12 +86,6 @@ return {
 	},
 	["models/cotz/chands/3098015544.mdl"] = {
 		left = Vector(-0.15, -0.1, 0.05),
-	},
-	["models/cotz/chands/cec299a416.mdl"] = {
-		right = Vector(-0.075, 0.05, 0),
-	},
-	["models/cotz/chands/cd7cec0e41.mdl"] = {
-		right = Vector(-0.1, -0.025, -0.05),
 	},
 	["models/cotz/chands/2f031e2195.mdl"] = {
 		left = Vector(-0.3, -0.19, -0.04),

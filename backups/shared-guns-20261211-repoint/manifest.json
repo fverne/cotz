@@ -1,0 +1,18 @@
+{
+ "checkout": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz",
+ "edited": [
+  "lua/weapons/cw_an94k/shared.lua",
+  "lua/weapons/cw_fort12/shared.lua",
+  "lua/weapons/cw_glock17/shared.lua",
+  "lua/weapons/cw_lr300/shared.lua",
+  "lua/weapons/cw_m14/shared.lua",
+  "lua/weapons/cw_m3super90/shared.lua",
+  "lua/weapons/cw_mp5/shared.lua",
+  "lua/weapons/cw_pb/shared.lua",
+  "lua/weapons/cw_rpk/shared.lua",
+  "lua/weapons/cw_sg552/shared.lua",
+  "lua/weapons/cw_sten/shared.lua",
+  "lua/weapons/cw_toz106/shared.lua"
+ ],
+ "removed": []
+}

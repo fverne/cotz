@@ -1,7 +1,7 @@
 AddCSLuaFile()
-AddCSLuaFile("cotz_gamma/magazine.lua")
+AddCSLuaFile("cotz_weapons/firearm.lua")
 
-include("cotz_gamma/magazine.lua")(SWEP, {
+include("cotz_weapons/firearm.lua")(SWEP, {
 	slug = "eft_rsh12_lazup_pl15",
 	name = "RSh-12 Shorty 12.7x55mm (Laser)",
 	author = table.concat({
@@ -23,11 +23,11 @@ include("cotz_gamma/magazine.lua")(SWEP, {
 		Shots = 1,
 		FireDelay = 0.8571429,
 		Recoil = 8,
-		HipSpread = 0.07,
-		AimSpread = 1e-05,
-		VelocitySensitivity = 4,
-		MaxSpreadInc = 0.07,
-		SpreadPerShot = 0.07,
+		HipSpread = 0.03,
+		AimSpread = 0.005,
+		VelocitySensitivity = 2,
+		MaxSpreadInc = 0.35,
+		SpreadPerShot = 0.18,
 		SpreadCooldown = 0.2,
 		WearDamage = 0.14,
 		WearEffect = 0.05,

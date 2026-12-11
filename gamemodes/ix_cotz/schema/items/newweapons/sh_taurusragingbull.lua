@@ -5,6 +5,7 @@ ITEM.model = "models/cotz/gamma/world/w_desert_eagle_nimble.mdl"
 ITEM.exRender = true
 ITEM.class = "cw_deagle44"
 ITEM.weaponCategory = "secondary"
+ITEM.previousConvertedAmmo = ".357 Magnum"
 ITEM.price = 14000
 ITEM.width = 2
 ITEM.height = 1

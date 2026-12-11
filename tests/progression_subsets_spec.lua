@@ -22,7 +22,7 @@ for seed = 1, 20 do
 			ix.progression.AssignActiveRequirements(character)
 			local line = ix.progression.GetLine(character, id)
 			local used = {}
-			for _, selection in ipairs(line.selections) do
+			for index, selection in ipairs(line.selections) do
 				local members = {}
 				for _, itemID in ipairs(selection.choices) do
 					check(not used[itemID], "one donated item can belong to only one saved counter: " .. id)
@@ -33,7 +33,8 @@ for seed = 1, 20 do
 					check(#selection.choices >= 3 and #selection.choices <= 4,
 						"every category saves three or four accepted types: " .. id)
 					check(members.value_nuts == members.value_bolts, "nuts and bolts are offered together")
-					check(line.requirements[selection.item] >= 3, "category totals require at least three batches")
+					check(line.requirements[selection.item] == compiled.requirementSlots[index].quantity,
+						"town category totals match the defined batch count: " .. id)
 				end
 			end
 		end
@@ -222,4 +223,69 @@ check(not pcall(ix.progression.ValidateRequirementPools), "invalid batch sizes f
 ix.progression.requirementBatchSizes.value_nuts = 3
 ix.progression.definitions.specificBatchFixture.categoryChoiceRange = {4, 3}
 check(not pcall(ix.progression.ValidateRequirementPools), "invalid subset ranges fail the audit")
+
+local deliveryID = "exactBatchFixture"
+ix.progression.definitions = {}
+ix.progression.itemPools.subsetFixture.candidates = {
+	{item = "value_nuts"}, {item = "value_bolts"}, {item = "value_glue_1"}, {item = "value_glue_2"},
+	{item = "value_tape_duct"},
+}
+local delivery = {
+	keyNpc = "Subset Test", progMap = "rp_marsh_cs", defaultActive = true,
+	BuildResponse = ix.progression.BuildDeliveryResponse, categoryChoiceRange = {3, 4},
+	nextProgressions = {"exactBatchSuccessor"},
+	requirementSlots = {{pool = "subsetFixture", quantity = 4, mode = "any", exactBatches = true}},
+}
+ix.progression.Register(deliveryID, delivery)
+ix.progression.Register("exactBatchSuccessor", {BuildResponse = ix.progression.BuildDeliveryResponse})
+local ready, partial = context.fixture.character(), context.fixture.character()
+for character, units in pairs({[ready] = 3, [partial] = 1}) do
+	ix.progression.AssignActiveRequirements(character)
+	local savedLine = ix.progression.GetLine(character, deliveryID)
+	ix.progression.AccrueTurnInRewards(character, deliveryID, 0, 40)
+	ix.progression.AddComplexProgressionValue(character, deliveryID, {savedLine.selections[1].choices[1], units})
+end
+local before = ix.progression.GetLine(ready, deliveryID)
+local beforeSelection = before.selections[1]
+delivery.requirementSlots[1].quantity = 2
+ix.progression.ValidateRequirementPools()
+
+local newCharacter = context.fixture.character()
+ix.progression.AssignActiveRequirements(newCharacter)
+local exact = ix.progression.GetLine(newCharacter, deliveryID)
+check(exact.requirements[exact.selections[1].item] == 2 and #exact.selections[1].choices >= 3,
+	"an exact two-batch request still offers three or four item types")
+
+ix.progression.AssignActiveRequirements(partial)
+local reduced = ix.progression.GetLine(partial, deliveryID)
+local partialKey = reduced.selections[1].item
+check(reduced.requirements[partialKey] == 2 and reduced.complexData[partialKey] == 1
+	and reduced.rewardCredit.money == 40 and not reduced.completed, "a partial request keeps all earned credit")
+ix.progression.AssignActiveRequirements(ready)
+local completed = ix.progression.GetLine(ready, deliveryID)
+check(completed.completed and completed.complexData[beforeSelection.item] == 3 and ready.money == 40,
+	"a met target completes and pays the existing credit")
+check(ix.progression.IsActive(ready, "exactBatchSuccessor"), "migration completion activates the next step")
+local afterSelection = completed.selections[1]
+check(table.concat(afterSelection.choices, ",") == table.concat(beforeSelection.choices, ",")
+	and afterSelection.unitSizes.value_nuts == beforeSelection.unitSizes.value_nuts,
+	"lowering the target keeps saved choices and per-item batch sizes")
+local readySaves, partialSaves = ready.saves, partial.saves
+ix.progression.AssignActiveRequirements(ready)
+ix.progression.AssignActiveRequirements(partial)
+check(ready.money == 40 and ready.saves == readySaves and partial.saves == partialSaves,
+	"repeated assignment neither saves nor pays again")
+delivery.requirementSlots[1].quantity = 3
+ix.progression.AssignActiveRequirements(partial)
+check(ix.progression.GetLine(partial, deliveryID).requirements[partialKey] == 2,
+	"raising quantity preserves the existing lower target")
+
+local interrupted = context.fixture.character()
+record = ix.progression.GetCharacterProgression(interrupted)
+record.lines[deliveryID] = before
+record.lines[deliveryID].requirements[beforeSelection.item] = 2
+ix.progression.SetCharacterProgression(interrupted, record)
+ix.progression.AssignActiveRequirements(interrupted)
+check(ix.progression.IsCompleted(interrupted, deliveryID) and interrupted.money == 40,
+	"already saved reductions resume completion and pay existing credit")
 print("PASS: " .. checks .. " subset checks across " .. rolls .. " category assignments")

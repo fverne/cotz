@@ -3,7 +3,7 @@ ITEM.description = "MP5A3 converted to fire 9x18mm ammunition."
 ITEM.longdesc = "The conversion takes 9x18mm ammunition. Check the chambering before loading rounds intended for a standard MP5A3."
 ITEM.category = "GAMMA Weapons (9x18mm)"
 
-ITEM.model = "models/cotz/gamma/world/w_mp5.mdl"
+ITEM.model = "models/cotz/zona/mp5_tan/w_mp5_tan.mdl"
 
 ITEM.price = 12750
 ITEM.width = 3
@@ -20,9 +20,9 @@ ITEM.validAttachments = {}
 ITEM.anomalyInventoryAttachments = true
 
 ITEM.iconCam = {
-	pos = Vector(1.39305, -256.18378, 1.44394),
+	pos = Vector(2.15018, -204.8619, 0.41272),
 	ang = Angle(0, 90, 0),
-	fov = 7.013,
+	fov = 8.319,
 }
 
 ITEM.pacData = {
@@ -34,20 +34,20 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/w_mp5.mdl",
+						["Angles"] = Angle(6.327, -179.251, -178.795),
+						["Model"] = "models/cotz/zona/mp5_tan/w_mp5_tan.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(6.115, -5.534, -2.837),
-						["UniqueID"] = "2222166492",
+						["Position"] = Vector(6.923, -4.303, -4.229),
+						["UniqueID"] = "2802851889",
 						["Bone"] = "spine 2",
-						["Name"] = "mp5a3",
+						["Name"] = "mp5_tan",
 					},
 				},
 			},
 			["self"] = {
 				["AffectChildrenOnly"] = true,
 				["ClassName"] = "event",
-				["UniqueID"] = "702715719",
+				["UniqueID"] = "3270047823",
 				["Event"] = "weapon_class",
 				["Invert"] = false,
 				["Name"] = "weapon class find simple\"@@1\"",
@@ -57,7 +57,7 @@ ITEM.pacData = {
 	},
 	["self"] = {
 		["ClassName"] = "group",
-		["UniqueID"] = "3184770918",
+		["UniqueID"] = "4508559917",
 	},
 },
 }

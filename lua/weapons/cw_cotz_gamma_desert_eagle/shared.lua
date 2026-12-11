@@ -1,7 +1,7 @@
 AddCSLuaFile()
-AddCSLuaFile("cotz_gamma/magazine.lua")
+AddCSLuaFile("cotz_weapons/firearm.lua")
 
-include("cotz_gamma/magazine.lua")(SWEP, {
+include("cotz_weapons/firearm.lua")(SWEP, {
 	slug = "desert_eagle",
 	name = "Desert Eagle (.357 Magnum)",
 	author = table.concat({
@@ -20,16 +20,16 @@ include("cotz_gamma/magazine.lua")(SWEP, {
 		NormalHoldType = "pistol",
 		RunHoldType = "normal",
 		SpeedDec = 5,
-		Damage = 110,
+		Damage = 115,
 		Shots = 1,
 		FireDelay = 0.12,
 		Recoil = 2.8,
-		HipSpread = 0.07,
-		AimSpread = 0.015,
-		VelocitySensitivity = 2,
-		MaxSpreadInc = 0.15,
-		SpreadPerShot = 0.06,
-		SpreadCooldown = 0.25,
+		HipSpread = 0.075,
+		AimSpread = 0.0094,
+		VelocitySensitivity = 4,
+		MaxSpreadInc = 0.07,
+		SpreadPerShot = 0.04,
+		SpreadCooldown = 0.2,
 		WearDamage = 0.14,
 		WearEffect = 0.05,
 	},

@@ -12,6 +12,7 @@ local suits = {
 local unrelated = ix.townNPCs:StepID("jitters", "v3/medkits/medic_medkit_2/stock")
 for _, suit in ipairs(suits) do
 	local nextID = ix.townNPCs:StepID("technut", "v3/suits/" .. suit)
+	local slot = ix.progression.definitions[nextID].requirementSlots[1]
 	local stockID = nextID .. "/stock"
 	if suit == "suit_mailjacket" then
 		stockID = ix.townNPCs:StepID("technut", "v3/suits/suit_anorak")
@@ -45,20 +46,27 @@ for _, suit in ipairs(suits) do
 			"active retired stock is skipped without a rewarded completion")
 		check(skipped.complexData.value_bolts == 1 and skipped.rewardCredit.money == 100,
 			"retired contributions and credit remain saved history")
-		check(character.money == 0 and not character.reputation, "skipping pays no completion rewards")
+		check(character.money == 0 and (character.reputation or 0) == 0, "skipping pays no completion rewards")
 		check(ix.progression.GetLine(character, unrelated).active, "another contact's stock step is unchanged")
+		local target = 3
+		if successorState ~= "completed" and slot.exactBatches then
+			target = math.min(target, slot.quantity)
+		end
 		if successorState == "completed" then
 			check(ix.progression.IsCompleted(character, nextID)
 				and not ix.progression.IsActive(character, nextID), "completed suits are never reopened")
 		else
-			check(ix.progression.IsActive(character, nextID), "the following suit becomes active")
 			check(character:GetData("knownProgressionTopics")[nextID], "a discussed stock step reveals its successor")
-			check(not ix.progression.IsCompleted(character, nextID), "the suit itself still requires its delivery")
+			if successorState ~= "missing" and target == 1 then
+				check(ix.progression.IsCompleted(character, nextID), "saved deliveries meet the lower suit target")
+			else
+				check(ix.progression.IsActive(character, nextID), "the unfinished suit becomes active")
+			end
 		end
 		if successorState ~= "missing" then
-			check(ix.progression.GetRequirements(character, nextID).value_nuts == 3
+			check(ix.progression.GetRequirements(character, nextID).value_nuts == target
 				and ix.progression.GetComplexProgressionValue(character, nextID).value_nuts == 1,
-				"saved successor requirements and contributions survive")
+				"saved successors apply lower targets and preserve contributions")
 		end
 		local saves = character.saves
 		ix.townNPCs:InitializeTownCharacter(character)

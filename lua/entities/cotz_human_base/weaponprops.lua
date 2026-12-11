@@ -79,7 +79,7 @@ ENT.WeaponProps = {
 		hold = "pistol",
 		hand = PISTOL_HAND,
 	},
-	obrez = {
+	zona_obrez = {
 		model = "models/flaymi/anomaly/weapons/w_models/wpn_mosin_w.mdl",
 		hold = "rifle",
 		hand = RIFLE_HAND,
@@ -89,8 +89,8 @@ ENT.WeaponProps = {
 		hold = "rifle",
 		hand = RIFLE_HAND,
 	},
-	ruger1022 = {
-		model = "models/flaymi/anomaly/weapons/w_models/wpn_sks_w.mdl",
+	zona_saiga9 = {
+		model = "models/flaymi/anomaly/weapons/w_models/wpn_vityaz_w.mdl",
 		hold = "rifle",
 		hand = RIFLE_HAND,
 	},

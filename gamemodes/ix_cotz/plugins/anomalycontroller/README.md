@@ -24,6 +24,12 @@ trigger and the definition's `triggerRadius`. Values are box half-widths unless 
 | Smouldering Ground, Acid Mist, Static Ground | 130 |
 | Comet, Ball Lightning (`HitRadius`, sphere) | 80, 60 |
 
+Touch-triggered anomalies (types 1-11) call `fx.CanTrigger` from `sv_fx.lua` first. The world and other
+anomalies never count as contact, because they overlap a field the moment it spawns, and nothing triggers a
+field with no player within 2,500 units, like the Think-driven anomalies that already sleep. This matters
+for the map scene plugin, whose camera adds far-off positions to a client's PVS: fields no player can reach
+would otherwise play out their triggers in view of the flyover.
+
 ## Anomaly types
 
 | # | Definition | Class | Behaviour |

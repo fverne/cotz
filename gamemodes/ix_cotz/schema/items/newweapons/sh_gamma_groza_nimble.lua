@@ -6,7 +6,7 @@ ITEM.category = "GAMMA Weapons (5.45x39mm)"
 ITEM.model = "models/cotz/gamma/world/w_groza_nimble.mdl"
 
 ITEM.price = 24000
-ITEM.width = 4
+ITEM.width = 5
 ITEM.height = 2
 ITEM.unloadedweight = 4.1
 ITEM.bulletweight = 0.010666667

@@ -21,7 +21,7 @@ local desertEagle44 = "taurusragingbull"
 local desertEagle44Step = id("gasket", "sidearms/swmodel29")
 local earlySidearm = id("gasket", "sidearms/taurusragingbull")
 local lateSidearm = id("gasket", "sidearms/m1911chic")
-local steppeEagle = "gamma_desert_eagle_nimble"
+local steppeEagle = "desert_eagle_nimble"
 check(not ix.progression.CanBuyItem(sidearmBuyer, gasket.name, desertEagle44), "Desert Eagle .44 starts locked")
 complete(sidearmBuyer, desertEagle44Step)
 check(ix.progression.CanBuyItem(sidearmBuyer, gasket.name, desertEagle44), "Model 29 stage opens Desert Eagle .44 sales")
@@ -85,7 +85,8 @@ savedProgress.lines[retainedSuit] = {
 savedProgress.lines[retiredStock] = {active = true, complexData = {value_bolts = 1}}
 ix.progression.SetCharacterProgression(returningSuitOwner, savedProgress)
 ix.progression.AssignActiveRequirements(returningSuitOwner)
-check(ix.progression.IsActive(returningSuitOwner, retainedSuit), "saved unfinished suits no longer wait for stock")
+check(ix.progression.IsCompleted(returningSuitOwner, retainedSuit),
+	"saved suits no longer wait for stock and complete when credit meets the lower target")
 check(ix.progression.GetComplexProgressionValue(returningSuitOwner, retainedSuit).value_nuts == 1,
 	"retained suits preserve partial contributions")
 check(not ix.progression.definitions[retiredStock]

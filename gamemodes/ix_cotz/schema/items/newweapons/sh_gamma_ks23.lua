@@ -6,7 +6,7 @@ ITEM.category = "GAMMA Weapons (23x75mm)"
 ITEM.model = "models/cotz/gamma/world/w_ks23.mdl"
 
 ITEM.price = 8000
-ITEM.width = 4
+ITEM.width = 6
 ITEM.height = 1
 ITEM.unloadedweight = 3.85
 ITEM.bulletweight = 0.045
@@ -20,9 +20,9 @@ ITEM.validAttachments = {}
 ITEM.anomalyInventoryAttachments = true
 
 ITEM.iconCam = {
-	pos = Vector(8.2378, -265.18486, -0.38544),
+	pos = Vector(8.23781, -265.18486, -0.38544),
 	ang = Angle(0, 90, 0),
-	fov = 9.866,
+	fov = 11.373,
 }
 
 ITEM.pacData = {

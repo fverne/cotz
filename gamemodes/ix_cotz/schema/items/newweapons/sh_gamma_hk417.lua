@@ -6,8 +6,8 @@ ITEM.category = "GAMMA Weapons (7.62x51mm)"
 ITEM.model = "models/cotz/gamma/world/w_hk417.mdl"
 
 ITEM.price = 40000
-ITEM.width = 6
-ITEM.height = 2
+ITEM.width = 5
+ITEM.height = 1
 ITEM.unloadedweight = 4.2
 ITEM.bulletweight = 0.025333333
 
@@ -20,9 +20,9 @@ ITEM.validAttachments = {}
 ITEM.anomalyInventoryAttachments = true
 
 ITEM.iconCam = {
-	pos = Vector(10.19916, -203.94899, 2.04097),
+	pos = Vector(10.19917, -203.94899, 2.04097),
 	ang = Angle(0, 90, 0),
-	fov = 13.606,
+	fov = 14.156,
 }
 
 ITEM.pacData = {

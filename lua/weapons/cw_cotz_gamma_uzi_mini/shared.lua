@@ -1,7 +1,7 @@
 AddCSLuaFile()
-AddCSLuaFile("cotz_gamma/magazine.lua")
+AddCSLuaFile("cotz_weapons/firearm.lua")
 
-include("cotz_gamma/magazine.lua")(SWEP, {
+include("cotz_weapons/firearm.lua")(SWEP, {
 	slug = "uzi_mini",
 	name = "IMI Mini Uzi",
 	author = table.concat({
@@ -22,10 +22,10 @@ include("cotz_gamma/magazine.lua")(SWEP, {
 		Shots = 1,
 		FireDelay = 0.0631579,
 		Recoil = 1.4,
-		HipSpread = 0.085,
+		HipSpread = 0.08,
 		AimSpread = 0.025,
-		VelocitySensitivity = 1,
-		MaxSpreadInc = 0.07,
+		VelocitySensitivity = 2,
+		MaxSpreadInc = 0.05,
 		SpreadPerShot = 0.007,
 		SpreadCooldown = 0.2,
 		DurabilityDamage = 0.005,

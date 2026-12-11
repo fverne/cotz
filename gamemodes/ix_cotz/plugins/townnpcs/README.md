@@ -20,7 +20,7 @@ A personal room claim completes step 01 with its free starter crate. The first i
 container at each later level completes that local milestone and opens the next crate level. Crafting
 pays the full cost; installation has no second cash charge. Old saved unfinished supply requests remain
 an alternative completion route with their choices and contributions retained. New hideout requests do
-not assign duplicate supply deliveries. Other contact deliveries retain their existing multipliers.
+not assign duplicate supply deliveries.
 
 The squad leader's hideout-properties setting permits treasury-first squad crate/prop funding, with
 the managing character paying any remainder. It defaults off. Squad crafting follows the crafter's
@@ -44,7 +44,7 @@ item in the Mutant Parts category independently of unlocks; his 0.15 buying scal
 Existing town placements receive their current buying scales and assortments through normal reconciliation.
 
 Intermediate rifle ammunition and larger cartridges cost 67% of their previous prices: 5.45x39,
-5.56x45, 7.62x39, 9x39, 7.62x51, 7.62x54, 9.3x64, .338 Lapua, 12.7x55, 14.5x114 and .700 Nitro,
+5.56x45, 7.62x39, 9x39, 7.62x51, 7.62x54, 9.3x64, .338 Lapua, 12.7x55, 12.7x99 and .700 Nitro,
 including existing HP/AP variants. The 27 prices remain explicit in their concrete item definitions.
 Restart matching code on all map servers; no save reset or first-time setup is required.
 
@@ -68,12 +68,12 @@ connected chain are category-only; shared labels do not join independent capacit
 inherit the following unlock's position and always use category
 totals. Later ordinary requests use a specific-item final slot with category totals in earlier slots.
 One-step branches stay category-only. See the [mode and migration policy](../../../../docs/npc-overhaul/progression-overhaul.md#category-totals-and-specific-requests).
-Category requests now save 3–4 accepted item types per character, allowing any mixture. New totals
-require at least 3–4 supply batches. Three nuts or four bolts count as one batch; category offers
+Category requests save 3–4 accepted item types per character, allowing any mixture. The slot's
+`quantity` sets the number of supply batches. Three nuts or four bolts count as one batch. Category offers
 always contain both fasteners or neither. Other quantity-bearing valuables use their natural spawn
 minimum. Specific requests display raw quantities after batch scaling. Catalogue pools may overlap;
 the saved accepted subsets do not. `settings.progressionCategoryChoices` configures the subset range.
-Mode version 2 replaces old full-category lists once and raises outstanding category totals below three.
+Mode version 2 replaces old full-category lists once.
 Canonical keys, delivered credit and money remain; fulfilled categories, completed milestones and old
 specific targets are retained. Choices and batch costs are unaffected by subsequent definition edits. Dialogue, journal search and
 inventory highlights use the saved choices. Restart map servers together; do not reset saves or run FTS.
@@ -87,7 +87,7 @@ locally; later low-quantity slots gradually allow Swamps/Garbage, Waystation and
 Swamps branches keep their first two original milestones and all work below 45% fully Swamps-obtainable,
 including stock preparation. Valid saved requests are not rerolled to impose the new specialties. Requests use valuables and artifacts, except for the initial hideout tool hand-ins. Completion pays accumulated hand-in
 value at 60%, with no flat cash. Stock bonuses increase personal capacity and add the capacity increase to current stock once, preserving any existing deficit.
-Ledger uses 3× difficulty. Policy 4 converts outstanding invalid or out-of-region saved inputs while preserving credited
+Ledger uses 3× difficulty for specific-item slots and applicable milestones. Policy 4 converts outstanding invalid or out-of-region saved inputs while preserving credited
 contributions and completed unlocks. Inserted stages gate unfinished unlocks; Mute's redundant directory
 maintenance is removed. See the authoritative guide for regional thresholds and save handling.
 Old Timer now unlocks Cutlery before Cleaning kit, followed by Shovel. Existing completed unlocks remain saved.
@@ -99,8 +99,8 @@ contact difficulty multipliers. Existing rooms/upgrades remain saved and usable.
 Haggler's first four weapon unlocks and their two stock intermissions request ordinary shop supplies
 from regular Swamps loot: workshop consumables, adhesives and cleaning supplies. The generator reads
 `progressionIdentity.opening` for these opening categories; later requests retain his resale specialty.
-Their mode version 3 refreshes unfinished saved categories once, preserving targets, delivered units,
-earned credit and completed unlocks. Subsequent assignments keep their saved choices.
+Their mode version 3 refreshes unfinished saved categories once, preserving delivered units, earned
+credit and completed unlocks. Subsequent assignments keep their saved choices.
 All progression briefings in the dialogue menu include assigned item names and remaining quantities.
 Stock-capacity milestones use "<item> stock increase" as their title in dialogue and the progression menu.
 
@@ -277,9 +277,10 @@ Beanstalk retains research defence; Egghead retains Garbage/Waystation/Pripyat s
 All three declare `bunker = true`, excluding them from Brass's easy couriers and including them in hard
 couriers. Saved incoming deliveries resolve their current Swamps home without rerolling assignments.
 
-New regional/field routes require travel away from the issuer on medium and target Pripyat on hard.
-Ballast's medium recoveries and Beanstalk's medium defence runs choose Garbage or Waystation. Boss's
-medium orders target Garbage. Cleaner's hard delivery endpoint is Pripyat; old hard routes remain
+Most medium regional and field routes require travel away from the issuer. Boss's medium orders stay
+in Waystation, and his easy offers cover Swamps and Garbage. Ballast's medium recoveries and
+Beanstalk's medium defence runs choose Garbage or Waystation. Hard regional and field routes target
+Pripyat, including Cleaner's hard delivery endpoint. Old hard circuit routes remain
 completion-only. Assigned field sites and legacy jobs stay saved. Spoken work explanations and offer
 previews name the new destinations. See the current [route table](../../../../docs/npc-overhaul/repeatable-jobs.md).
 
@@ -306,8 +307,8 @@ starting-supply and reward-allocation descriptions below. The optional workbook 
 There are 25 finite contact trees and 600 active milestones. The Original and Arena Master remain
 contacts with ordinary work, but neither has finite progression or progression purchase routes.
 
-Concrete contacts declare `difficultyMultiplier`. Compilation multiplies delivery quantities and
-cumulative job targets, rounding up to whole units. Field milestones require that many separate trips.
+Concrete contacts declare `difficultyMultiplier`. Compilation multiplies specific-item delivery
+quantities and cumulative job targets, rounding up to whole units. Field milestones require that many separate trips.
 Repeatable job quantities, combat strength, recording duration, cash and item prices are unchanged.
 Existing assigned requirements and partial contributions keep their saved values. Completed milestones
 remain completed. Commission counts and pending completion values are saved with the existing claim journal.
@@ -427,7 +428,7 @@ Removed guns (Luger P08, M1917, MR96, R8, Model 29, Mateba, Taurus Judge, .500, 
 1895, DP-28) are no longer sold. Their positions now sell or stock the replacement, or nothing when the
 replacement is already sold earlier. Gasket's `swmodel29` milestone sells the Desert Eagle (.44 Magnum)
 under item ID `taurusragingbull`. The `taurusragingbull` milestone sells the Grizzly, and the later
-`m1911chic` milestone sells the Steppe Eagle (`gamma_desert_eagle_nimble`). Stock deliveries expand the
+`m1911chic` milestone sells the Steppe Eagle (`desert_eagle_nimble`). Stock deliveries expand the
 corresponding reserves. Saved completion uses the existing milestone IDs.
 
 Sidearm order (item IDs):
@@ -444,7 +445,7 @@ Eastern close-range order (item IDs):
 
 ```text
 toz106 → toz34short → ppsh → toz66short → skorpion →
-kiparis → obrez → obrezmalfunction → toz34 → toz66 → toz194 →
+kiparis → zona_obrez → obrezmalfunction → toz34 → toz66 → toz194 →
 mp153 → pp2000 → gepardpdw → pp19 → pp1901vityaz → sr2 →
 saiga12 → saiga410 → toz34special
 ```
@@ -462,16 +463,16 @@ Western close-range order (item IDs):
 
 ```text
 sten → ij600 → mac11 → mp34 → c96carbine → mp40 →
-m3supershort → uzi → mp18 → mp5k → m1887 → stoegerddshort →
+m3supershort → uzi → mp18 → mp5k → m1887 → mp43 →
 mossberg500 → kp31 → sterling → mp9a1 → m3super90 →
-stoegerdd → mp5 → ithaca37 → ump45 → ar159mm →
+mp43_long → mp5 → ithaca37 → ump45 → ar159mm →
 m1928 → p90 → striker
 ```
 
 Western rifles order (item IDs):
 
 ```text
-sako85varmint → w9422 → ruger1022 → rugermini14 → sako85nato → w1895 →
+sako85varmint → w9422 → zona_saiga9 → rugermini14 → sako85nato → w1895 →
 w9422357 → m16a4 → lr300 → famas → sg552 → l85 →
 g36c → aug → lax44 → sako85 → f2000 → hk416 →
 trg42 → g3a3 → fnfal → m14 → l115
@@ -521,7 +522,7 @@ descriptive text is not used to infer a gun's cartridge.
 
 The chain covers all 24 regular loads. AP, HP and special 12-gauge loads are excluded. Standard
 12-gauge buckshot and .410 bore (`45acp41`) are included as separate regular cartridges. The four
-loads without a default user in these gun chains are appended alphabetically: `127x55`, `145x114`,
+loads without a default user in these gun chains are appended alphabetically: `127x55`, `127x99`,
 `700nitro` and `93x64`. Appending an unstocked load does not create a new vendor purchase route.
 
 Each seller follows the regular chain through the calibres it actually stocks; missing calibres are
@@ -637,7 +638,8 @@ usually require 2/5/9/14/20/27/35 completed jobs with that contact. Finite commi
 as ordinary repeatable work and do not award an extra repeatable cash/reward/restock payout.
 
 job.kind selects one repeatable specialty. Its category must be unique on the home map. Delivery
-pools, quantities and minimumValue tune hand-ins. job.maps selects field destinations per difficulty.
+pools, quantities and minimumValue tune hand-ins. `job.maps` selects field and regional destinations
+per difficulty. A tier with `job.mapChoices` can offer regional targets from multiple maps.
 job.rewards can override money/reputation per difficulty; defaults live in sh_config.lua.
 contact.supplyStock can override initial, maximum, interval and amount for that NPC.
 Only delivery jobs declare pools and delivery tiers. Quantities apply to deliveries, eliminations and
@@ -654,6 +656,19 @@ See the jobsystem README for budgets, bonus banking, gate rules and claim recove
 Spoken task text stays in the contact's dialogue and progression fields. step.objective separately
 explains the actual field interaction. Mute communicates through written lists and gestures.
 Flavour stays under **Can I ask you something?**; actions and services stay at the root.
+
+### Changing a category hand-in
+
+Find the delivery by its stable step ID in `definitions/sh_<contact>.lua`. Edit the slot in
+`step.requirements`. In a category slot (`mode = "any"`), set `quantity = 2` for exactly two
+batches with the usual 3–4 accepted item types. The quantity is independent of the contact's
+difficulty multiplier and the number of accepted types. Each accepted item keeps its own batch size.
+
+Lowering `quantity` also lowers matching unfinished targets on active requests at character load.
+Keep the affected slots in the same positions and keep their pool IDs to apply the reduction to
+saved requests. Players keep their accepted choices, batch sizes, delivered credit, and accrued
+rewards. If that credit meets all targets, the delivery completes and pays through the usual
+progression path. Higher quantities apply to new assignments.
 
 ### FTS delivery balance
 

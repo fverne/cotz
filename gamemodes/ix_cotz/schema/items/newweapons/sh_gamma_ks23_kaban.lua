@@ -6,7 +6,7 @@ ITEM.category = "GAMMA Weapons (23x75mm)"
 ITEM.model = "models/cotz/gamma/world/w_ks23_kaban.mdl"
 
 ITEM.price = 8000
-ITEM.width = 4
+ITEM.width = 6
 ITEM.height = 1
 ITEM.unloadedweight = 3.500
 ITEM.bulletweight = 0.045
@@ -20,9 +20,9 @@ ITEM.validAttachments = {}
 ITEM.anomalyInventoryAttachments = true
 
 ITEM.iconCam = {
-	pos = Vector(5.02828, -286.20762, 0.11006),
+	pos = Vector(5.02828, -286.20762, 0.11004),
 	ang = Angle(0, 90, 0),
-	fov = 6.257,
+	fov = 7.699,
 }
 
 ITEM.pacData = {

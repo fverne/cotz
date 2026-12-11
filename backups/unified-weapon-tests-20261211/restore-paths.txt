@@ -1,0 +1,5 @@
+tests/weapon_reload_catalogue_spec.py
+tests/weapon_reload_variants_spec.lua
+tests/anomaly_inventory_spec.lua
+gamemodes/ix_cotz/schema/items/newweapons/sh_taurusragingbull.lua
+tests/gamma_template_spec.lua

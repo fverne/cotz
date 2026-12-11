@@ -368,6 +368,10 @@ weapon:PlayReloadGesture(504, 506, "insert")
 updateGesture(observer)
 assert(observer.sequence == 5 and observer.cycle == 0.5)
 
+-- GAMMA viewmodels lack ACT_VM_DRAW, so the engine's client deploy lock would last the idle loop divided by this.
+local deploySpeed = tonumber(source:match("\nSWEP%.m_WeaponDeploySpeed = ([%d.]+)"))
+assert(deploySpeed and 26.7 / deploySpeed < 0.05, "the engine deploy lock stays below CW's own deploy timing")
+
 -- A confirmed switch can leave the client with the old holster animation on its custom viewmodel.
 for _, method in ipairs({"GetDeployTime", "GetDrawAnimation", "GetDeployReadyTime", "PlayDrawAnimation", "Deploy"}) do
 	local definition = assert(source:match("(function SWEP:" .. method .. "%([^)]*%)\n.-\nend)"))

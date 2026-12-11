@@ -1,7 +1,7 @@
 AddCSLuaFile()
-AddCSLuaFile("cotz_gamma/magazine.lua")
+AddCSLuaFile("cotz_weapons/firearm.lua")
 
-include("cotz_gamma/magazine.lua")(SWEP, {
+include("cotz_weapons/firearm.lua")(SWEP, {
 	slug = "lr300_camo",
 	name = "M4A1 (Camo)",
 	author = table.concat({
@@ -20,14 +20,14 @@ include("cotz_gamma/magazine.lua")(SWEP, {
 		NormalHoldType = "ar2",
 		RunHoldType = "passive",
 		SpeedDec = 25,
-		Damage = 83,
+		Damage = 80,
 		Shots = 1,
 		FireDelay = 0.0779221,
 		Recoil = 1.4,
 		HipSpread = 0.1,
 		AimSpread = 0.005,
 		VelocitySensitivity = 3,
-		MaxSpreadInc = 0.1,
+		MaxSpreadInc = 0.09,
 		SpreadPerShot = 0.008,
 		SpreadCooldown = 0.2,
 		DurabilityDamage = 0.005,

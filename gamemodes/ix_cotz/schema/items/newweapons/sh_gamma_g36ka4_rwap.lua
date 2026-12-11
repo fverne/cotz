@@ -6,7 +6,7 @@ ITEM.category = "GAMMA Weapons (5.56x45mm)"
 ITEM.model = "models/cotz/gamma/world/w_g36ka4_rwap.mdl"
 
 ITEM.price = 24900
-ITEM.width = 4
+ITEM.width = 5
 ITEM.height = 2
 ITEM.unloadedweight = 3.77
 ITEM.bulletweight = 0.011333333

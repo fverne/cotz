@@ -16,9 +16,9 @@ ITEM.weaponCategory = "primary"
 ITEM.canRepair = true
 
 ITEM.iconCam = {
-	pos = Vector(8.17117, -218.87081, -0.38787),
+	pos = Vector(8.17117, -218.87081, -0.38788),
 	ang = Angle(0, 90, 0),
-	fov = 12.854,
+	fov = 14.931,
 }
 
 ITEM.pacData = {

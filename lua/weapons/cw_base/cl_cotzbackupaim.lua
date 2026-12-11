@@ -46,6 +46,9 @@ function SWEP:ToggleCotzBackupAim()
 	local canted = self.cotzCantedSight and self.AttachmentModelsVM and self.AttachmentModelsVM[self.cotzCantedSight]
 	if canted and canted.backupPos then
 		pos, ang = canted.backupPos, canted.backupAng
+	elseif not pos and self.CotzIronBackupPos and not self:isAttachmentActive("sights") then
+		-- A pose the weapon's source authored for its iron sights, such as ZONA's alternative aim.
+		pos, ang = self.CotzIronBackupPos, self.CotzIronBackupAng
 	elseif not pos then
 		local ironPos = self.CurIronsightPos
 		local ironAng = self.CurIronsightAng

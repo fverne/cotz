@@ -6,7 +6,7 @@ ITEM.category = "GAMMA Weapons (12 Gauge)"
 ITEM.model = "models/cotz/gamma/world/w_spas12.mdl"
 
 ITEM.price = 14000
-ITEM.width = 5
+ITEM.width = 6
 ITEM.height = 1
 ITEM.unloadedweight = 4.13
 ITEM.bulletweight = 0.045
@@ -20,9 +20,9 @@ ITEM.validAttachments = {}
 ITEM.anomalyInventoryAttachments = true
 
 ITEM.iconCam = {
-	pos = Vector(12.65635, -178.61212, 1.21847),
+	pos = Vector(12.65635, -178.61212, 1.21846),
 	ang = Angle(0, 90, 0),
-	fov = 10.453,
+	fov = 15.293,
 }
 
 ITEM.pacData = {

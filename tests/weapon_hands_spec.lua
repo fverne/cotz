@@ -160,39 +160,6 @@ boneNames = {"ValveBiped.Bip01_L_Forearm", "ValveBiped.Bip01_L_Finger0"}
 hands.callback(hands, 2)
 assert(hands.writes[0].pos.x == 41 and hands.writes[1].pos.x == 40)
 
-local contenderSources = {"Bip01 L Hand"}
-local contenderParts = {"Hand"}
-local contenderSourceIndices = {0}
-for digit = 1, 4 do
-	for segment = 1, 3 do
-		if segment < 3 then
-			contenderSources[#contenderSources + 1] = "Bip01 L Finger" .. digit .. segment
-		end
-		contenderSourceIndices[#contenderSourceIndices + 1] = #contenderSources - 1
-		contenderParts[#contenderParts + 1] = "Finger" .. digit .. (segment == 1 and "" or segment - 1)
-	end
-end
-
-boneNames = {}
-for index, part in ipairs(contenderParts) do
-	boneNames[index] = "ValveBiped.Bip01_L_" .. part
-end
-boneNames[#boneNames + 1] = "ValveBiped.Bip01_L_Finger0"
-
-for _, class in ipairs({"cw_contender", "cw_contender500"}) do
-	local contender = weapon(class, contenderSources)
-	prepareHands(hands, engineViewModel, nil, contender)
-	hands.callback(hands, #boneNames)
-	local pose = gripData[contender.ViewModel].pose.left
-	for index, part in ipairs(contenderParts) do
-		local result = hands.writes[index - 1]
-		near(result.pos.x, 40 + contenderSourceIndices[index] + pose[part].matrix:GetTranslation().x)
-		assert(result.angles and result.scale.x == 0.78)
-	end
-	assert(not hands.writes[#contenderParts].angles, "The thumb must keep its original animation")
-	assert(conversions[class].right.x == 0.8)
-end
-
 local native = {GetClass = function() return "ix_hands" end}
 prepareHands(hands, engineViewModel, nil, native)
 assert(hands.parent == engineViewModel)

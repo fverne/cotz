@@ -1,6 +1,6 @@
-ITEM.name = "Mauser C96 Barrel"
-ITEM.description = "A replacement barrel prepared for the Mauser C96."
-ITEM.longdesc = "The mounting surfaces are cut for the Mauser C96. A technician fits this barrel together with a matching receiver to rebuild the weapon."
+ITEM.name = "Mangun's TT-33 (Modern) Barrel"
+ITEM.description = "A replacement barrel prepared for Mangun's TT-33 (Modern)."
+ITEM.longdesc = "The mounting surfaces are cut for Mangun's TT-33 (Modern). A technician fits this barrel together with a matching receiver to rebuild the weapon."
 
 ITEM.model = "models/illusion/eftcontainers/weaponparts.mdl"
 

@@ -1,7 +1,7 @@
 AddCSLuaFile()
-AddCSLuaFile("cotz_gamma/magazine.lua")
+AddCSLuaFile("cotz_weapons/firearm.lua")
 
-include("cotz_gamma/magazine.lua")(SWEP, {
+include("cotz_weapons/firearm.lua")(SWEP, {
 	slug = "oc33",
 	name = "OTs-33 \"Pernach\"",
 	author = table.concat({
@@ -19,15 +19,15 @@ include("cotz_gamma/magazine.lua")(SWEP, {
 		NormalHoldType = "pistol",
 		RunHoldType = "normal",
 		SpeedDec = 0,
-		Damage = 46,
+		Damage = 50,
 		Shots = 1,
 		FireDelay = 0.075,
 		Recoil = 1.25,
 		HipSpread = 0.05,
 		AimSpread = 0.02,
-		VelocitySensitivity = 3,
-		MaxSpreadInc = 0.05,
-		SpreadPerShot = 0.006,
+		VelocitySensitivity = 2,
+		MaxSpreadInc = 0.12,
+		SpreadPerShot = 0.015,
 		SpreadCooldown = 0.2,
 		DurabilityDamage = 0.01,
 		WearDamage = 0.14,

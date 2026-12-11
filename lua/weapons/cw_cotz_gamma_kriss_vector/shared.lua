@@ -1,7 +1,7 @@
 AddCSLuaFile()
-AddCSLuaFile("cotz_gamma/magazine.lua")
+AddCSLuaFile("cotz_weapons/firearm.lua")
 
-include("cotz_gamma/magazine.lua")(SWEP, {
+include("cotz_weapons/firearm.lua")(SWEP, {
 	slug = "kriss_vector",
 	name = "KRISS Vector",
 	author = table.concat({
@@ -19,15 +19,15 @@ include("cotz_gamma/magazine.lua")(SWEP, {
 		NormalHoldType = "smg",
 		RunHoldType = "passive",
 		SpeedDec = 5,
-		Damage = 68,
+		Damage = 70,
 		Shots = 1,
 		FireDelay = 0.0545455,
 		Recoil = 1.3,
-		HipSpread = 0.085,
-		AimSpread = 0.015,
-		VelocitySensitivity = 2,
-		MaxSpreadInc = 0.07,
-		SpreadPerShot = 0.007,
+		HipSpread = 0.035,
+		AimSpread = 0.017,
+		VelocitySensitivity = 1.2,
+		MaxSpreadInc = 0.06,
+		SpreadPerShot = 0.02,
 		SpreadCooldown = 0.2,
 		DurabilityDamage = 0.005,
 		WearDamage = 0.05,

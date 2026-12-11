@@ -1,7 +1,7 @@
 AddCSLuaFile()
-AddCSLuaFile("cotz_gamma/magazine.lua")
+AddCSLuaFile("cotz_weapons/firearm.lua")
 
-include("cotz_gamma/magazine.lua")(SWEP, {
+include("cotz_weapons/firearm.lua")(SWEP, {
 	slug = "toz34_mark4_23",
 	name = "TOZ-34 \"Chimera Hunter\"",
 	author = table.concat({
@@ -23,14 +23,14 @@ include("cotz_gamma/magazine.lua")(SWEP, {
 		SpeedDec = 10,
 		Damage = 40,
 		Shots = 9,
-		ClumpSpread = 0.008,
+		ClumpSpread = 0.035,
 		FireDelay = 0.3,
 		Recoil = 2.8,
 		HipSpread = 0.06,
 		AimSpread = 0.006,
-		VelocitySensitivity = 4,
+		VelocitySensitivity = 7,
 		MaxSpreadInc = 0.4,
-		SpreadPerShot = 0.007,
+		SpreadPerShot = 0.3,
 		SpreadCooldown = 0.2,
 		DurabilityDamage = 0.01,
 		WearDamage = 0.33,

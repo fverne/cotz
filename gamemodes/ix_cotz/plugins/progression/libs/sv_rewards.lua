@@ -3,8 +3,12 @@ ix.progression = ix.progression or {}
 local REWARD_ROUNDING_EPSILON = 0.000000001
 
 local function prepareCredit(line)
-	line.rewardCredit = line.rewardCredit or {reputation = 0, money = 0}
-	line.rewardsPaid = line.rewardsPaid or {reputation = 0, money = 0}
+	line.rewardCredit = line.rewardCredit or {}
+	line.rewardCredit.reputation = line.rewardCredit.reputation or 0
+	line.rewardCredit.money = line.rewardCredit.money or 0
+	line.rewardsPaid = line.rewardsPaid or {}
+	line.rewardsPaid.reputation = line.rewardsPaid.reputation or 0
+	line.rewardsPaid.money = line.rewardsPaid.money or 0
 end
 
 local function rewardLedger(character, progressionID, record)

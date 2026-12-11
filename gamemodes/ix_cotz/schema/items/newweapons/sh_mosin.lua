@@ -3,7 +3,7 @@ ITEM.description= "An old bolt action rifle mostly made out of wood. Fires 7.62x
 ITEM.longdesc = "The Mosin Nagant is an old bolt action design with it's origins in the Russian Empire, 1891.\nIt was used extensively as the official service rifle for multiple states and remains in arsenals of guerillas and other formations that needs to utilize a reliable, powerful and cheap rifle.\nIt's especially popular with the hunters in the Zone as the large bullet takes a wild animal out in a single shot.\nVery devastating towards unarmored personnel and personnel in armor alike, with the right ammunition."
 ITEM.model = "models/cotz/gamma/world/w_mosin.mdl"
 ITEM.exRender = true
-ITEM.class = "cw_ws_mosin"
+ITEM.class = "cw_cotz_gamma_mosin"
 ITEM.weaponCategory = "primary"
 ITEM.price = 26000
 ITEM.width = 6
@@ -51,7 +51,7 @@ ITEM.pacData = {
 				["Event"] = "weapon_class",
 				["Invert"] = false,
 				["Name"] = "weapon class find simple\"@@1\"",
-				["Arguments"] = "cw_ws_mosin@@0",
+				["Arguments"] = "cw_cotz_gamma_mosin@@0",
 			},
 		},
 	},

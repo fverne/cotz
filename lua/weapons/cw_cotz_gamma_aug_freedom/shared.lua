@@ -1,7 +1,7 @@
 AddCSLuaFile()
-AddCSLuaFile("cotz_gamma/magazine.lua")
+AddCSLuaFile("cotz_weapons/firearm.lua")
 
-include("cotz_gamma/magazine.lua")(SWEP, {
+include("cotz_weapons/firearm.lua")(SWEP, {
 	slug = "aug_freedom",
 	name = "Steyr AUG A3 (9x19mm)",
 	author = table.concat({
@@ -19,15 +19,15 @@ include("cotz_gamma/magazine.lua")(SWEP, {
 		NormalHoldType = "ar2",
 		RunHoldType = "passive",
 		SpeedDec = 5,
-		Damage = 56,
+		Damage = 48,
 		Shots = 1,
 		FireDelay = 0.0857143,
 		Recoil = 1.1,
-		HipSpread = 0.055,
+		HipSpread = 0.065,
 		AimSpread = 0.025,
-		VelocitySensitivity = 3,
-		MaxSpreadInc = 0.08,
-		SpreadPerShot = 0.009,
+		VelocitySensitivity = 2,
+		MaxSpreadInc = 0.05,
+		SpreadPerShot = 0.007,
 		SpreadCooldown = 0.2,
 		DurabilityDamage = 0.005,
 		WearDamage = 0.05,

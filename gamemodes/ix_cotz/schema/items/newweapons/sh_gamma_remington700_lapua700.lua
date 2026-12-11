@@ -7,7 +7,7 @@ ITEM.model = "models/cotz/gamma/world/w_remington700_lapua700.mdl"
 
 ITEM.price = 36000
 ITEM.width = 6
-ITEM.height = 1
+ITEM.height = 2
 ITEM.unloadedweight = 3.950
 ITEM.bulletweight = 0.017
 

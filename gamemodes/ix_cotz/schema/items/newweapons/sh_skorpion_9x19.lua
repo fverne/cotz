@@ -6,7 +6,7 @@ ITEM.model = "models/cotz/gamma/world/w_vz61.mdl"
 
 ITEM.price = 6200
 ITEM.width = 3
-ITEM.height = 1
+ITEM.height = 2
 ITEM.unloadedweight = 1.44
 ITEM.bulletweight = 0.010625
 
@@ -16,7 +16,7 @@ ITEM.weaponCategory = "primary"
 ITEM.canRepair = true
 
 ITEM.iconCam = {
-	pos = Vector(5.01607, -242.92094, 1.84332),
+	pos = Vector(5.01608, -242.92094, 1.84331),
 	ang = Angle(0, 90, 0),
 	fov = 4.052,
 }

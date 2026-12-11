@@ -1,7 +1,7 @@
 AddCSLuaFile()
-AddCSLuaFile("cotz_gamma/magazine.lua")
+AddCSLuaFile("cotz_weapons/firearm.lua")
 
-include("cotz_gamma/magazine.lua")(SWEP, {
+include("cotz_weapons/firearm.lua")(SWEP, {
 	slug = "ksg23",
 	name = "KSG-23",
 	author = table.concat({
@@ -23,14 +23,14 @@ include("cotz_gamma/magazine.lua")(SWEP, {
 		SpeedDec = 10,
 		Damage = 42,
 		Shots = 9,
-		ClumpSpread = 0.03,
+		ClumpSpread = 0.02,
 		FireDelay = 0.6593407,
 		Recoil = 3.9,
 		HipSpread = 0.06,
 		AimSpread = 0.005,
 		VelocitySensitivity = 4,
 		MaxSpreadInc = 0.35,
-		SpreadPerShot = 0.18,
+		SpreadPerShot = 0.2,
 		SpreadCooldown = 0.2,
 		WearDamage = 0.33,
 		WearEffect = 0.005,

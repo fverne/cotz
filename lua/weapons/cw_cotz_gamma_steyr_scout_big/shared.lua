@@ -1,7 +1,7 @@
 AddCSLuaFile()
-AddCSLuaFile("cotz_gamma/magazine.lua")
+AddCSLuaFile("cotz_weapons/firearm.lua")
 
-include("cotz_gamma/magazine.lua")(SWEP, {
+include("cotz_weapons/firearm.lua")(SWEP, {
 	slug = "steyr_scout_big",
 	name = "Steyr Scout 7.62",
 	author = table.concat({
@@ -28,7 +28,7 @@ include("cotz_gamma/magazine.lua")(SWEP, {
 		Recoil = 2.2,
 		HipSpread = 0.1,
 		AimSpread = 0.005,
-		VelocitySensitivity = 12,
+		VelocitySensitivity = 15,
 		MaxSpreadInc = 0.9,
 		SpreadPerShot = 0.007,
 		SpreadCooldown = 0.2,

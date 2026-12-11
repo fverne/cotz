@@ -5,7 +5,7 @@ ITEM.model = "models/cotz/gamma/world/w_remington870.mdl"
 ITEM.exRender = true
 ITEM.class = "cw_cotz_gamma_remington870"
 ITEM.weaponCategory = "primary"
-ITEM.width = 5
+ITEM.width = 4
 ITEM.price = 10200
 ITEM.height = 1
 

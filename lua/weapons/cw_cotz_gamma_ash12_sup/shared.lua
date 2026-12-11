@@ -1,7 +1,7 @@
 AddCSLuaFile()
-AddCSLuaFile("cotz_gamma/magazine.lua")
+AddCSLuaFile("cotz_weapons/firearm.lua")
 
-include("cotz_gamma/magazine.lua")(SWEP, {
+include("cotz_weapons/firearm.lua")(SWEP, {
 	slug = "ash12_sup",
 	name = "ShAK-12 (Suppressed)",
 	author = table.concat({
@@ -22,11 +22,11 @@ include("cotz_gamma/magazine.lua")(SWEP, {
 		Shots = 1,
 		FireDelay = 0.1,
 		Recoil = 2.6,
-		HipSpread = 0.11,
+		HipSpread = 0.13,
 		AimSpread = 0.005,
-		VelocitySensitivity = 3,
+		VelocitySensitivity = 5,
 		MaxSpreadInc = 0.1,
-		SpreadPerShot = 0.007,
+		SpreadPerShot = 0.012,
 		SpreadCooldown = 0.2,
 		DurabilityDamage = 0.005,
 		WearDamage = 0.05,
@@ -50,8 +50,8 @@ include("cotz_gamma/magazine.lua")(SWEP, {
 	holdPos = Vector(0.059, 3.833, -0.65573),
 	holdAng = Angle(-10, 0, 180),
 	ironsBodygroup = 1,
-	attachScale = 1.5226,
-	attachShift = Vector(0.0438, 0, 0),
+	attachScale = 1.1313,
+	attachShift = Vector(0.0325, 0, 0),
 	attachAngle = Angle(0, 0, 6.0952),
 	hipRoll = -12.19044,
 	hipPivot = Vector(22.63867, -1.47978, -4.10153),

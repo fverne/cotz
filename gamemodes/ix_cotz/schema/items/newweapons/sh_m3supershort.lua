@@ -1,12 +1,12 @@
 ITEM.name = "TOZ-106 (12 Gauge)"
 ITEM.description = "A compact bolt-action shotgun chambered for 12 gauge."
 ITEM.longdesc = "The stock folds beneath the action. The short barrel keeps the weapon compact, and its action has been fitted for 12 gauge."
-ITEM.model = "models/cotz/gamma/world/w_toz106.mdl"
+ITEM.model = "models/cotz/zona/toz106/w_toz106.mdl"
 ITEM.class = "cw_m3supershort"
 ITEM.exRender = true
 ITEM.weaponCategory = "primary"
 ITEM.price = 7200
-ITEM.width = 2
+ITEM.width = 3
 ITEM.height = 1
 ITEM.canAttach = false
 
@@ -21,9 +21,9 @@ function ITEM:GetWeight()
 end
 
 ITEM.iconCam = {
-	pos = Vector(4.09547, -277.60548, 1.55486),
+	pos = Vector(4.13082, -204.92821, -0.72371),
 	ang = Angle(0, 90, 0),
-	fov = 8.5,
+	fov = 10.727,
 }
 
 ITEM.pacData = {
@@ -35,11 +35,11 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/w_toz106.mdl",
+						["Angles"] = Angle(6.327, -179.251, -178.795),
+						["Model"] = "models/cotz/zona/toz106/w_toz106.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(8.739, -5.319, -2.47),
-						["UniqueID"] = "3582151880",
+						["Position"] = Vector(9.016, -4.233, -5.141),
+						["UniqueID"] = "1768291616",
 						["Bone"] = "spine 2",
 						["Name"] = "toz106",
 					},
@@ -48,7 +48,7 @@ ITEM.pacData = {
 			["self"] = {
 				["AffectChildrenOnly"] = true,
 				["ClassName"] = "event",
-				["UniqueID"] = "2726591582",
+				["UniqueID"] = "4253750622",
 				["Event"] = "weapon_class",
 				["Invert"] = false,
 				["Name"] = "weapon class find simple\"@@1\"",
@@ -58,7 +58,7 @@ ITEM.pacData = {
 	},
 	["self"] = {
 		["ClassName"] = "group",
-		["UniqueID"] = "999108068",
+		["UniqueID"] = "3543715644",
 	},
 },
 }

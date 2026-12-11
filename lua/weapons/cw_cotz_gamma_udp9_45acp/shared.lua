@@ -8,4 +8,8 @@ include("cotz_gamma/conversion.lua")(SWEP, "cw_cotz_gamma_udp9", {
 	clip = 29,
 	damage = 68,
 	aimSpread = 0.015,
+	hipSpread = 0.085,
+	velocitySensitivity = 2,
+	maxSpread = 0.07,
+	spreadPerShot = 0.007,
 })

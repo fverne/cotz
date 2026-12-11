@@ -1,7 +1,7 @@
 AddCSLuaFile()
-AddCSLuaFile("cotz_gamma/magazine.lua")
+AddCSLuaFile("cotz_weapons/firearm.lua")
 
-include("cotz_gamma/magazine.lua")(SWEP, {
+include("cotz_weapons/firearm.lua")(SWEP, {
 	slug = "glock_modern",
 	name = "Glock 19 (Select Fire)",
 	author = table.concat({
@@ -26,9 +26,9 @@ include("cotz_gamma/magazine.lua")(SWEP, {
 		Recoil = 1,
 		HipSpread = 0.05,
 		AimSpread = 0.025,
-		VelocitySensitivity = 2,
+		VelocitySensitivity = 1.5,
 		MaxSpreadInc = 0.08,
-		SpreadPerShot = 0.02,
+		SpreadPerShot = 0.012,
 		SpreadCooldown = 0.2,
 		WearDamage = 0.14,
 		WearEffect = 0.05,

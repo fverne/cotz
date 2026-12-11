@@ -11,7 +11,7 @@ ITEM.height = 1
 ITEM.unloadedweight = 1.13
 ITEM.bulletweight = 0.020714286
 
-ITEM.class = "cw_cotz_gamma_sig220_n"
+ITEM.class = "cw_cotz_gamma_sig220"
 ITEM.weaponCategory = "secondary"
 ITEM.noBusiness = true
 ITEM.canRepair = true
@@ -22,7 +22,7 @@ ITEM.anomalyInventoryAttachments = true
 ITEM.iconCam = {
 	pos = Vector(2.40342, -241.25288, 0.60712),
 	ang = Angle(0, 90, 0),
-	fov = 2.445,
+	fov = 2.649,
 }
 
 ITEM.pacData = {
@@ -51,7 +51,7 @@ ITEM.pacData = {
 				["Event"] = "weapon_class",
 				["Invert"] = false,
 				["Name"] = "weapon class find simple\"@@1\"",
-				["Arguments"] = "cw_cotz_gamma_sig220_n@@0",
+				["Arguments"] = "cw_cotz_gamma_sig220@@0",
 			},
 		},
 	},

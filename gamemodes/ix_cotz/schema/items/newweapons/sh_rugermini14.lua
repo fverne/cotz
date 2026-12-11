@@ -3,7 +3,7 @@ ITEM.description = "A semi-automatic carbine chambered for 5.56x45mm."
 ITEM.longdesc = "This ADAR keeps the controls and upper receiver of the AR-pattern carbine. A short magazine holds fifteen rounds."
 ITEM.category = "GAMMA Weapons (5.56x45mm)"
 
-ITEM.model = "models/cotz/gamma/world/w_adar2_15.mdl"
+ITEM.model = "models/cotz/zona/adar2_15/w_adar2_15.mdl"
 
 ITEM.price = 12900
 ITEM.width = 5
@@ -11,7 +11,7 @@ ITEM.height = 1
 ITEM.unloadedweight = 2.880
 ITEM.bulletweight = 0.011333333
 
-ITEM.class = "cw_rugermini14"
+ITEM.class = "cw_cotz_zona_adar2_15"
 ITEM.weaponCategory = "primary"
 ITEM.canRepair = true
 ITEM.canAttach = false
@@ -19,44 +19,44 @@ ITEM.validAttachments = {}
 ITEM.anomalyInventoryAttachments = true
 
 ITEM.iconCam = {
-	pos = Vector(5.57379, -191.35078, 2.03723),
+	pos = Vector(11.98548, -206.73117, -3.5109),
 	ang = Angle(0, 90, 0),
-	fov = 11.027,
+	fov = 14.277,
 }
 
 ITEM.pacData = {
-	[1] = {
-		["children"] = {
-			[1] = {
-				["children"] = {
-					[1] = {
-						["children"] = {
-						},
-						["self"] = {
-							["Angles"] = Angle(6.329, -179.248, -178.796),
-							["Model"] = "models/cotz/gamma/world/w_adar2_15.mdl",
-							["ClassName"] = "model",
-							["Position"] = Vector(10.268, -4.735, -3.283),
-							["UniqueID"] = "3382781334",
-							["Bone"] = "spine 2",
-							["Name"] = "adar2_15",
-						},
+[1] = {
+	["children"] = {
+		[1] = {
+			["children"] = {
+				[1] = {
+					["children"] = {
+					},
+					["self"] = {
+						["Angles"] = Angle(6.327, -179.251, -178.795),
+						["Model"] = "models/cotz/zona/adar2_15/w_adar2_15.mdl",
+						["ClassName"] = "model",
+						["Position"] = Vector(16.993, -2.363, -6.027),
+						["UniqueID"] = "4995314533",
+						["Bone"] = "spine 2",
+						["Name"] = "adar2_15",
 					},
 				},
-				["self"] = {
-					["AffectChildrenOnly"] = true,
-					["ClassName"] = "event",
-					["UniqueID"] = "2648174056",
-					["Event"] = "weapon_class",
-					["Invert"] = false,
-					["Name"] = "weapon class find simple\"@@1\"",
-					["Arguments"] = "cw_rugermini14@@0",
-				},
+			},
+			["self"] = {
+				["AffectChildrenOnly"] = true,
+				["ClassName"] = "event",
+				["UniqueID"] = "1035180827",
+				["Event"] = "weapon_class",
+				["Invert"] = false,
+				["Name"] = "weapon class find simple\"@@1\"",
+				["Arguments"] = "cw_cotz_zona_adar2_15@@0",
 			},
 		},
-		["self"] = {
-			["ClassName"] = "group",
-			["UniqueID"] = "1877882762",
-		},
 	},
+	["self"] = {
+		["ClassName"] = "group",
+		["UniqueID"] = "2417060217",
+	},
+},
 }

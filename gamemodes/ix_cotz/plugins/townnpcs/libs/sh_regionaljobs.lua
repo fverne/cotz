@@ -17,13 +17,12 @@ local function register(contact, tier, suffix, definition)
 	ix.jobs.register(definition, definition.categories[1] .. "/" .. suffix)
 end
 
-local function regionalTargets(contact, tier)
-	local map = contact.job.maps[DIFFICULTIES[tier]]
+local function registerRegionalTargets(contact, tier, map, prefix)
 	for species, pack in pairs(ix.jobs.regionalCatalogue.packs[map] or {}) do
 		local human = species == "bandit" or species == "merc" or species == "mili"
 		local kind = contact.job.kind
 		if (kind == "regionalHumans" and human) or (kind == "regionalHunting" and not human) then
-			register(contact, tier, species, {name = "Eliminate %d " .. species .. ".",
+			register(contact, tier, prefix .. species, {name = "Eliminate %d " .. species .. ".",
 				desc = "Eliminate %d " .. species .. " in " .. map .. ", then return to " .. contact.name .. ".",
 				numberRec = math.ceil(1.1 * pack), targetMap = map, targetSpecies = species})
 		elseif kind == "regionalMeals" or kind == "regionalSpecimens" then
@@ -31,11 +30,23 @@ local function regionalTargets(contact, tier)
 			local itemID = kind == "regionalMeals" and products.meal or products.specimen
 			if itemID and itemID ~= "" and ix.item.list[itemID] then
 				local factor = kind == "regionalMeals" and 1.1 or (tier == 3 and 1 or 0.8)
-				register(contact, tier, itemID, {name = "Deliver %d " .. ix.item.list[itemID].name .. ".",
+				register(contact, tier, prefix .. itemID, {name = "Deliver %d " .. ix.item.list[itemID].name .. ".",
 					desc = "Deliver %d whole items from " .. species .. " found in " .. map .. ".",
 					requiredItem = itemID, wholeItems = true, numberRec = math.ceil(factor * pack)})
 			end
 		end
+	end
+end
+
+local function regionalTargets(contact, tier)
+	local difficulty = DIFFICULTIES[tier]
+	local choices = contact.job.mapChoices and contact.job.mapChoices[difficulty]
+	if choices then
+		for _, map in ipairs(choices) do
+			registerRegionalTargets(contact, tier, map, map .. "/")
+		end
+	else
+		registerRegionalTargets(contact, tier, contact.job.maps[difficulty], "")
 	end
 end
 

@@ -95,7 +95,8 @@ class ProgressionRewardsSpec(unittest.TestCase):
                 if not exchange["output"].endswith(("hp", "ap")):
                     self.assertEqual(slug, "brass")
                     continue
-                regular = exchange["input"]
+                # Renamed ammunition keeps the saved step IDs of the item it replaced.
+                regular = {"20x70": "45acp41", "127x99": "145x114"}.get(exchange["input"], exchange["input"])
                 hp = exchange["output"].endswith("hp")
                 branch = "regular-ammo/" + regular if hp else "hp-ammo/" + regular + "hp"
                 self.assertEqual(slug, "brass" if hp else "carbon")
@@ -133,7 +134,7 @@ class ProgressionRewardsSpec(unittest.TestCase):
         self.assertEqual(len({i for p in packages for i in p["items"] if i.startswith("food_can_")}), 8)
 
     def test_deferred_or_job_awarded_items_have_no_sale_route(self):
-        deferred = {"toz106_m1", "ruger1022", "walkman", "cassette_standart",
+        deferred = {"toz106_m1", "zona_saiga9", "walkman", "cassette_standart",
                     "sharpening_stone", "sharpening_stone_fine"}
         for contact in self.data["contacts"].values():
             self.assertFalse(deferred.intersection(contact["catalogue"]))

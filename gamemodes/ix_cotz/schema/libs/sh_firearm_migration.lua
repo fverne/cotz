@@ -45,10 +45,6 @@ local INTERIM_IDS = {
 	gamma_knife2 = "knife2",
 	gamma_knife3 = "knife3",
 	gamma_knife4 = "knife4",
-	gamma_knife5 = "knife5",
-	gamma_knife6 = "knife6",
-	gamma_knife7 = "knife7",
-	gamma_knife8 = "knife8",
 	beretta_m9a3 = "m9a3",
 	grizzly_winmag = "grizzly",
 	m4a1_burst = "m16a4",
@@ -79,6 +75,29 @@ local INTERIM_IDS = {
 	weapon_receiver_mp27 = "weapon_receiver_toz106",
 	weapon_receiver_rem870ae = "weapon_receiver_mossberg500",
 	weapon_receiver_saigasemi = "weapon_receiver_sks",
+	-- Old guns still on their master models, merged into their GAMMA/ZONA equivalent with their workshop
+	-- parts (2026-12-10).
+	-- The old MP18 already uses the surviving item's ID.
+	obrez = "zona_obrez",
+	ptrs = "m82a2",
+	ruger1022 = "zona_saiga9",
+	stoegerdd = "mp43_long",
+	stoegerddshort = "mp43",
+	tkpd = "zona_ak50",
+	weapon_barrel_mp18 = "weapon_barrel_zona_mp18",
+	weapon_barrel_obrez = "weapon_barrel_zona_eft_obrez",
+	weapon_barrel_ptrs = "weapon_barrel_zona_m82a2",
+	weapon_barrel_ruger1022 = "weapon_barrel_zona_eft_saiga9",
+	weapon_barrel_stoegerdd = "weapon_barrel_zona_mp43_long",
+	weapon_barrel_stoegerddshort = "weapon_barrel_zona_mp43",
+	weapon_barrel_tkpd = "weapon_barrel_zona_eft_ak50",
+	weapon_receiver_mp18 = "weapon_receiver_zona_mp18",
+	weapon_receiver_obrez = "weapon_receiver_zona_eft_obrez",
+	weapon_receiver_ptrs = "weapon_receiver_zona_m82a2",
+	weapon_receiver_ruger1022 = "weapon_receiver_zona_eft_saiga9",
+	weapon_receiver_stoegerdd = "weapon_receiver_zona_mp43_long",
+	weapon_receiver_stoegerddshort = "weapon_receiver_zona_mp43",
+	weapon_receiver_tkpd = "weapon_receiver_zona_eft_ak50",
 }
 
 local AMMO_RENAMES = {
@@ -86,6 +105,10 @@ local AMMO_RENAMES = {
 	gamma_300winmag = "338lapua",
 	gamma_300winmagap = "338lapuaap",
 	gamma_300winmaghp = "338lapuahp",
+	-- The PTRS and the ZONA .50 BMG rifles share 12.7x99 (2026-12-10); 14.5x114 is retired.
+	["145x114"] = "127x99",
+	["145x114ap"] = "127x99ap",
+	["145x114hp"] = "127x99hp",
 }
 
 -- Retired GAMMA catalogue items use the representative with the same ammo and firing behavior.
@@ -93,10 +116,10 @@ local CATALOGUE_RENAMES = {
 	gamma_abakan = "an94",
 	gamma_ace21 = "gamma_ace52",
 	gamma_adar2_15 = "rugermini14",
-	gamma_aek_camo = "gamma_aek",
-	gamma_aek_duty = "gamma_aek",
-	gamma_ak104 = "gamma_ak104_alfa",
-	gamma_ak12_custom = "gamma_ak12_m1",
+	gamma_aek_camo = "aek971",
+	gamma_aek_duty = "aek971",
+	gamma_ak104 = "zona_ak104",
+	gamma_ak12_custom = "ak12",
 	gamma_ak12_custom_556x45 = "gamma_ak12_m1_556x45",
 	gamma_ak74 = "ak74",
 	gamma_ak74_n = "ak74",
@@ -104,9 +127,9 @@ local CATALOGUE_RENAMES = {
 	gamma_ak74m_camo = "gamma_ak74m",
 	gamma_ak74m_camo_556x45 = "gamma_ak74m_556x45",
 	gamma_ak74u = "aks74u",
-	gamma_akm_bas = "gamma_akm",
-	gamma_akms_bas = "gamma_akms",
-	gamma_aps_bas = "gamma_aps",
+	gamma_akm_bas = "zona_akm",
+	gamma_akms_bas = "zona_akms",
+	gamma_aps_bas = "stechaps",
 	gamma_beretta = "m9a3",
 	gamma_beretta_alt = "m9a3",
 	gamma_beretta_alt_9x18 = "gamma_beretta_9x18",
@@ -118,7 +141,7 @@ local CATALOGUE_RENAMES = {
 	gamma_colt1911_n = "m1911",
 	gamma_colt1911_n_full_auto = "gamma_colt1911_full_auto",
 	gamma_dvl10_m1 = "trg42",
-	gamma_eft_rsh12_lazup_pl15 = "gamma_eft_rsh12",
+	gamma_eft_rsh12_lazup_pl15 = "zona_eft_rsh12",
 	gamma_fal_sa58_osw = "sa58",
 	gamma_fn57 = "fiveseven",
 	gamma_fort17 = "fort17",
@@ -126,7 +149,7 @@ local CATALOGUE_RENAMES = {
 	gamma_fort_snag = "fort17",
 	gamma_fort_snag_9x19 = "gamma_fort17_9x19",
 	gamma_g36k_rwap = "gamma_g36ka4_rwap",
-	gamma_grot_short_tan = "gamma_grot_short",
+	gamma_grot_short_tan = "zona_grot_short",
 	gamma_gsh18 = "fort17",
 	gamma_gsh18_9x19 = "gamma_fort17_9x19",
 	gamma_gsh18_custom = "fort17",
@@ -151,7 +174,7 @@ local CATALOGUE_RENAMES = {
 	gamma_pb = "rugermk3",
 	gamma_pb_bas = "rugermk3",
 	gamma_pb_bas_custom = "rugermk3",
-	gamma_pkm = "gamma_pkm_siber",
+	gamma_pkm = "pkm",
 	gamma_pkp = "gamma_pkp_siber",
 	gamma_pl15 = "gamma_pl15_tan",
 	gamma_pl15_lazup_pl15 = "gamma_pl15_tan",
@@ -197,7 +220,7 @@ local CATALOGUE_RENAMES = {
 	gamma_sv98 = "sv98",
 	gamma_svd_m1 = "svd",
 	gamma_svt40 = "svt40",
-	gamma_svu_alt = "gamma_svu",
+	gamma_svu_alt = "zona_svu",
 	gamma_toz34_obrez = "toz34short",
 	gamma_tt33 = "tokarev",
 	gamma_tt33_lazup_pl15 = "tokarev",
@@ -208,9 +231,9 @@ local CATALOGUE_RENAMES = {
 	gamma_val = "asval",
 	gamma_val_modern = "asval",
 	gamma_val_tac = "asval",
-	gamma_vintorez = "gamma_vintorez_n1",
-	gamma_vintorez_m2 = "gamma_vintorez_m1",
-	gamma_vintorez_n1_full_auto = "gamma_vintorez_full_auto",
+	gamma_vintorez = "vss",
+	gamma_vintorez_m2 = "zona_vintorez_m1",
+	gamma_vintorez_n1_full_auto = "vss",
 	gamma_vityaz = "pp1901vityaz",
 	gamma_vssk = "vssk",
 	gamma_vz61_alt = "gamma_vz61",
@@ -222,6 +245,243 @@ local CATALOGUE_RENAMES = {
 	gamma_wpn_9a91 = "9a91",
 }
 
+-- One item per gun (weapon unification phase 4, 2026-12-11): the GAMMA, ZONA and older items of a gun
+-- that another item of the same gun replaces, and their workshop parts.
+local SHARED_GUN_IDS = {
+	adar = "rugermini14",
+	gamma_aek = "aek971",
+	gamma_ak = "zona_ak",
+	gamma_ak104_alfa = "zona_ak104",
+	gamma_ak105 = "zona_ak105",
+	gamma_ak12_m1 = "ak12",
+	gamma_ak5c_isg = "zona_ak5c_isg",
+	gamma_ak74u_isg = "zona_ak74u_isg",
+	gamma_akm = "zona_akm",
+	gamma_akms = "zona_akms",
+	gamma_aks = "zona_aks",
+	gamma_aks74_new = "ak74",
+	gamma_aks74_new_556x45 = "gamma_ak74_556x45",
+	gamma_aps = "stechaps",
+	gamma_aug = "aug",
+	gamma_aug_a3_bas = "zona_aug_a3_bas",
+	gamma_beretta_camo = "zona_beretta_camo",
+	gamma_bm16 = "toz66short",
+	gamma_bm16_full = "toz66",
+	gamma_cz75 = "zona_cz75",
+	gamma_cz75_auto = "zona_cz75_auto",
+	gamma_eft_rsh12 = "zona_eft_rsh12",
+	gamma_fal_aus = "g3a3",
+	gamma_fnp45 = "zona_fnp45",
+	gamma_grot = "zona_grot",
+	gamma_grot_short = "zona_grot_short",
+	gamma_ithacam37_trench = "zona_ithacam37_trench",
+	gamma_k98_mod = "gamma_k98_mauser_kit",
+	gamma_k98_mod_silen98 = "gamma_k98_mauser_kit",
+	gamma_kiparis = "kiparis",
+	gamma_kiparis_9x19 = "mp34",
+	gamma_kiparis_ots2_upgr_kit = "zona_kiparis_saw",
+	gamma_ks23_kaban_kab_up = "zona_ks23_kaban_kab_up",
+	gamma_ks23_vorkuta = "zona_ks23_vorkuta",
+	gamma_m4 = "zona_m4",
+	gamma_mp443 = "zona_mp443",
+	gamma_p90 = "p90",
+	gamma_pkm_siber = "pkm",
+	gamma_pp2000 = "pp2000",
+	gamma_ppsh41_rednew = "ppsh",
+	gamma_ppsh41_woodnew = "ppsh",
+	gamma_remington700 = "zona_remington700_bas",
+	gamma_remington700_magpul_pro = "zona_remington700_bas_magpul_pro",
+	gamma_rpk = "zona_rpk",
+	gamma_sig550_sniper = "sg550",
+	gamma_sks = "sks",
+	gamma_sks_762x54r = "gamma_sks_b_762x54r",
+	gamma_sr25 = "zona_sr25",
+	gamma_svd = "zona_eft_svd",
+	gamma_svd_nimble = "svd",
+	gamma_svds = "zona_svds",
+	gamma_svu = "zona_svu",
+	gamma_toz34 = "toz34",
+	gamma_type63 = "zona_type63",
+	gamma_vepr = "saiga12",
+	gamma_vihr = "sr3m",
+	gamma_vintorez_full_auto = "vss",
+	gamma_vintorez_m1 = "zona_vintorez_m1",
+	gamma_vintorez_n1 = "vss",
+	gamma_vintorez_nimble = "vss",
+	gamma_vintorez_nimble_full_auto = "vss",
+	gamma_vsk94 = "zona_eft_vsk94",
+	zona_abakan_n = "an94",
+	zona_adar2_15 = "rugermini14",
+	zona_aek = "aek971",
+	zona_ak101 = "gamma_ak101",
+	zona_ak103 = "ak103",
+	zona_ak12_m1 = "ak12",
+	zona_ak5c_bas = "gamma_ak5c_bas",
+	zona_ak5c_bas_5c_tik = "gamma_ak5c_bas_5c_tik",
+	zona_ak74 = "ak74",
+	zona_ak74_isg = "gamma_ak74_isg",
+	zona_ak74m = "gamma_ak74m",
+	zona_ak74m_beard = "gamma_ak74m_beard",
+	zona_ak74u = "aks74u",
+	zona_akm_isg = "gamma_akm_isg",
+	zona_ar15_freedom = "gamma_ar15_freedom",
+	zona_aug_a1_bas = "aug",
+	zona_benelli_m1014 = "gamma_benelli_m1014",
+	zona_beretta_alt = "zona_beretta",
+	zona_bizon = "pp19",
+	zona_bm16 = "toz66short",
+	zona_bm16_full = "toz66",
+	zona_colt1911 = "m1911",
+	zona_colt1911_merc = "gamma_m45a1",
+	zona_dtmdr_black = "gamma_dtmdr_black",
+	zona_dtmdr_black_sup = "gamma_dtmdr_black_sup",
+	zona_dvl10 = "gamma_dvl10",
+	zona_dvl10_m1 = "trg42",
+	zona_eft_9a91 = "9a91",
+	zona_eft_aa12 = "zona_eft_aa12_tan",
+	zona_eft_m9a3 = "m9a3",
+	zona_eft_m9a3_black = "m9a3",
+	zona_eft_mosin = "mosin",
+	zona_eft_pm = "makarov",
+	zona_eft_sv98 = "sv98",
+	zona_eft_trg = "zona_eft_trg_black",
+	zona_eft_tt33 = "tokarev",
+	zona_eft_tt33_gold = "tokarev",
+	zona_eft_val = "asval",
+	zona_eft_vihr = "sr3m",
+	zona_eft_vintorez = "vss",
+	zona_fal_aus = "g3a3",
+	zona_fn57 = "fiveseven",
+	zona_fnp45_custom = "zona_fnp45",
+	zona_fnx45 = "zona_fnx45_alt",
+	zona_fort17 = "fort17",
+	zona_gauss = "gamma_gauss",
+	zona_glock = "gamma_glock",
+	zona_glock17_m1 = "glock17",
+	zona_glock_custom = "gamma_glock_custom",
+	zona_gsh18_custom = "zona_gsh18",
+	zona_howa20 = "gamma_howa20",
+	zona_ithacam37_mag = "ithaca37",
+	zona_k98_mod = "gamma_k98_mauser_kit",
+	zona_k98_mod_silen98 = "gamma_k98_mauser_kit",
+	zona_kiparis = "kiparis",
+	zona_korth = "gamma_korth",
+	zona_ks23 = "gamma_ks23",
+	zona_ks23_23_up = "gamma_ks23_23_up",
+	zona_ks23_kaban = "gamma_ks23_kaban",
+	zona_l85_m2 = "l85",
+	zona_m1a_ebr = "m14",
+	zona_m3super90kromo = "zona_m3super90blk",
+	zona_m4_ru556 = "gamma_m4_ru556",
+	zona_m4a1 = "lr300",
+	zona_mk47 = "gamma_mk47",
+	zona_mp133 = "mp133",
+	zona_mp153_bas = "mp153",
+	zona_mp412 = "mp412",
+	zona_mp5_black = "mp5a3",
+	zona_mp5_tan = "mp5a3",
+	zona_oc33 = "gamma_oc33",
+	zona_olympia_camo = "zona_olympia",
+	zona_pb_bas_custom = "zona_pb_bas",
+	zona_pkm_siber = "pkm",
+	zona_pkm_zenit_siber = "gamma_pkm_zenit_siber",
+	zona_pl15_tan = "zona_pl15",
+	zona_pmm_bas = "gamma_pmm_bas",
+	zona_ppsh_bas = "ppsh",
+	zona_rpg7 = "gamma_rpg7",
+	zona_rpk74 = "gamma_rpk74",
+	zona_rpk74_16 = "rpk16",
+	zona_shiv = "obrezmalfunction",
+	zona_sig220 = "gamma_sig220_n",
+	zona_sig226 = "brhp",
+	zona_sig550_siber = "sg550",
+	zona_sks = "sks",
+	zona_sks_modern = "gamma_sks_molot",
+	zona_sks_molot = "gamma_sks_molot",
+	zona_sks_tac = "gamma_sks_tac",
+	zona_spas12 = "gamma_spas12",
+	zona_spas12_custom = "gamma_spas12",
+	zona_spas12_nimble = "gamma_spas12",
+	zona_sr1m = "gamma_sr1m",
+	zona_sr1m_gurza_up = "gamma_sr1m_gurza_up",
+	zona_sr1m_sr1upgr1 = "gamma_sr1m_sr1upgr1",
+	zona_sr2_m1 = "gamma_sr2_m1",
+	zona_sr2_veresk = "sr2",
+	zona_sr2_veresk_sr2_upkit = "gamma_sr2_veresk_sr2_upkit",
+	zona_svd_m1 = "svd",
+	zona_svds_pmc = "gamma_svds_pmc",
+	zona_svt40 = "svt40",
+	zona_svu_alt = "zona_svu",
+	zona_svu_nimble = "svu_a",
+	zona_toz106 = "toz106",
+	zona_toz106_m1 = "toz106_m1",
+	zona_toz34 = "toz34",
+	zona_toz34_obrez = "toz34short",
+	zona_usp_nimble = "gamma_usp",
+	zona_uzi = "uzi",
+	zona_uzi_micro = "uzi_micro",
+	zona_uzi_mini = "uzi_mini",
+	zona_vityaz = "pp1901vityaz",
+	zona_vssk = "vssk",
+	zona_walther = "p99",
+	zona_walther_custom = "p99",
+	zona_wincheaster1300 = "toz194",
+	zona_wincheaster1300_trapper = "toz194",
+}
+
+-- Finish variants folded into their gun. A copy records its old ID as cotzFinish for the gun's skins.
+local FINISHES = {
+	gamma_ak5c_isg = true,
+	gamma_ak74u_isg = true,
+	gamma_aks74_new = true,
+	gamma_beretta_camo = true,
+	gamma_bm16 = true,
+	gamma_bm16_full = true,
+	gamma_cz75 = true,
+	gamma_fnp45 = true,
+	gamma_grot_short = true,
+	gamma_ithacam37_trench = true,
+	gamma_k98_mod = true,
+	gamma_k98_mod_silen98 = true,
+	gamma_kiparis = true,
+	gamma_kiparis_ots2_upgr_kit = true,
+	gamma_ks23_vorkuta = true,
+	gamma_remington700 = true,
+	gamma_sig550_sniper = true,
+	gamma_svu = true,
+	gamma_vintorez_m1 = true,
+	zona_abakan_n = true,
+	zona_ar15_freedom = true,
+	zona_benelli_m1014 = true,
+	zona_beretta_alt = true,
+	zona_bizon = true,
+	zona_dtmdr_black = true,
+	zona_eft_aa12 = true,
+	zona_eft_trg = true,
+	zona_fnp45_custom = true,
+	zona_fnx45 = true,
+	zona_glock_custom = true,
+	zona_gsh18_custom = true,
+	zona_ks23 = true,
+	zona_ks23_23_up = true,
+	zona_m3super90kromo = true,
+	zona_mp5_black = true,
+	zona_olympia_camo = true,
+	zona_pmm_bas = true,
+	zona_sks = true,
+	zona_sks_modern = true,
+	zona_sks_tac = true,
+	zona_spas12 = true,
+	zona_spas12_custom = true,
+	zona_spas12_nimble = true,
+	zona_sr2_veresk = true,
+	zona_svu_alt = true,
+	zona_toz106_m1 = true,
+	zona_usp_nimble = true,
+	zona_uzi = true,
+	zona_uzi_mini = true,
+}
+
 local SMALLER_MAGAZINES = {
 	gamma_adar2_15 = true,
 	gamma_ak12_custom = true,
@@ -229,10 +489,52 @@ local SMALLER_MAGAZINES = {
 	gamma_sig220_n_upg220 = true,
 	gamma_sig220_upg220 = true,
 	gamma_tt33_modern_tt_upgr_kit = true,
+	gamma_beretta_camo = true,
+	gamma_ithacam37_trench = true,
+	gamma_vintorez_m1 = true,
+	zona_glock = true,
+	zona_sig220 = true,
+	zona_usp_nimble = true,
 }
 
-local RENAME_TABLES = {SUPERSEDED_IDS, INTERIM_IDS, RENAMES, AMMO_RENAMES, CATALOGUE_RENAMES}
-local ORIGINAL_IDS = {}
+-- Renamed guns of another calibre: their stored rounds are unloaded as the old calibre on next equip.
+local CONVERTED_AMMO = {
+	ruger1022 = ".22LR",
+	tkpd = "9.3x64MM",
+}
+
+local ATTACHMENTS = include("cotz/attachment_registry.lua")
+local ITEM_SLUG_RENAMES = {
+	gamma_desert_eagle_nimble = "desert_eagle_nimble",
+	zona_eft_ak50 = "zona_ak50",
+	zona_eft_obrez = "zona_obrez",
+	zona_eft_saiga9 = "zona_saiga9",
+	zona_m82a2 = "m82a2",
+	zona_mp18 = "mp18",
+	zona_mp43 = "mp43",
+	zona_mp43_long = "mp43_long",
+	grizzly_full_auto = "gamma_grizzly_full_auto",
+	knife5 = "gamma_knife5",
+	knife6 = "gamma_knife6",
+	knife7 = "gamma_knife7",
+	knife8 = "gamma_knife8",
+	pb = "zona_pb_eft",
+	zona_eft_pb = "zona_pb_eft",
+}
+
+local RENAME_TABLES = {
+	ITEM_SLUG_RENAMES, SUPERSEDED_IDS, INTERIM_IDS, RENAMES, AMMO_RENAMES, CATALOGUE_RENAMES, SHARED_GUN_IDS,
+}
+local ORIGINAL_IDS = {
+	desert_eagle_nimble = "gamma_desert_eagle_nimble",
+	zona_ak50 = "zona_eft_ak50",
+	zona_obrez = "zona_eft_obrez",
+	zona_saiga9 = "zona_eft_saiga9",
+	m82a2 = "zona_m82a2",
+	mp18 = "zona_mp18",
+	mp43 = "zona_mp43",
+	mp43_long = "zona_mp43_long",
+}
 for oldID, newID in pairs(RENAMES) do
 	ORIGINAL_IDS[newID] = oldID
 end
@@ -276,42 +578,12 @@ local BUYBACKS = {
 }
 local BUYBACK_SCALE = 0.3 -- Gasket's buyScale
 
--- Retired optics, each pointed at a GAMMA optic of similar magnification. item is the retired inventory item.
-local OPTICS = {
-	md_rmr = {to = "md_gamma_d0cter", power = 1, item = "trijiconrmr"},
-	md_reflex = {to = "md_gamma_romeo8", power = 1, item = "kingarmsmr"},
-	md_kobra = {to = "md_gamma_ekp8_18", power = 1, item = "kobra"},
-	md_microt1 = {to = "md_gamma_aim_acro", power = 1, item = "microt1"},
-	md_eotech = {to = "md_gamma_uh2", power = 1, item = "eotech"},
-	md_cmore = {to = "md_gamma_he510", power = 1, item = "cmore"},
-	md_aimpoint = {to = "md_gamma_point_aimpro", power = 1, item = "aimpoint"},
-	md_schmidt_shortdot = {to = "md_gamma_zf3x", power = 2.5, item = "shortdot"},
-	md_acog = {to = "md_gamma_specter", power = 4, item = "acog"},
-	md_pso1 = {to = "md_gamma_po4x34", power = 4, item = "pso1"},
-	md_psothermal = {to = "md_gamma_po4x34", power = 4},
-	md_nightforce_nxs = {to = "md_gamma_leupold", power = 8, item = "nightforce"},
-	cw_anomaly_1p29 = {to = "md_gamma_susat", power = 4, item = "anomaly_attachment_1p29"},
-	cw_anomaly_mosin = {to = "md_gamma_zf3x", power = 3.5, item = "anomaly_attachment_mosin"},
+-- Before the port, the buyback returned these retired optics separately from the gun's value.
+local RETIRED_OPTICS = {
+	md_rmr = true, md_reflex = true, md_kobra = true, md_microt1 = true, md_eotech = true, md_cmore = true,
+	md_aimpoint = true, md_schmidt_shortdot = true, md_acog = true, md_pso1 = true, md_psothermal = true,
+	md_nightforce_nxs = true, cw_anomaly_1p29 = true, cw_anomaly_mosin = true,
 }
-local OPTIC_ITEMS = {}
-for _, optic in pairs(OPTICS) do
-	if optic.item then
-		OPTIC_ITEMS[optic.item] = "gamma_optic_" .. string.sub(optic.to, #"md_gamma_" + 1)
-		REPLACEMENTS[optic.item] = {id = OPTIC_ITEMS[optic.item]}
-	end
-end
--- GAMMA sights that may stand in when a gun cannot take the preferred replacement, grouped by magnification.
-local STAND_INS = {
-	{power = 1, "d0cter", "romeo8", "ekp8_18", "aim_acro", "uh2", "he510", "point_aimpro", "1p63", "1p76",
-		"1p87", "0kp2", "kemper", "mepro", "p1x42", "pk6", "hco", "lco1", "aim_2k"},
-	{power = 2.8, "1p78"},
-	{power = 3, "zf3x", "xps3_magnifier"},
-	{power = 4, "specter", "po4x34", "susat", "wpn_addon_scope_zf4"},
-	{power = 6, "posp", "ps320", "razor_gen2"},
-	{power = 8, "leupold"},
-	{power = 10, "razor_gen3", "marchf"},
-}
-local MAXIMUM_POWER_RATIO = 2
 local RETURNED_OPTICS_KEY = "cotzReturnedOptics"
 
 ix.firearmMigration = {}
@@ -321,7 +593,7 @@ function ix.firearmMigration.ResolveID(id)
 		if renames[id] then return renames[id] end
 	end
 
-	return id
+	return ATTACHMENTS.itemAliases[id] or id
 end
 
 function ix.firearmMigration.OriginalID(id)
@@ -340,36 +612,18 @@ local function replacementFor(id)
 	end
 end
 
--- The replacement for a retired optic that a gun definition accepts: the preferred one, or else the closest
--- magnification. A dot sight never becomes a scope, or the reverse. Returns nothing when the gun takes neither.
-local function fitOptic(optic, item)
-	local accepted = item and item.validAttachments or {}
-	if table.HasValue(accepted, optic.to) then return optic.to end
+-- Recover the specific sight a gun port fitted. An unsupported mount remains available for detaching.
+function ix.firearmMigration.ConvertAttachments(uniqueID, data, formerID)
+	if not data or not data.attachments then return false end
 
-	local best, bestRatio
-	for _, group in ipairs(STAND_INS) do
-		local ratio = math.max(group.power, optic.power) / math.min(group.power, optic.power)
-		local closer = not bestRatio or ratio < bestRatio
-		if closer and ratio <= MAXIMUM_POWER_RATIO and (group.power == 1) == (optic.power == 1) then
-			for _, slug in ipairs(group) do
-				if table.HasValue(accepted, "md_gamma_" .. slug) then
-					best, bestRatio = "md_gamma_" .. slug, ratio
-					break
-				end
-			end
-		end
-	end
-
-	return best
-end
-
--- Points the retired optics fitted in a saved instance at replacements. One the gun cannot take stays fitted as
--- the preferred replacement, where it can still be detached.
-function ix.firearmMigration.ConvertAttachments(uniqueID, data)
 	local changed = false
-	for index, id in ipairs(data and data.attachments or {}) do
-		if OPTICS[id] then
-			data.attachments[index] = fitOptic(OPTICS[id], ix.item.list[uniqueID]) or OPTICS[id].to
+	local item = ix.item.list[uniqueID]
+	local formerClass = ATTACHMENTS.legacyWeaponItems[formerID or uniqueID]
+	local aliases = ATTACHMENTS.weaponAliases[formerClass or (item and item.class) or ATTACHMENTS.weaponItems[uniqueID]]
+	for index, id in ipairs(data.attachments) do
+		local replacement = aliases and aliases[id] or ATTACHMENTS.attachmentAliases[id]
+		if replacement then
+			data.attachments[index] = replacement
 			changed = true
 		end
 	end
@@ -408,6 +662,15 @@ function ix.firearmMigration.RemapKeys(rows)
 			end
 		end
 	end
+	for oldID, newID in SortedPairs(ATTACHMENTS.itemAliases) do
+		if rows[oldID] ~= nil then
+			if rows[newID] == nil then
+				rows[newID] = rows[oldID]
+			end
+			rows[oldID] = nil
+			changed = true
+		end
+	end
 
 	return changed
 end
@@ -417,6 +680,12 @@ if SERVER then
 		if SMALLER_MAGAZINES[id] and (tonumber(data and data.ammo) or 0) > 0 then
 			data.limitStoredAmmo = true
 		end
+		if CONVERTED_AMMO[id] and (tonumber(data and data.ammo) or 0) > 0 then
+			data.convertedFromAmmo = CONVERTED_AMMO[id]
+		end
+		if FINISHES[id] and data then
+			data.cotzFinish = id
+		end
 
 		return ix.firearmMigration.ResolveID(id)
 	end
@@ -424,11 +693,12 @@ if SERVER then
 	local function remapRewards(rewards, replaceRemoved)
 		local changed = false
 		for _, reward in ipairs(rewards or {}) do
+			if FINISHES[reward.item] and not reward.data then reward.data = {} end
 			local replacement = resolveSavedItem(reward.item, reward.data)
 			if replaceRemoved then
 				replacement = ix.firearmMigration.Replace(replacement, reward.data) or replacement
-				changed = ix.firearmMigration.ConvertAttachments(replacement, reward.data) or changed
 			end
+			changed = ix.firearmMigration.ConvertAttachments(replacement, reward.data, reward.item) or changed
 			if replacement ~= reward.item then
 				reward.item = replacement
 				changed = true
@@ -536,12 +806,14 @@ if SERVER then
 	function ix.firearmMigration.MigrateDroppedItems(items)
 		local replaceRemoved = not ix.data.Get(REPLACEMENT_FLAG)
 		for _, item in ipairs(items) do
-			item[1] = resolveSavedItem(item[1], item[2])
+			local formerID = item[1]
+			if FINISHES[formerID] and not item[2] then item[2] = {} end
+			item[1] = resolveSavedItem(formerID, item[2])
 			if replaceRemoved then
 				item[2] = item[2] or {}
 				item[1] = ix.firearmMigration.Replace(item[1], item[2]) or item[1]
-				ix.firearmMigration.ConvertAttachments(item[1], item[2])
 			end
+			ix.firearmMigration.ConvertAttachments(item[1], item[2], formerID)
 		end
 		if replaceRemoved then
 			ix.data.Set(REPLACEMENT_FLAG, true)
@@ -592,7 +864,8 @@ if SERVER then
 		local total = math.floor(buyback.price * condition * BUYBACK_SCALE)
 		for _, attachmentID in ipairs(data.attachments or {}) do
 			-- Retired optics have no definition any more; their replacements are handed back instead.
-			local attachment = ix.weapontables.attachments[attachmentID]
+			local canonical = ATTACHMENTS.attachmentAliases[attachmentID] or attachmentID
+			local attachment = not RETIRED_OPTICS[attachmentID] and ix.weapontables.attachments[canonical]
 			total = total + math.floor(itemPrice(attachment and attachment.uID) * BUYBACK_SCALE)
 		end
 
@@ -620,61 +893,46 @@ if SERVER then
 			owner, value, row.unique_id, row.item_id))
 	end
 
-	local function owe(owed, owner, optic)
+	local function owe(owed, owner, id)
 		owed[owner] = owed[owner] or {}
-		table.insert(owed[owner], "gamma_optic_" .. string.sub(optic.to, #"md_gamma_" + 1))
+		local attachment = ATTACHMENTS.attachments[ATTACHMENTS.attachmentAliases[id]]
+		table.insert(owed[owner], attachment.uID)
 	end
 
-	-- Refits a kept gun's retired optics. One the new gun cannot take goes back to the owner; with nobody to
-	-- return it to, it stays fitted, where the next holder can detach it.
-	local function refitOptics(uniqueID, data, owner, owed)
-		local item = ix.item.list[uniqueID]
-		local attachments, changed = {}, false
-		for _, id in ipairs(data.attachments or {}) do
-			local optic = OPTICS[id]
-			if not optic then
-				attachments[#attachments + 1] = id
-			else
-				local fitted = fitOptic(optic, item)
-				if fitted or not owner then
-					attachments[#attachments + 1] = fitted or optic.to
-				else
-					owe(owed, owner, optic)
-				end
-				changed = true
-			end
-		end
-		if changed then
-			data.attachments = attachments
-		end
-
-		return changed
-	end
-
-	local function convertItemRow(row, owed)
+	local function convertItemRow(row, owed, replaceRemoved)
 		local data = util.JSONToTable(row.data or "") or {}
 		local owner = rowOwner(row)
-		local value = ix.firearmMigration.BuybackValue(row.unique_id, data)
+		local value = replaceRemoved and ix.firearmMigration.BuybackValue(row.unique_id, data)
 		if value then
 			if not owner then return end
 
 			for _, id in ipairs(data.attachments or {}) do
-				if OPTICS[id] then owe(owed, owner, OPTICS[id]) end
+				if RETIRED_OPTICS[id] then owe(owed, owner, id) end
 			end
 			buyBackRow(row, owner, value)
 
 			return
 		end
 
-		local uniqueID = OPTIC_ITEMS[row.unique_id]
-			or (row.unique_id == "m4a1" and REPLACEMENTS.m4a1.id)
+		local uniqueID = ATTACHMENTS.itemAliases[row.unique_id]
+			or (replaceRemoved and row.unique_id == "m4a1" and REPLACEMENTS.m4a1.id)
 			or row.unique_id
-		local refitted = refitOptics(uniqueID, data, owner, owed)
-		if uniqueID == row.unique_id and not refitted then return end
+		local formerID = data.cotzLegacyWeaponID
+		local dataChanged = ix.firearmMigration.ConvertAttachments(uniqueID, data, formerID)
+		if formerID then
+			data.cotzLegacyWeaponID = nil
+			dataChanged = true
+		end
+		local footprint = ATTACHMENTS.footprints[row.unique_id]
+		if footprint then
+			data.cotzAttachmentFootprint = footprint[data.attachmentFootprint and 1 or 2]
+			dataChanged = true
+		end
+		if uniqueID == row.unique_id and not dataChanged then return end
 
 		local query = mysql:Update("ix_items")
 			query:Update("unique_id", uniqueID)
-			if refitted then
+		if dataChanged then
 				query:Update("data", util.TableToJSON(data))
 			end
 			query:Where("item_id", row.item_id)
@@ -701,15 +959,17 @@ if SERVER then
 		query:Execute()
 	end
 
-	local function convertItemRows(rows)
+	local function convertItemRows(rows, replaceRemoved)
 		local owed = {}
 		for _, row in ipairs(rows or {}) do
-			convertItemRow(row, owed)
+			convertItemRow(row, owed, replaceRemoved)
 		end
 		for owner, optics in pairs(owed) do
 			saveOwedOptics(owner, optics)
 		end
-		ix.data.Set(REPLACEMENT_FLAG .. "Items", true, false, true)
+		if replaceRemoved then
+			ix.data.Set(REPLACEMENT_FLAG .. "Items", true, false, true)
+		end
 	end
 
 	-- Hands over optics owed from the conversion. Whatever does not fit is tried again on the next load.
@@ -720,7 +980,7 @@ if SERVER then
 		local inventory = character:GetInventory()
 		local waiting = {}
 		for _, uniqueID in ipairs(optics) do
-			if not inventory:Add(uniqueID) then
+			if not inventory:Add(ix.firearmMigration.ResolveID(uniqueID)) then
 				waiting[#waiting + 1] = uniqueID
 			end
 		end
@@ -734,47 +994,87 @@ if SERVER then
 	end
 
 	function ix.firearmMigration.ReplaceRemovedItemRows()
-		if ix.data.Get(REPLACEMENT_FLAG .. "Items", false, false, true) then return end
-
-		local ids = {"'m4a1'"}
-		for id in SortedPairs(BUYBACKS) do
-			ids[#ids + 1] = "'" .. id .. "'"
-			ids[#ids + 1] = "'weapon_barrel_" .. id .. "'"
-			ids[#ids + 1] = "'weapon_receiver_" .. id .. "'"
+		local replaceRemoved = not ix.data.Get(REPLACEMENT_FLAG .. "Items", false, false, true)
+		local ids = {}
+		if replaceRemoved then
+			ids[#ids + 1] = "'m4a1'"
+			for id in SortedPairs(BUYBACKS) do
+				ids[#ids + 1] = "'" .. id .. "'"
+				ids[#ids + 1] = "'weapon_barrel_" .. id .. "'"
+				ids[#ids + 1] = "'weapon_receiver_" .. id .. "'"
+			end
 		end
-		for id in SortedPairs(OPTIC_ITEMS) do
+		for id in SortedPairs(ATTACHMENTS.itemAliases) do
 			ids[#ids + 1] = "'" .. id .. "'"
 		end
 
 		mysql:RawQuery("SELECT item_id, unique_id, data, character_id, (SELECT character_id FROM ix_inventories"
 			.. " WHERE ix_inventories.inventory_id = ix_items.inventory_id) AS inventory_owner FROM ix_items"
 			.. " WHERE unique_id IN (" .. table.concat(ids, ", ") .. ") OR data LIKE '%\"attachments\"%'",
-			convertItemRows)
+			function(rows)
+				convertItemRows(rows, replaceRemoved)
+			end)
 	end
 
 	function Schema:DatabaseConnected()
 		-- Helix creates the item table after this hook on fresh SQLite installs.
 		if mysql.module == "sqlite" and not sql.TableExists("ix_items") then return end
 
-		local ids, cases = {}, {}
+		local ids, cases, marked = {}, {}, {}
 		for _, renames in ipairs(RENAME_TABLES) do
 			for oldID, newID in SortedPairs(renames) do
 				ids[#ids + 1] = "'" .. oldID .. "'"
 				cases[#cases + 1] = "WHEN '" .. oldID .. "' THEN '" .. newID .. "'"
+				marked[oldID] = true
 			end
 		end
-		-- Use the old ID to mark loads that may exceed their new capacity. Update data first for MySQL.
-		local smaller = {}
-		for oldID in SortedPairs(SMALLER_MAGAZINES) do
-			smaller[#smaller + 1] = "'" .. oldID .. "'"
+		for oldID in SortedPairs(ATTACHMENTS.legacyWeaponItems) do
+			if not marked[oldID] then ids[#ids + 1] = "'" .. oldID .. "'" end
+			marked[oldID] = true
 		end
-		local prefix = "'{\"limitStoredAmmo\":true,'"
-		local withLimit = mysql.module == "sqlite" and prefix .. " || SUBSTR(data, 2)"
-			or "CONCAT(" .. prefix .. ", SUBSTR(data, 2))"
-		local dataUpdate = "data = CASE WHEN unique_id IN (" .. table.concat(smaller, ", ")
-			.. ") AND data LIKE '{\"%' AND data LIKE '%\"ammo\"%' THEN " .. withLimit .. " ELSE data END"
+		local function prefixed(fields)
+			local marker = "'{" .. fields .. ",'"
+			return mysql.module == "sqlite" and marker .. " || SUBSTR(data, 2)"
+				or "CONCAT(" .. marker .. ", SUBSTR(data, 2))"
+		end
+		-- Write any load, finish and old-fit markers while unique_id still names the former item.
+		local object = " AND data LIKE '{\"%'"
+		local loaded = " AND data LIKE '%\"ammo\"%'"
+		local dataCases = {}
+		for oldID in SortedPairs(marked) do
+			local row = "WHEN unique_id = '" .. oldID .. "'"
+			local finish = FINISHES[oldID] and '\"cotzFinish\":\"' .. oldID .. '\"'
+			local fields = {}
+			if finish then fields[#fields + 1] = finish end
+			if SMALLER_MAGAZINES[oldID] then fields[#fields + 1] = '\"limitStoredAmmo\":true' end
+			if CONVERTED_AMMO[oldID] then fields[#fields + 1] = '\"convertedFromAmmo\":\"' .. CONVERTED_AMMO[oldID] .. '\"' end
+			local hasLoadMarker = #fields > (finish and 1 or 0)
+			local oldClass = ATTACHMENTS.legacyWeaponItems[oldID]
+			local aliases = oldClass and ATTACHMENTS.weaponAliases[oldClass]
+			if aliases and next(aliases) then
+				local matches = {}
+				for id in SortedPairs(aliases) do matches[#matches + 1] = "data LIKE '%\"" .. id .. "\"%'" end
+				local fitted = " AND data LIKE '%\"attachments\"%' AND (" .. table.concat(matches, " OR ") .. ")"
+					.. " AND data NOT LIKE '%\"cotzLegacyWeaponID\"%'"
+				local legacy = '\"cotzLegacyWeaponID\":\"' .. oldID .. '\"'
+				if hasLoadMarker then
+					local combined = table.concat(fields, ",") .. "," .. legacy
+					dataCases[#dataCases + 1] = row .. object .. loaded .. fitted .. " THEN " .. prefixed(combined)
+				end
+				local combined = finish and finish .. "," .. legacy or legacy
+				dataCases[#dataCases + 1] = row .. object .. fitted .. " THEN " .. prefixed(combined)
+			end
+			if hasLoadMarker then
+				dataCases[#dataCases + 1] = row .. object .. loaded .. " THEN " .. prefixed(table.concat(fields, ","))
+			end
+			if finish then
+				dataCases[#dataCases + 1] = row .. object .. " THEN " .. prefixed(finish)
+				dataCases[#dataCases + 1] = row .. " THEN '{" .. finish .. "}'"
+			end
+		end
+		local dataUpdate = "data = CASE " .. table.concat(dataCases, " ") .. " ELSE data END"
 		mysql:RawQuery("UPDATE ix_items SET " .. dataUpdate .. ", unique_id = CASE unique_id " .. table.concat(cases, " ")
-			.. " END WHERE unique_id IN (" .. table.concat(ids, ", ") .. ")")
+			.. " ELSE unique_id END WHERE unique_id IN (" .. table.concat(ids, ", ") .. ")")
 		ix.firearmMigration.ReplaceRemovedItemRows()
 	end
 end

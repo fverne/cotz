@@ -3,7 +3,7 @@ ITEM.description= "A folding-stock sub machine gun chambered for 9x18mm."
 ITEM.longdesc = "The Bizon is a submachinegun that features an uncommon large helical magazine, doubling as a grip.\nIt's very similiar to the AK74 rifles and 60 percent of the parts for the weapons are interchangable.\nAn effective submachinegun for police and security purposes."
 ITEM.model = "models/cotz/gamma/world/w_bizon.mdl"
 ITEM.exRender = true
-ITEM.class = "cw_pp19"
+ITEM.class = "cw_cotz_gamma_bizon"
 ITEM.weaponCategory = "primary"
 ITEM.price = 16000
 ITEM.width = 3
@@ -20,9 +20,9 @@ function ITEM:GetWeight()
 end
 
 ITEM.iconCam = {
-	pos = Vector(4.07399, -273.87775, 2.01049),
+	pos = Vector(2.62611, -273.87775, 2.24114),
 	ang = Angle(0, 90, 0),
-	fov = 6.111,
+	fov = 6.200,
 }
 
 ITEM.pacData = {
@@ -51,7 +51,7 @@ ITEM.pacData = {
 				["Event"] = "weapon_class",
 				["Invert"] = false,
 				["Name"] = "weapon class find simple\"@@1\"",
-				["Arguments"] = "cw_pp19@@0",
+				["Arguments"] = "cw_cotz_gamma_bizon@@0",
 			},
 		},
 	},

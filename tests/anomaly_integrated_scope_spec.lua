@@ -246,4 +246,29 @@ legacy.simple = true
 renderScene(origin, angles, 75)
 assert(draws == 3 and attachmentLens.base:GetName() == "cw2/gui/lense")
 
+-- Magnified optics lower the mouse sensitivity to 1/zoom; irons and red dots keep it.
+local function sensitivity(fields)
+	return setmetatable(fields, {__index = SWEP}):GetCotzScopeSensitivity()
+end
+local irons = {}
+assert(sensitivity({AimPos = irons, CurIronsightPos = irons}) == nil)
+assert(sensitivity({AimPos = irons, ActualSightPos = irons, cotzSightMagnification = 1}) == nil)
+assert(sensitivity({AimPos = irons, ActualSightPos = irons, cotzSightMagnification = 4}) == 0.25)
+assert(sensitivity({AimPos = irons, ActualSightPos = irons, cotzSightMagnification = 20}) == 0.1)
+assert(sensitivity({AimPos = {}, ActualSightPos = irons, cotzSightMagnification = 4}) == nil, "backup irons keep full sensitivity")
+local fixed = {}
+local kar98 = {AimPos = fixed, CurIronsightPos = fixed, AnomalyState = {}, cotzIntegratedScope = {zoom = 5, overlay = false}}
+assert(sensitivity(kar98) == 0.2, "a render-target integrated scope slows the mouse by its zoom")
+
+local function magnification(description)
+	return SWEP:GetCotzAttachmentMagnification({description = description})
+end
+assert(magnification({{t = "Provides 10.0x magnification."}}) == 10)
+assert(magnification({{t = "Provides 4x magnification."}}) == 4)
+assert(magnification({{t = "A scope. Magnification: 4.0x Reticle type: USP-1"}}) == 4)
+assert(magnification({{t = "It has a fixed magnification of 3.5x, which makes it good."}}) == 3.5)
+assert(magnification({{t = "Cheap 2.0x fixed magnification rifle scope"}}) == 2)
+assert(magnification({{t = "Collimator. Magnification: none (collimator)"}}) == nil)
+assert(SWEP:GetCotzAttachmentMagnification({magnification = 6, description = {}}) == 6)
+
 print("Anomaly integrated scope spec passed")

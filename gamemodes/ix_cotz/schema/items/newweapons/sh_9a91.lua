@@ -1,8 +1,8 @@
 ITEM.name = "9A-91"
 ITEM.description = "A compact assault rifle chambered for 9x39mm."
 ITEM.longdesc = "A compact rifle with a stamped receiver and an over-folding stock."
-ITEM.model = "models/cotz/gamma/world/w_wpn_9a91.mdl"
-ITEM.class = "cw_9a91"
+ITEM.model = "models/cotz/zona/eft_9a91/w_eft_9a91.mdl"
+ITEM.class = "cw_cotz_zona_eft_9a91"
 ITEM.exRender = true
 ITEM.weaponCategory = "primary"
 ITEM.price = 35000
@@ -20,9 +20,9 @@ function ITEM:GetWeight()
 end
 
 ITEM.iconCam = {
-	pos = Vector(-0.23784, -279.09967, 0.83753),
+	pos = Vector(2.22673, -208.08979, -4.2935),
 	ang = Angle(0, 90, 0),
-	fov = 7.997,
+	fov = 11.024,
 }
 
 ITEM.pacData = {
@@ -34,30 +34,30 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(6.329, -179.248, -178.796),
-						["Model"] = "models/cotz/gamma/world/w_wpn_9a91.mdl",
+						["Angles"] = Angle(6.327, -179.251, -178.795),
+						["Model"] = "models/cotz/zona/eft_9a91/w_eft_9a91.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(4.511, -5.125, -4.053),
-						["UniqueID"] = "2659724464",
+						["Position"] = Vector(7.484, -1.167, -8.965),
+						["UniqueID"] = "3010715160",
 						["Bone"] = "spine 2",
-						["Name"] = "wpn_9a91",
+						["Name"] = "eft_9a91",
 					},
 				},
 			},
 			["self"] = {
 				["AffectChildrenOnly"] = true,
 				["ClassName"] = "event",
-				["UniqueID"] = "3396396238",
+				["UniqueID"] = "3615307366",
 				["Event"] = "weapon_class",
 				["Invert"] = false,
 				["Name"] = "weapon class find simple\"@@1\"",
-				["Arguments"] = "cw_9a91@@0",
+				["Arguments"] = "cw_cotz_zona_eft_9a91@@0",
 			},
 		},
 	},
 	["self"] = {
 		["ClassName"] = "group",
-		["UniqueID"] = "4635958956",
+		["UniqueID"] = "4448513028",
 	},
 },
 }

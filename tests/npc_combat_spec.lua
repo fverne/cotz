@@ -1276,7 +1276,7 @@ check(hullIndex and hullIndex > 1, "the collision hull is configured after the m
 check(rifleman.clip == 30 and rifleman.stance.aim == "rpg" and rifleman.stance.calm == "passive",
 	"a two-handed firearm patrols passively and aims with the rpg stance")
 check(rifleman.combatProp == props[1] and props[1].attachment == 7 and equipped.hidden,
-	"the mp18 loadout shows the mp18 prop and hides the engine weapon")
+	"the mp18 loadout shows its prop and hides the engine weapon")
 base.weapons = {{{"tokarev", {}}, "weapon_npc_tokarev"}}
 equipped.hidden = nil
 local pistolman = spawnHuman(base)

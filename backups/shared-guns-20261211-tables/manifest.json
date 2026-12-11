@@ -1,0 +1,9 @@
+{
+ "checkout": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz",
+ "edited": [
+  "lua/cotz/weapon_attachment_poses.lua",
+  "lua/cotz/weapon_attachment_profiles.lua",
+  "lua/cotz/attachment_policy.lua (donor ranking moved to the classes the items now use)"
+ ],
+ "removed": []
+}

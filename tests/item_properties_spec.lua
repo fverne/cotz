@@ -187,6 +187,7 @@ check(rowsById(slowHealing)["effect/1"] == "Health restoration: +1.6% per 1 seco
 	"healing percentages follow maximum health changes without losing fractional strength")
 CLIENT = false
 LocalPlayer = function() return nil end
+include = function(path) return dofile("lua/" .. path) end
 dofile("gamemodes/ix_cotz/schema/libs/sh_weapontables.lua")
 for _, name in ipairs({"45acp", "45acpap", "45acphp", "20x70"}) do
 	local definition = item(root .. "newammo/sh_" .. name .. ".lua", "base_newammo")
@@ -212,10 +213,11 @@ check(rowsById(gun).cartridge == judgeRows.cartridge, "equipped variant retains 
 gun.GetOwner, gun.data.equip = nil, nil
 check(rowsById(gun).attachments == "Compatible attachments: None" and rowsById(gun).installedAttachments == nil,
 	"non-attachable firearm states no compatible attachments")
-gun.canAttach, gun.validAttachments = true, {"md_gamma_ekp8_18", "md_pbs1", "md_unknown"}
+gun.canAttach, gun.validAttachments = true, {"md_cotz_ekp8_18", "md_pbs1", "md_unknown"}
 gun.data.attachments = {"md_pbs1"}
 rows = rowsById(gun)
-check(rows.attachments == "Compatible attachments:\n  EKP 8-18\n  PBS-1 Suppressor", "compatible attachments by name")
+check(rows.attachments == "Compatible attachments:\n  EKP 8-18 Red Dot\n  PBS-1 Suppressor",
+	"compatible attachments by name")
 check(rows.installedAttachments == "Installed attachments:\n  PBS-1 Suppressor", "installed attachments by name")
 positions = {}
 for index, row in ipairs(ix.itemProperties.GetRows(gun)) do

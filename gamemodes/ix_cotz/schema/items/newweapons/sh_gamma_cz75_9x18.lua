@@ -3,7 +3,7 @@ ITEM.description = "CZ-75 converted to fire 9x18mm ammunition."
 ITEM.longdesc = "The conversion takes 9x18mm ammunition. Check the chambering before loading rounds intended for a standard CZ-75."
 ITEM.category = "GAMMA Weapons (9x18mm)"
 
-ITEM.model = "models/cotz/gamma/world/w_cz75.mdl"
+ITEM.model = "models/cotz/zona/cz75/w_cz75.mdl"
 
 ITEM.price = 3600
 ITEM.width = 2
@@ -20,9 +20,9 @@ ITEM.validAttachments = {}
 ITEM.anomalyInventoryAttachments = true
 
 ITEM.iconCam = {
-	pos = Vector(1.88436, -223.857, 0.64155),
+	pos = Vector(0.48104, -205.05176, -0.83093),
 	ang = Angle(0, 90, 0),
-	fov = 2.854,
+	fov = 3.364,
 }
 
 ITEM.pacData = {
@@ -34,11 +34,11 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(-16.447, -95.444, -31.473),
-						["Model"] = "models/cotz/gamma/world/w_cz75.mdl",
+						["Angles"] = Angle(-21.647, -95.327, -30.627),
+						["Model"] = "models/cotz/zona/cz75/w_cz75.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(-8.199, 5.313, 2.104),
-						["UniqueID"] = "1447914953",
+						["Position"] = Vector(-6.375, 4.205, 3.484),
+						["UniqueID"] = "1221140071",
 						["Bone"] = "pelvis",
 						["Name"] = "cz75",
 					},
@@ -47,7 +47,7 @@ ITEM.pacData = {
 			["self"] = {
 				["AffectChildrenOnly"] = true,
 				["ClassName"] = "event",
-				["UniqueID"] = "639126194",
+				["UniqueID"] = "4776261145",
 				["Event"] = "weapon_class",
 				["Invert"] = false,
 				["Name"] = "weapon class find simple\"@@1\"",
@@ -57,7 +57,7 @@ ITEM.pacData = {
 	},
 	["self"] = {
 		["ClassName"] = "group",
-		["UniqueID"] = "2478119814",
+		["UniqueID"] = "4078316667",
 	},
 },
 }

@@ -40,7 +40,7 @@ ix.randomitems.tables["worldspawn_2"] = {
   {20, {"toz106_m1", {["durability"] = 5, ["ammo"] = 1}}},
   {20, {"toz106", {["durability"] = 5, ["ammo"] = 1}}},
   {5, {"sks_545", {["durability"] = 5, ["ammo"] = 4}}},
-  {16, {"obrez", {["durability"] = 5, ["ammo"] = 2}}},
+  {16, {"zona_obrez", {["durability"] = 5, ["ammo"] = 2}}},
   {7, {"sako85nato", {["durability"] = 5, ["ammo"] = 2}}},
   
   {75, {"backpack_sling"}},

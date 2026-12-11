@@ -25,9 +25,14 @@ local function readSpawnNodes(graph)
 	if count < 0 or count > MAX_NODES then return nil, "invalid node count" end
 	local linksOffset = HEADER_BYTES + count * NODE_BYTES
 	if size < linksOffset + 4 then return nil, "truncated node records" end
-	if ai.GetNodeCount and ai.GetNodeCount() ~= count then return nil, "node count differs from the engine" end
 
+	-- Manually authored graphs can report a different engine count; contents are validated below.
 	local revisionNotice
+	local engineCount = ai.GetNodeCount and ai.GetNodeCount()
+	if engineCount and engineCount ~= count then
+		revisionNotice = string.format("nodegraph has %d nodes but the engine reports %d", count, engineCount)
+	end
+
 	local bsp = file.Open("maps/" .. game.GetMap() .. ".bsp", "rb", "GAME")
 	if bsp then
 		local mapRevision
@@ -39,7 +44,8 @@ local function readSpawnNodes(graph)
 		if not mapRevision then return nil, "truncated BSP header" end
 		-- Manually authored graphs can work with a different BSP revision; validate their contents below.
 		if mapRevision ~= revision then
-			revisionNotice = string.format("nodegraph revision %d differs from BSP revision %d", revision, mapRevision)
+			local notice = string.format("nodegraph revision %d differs from BSP revision %d", revision, mapRevision)
+			revisionNotice = revisionNotice and (revisionNotice .. "; " .. notice) or notice
 		end
 	end
 

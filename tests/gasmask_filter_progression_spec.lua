@@ -121,8 +121,8 @@ for slug, tiers in pairs(routes) do
 
 		local partial = context.fixture.character()
 		completeParents(partial, filter)
-		local pool = ix.progression.definitions[mask].requirementSlots[1].pool
-		local candidate = ix.progression.itemPools[pool].candidates[1].item
+		local slot = ix.progression.definitions[mask].requirementSlots[1]
+		local candidate = ix.progression.itemPools[slot.pool].candidates[1].item
 		putLine(partial, mask, {
 			active = true, requirements = {[candidate] = 4}, complexData = {[candidate] = 1},
 			requirementPolicy = 4, requirementModesVersion = 1, rewardCredit = {money = 12.5},
@@ -133,7 +133,16 @@ for slug, tiers in pairs(routes) do
 			"pending mask requirements, partial hand-ins and accrued value are preserved")
 		check(not ix.progression.IsActive(partial, mask), "saved active mask requests still wait for the new filter stage")
 		ix.progression.SetCompleted(partial, filter)
-		check(ix.progression.IsActive(partial, mask), "filter completion resumes a partially delivered mask request")
+		local target = slot.exactBatches and math.min(slot.quantity, 4) or 4
+		local resumed = ix.progression.GetLine(partial, mask)
+		check(resumed.requirements[candidate] == target and resumed.complexData[candidate] == 1,
+			"filter completion resumes the mask request with the current target and saved credit")
+		if target == 1 then
+			check(resumed.completed and partial.money == 13,
+				"saved credit completes the request when it meets the lower target")
+		else
+			check(ix.progression.IsActive(partial, mask), "unfinished mask requests remain active")
+		end
 	end
 end
 

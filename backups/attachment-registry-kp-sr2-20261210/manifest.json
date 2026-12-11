@@ -1,0 +1,9 @@
+{
+  "checkout": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz",
+  "restore": [
+    "lua/cotz/attachment_registry.lua"
+  ],
+  "created": [
+    "gamemodes/ix_cotz/schema/items/attachments/sh_attachment_kp_sr2.lua"
+  ]
+}

@@ -110,16 +110,20 @@ dialogue actions and server consumption use these same helpers.
 All town slots declare a mode. Their first 20% of actual connected-chain unlocks, rounded up, are category-only;
 stock intermissions remain category-wide. Other later requests use a specific final slot and category
 slots before it. Town `categoryChoiceRange` selects 3–4 types per character and saves disjoint accepted
-subsets, even when catalogue pools overlap. New category totals have a matching 3–4 batch minimum.
+subsets, even when catalogue pools overlap. Town category deliveries use the authored `quantity`
+as the batch target while still drawing from the same subset range.
 `GetRequirementUnitSize` reads saved raw-unit costs: three nuts or four bolts contribute one batch.
 Nuts and bolts must appear together in category subsets. New specific requests scale their raw target
 by the batch minimum once. Inventory surplus and actual consumed-item valuation are preserved.
-Mode version 2 retains old specific targets and credited progress, raises outstanding category totals
-below three and replaces full-category lists once. Fulfilled categories and completed milestones stay
-fulfilled. Subsequent definition edits do not reroll subsets or batch costs.
+Mode version 2 retains old specific targets and credited progress and replaces full-category lists once.
+Fulfilled categories and completed milestones stay fulfilled. Subsequent definition edits do not reroll
+subsets or batch costs.
 Haggler's opening shop-supply requests use mode version 3 to refresh unfinished categories once with
 regular Swamps loot, retaining their counters, delivered units and earned credit. Completed requests
 stay completed; later requests retain mode version 2.
+On active deliveries, unfinished category targets can fall to the current authored quantity.
+Matching uses the saved slot position and pool. Completion uses the normal delivery path when
+all targets are already covered by credited deliveries.
 See the [town policy](../../../../docs/npc-overhaul/progression-overhaul.md#category-totals-and-specific-requests).
 Run `luatex --luaonly tests/progression_subsets_spec.lua` for per-character subsets and batch consumption.
 Run `luatex --luaonly tests/town_requirement_modes_spec.lua` for all compiled town boundaries.

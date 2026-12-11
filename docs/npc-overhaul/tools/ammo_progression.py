@@ -31,6 +31,34 @@ def ammunition():
     return result
 
 
+def primary_ammo(weapon):
+    seen = set()
+    while weapon not in seen:
+        seen.add(weapon)
+        source = weapon.read_text()
+        default = re.search(r'^\s*SWEP\.Primary\.Ammo\s*=\s*"([^"]+)"', source, re.M)
+        if default:
+            return default[1]
+
+        primary = re.search(r'(?:primary|SWEP\.Primary)\s*=\s*\{([^}]+)\}', source, re.S)
+        if primary:
+            default = re.search(r'\bAmmo\s*=\s*"([^"]+)"', primary[1])
+            if default:
+                return default[1]
+
+        conversion = re.search(r'conversion\.lua"\)\(SWEP, "(cw_\w+)", \{', source)
+        if conversion or 'include("cotz_gamma/smg.lua")(SWEP, {' in source:
+            default = re.search(r'^\s*ammo\s*=\s*"([^"]+)"', source, re.M)
+            if default:
+                return default[1]
+
+        donor = conversion or re.search(r'include\("weapons/(cw_\w+)/shared\.lua"\)', source)
+        if not donor:
+            raise ValueError(f"{weapon}: expected literal primary ammunition")
+        weapon = ROOT / f"lua/weapons/{donor[1]}/shared.lua"
+    raise ValueError(f"{weapon}: circular weapon include")
+
+
 def regular_order(data, ammo):
     source = (ROOT / "gamemodes/ix_cotz/schema/libs/sh_weapontables.lua").read_text()
     ammo_types = dict(re.findall(r'ammotypes\["([^"]+)"\] = \{uID = "([^"]+)"', source))
@@ -47,20 +75,10 @@ def regular_order(data, ammo):
             if not weapon_class or not price:
                 raise ValueError(f"{path}: expected literal weapon class and price")
             weapon = ROOT / f"lua/weapons/{weapon_class[1]}/shared.lua"
-            weapon_source = weapon.read_text()
-            default = re.search(r'SWEP.Primary.Ammo\s*=\s*"([^"]+)"', weapon_source)
-            if not default:
-                donor = re.search(r'include\("weapons/(cw_cotz_gamma_\w+)/shared\.lua"\)', weapon_source)
-                if donor:
-                    weapon_source = (ROOT / f"lua/weapons/{donor[1]}/shared.lua").read_text()
-                primary = re.search(r'(?:primary|SWEP\.Primary)\s*=\s*\{([^}]+)\}', weapon_source, re.S)
-                if primary:
-                    default = re.search(r'\bAmmo\s*=\s*"([^"]+)"', primary[1])
-            if not default:
-                raise ValueError(f"{weapon}: expected literal primary ammunition")
-            regular = ammo_types.get(default[1])
+            default = primary_ammo(weapon)
+            regular = ammo_types.get(default)
             if regular not in ammo or ammo[regular]["regular"] != regular:
-                raise ValueError(f"{weapon}: unknown regular ammunition {default[1]}")
+                raise ValueError(f"{weapon}: unknown regular ammunition {default}")
             if not ammo[regular]["town"]:
                 continue
             key = (position, int(price[1]), chain_index, item)
@@ -105,7 +123,8 @@ def render(data, ammo, routes):
              "Boxes are measured using their standard round counts; partial stacks can be combined.",
              "Brass also starts with buckshot and slugs; special loads unlock as exchanges in TR, DT, MG order after regular buckshot.",
              "Listed starter ammunition is ungated. Box prices, round counts and damage values are unchanged.", "",
-             "Brass stocks 20-gauge buckshot under `20x70`. Its existing progression step IDs still use `45acp41`.", "",
+             "Brass stocks 20-gauge buckshot under `20x70`. Its existing progression step IDs still use `45acp41`.",
+             "The 14.5x114 boxes became 12.7x99 (`127x99`, 2026-12-10); their progression step IDs still use `145x114`.", "",
              "## Regular chain", "", " → ".join(regulars), "",
              "| Regular load | First gun | Position |", "| --- | --- | ---: |"]
     for item in regulars:

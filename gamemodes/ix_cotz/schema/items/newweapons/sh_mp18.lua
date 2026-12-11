@@ -1,31 +1,29 @@
-ITEM.name = "MP-18"
-ITEM.description= "Russian single shot rifle, primarily designed for hunting. Fires 7.62x54mm."
+ITEM.name = "Baikal MP18"
+ITEM.description = "Baikal MP18, chambered for 7.62x54MMR."
 ITEM.longdesc = "MP-18 is the legendary Soviet single-barreled rifle. This gun behaves perfectly in all weather conditions, no breakdowns or failures have ever been identified."
-ITEM.model = ("models/weapons/arc9/darsu_eft/w_mp18.mdl")
-ITEM.class = "cw_mp18"
-ITEM.weaponCategory = "primary"
+ITEM.category = "ZONA Weapons (7.62x54mmR)"
+
+ITEM.model = "models/cotz/zona/mp18/w_mp18.mdl"
+
 ITEM.price = 9000
 ITEM.width = 5
 ITEM.height = 1
-ITEM.canAttach = false
-
+ITEM.unloadedweight = 2.7
 ITEM.bulletweight = 0.022
-ITEM.unloadedweight = 3.5
 
-
-
-
-function ITEM:GetWeight()
-  return self:GetData("weight", self.unloadedweight) + (self.bulletweight * self:GetData("ammo", 0))
-end
-
+ITEM.class = "cw_cotz_zona_mp18"
+ITEM.weaponCategory = "primary"
+ITEM.noBusiness = true
+ITEM.canRepair = true
+ITEM.canAttach = false
+ITEM.validAttachments = {}
+ITEM.anomalyInventoryAttachments = true
 
 ITEM.iconCam = {
-	pos = Vector(5.23, -199.86, -5.24),
-	ang = Angle(-0.18, 85.71, 0),
-	fov = 12.72
+	pos = Vector(13.45211, -207.72608, -5.18539),
+	ang = Angle(0, 90, 0),
+	fov = 14.025,
 }
-
 
 ITEM.pacData = {
 [1] = {
@@ -36,13 +34,11 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(-15.857076644897, 180, -180),
-						["Position"] = Vector(15.658, 0.79, -12.885),
-						["Model"] = "models/weapons/arc9/darsu_eft/w_mp18.mdl",
+						["Angles"] = Angle(6.327, -179.251, -178.795),
+						["Model"] = "models/cotz/zona/mp18/w_mp18.mdl",
 						["ClassName"] = "model",
-						["Translucent"] = true,
-						["EditorExpand"] = true,
-						["UniqueID"] = "7682768276",
+						["Position"] = Vector(18.742, -1.402, -8.606),
+						["UniqueID"] = "1561088013",
 						["Bone"] = "spine 2",
 						["Name"] = "mp18",
 					},
@@ -51,19 +47,17 @@ ITEM.pacData = {
 			["self"] = {
 				["AffectChildrenOnly"] = true,
 				["ClassName"] = "event",
-				["UniqueID"] = "78266782672",
+				["UniqueID"] = "4444244083",
 				["Event"] = "weapon_class",
 				["Invert"] = false,
-				["EditorExpand"] = true,
 				["Name"] = "weapon class find simple\"@@1\"",
-				["Arguments"] = "cw_mp18@@0",
+				["Arguments"] = "cw_cotz_zona_mp18@@0",
 			},
 		},
 	},
 	["self"] = {
 		["ClassName"] = "group",
-		["UniqueID"] = "798264526",
-		["EditorExpand"] = true,
+		["UniqueID"] = "3602872849",
 	},
 },
 }

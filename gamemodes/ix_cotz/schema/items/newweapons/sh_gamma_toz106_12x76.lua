@@ -3,7 +3,7 @@ ITEM.description = "TOZ-106 converted to fire 12x76mm ammunition."
 ITEM.longdesc = "The conversion takes 12x76mm ammunition. Check the chambering before loading rounds intended for a standard TOZ-106."
 ITEM.category = "GAMMA Weapons (12 Gauge)"
 
-ITEM.model = "models/cotz/gamma/world/w_toz106.mdl"
+ITEM.model = "models/cotz/zona/toz106/w_toz106.mdl"
 
 ITEM.price = 4000
 ITEM.width = 4
@@ -20,9 +20,9 @@ ITEM.validAttachments = {"cw_anomaly_mosin"}
 ITEM.anomalyInventoryAttachments = true
 
 ITEM.iconCam = {
-	pos = Vector(4.09547, -277.60548, 1.55486),
+	pos = Vector(4.13082, -204.92821, -0.72371),
 	ang = Angle(0, 90, 0),
-	fov = 8.5,
+	fov = 10.727,
 }
 
 ITEM.pacData = {
@@ -34,11 +34,11 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/w_toz106.mdl",
+						["Angles"] = Angle(6.327, -179.251, -178.795),
+						["Model"] = "models/cotz/zona/toz106/w_toz106.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(8.739, -5.319, -2.47),
-						["UniqueID"] = "1506844300",
+						["Position"] = Vector(9.016, -4.233, -5.141),
+						["UniqueID"] = "1768291616",
 						["Bone"] = "spine 2",
 						["Name"] = "toz106",
 					},
@@ -47,7 +47,7 @@ ITEM.pacData = {
 			["self"] = {
 				["AffectChildrenOnly"] = true,
 				["ClassName"] = "event",
-				["UniqueID"] = "1693894302",
+				["UniqueID"] = "4253750622",
 				["Event"] = "weapon_class",
 				["Invert"] = false,
 				["Name"] = "weapon class find simple\"@@1\"",
@@ -57,7 +57,7 @@ ITEM.pacData = {
 	},
 	["self"] = {
 		["ClassName"] = "group",
-		["UniqueID"] = "1325658714",
+		["UniqueID"] = "3543715644",
 	},
 },
 }

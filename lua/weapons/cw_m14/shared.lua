@@ -1,5 +1,5 @@
 AddCSLuaFile()
-include("weapons/cw_cotz_gamma_mk14/shared.lua")
+include("weapons/cw_cotz_zona_m1a_ebr/shared.lua")
 
 SWEP.PrintName = "M14 EBR"
 SWEP.Category = "STALKER Weapons"

@@ -1,7 +1,7 @@
 AddCSLuaFile()
-AddCSLuaFile("cotz_gamma/magazine.lua")
+AddCSLuaFile("cotz_weapons/firearm.lua")
 
-include("cotz_gamma/magazine.lua")(SWEP, {
+include("cotz_weapons/firearm.lua")(SWEP, {
 	slug = "raptr",
 	name = "RAPTR",
 	author = table.concat({
@@ -20,9 +20,9 @@ include("cotz_gamma/magazine.lua")(SWEP, {
 		NormalHoldType = "ar2",
 		RunHoldType = "passive",
 		SpeedDec = 20,
-		Damage = 42,
+		Damage = 32,
 		Shots = 5,
-		ClumpSpread = 0.03,
+		ClumpSpread = 0.014,
 		FireDelay = 0.1333333,
 		Recoil = 3.2,
 		HipSpread = 0.08,

@@ -1,12 +1,12 @@
 ITEM.name = "IMI Micro Uzi"
 ITEM.description = "IMI Micro Uzi, chambered for 9x19mm."
 ITEM.longdesc = "A boxy open-bolt design that feeds its magazine through the pistol grip."
-ITEM.model = "models/cotz/gamma/world/w_uzi_micro.mdl"
+ITEM.model = "models/cotz/zona/uzi_micro/w_uzi_micro.mdl"
 ITEM.exRender = true
-ITEM.class = "cw_cotz_gamma_uzi_micro"
+ITEM.class = "cw_cotz_zona_uzi_micro"
 ITEM.weaponCategory = "primary"
 ITEM.price = 3500
-ITEM.width = 3
+ITEM.width = 2
 ITEM.height = 2
 
 ITEM.bulletweight = 0.012
@@ -20,9 +20,9 @@ function ITEM:GetWeight()
 end
 
 ITEM.iconCam = {
-	pos = Vector(1.59448, -150.63468, 0.39906),
+	pos = Vector(-4.05881, -205.46977, -4.04031),
 	ang = Angle(0, 90, 0),
-	fov = 6.638,
+	fov = 4.900,
 }
 
 ITEM.pacData = {
@@ -34,11 +34,11 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/w_uzi_micro.mdl",
+						["Angles"] = Angle(6.327, -179.251, -178.795),
+						["Model"] = "models/cotz/zona/uzi_micro/w_uzi_micro.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(6.388, -4.808, -3.876),
-						["UniqueID"] = "2112329485",
+						["Position"] = Vector(1.238, -3.863, -9.351),
+						["UniqueID"] = "3660715683",
 						["Bone"] = "spine 2",
 						["Name"] = "uzi_micro",
 					},
@@ -47,17 +47,17 @@ ITEM.pacData = {
 			["self"] = {
 				["AffectChildrenOnly"] = true,
 				["ClassName"] = "event",
-				["UniqueID"] = "182495131",
+				["UniqueID"] = "2923888349",
 				["Event"] = "weapon_class",
 				["Invert"] = false,
 				["Name"] = "weapon class find simple\"@@1\"",
-				["Arguments"] = "cw_cotz_gamma_uzi_micro@@0",
+				["Arguments"] = "cw_cotz_zona_uzi_micro@@0",
 			},
 		},
 	},
 	["self"] = {
 		["ClassName"] = "group",
-		["UniqueID"] = "2481583649",
+		["UniqueID"] = "1616725183",
 	},
 },
 }

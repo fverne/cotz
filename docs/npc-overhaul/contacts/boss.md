@@ -7,6 +7,7 @@
 ## Current repeatable work — 6 November 2026
 
 Home/claim region: **Waystation**. Current specialty: **Regional human elimination**.
+Easy orders target Swamps or Garbage, medium orders target Waystation, and hard orders target Pripyat.
 New work uses 1,000/2,000/3,000-ruble reference budgets and 15/25/35 reputation, with existing themed packages and five-job bonuses.
 See the [current job implementation](../repeatable-jobs.md) for quantities, routes, rewards, compatibility and multiplayer checks. Earlier chapter tables below remain finite-progression design references.
 

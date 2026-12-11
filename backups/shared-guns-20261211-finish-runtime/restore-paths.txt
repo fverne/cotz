@@ -1,0 +1,4 @@
+lua/weapons/cw_base/shared.lua
+lua/weapons/cw_base/cl_model.lua
+gamemodes/ix_cotz/schema/items/base/sh_newweapons.lua
+gamemodes/ix_cotz/schema/libs/sh_iconhelper.lua

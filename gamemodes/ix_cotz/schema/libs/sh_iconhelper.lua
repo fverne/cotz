@@ -53,7 +53,24 @@ local function frameMountedIcon(class, attachments, entity, view, width, height)
 	view.fov = 2 * math.deg(math.atan(spread / MOUNTED_ICON_FILL))
 end
 
-local function getWeaponPreview(item)
+local iconKeys = setmetatable({}, {__mode = "k"})
+
+-- Rendered icons are cached on disk by key, so the key carries what the render depends on (model, camera, size).
+-- A reframed, resized or remodelled item then renders a new icon instead of showing the old file.
+local function getIconKey(item, skin)
+	local model = item:GetModel()
+	local cached = iconKeys[item]
+	if cached and cached.model == model and cached.skin == skin then return cached.key end
+
+	local camera = item.iconCam or {}
+	local signature = table.concat({tostring(model), tostring(item.width), tostring(item.height),
+		tostring(camera.pos), tostring(camera.ang), tostring(camera.fov)}, " ")
+	local key = item.uniqueID .. "_" .. util.CRC(signature) .. (skin and ("_skin_" .. skin) or "")
+	iconKeys[item] = {model = model, skin = skin, key = key}
+	return key
+end
+
+local function getWeaponPreview(item, finish)
 	if not item.isWeapon or not CustomizableWeaponry or not CustomizableWeaponry.DrawCotzWeaponIconAttachments then
 		return
 	end
@@ -62,22 +79,23 @@ local function getWeaponPreview(item)
 	if not attachments or #attachments == 0 then return end
 
 	local preview = weaponPreviews[item]
-	if not preview or preview.attachments ~= attachments then
+	if not preview or preview.attachments ~= attachments or preview.finish ~= finish then
 		local weapon = weapons.Get(item.class)
 		if not weapon or not weapon.DrawWorldAttachments then return end
 
 		local itemModel = item:GetModel()
 		local model = weapon.WM or weapon.WorldModel or itemModel
-		local skin = weapon.CotzWorldModelSkin or item:GetSkin()
+		local skin = finish and finish.world or weapon.CotzWorldModelSkin or item:GetSkin()
 		local class = item.class
 		local sorted = table.Copy(attachments)
 		table.sort(sorted)
-		local signature = table.concat(sorted, " ") .. model .. skin
+		local signature = table.concat(sorted, " ") .. model .. skin .. getIconKey(item)
 			.. tostring(weapon.WorldAttachmentScale) .. tostring(weapon.WorldAttachmentShift)
 			.. tostring(weapon.WorldAttachmentAngle)
 		local camera = model == itemModel and item.iconCam and table.Copy(item.iconCam) or nil
 		preview = {
 			attachments = attachments,
+			finish = finish,
 			key = item.uniqueID .. "_mounted_v2_" .. util.CRC(signature),
 			model = model,
 			camera = camera,
@@ -103,19 +121,23 @@ end
 
 -- returns material of the given item - either img or the exIcon
 function ix.util.GetItemIcon(item)
-	local preview = getWeaponPreview(item)
+	local finish = item.GetFinishAppearance and item:GetFinishAppearance()
+	local preview = getWeaponPreview(item, finish)
 	if preview then return preview end
 	local image = item:GetData("img", item.img)
 	if image then return ix.util.GetMaterial(image) end
 	if ix.gearAppearance and item.appearanceCustomization and item:GetData("gearAppearance") then
 		return ix.gearAppearance.GetIcon(item)
 	end
-	local icon = ikon:GetIcon(item.uniqueID)
+	local skin = finish and finish.world
+	local key = getIconKey(item, skin)
+	local icon = ikon:GetIcon(key)
 	if icon then return icon end
-	ikon:renderIcon(item.uniqueID, item.width, item.height, item:GetModel(), item.iconCam, true, item:GetMaterial())
+	ikon:renderIcon(key, item.width, item.height, item:GetModel(), item.iconCam, true, item:GetMaterial(),
+		skin and {skin = skin})
 
 	-- The material loads on the next tick. Callers retry on later paints.
-	return ikon:GetIcon(item.uniqueID)
+	return ikon:GetIcon(key)
 end
 
 

@@ -6,7 +6,7 @@ ITEM.category = "GAMMA Weapons (7.62x51mm)"
 ITEM.model = "models/cotz/gamma/world/w_dtmdr_black_sup.mdl"
 
 ITEM.price = 40000
-ITEM.width = 6
+ITEM.width = 5
 ITEM.height = 2
 ITEM.unloadedweight = 4.62
 ITEM.bulletweight = 0.025333333
@@ -20,9 +20,9 @@ ITEM.validAttachments = {}
 ITEM.anomalyInventoryAttachments = true
 
 ITEM.iconCam = {
-	pos = Vector(0.26879, -254.37858, 2.64342),
+	pos = Vector(0.2688, -254.37858, 1.58963),
 	ang = Angle(0, 90, 0),
-	fov = 6.983,
+	fov = 6.786,
 }
 
 ITEM.pacData = {

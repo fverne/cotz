@@ -208,6 +208,10 @@ if SERVER then
 			end
 			local accepted = {}
 			for _, slot in ipairs(definition.requirementSlots or {}) do
+				if slot.exactBatches ~= nil then
+					assert(slot.exactBatches == true and range and slot.mode == "any" and not definition.hideoutLevel,
+						"Exact batches require a category subset slot: " .. progressionID)
+				end
 				if definition.categoryOnly then
 					assert(slot.mode == "any", "Opening town requests must be category-wide: " .. progressionID)
 				end
@@ -382,7 +386,7 @@ if SERVER then
 			selections[index] = {pool = slot.pool, item = selection.item, mode = "any",
 				choices = category.choices, name = validateSlot(slot).name, unitSizes = sizes}
 			local supplied = line and (line.complexData or {})[selection.item] or 0
-			if not line or supplied < requirements[selection.item] then
+			if not slot.exactBatches and (not line or supplied < requirements[selection.item]) then
 				requirements[selection.item] = math.max(requirements[selection.item], line and range[1] or category.target)
 			end
 		end
@@ -516,9 +520,28 @@ if SERVER then
 		return true
 	end
 
+	local function lowerCategoryBatchTargets(definition, line)
+		local reduced, matched = false, false
+		local delivered = line.complexData or {}
+		for index, slot in ipairs(definition.requirementSlots) do
+			local selection = line.selections[index]
+			if slot.exactBatches and selection and selection.mode == "any" and selection.pool == slot.pool then
+				local itemID = selection.item
+				local target = line.requirements[itemID]
+				matched = matched or target ~= nil
+				if target and (delivered[itemID] or 0) < target and slot.quantity < target then
+					line.requirements[itemID] = slot.quantity
+					reduced = true
+				end
+			end
+		end
+
+		return reduced, matched
+	end
+
 	function ix.progression.AssignActiveRequirements(character)
 		local record = ix.progression.GetCharacterProgression(character)
-		local identifiers, activeGroups = {}, {}
+		local identifiers, activeGroups, readyDeliveries = {}, {}, {}
 		local changed = false
 		for progressionID, definition in pairs(ix.progression.definitions) do
 			local line = record.lines[progressionID]
@@ -544,22 +567,29 @@ if SERVER then
 		for _, progressionID in ipairs(identifiers) do
 			local line = record.lines[progressionID] or {}
 			local definition = ix.progression.definitions[progressionID]
-			local accessible = ix.progression.IsActive(character, progressionID)
-				or activeGroups[definition.milestoneGroup]
-			if not line.requirements and accessible and not definition.hideoutLevel then
+			local active = ix.progression.IsActive(character, progressionID)
+			if not line.requirements and (active or activeGroups[definition.milestoneGroup])
+				and not definition.hideoutLevel then
 				line.requirements, line.selections = rollRequirements(definition, character, record)
 				line.requirementPolicy = definition.requirementPolicy
 				line.requirementModesVersion = definition.requirementModesVersion
 				record.lines[progressionID] = line
 				changed = true
+			elseif active and line.requirements and line.selections and definition.categoryChoiceRange then
+				local reduced, matched = lowerCategoryBatchTargets(definition, line)
+				changed = changed or reduced
+				if matched and ix.progression.HasMetDeliveryRequirements(line) then
+					readyDeliveries[#readyDeliveries + 1] = progressionID
+				end
 			end
 		end
-		if not changed then
-			return false
+		if changed then ix.progression.SetCharacterProgression(character, record) end
+		-- A lower target can already be saved when the server stops before completing the request.
+		for _, progressionID in ipairs(readyDeliveries) do
+			changed = ix.progression.TryCompleteDelivery(character, progressionID) or changed
 		end
-		ix.progression.SetCharacterProgression(character, record)
-		character:Save()
+		if changed then character:Save() end
 
-		return true
+		return changed
 	end
 end

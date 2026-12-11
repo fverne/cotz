@@ -93,7 +93,9 @@ AddCSLuaFile("sh_cotzlauncher.lua")
 AddCSLuaFile("cotz/attachment_policy.lua")
 AddCSLuaFile("cotz/firearm_spawnmenu.lua")
 AddCSLuaFile("cotz/weapon_attachment_profiles.lua")
+AddCSLuaFile("cotz/weapon_finishes.lua")
 AddCSLuaFile("cotz_gamma/attachment_mounts.lua")
+AddCSLuaFile("cotz_zona/attachment_mounts.lua")
 AddCSLuaFile("cotz_gamma/model_variants.lua")
 AddCSLuaFile("cotz/weapon_attachment_poses.lua")
 AddCSLuaFile("cotz/optic_apertures.lua")
@@ -323,6 +325,10 @@ SWEP.BurstCooldownMul = 1.75
 SWEP.BurstSpreadIncMul = 0.5
 SWEP.BurstRecoilMul = 0.85
 SWEP.DeployTime = 1
+-- The engine deploy locks attacks on the client for the weapon's current sequence divided by the deploy speed.
+-- Models without an ACT_VM_DRAW sequence fall back to their idle loop (7s on the VSS, 1.75s at the default 4).
+-- CW times its own deploy, so a high speed leaves the engine lock negligible.
+SWEP.m_WeaponDeploySpeed = 12
 SWEP.Shots = 1
 SWEP.Shots_Base = 1
 SWEP.FromActionToNormalWait = 0
@@ -484,9 +490,8 @@ function SWEP:Initialize()
 
 		if self.WM then
 			self.WMEnt = self:createManagedCModel(self.WM, RENDERGROUP_BOTH)
-			if self.CotzWorldModelSkin then
-				self.WMEnt:SetSkin(self.CotzWorldModelSkin)
-			end
+			local skin = self:GetCotzWorldModelSkin()
+			if skin then self.WMEnt:SetSkin(skin) end
 			self.WMEnt:SetNoDraw(true)
 		end
 
@@ -556,6 +561,8 @@ end
 function SWEP:SetupDataTables()
 	self:NetworkVar("Int", 0, "State")
 	self:NetworkVar("Int", 1, "Shots")
+	self:NetworkVar("Int", 2, "CotzFinishView")
+	self:NetworkVar("Int", 3, "CotzFinishWorld")
 	self:NetworkVar("String", 0, "WorldAttachments")
 	self:NetworkVar("String", 1, "ReloadGestureStage")
 
@@ -570,6 +577,31 @@ function SWEP:SetupDataTables()
 	self:NetworkVar("Angle", 0, "ViewOffset")
 	self:NetworkVar("Float", 4, "WeaponDurability")
 	self:NetworkVar("Float", 5, "WeaponWear")
+
+	if CLIENT then
+		self:NetworkVarNotify("CotzFinishView", function(weapon, _, _, skin)
+			if IsValid(weapon.CW_VM) then
+				weapon.CW_VM:SetSkin(skin > 0 and skin - 1 or weapon.CotzViewModelSkin or 0)
+			end
+		end)
+		self:NetworkVarNotify("CotzFinishWorld", function(weapon, _, _, skin)
+			if IsValid(weapon.WMEnt) then
+				weapon.WMEnt:SetSkin(skin > 0 and skin - 1 or weapon.CotzWorldModelSkin or 0)
+			end
+		end)
+	end
+end
+
+function SWEP:GetCotzViewModelSkin()
+	local skin = self.GetCotzFinishView and self:GetCotzFinishView() or 0
+
+	return skin > 0 and skin - 1 or self.CotzViewModelSkin
+end
+
+function SWEP:GetCotzWorldModelSkin()
+	local skin = self.GetCotzFinishWorld and self:GetCotzFinishWorld() or 0
+
+	return skin > 0 and skin - 1 or self.CotzWorldModelSkin
 end
 
 function SWEP:GetDeployTime()

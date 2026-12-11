@@ -30,6 +30,9 @@ buy-only catalogue rows; the workshop prevents vendors selling components to pla
 its vendor restriction. Player transfers remain available. The existing valuable
 `value_weaponparts` and all current weapon IDs and saves retain their existing meanings.
 
+Renamed ZONA firearms keep their existing workshop component IDs. The firearm migration maps saved
+weapons, stock and pending rewards to the current item IDs while component recipes retain their identities.
+
 The Mini-14, MSR and Marlin 1894C item IDs equip the 15-round ADAR 2-15,
 .338 Lapua DVL-10 M2 Urbana and .357 Magnum Karabiner 98k, respectively.
 Their workshop components use the replacement names and retain the original recipes.

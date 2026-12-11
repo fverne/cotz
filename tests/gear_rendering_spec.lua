@@ -309,4 +309,17 @@ check(ix.util.GetItemIcon(item) == "image:custom/image.png", "Explicit image ove
 item.data.img = nil
 check(ix.util.GetItemIcon(item) == greenIcon, "Backpack and equipment icons share the same appearance cache")
 check(serializations == 1, "Repeated icon paints serialize the shared definition only once")
+
+local rifle = {uniqueID = "rifle", width = 5, height = 1, data = {},
+	iconCam = {pos = "0 -205 0", ang = "0 90 0", fov = 8}}
+function rifle:GetModel() return "models/rifle.mdl" end
+function rifle:GetData(key, default) return self.data[key] == nil and default or self.data[key] end
+function rifle:GetMaterial() return nil end
+local firstIcon = ix.util.GetItemIcon(rifle)
+check(firstIcon and firstIcon:find("^rifle_"), "Model icons are cached under the item's ID and a render signature")
+check(ix.util.GetItemIcon(rifle) == firstIcon, "Unchanged model icons reuse their cached render")
+local resized = setmetatable({width = 4, height = 2}, {__index = rifle})
+check(ix.util.GetItemIcon(resized) ~= firstIcon, "A resized item renders a new icon instead of the old file")
+local reframed = setmetatable({iconCam = {pos = "0 -205 0", ang = "0 90 0", fov = 6}}, {__index = rifle})
+check(ix.util.GetItemIcon(reframed) ~= firstIcon, "A reframed item renders a new icon instead of the old file")
 print("Gear rendering: " .. checks .. " checks passed")

@@ -3,7 +3,7 @@ ITEM.description = "Makarov PM (Custom) converted to fire 9x19mm ammunition."
 ITEM.longdesc = "The conversion takes 9x19mm ammunition. Check the chambering before loading rounds intended for a standard Makarov PM (Custom)."
 ITEM.category = "GAMMA Weapons (9x19mm)"
 
-ITEM.model = "models/cotz/gamma/world/w_pm_actor.mdl"
+ITEM.model = "models/cotz/gamma/world/w_pm.mdl"
 
 ITEM.price = 900
 ITEM.width = 2
@@ -11,7 +11,7 @@ ITEM.height = 1
 ITEM.unloadedweight = 0.79
 ITEM.bulletweight = 0.012
 
-ITEM.class = "cw_cotz_gamma_pm_custom_9x19"
+ITEM.class = "cw_cotz_gamma_pm_9x19"
 ITEM.weaponCategory = "secondary"
 ITEM.noBusiness = true
 ITEM.canRepair = true
@@ -20,9 +20,9 @@ ITEM.validAttachments = {}
 ITEM.anomalyInventoryAttachments = true
 
 ITEM.iconCam = {
-	pos = Vector(1.17416, -200.24912, 0.18035),
+	pos = Vector(1.22441, -204.06582, 0.27412),
 	ang = Angle(0, 90, 0),
-	fov = 2.464,
+	fov = 2.777,
 }
 
 ITEM.pacData = {
@@ -35,9 +35,9 @@ ITEM.pacData = {
 					},
 					["self"] = {
 						["Angles"] = Angle(-16.447, -95.444, -31.473),
-						["Model"] = "models/cotz/gamma/world/w_pm_actor.mdl",
+						["Model"] = "models/cotz/gamma/world/w_pm.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(-7.976, 4.713, 2.66),
+						["Position"] = Vector(-7.926, 4.717, 2.511),
 						["UniqueID"] = "3838889130",
 						["Bone"] = "pelvis",
 						["Name"] = "pm_custom",
@@ -51,7 +51,7 @@ ITEM.pacData = {
 				["Event"] = "weapon_class",
 				["Invert"] = false,
 				["Name"] = "weapon class find simple\"@@1\"",
-				["Arguments"] = "cw_cotz_gamma_pm_custom_9x19@@0",
+				["Arguments"] = "cw_cotz_gamma_pm_9x19@@0",
 			},
 		},
 	},

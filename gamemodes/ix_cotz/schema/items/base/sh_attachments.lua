@@ -21,6 +21,12 @@ function ITEM:PrepareInventoryItemData(data)
 end
 
 function ITEM:ApplyInventoryFootprint()
+	local migrated = self.data.cotzAttachmentFootprint
+	if migrated then
+		self.width, self.height = migrated[1], migrated[2]
+		return
+	end
+
 	local legacy = self.legacyAttachmentSize
 	if not legacy then return end
 

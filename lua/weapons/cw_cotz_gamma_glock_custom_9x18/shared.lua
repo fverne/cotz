@@ -6,4 +6,8 @@ include("cotz_gamma/conversion.lua")(SWEP, "cw_cotz_gamma_glock_custom", {
 	ammo = "9x18MM",
 	fireDelay = 0.1,
 	damage = 47,
+	hipSpread = 0.045,
+	velocitySensitivity = 4,
+	maxSpread = 0.4,
+	spreadPerShot = 0.013,
 })

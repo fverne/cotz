@@ -53,6 +53,7 @@ local function sameStats(first, second)
 end
 
 local function getCategory(weapon, class)
+	if string.StartWith(class, "cw_cotz_zona_") then return "ZONA Weapons" end
 	if weapon.CotzGammaHands or string.StartWith(class, "cw_cotz_gamma_") then return "GAMMA Weapons" end
 	if weapon.Category == "Anomaly Reskins" then return weapon.Category end
 	if string.StartWith(class, "cw_anomaly_") then return "Anomaly Weapons" end

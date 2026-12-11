@@ -93,6 +93,4 @@ function PLUGIN:DoDeathDrop( client, deathpos )
 	end
 end
 
-hook.Add("DeathDrop", "DoDeathDrop", DoDeathDrop)
-
 end

@@ -7,11 +7,11 @@ ITEM.model = "models/cotz/gamma/world/w_scar_new.mdl"
 
 ITEM.price = 44500
 ITEM.width = 5
-ITEM.height = 2
+ITEM.height = 1
 ITEM.unloadedweight = 3.6
 ITEM.bulletweight = 0.025333333
 
-ITEM.class = "cw_cotz_gamma_scar_siber"
+ITEM.class = "cw_cotz_gamma_scar_new"
 ITEM.weaponCategory = "primary"
 ITEM.noBusiness = true
 ITEM.canRepair = true
@@ -20,9 +20,9 @@ ITEM.validAttachments = {}
 ITEM.anomalyInventoryAttachments = true
 
 ITEM.iconCam = {
-	pos = Vector(4.37837, -314.09724, 2.88655),
+	pos = Vector(4.37838, -314.09724, 2.88654),
 	ang = Angle(0, 90, 0),
-	fov = 7.647,
+	fov = 9.744,
 }
 
 ITEM.pacData = {
@@ -51,7 +51,7 @@ ITEM.pacData = {
 				["Event"] = "weapon_class",
 				["Invert"] = false,
 				["Name"] = "weapon class find simple\"@@1\"",
-				["Arguments"] = "cw_cotz_gamma_scar_siber@@0",
+				["Arguments"] = "cw_cotz_gamma_scar_new@@0",
 			},
 		},
 	},

@@ -1,7 +1,7 @@
 AddCSLuaFile()
-AddCSLuaFile("cotz_gamma/magazine.lua")
+AddCSLuaFile("cotz_weapons/firearm.lua")
 
-include("cotz_gamma/magazine.lua")(SWEP, {
+include("cotz_weapons/firearm.lua")(SWEP, {
 	slug = "protecta_nimble",
 	name = "Armsel Protecta Custom",
 	author = table.concat({
@@ -20,16 +20,16 @@ include("cotz_gamma/magazine.lua")(SWEP, {
 		NormalHoldType = "smg",
 		RunHoldType = "passive",
 		SpeedDec = 20,
-		Damage = 42,
+		Damage = 40,
 		Shots = 9,
-		ClumpSpread = 0.035,
+		ClumpSpread = 0.01,
 		FireDelay = 0.3141361,
 		Recoil = 3,
-		HipSpread = 0.07,
-		AimSpread = 0.025,
-		VelocitySensitivity = 0.5,
-		MaxSpreadInc = 0.4,
-		SpreadPerShot = 0.007,
+		HipSpread = 0.06,
+		AimSpread = 0.015,
+		VelocitySensitivity = 4,
+		MaxSpreadInc = 0.55,
+		SpreadPerShot = 0.012,
 		SpreadCooldown = 0.2,
 		DurabilityDamage = 0.005,
 		WearDamage = 0.05,

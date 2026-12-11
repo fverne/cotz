@@ -8,7 +8,7 @@ ITEM.longdesc = "Originally made for the civilian market, its gas-operated actio
 	.. "Magazine Capacity: 7"
 ITEM.model = "models/cotz/gamma/world/w_mp153.mdl"
 ITEM.exRender = true
-ITEM.class = "cw_mp153"
+ITEM.class = "cw_cotz_gamma_mp153"
 ITEM.limitStoredAmmo = true
 ITEM.weaponCategory = "primary"
 ITEM.price = 11000
@@ -57,7 +57,7 @@ ITEM.pacData = {
 				["Event"] = "weapon_class",
 				["Invert"] = false,
 				["Name"] = "weapon class find simple\"@@1\"",
-				["Arguments"] = "cw_mp153@@0",
+				["Arguments"] = "cw_cotz_gamma_mp153@@0",
 			},
 		},
 	},

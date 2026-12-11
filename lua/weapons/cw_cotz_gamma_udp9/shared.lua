@@ -1,7 +1,7 @@
 AddCSLuaFile()
-AddCSLuaFile("cotz_gamma/magazine.lua")
+AddCSLuaFile("cotz_weapons/firearm.lua")
 
-include("cotz_gamma/magazine.lua")(SWEP, {
+include("cotz_weapons/firearm.lua")(SWEP, {
 	slug = "udp9",
 	name = "UDP-9 Carbine",
 	author = table.concat({
@@ -23,11 +23,11 @@ include("cotz_gamma/magazine.lua")(SWEP, {
 		Shots = 1,
 		FireDelay = 0.12,
 		Recoil = 1.1,
-		HipSpread = 0.055,
+		HipSpread = 0.065,
 		AimSpread = 0.035,
-		VelocitySensitivity = 3,
-		MaxSpreadInc = 0.08,
-		SpreadPerShot = 0.009,
+		VelocitySensitivity = 8,
+		MaxSpreadInc = 0.05,
+		SpreadPerShot = 0.006,
 		SpreadCooldown = 0.2,
 		DurabilityDamage = 0.005,
 		WearDamage = 0.05,

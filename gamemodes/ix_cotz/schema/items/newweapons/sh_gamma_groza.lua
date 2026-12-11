@@ -6,7 +6,7 @@ ITEM.category = "GAMMA Weapons (9x39mm)"
 ITEM.model = "models/cotz/gamma/world/w_groza.mdl"
 
 ITEM.price = 38000
-ITEM.width = 4
+ITEM.width = 3
 ITEM.height = 2
 ITEM.unloadedweight = 4.0
 ITEM.bulletweight = 0.026428571

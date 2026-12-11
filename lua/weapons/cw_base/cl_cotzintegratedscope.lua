@@ -83,9 +83,15 @@ function SWEP:SetupCotzIntegratedScope()
 	if not zoom or zoom < 1 or not reticle or self.RenderTargetFunc or self.cotzIntegratedScope then return end
 	if not IsValid(self.CW_VM) then return end
 
-	-- GAMMA's magnified fixed optics use a screen overlay independent of the model's glass.
+	-- GAMMA's magnified fixed optics use a screen overlay independent of the model's glass. ZONA's set
+	-- renderTarget and draw through the model's own lens, as CW's attachment scopes do; without a lens they
+	-- fall back to the overlay.
 	local overlay = fixed ~= nil and zoom > 1
 	local slot = not overlay and findLensSlot(self.CW_VM) or nil
+	if overlay and fixed.renderTarget then
+		slot = findLensSlot(self.CW_VM)
+		overlay = not slot
+	end
 	if slot or overlay then
 		self.cotzIntegratedScope = {
 			slot = slot,
@@ -107,6 +113,42 @@ function SWEP:SetupCotzIntegratedScope()
 			drawHUD(weapon)
 		end
 	end
+end
+
+-- Magnified optics lower the mouse sensitivity to 1/zoom while aiming, so the lens view turns at the hip-aim angular speed.
+local MIN_AIM_SENSITIVITY = 0.1
+local MAGNIFICATION_PATTERNS = {
+	"[Mm]agnification:%s*([%d%.]+)x",
+	"magnification of ([%d%.]+)x",
+	"[Pp]rovides ([%d%.]+)x magnification",
+	"([%d%.]+)x fixed magnification",
+}
+
+-- An attachment states its magnification with att.magnification, or in its description text.
+function SWEP:GetCotzAttachmentMagnification(att)
+	if att.magnification then return att.magnification end
+
+	for _, line in pairs(att.description or {}) do
+		local text = type(line) == "table" and line.t or line
+		if type(text) == "string" then
+			for _, pattern in ipairs(MAGNIFICATION_PATTERNS) do
+				local zoom = tonumber(text:match(pattern))
+				if zoom then return zoom end
+			end
+		end
+	end
+end
+
+-- Mouse sensitivity factor for the magnified sight the player is aiming through, or nil for irons and red dots.
+function SWEP:GetCotzScopeSensitivity()
+	local scope = self:GetCotzIntegratedScope()
+	local zoom = scope and scope.zoom
+	if not zoom and self.cotzSightMagnification and self.AimPos == self.ActualSightPos then
+		zoom = self.cotzSightMagnification
+	end
+	if not zoom or zoom <= 1 then return end
+
+	return math.max(1 / zoom, MIN_AIM_SENSITIVITY)
 end
 
 function SWEP:GetCotzIntegratedScope()

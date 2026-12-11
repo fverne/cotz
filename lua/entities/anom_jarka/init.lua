@@ -48,6 +48,7 @@ function ENT:Initialize()
 end
 
 function ENT:Touch(ent)
+	if not fx.CanTrigger(self, ent) then return end
 	if not self.Active then return end
 	if timer.Exists(self:EntIndex().."_jarka_activated_"..ent:EntIndex()) then return end
 	if self.ActiveOnce then 
@@ -112,6 +113,8 @@ function ENT:SpawnFunction( ply, tr, ClassName, activator )
 end
 
 function ENT:OnRemove()
+	-- Release attached effects so clients never keep a system on a removed anomaly.
+	self:StopParticles()
 	self:StopSound("jarka_blast")
 	timer.Stop(self:EntIndex().."_jarka_cooldown")
 	timer.Stop(self:EntIndex().."_jarka_sound_cooldown")
