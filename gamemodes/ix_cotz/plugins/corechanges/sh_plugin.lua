@@ -20,6 +20,28 @@ ix.config.Add("FallDamageWaterBehaviour", 2, "How deep should the water be to pr
 	category = "Player",
 })
 
+ix.command.Add("unstuck",{
+	description = "Unstuck yourself if you get stuck in a floating position.",
+	OnRun = function(self, client)
+		local char = client:GetCharacter()
+		local pos = char:GetData("jumppos", nil)
+		if client:OnGround() then
+			client:Notify("Can't use on ground, use /suicide or call for help!")
+			return
+		end
+		if not pos then
+			client:Notify("Could not find a valid position, use /suicide or call for help!")
+			return
+		end
+		local dist = client:GetPos():Distance(pos)
+		if dist > 1024 then -- no cheating
+			client:Notify("Could not find a valid position, use /suicide or call for help!")
+			return
+		end
+		client:SetPos(pos)
+	end
+})
+
 -- Spawns an overflow drop flagged as temporary so the world item cleanup removes it instead of saving it.
 -- Matches the flagging used by NPC and world spawner drops: item data plus the entity field.
 function ix.item.SpawnTemporary(uniqueID, position, angles, data)

@@ -316,8 +316,8 @@ ix.command.Add("discord", {
 })
 
 ix.command.Add("suicide", {
-	alias = {"unstuck", "respawn"},
-	description = "Kill yourself, use if stuck somewhere.",
+	alias = {"respawn"},
+	description = "Kill yourself and respawn immediately.",
 	OnRun = function(self, client)
 		client:Kill()
 		client:SetNetVar("deathTime", CurTime())
