@@ -15,6 +15,11 @@ ix.chat.Register("iteminternal", {
 	deadCanChat = true
 })
 
+ix.config.Add("FallDamageWaterBehaviour", 2, "How deep should the water be to protect players from fall damage.\n2 - Swim-depth (Default)\n1 - Any depth (puddles block fall damage)\n0 - Disable fall damage entirely", nil, {
+	data = { min = 0, max = 2 },
+	category = "Player",
+})
+
 -- Spawns an overflow drop flagged as temporary so the world item cleanup removes it instead of saving it.
 -- Matches the flagging used by NPC and world spawner drops: item data plus the entity field.
 function ix.item.SpawnTemporary(uniqueID, position, angles, data)
@@ -165,7 +170,7 @@ if (SERVER) then
 			end
 		end
 
-		if speed > 400 then
+		if speed > 400 and ply:WaterLevel() < ix.config.Get("FallDamageWaterBehaviour", 2) then
 			--ply:EmitSound(FallSound)
 			local damageInfo = DamageInfo()
 			damageInfo:SetDamage(damage)
