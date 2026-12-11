@@ -254,6 +254,8 @@ The ports use pack-neutral CW names such as `md_cotz_e0t2` and matching Helix it
 `work/2026-12-10-weapon-unification/scripts/stage_attachment_registry.py`. The two mount tables and generated
 SWEP configs retain their source names and placement data. `weapon_attachment_profiles.lua` resolves those fits to
 the shared IDs, including old names that stood for different sights on different guns.
+Sprite reticles use the installed ID to look up the chosen color, even when the draw callback comes
+from the source sight. CW uses the default reticle color if the installed ID has no color entry.
 
 Keep the source section in a replacement optic's model filename or set `sourceSection` on its fitted entry
 so the registry can resolve it on restage.

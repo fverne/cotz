@@ -122,6 +122,7 @@ function SWEP:_attach(cur, curPos, inherit)
 
 				-- apply this attachment's reticle draw function, if it has it
 				self.reticleFunc = att.drawReticle
+				self.reticleAttachmentName = att.drawReticle and att.name or nil
 				self.renderTargetFunc = att.drawRenderTarget
 
 				if not att.isBG then
@@ -165,6 +166,7 @@ function SWEP:resetPostDetach(att, attCategory)
 		self.cotzAimModel = nil
 		self.cotzSightMagnification = nil
 		self.reticleFunc = nil
+		self.reticleAttachmentName = nil
 		self.renderTargetFunc = nil
 
 		if CLIENT and self.SightWithRail then

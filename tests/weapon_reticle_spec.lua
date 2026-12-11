@@ -20,12 +20,16 @@ function angleMethods:Right() return -sourceMath.toMatrix(self)[2] end
 function angleMethods:Up() return sourceMath.toMatrix(self)[3] end
 
 SWEP = {}
+Color = function(r, g, b, a) return {r = r, g = g, b = b, a = a or 255} end
 assert(load(loadSection("lua/weapons/cw_base/cl_model.lua", "local RETICLE_TEXTURE_OFFSETS",
 	"function SWEP:getDifferenceToAimPos")))()
+dofile("lua/weapons/cw_base/sh_attachments.lua")
+assert(load(loadSection("lua/weapons/cw_base/sh_general.lua", "function SWEP:getSightColor",
+	"function SWEP:isReloadingM203")))()
 
 local camera = Angle(20, 40, 5)
 local eye = Vector(8, -15, 2)
-local spritePos
+local spritePos, spriteColor
 EyeAngles = function() return camera end
 EyePos = function() return eye end
 -- Garry's Mod has no MATERIAL_VAR_IGNOREZ global, and bit.bor rejects nil.
@@ -37,7 +41,7 @@ cam = {IgnoreZ = function() error("the reticle must not change the viewmodel pas
 local boundMaterial
 render = {
 	SetMaterial = function(material) boundMaterial = material end,
-	DrawSprite = function(pos) spritePos = pos end,
+	DrawSprite = function(pos, _, _, color) spritePos, spriteColor = pos, color end,
 }
 local reticleFlags = 16
 local reticleMaterial = {
@@ -48,7 +52,7 @@ local weapon = setmetatable({
 	isAiming = function() return true end,
 	isReticleActive = function() return true end,
 	getDifferenceToAimPos = function() return 1 end,
-	getSightColor = function() return {} end,
+	getSightColor = function() return Color(255, 75, 75) end,
 	getReticleAngles = function() return Angle(0, 0, 0) end,
 }, {__index = SWEP})
 local attachment = {name = "dot", _reticleSize = 1, _reticle = reticleMaterial}
@@ -95,6 +99,55 @@ function math.Approach(_, target) return target end
 cam.Start2D = function() end
 cam.End2D = function() end
 function angleMethods:RotateAroundAxis(_, degrees) close(degrees, 0) end
+
+local defaultTint = Color(255, 75, 75)
+CustomizableWeaponry.colorableParts = {
+	COLOR_TYPE_SIGHT = 1,
+	defaultColors = {{color = defaultTint, display = "Red"}},
+	makeColorDisplayText = function(_, display) return display end,
+}
+CustomizableWeaponry.callbacks = {processCategory = function() end}
+CustomizableWeaponry.knownVariableTexts = {}
+dofile("lua/cw/shared/attachments/md_gamma_romeo8.lua")
+local romeo8 = {name = "md_cotz_romeo8", cotzSource = registered.name}
+for key, value in pairs(registered) do
+	if romeo8[key] == nil then romeo8[key] = value end
+end
+registered._reticle = reticleMaterial
+CustomizableWeaponry.registeredAttachmentsSKey = {[romeo8.name] = romeo8}
+CustomizableWeaponry.findAttachment = function(self, id) return self.registeredAttachmentsSKey[id] end
+local sightWeapon = setmetatable({
+	Attachments = {{atts = {romeo8.name}}},
+	AttachmentModelsVM = {[romeo8.name] = {}},
+	ActiveAttachments = {},
+	elementRender = {},
+	GammaRomeo8Pos = Vector(),
+	GammaRomeo8Ang = Vector(),
+	getDifferenceToAimPos = function() return 0.95 end,
+	getSightColor = SWEP.getSightColor,
+	GetCotzAttachment = function(_, optic) return optic end,
+	GetCotzAttachmentMagnification = function() return 1 end,
+	ApplyCotzSightView = function() end,
+	addStatModifiers = function() end,
+	checkAttachmentDependency = function() end,
+	updateAttachmentPositions = function() end,
+	recalculateStats = function() end,
+	resetAimToIronsights = function() end,
+}, {__index = weapon})
+sightWeapon:setupReticleColors()
+local customTint = Color(100, 255, 100)
+sightWeapon.SightColors[romeo8.name].color = customTint
+assert(sightWeapon:_attach(1, 1))
+sightWeapon.reticleFunc(sightWeapon)
+assert(spriteColor.r == customTint.r and spriteColor.g == customTint.g and spriteColor.b == customTint.b,
+	"Romeo8 should render with the installed attachment's chosen color")
+assert(spriteColor.a < 255 and customTint.a == 255, "reticle fade must leave the chosen color intact")
+sightWeapon.SightColors[romeo8.name] = nil
+sightWeapon.reticleFunc(sightWeapon)
+assert(spriteColor.r == defaultTint.r and spriteColor.g == defaultTint.g and spriteColor.b == defaultTint.b,
+	"a missing color entry should use the default reticle color")
+sightWeapon:resetPostDetach(romeo8, sightWeapon.Attachments[1])
+assert(not sightWeapon.reticleAttachmentName and not sightWeapon.reticleFunc, "detach must clear the active reticle")
 
 local view
 local targetDepth, clipping = 0, false
@@ -155,7 +208,6 @@ local calibratedScopes = {
 	{"md_schmidt_shortdot", "SchmidtShortDotAxisAlign", {right = 180, up = 180, forward = 180}},
 	{"md_gamma_posp", "GammaPospAxisAlign", {right = 0, up = 0, forward = 6}},
 }
-Color = function(...) return {...} end
 surface.DrawRect = function() end
 for _, case in ipairs(calibratedScopes) do
 	local id, field, align = table.unpack(case)

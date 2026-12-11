@@ -1023,6 +1023,7 @@ local RETICLE_TEXTURE_OFFSETS = {
 }
 local RETICLE_DISTANCE = 100
 local RETICLE_FADE = 0.13
+local reticleSpriteColor = Color(255, 255, 255)
 -- Source's MATERIAL_VAR_IGNOREZ material flag; Garry's Mod does not expose it as a global.
 local MATERIAL_FLAG_IGNOREZ = 32768
 local depthFreeReticles = {}
@@ -1052,13 +1053,22 @@ function SWEP:DrawCotzReticleSprite(attachment, aimPos, aimAng, pattern)
 	local offset = RETICLE_TEXTURE_OFFSETS[pattern]
 	local position = EyePos() + direction * RETICLE_DISTANCE
 		- angles:Right() * (offset[1] * size) + angles:Up() * (offset[2] * size)
-	local color = self:getSightColor(attachment.name)
+	-- Shared sight IDs reuse draw callbacks that still carry the source attachment.
+	local tint = self:getSightColor(self.reticleAttachmentName or attachment.name)
+	if not tint then
+		local colorType = CustomizableWeaponry.colorableParts.COLOR_TYPE_SIGHT
+		tint = CustomizableWeaponry.colorableParts.defaultColors[colorType].color
+	end
+
 	local distance = math.min(math.abs(difference - 1) * math.sqrt(2), RETICLE_FADE)
-	color.a = (1 - distance / RETICLE_FADE) * 255
+	reticleSpriteColor.r = tint.r
+	reticleSpriteColor.g = tint.g
+	reticleSpriteColor.b = tint.b
+	reticleSpriteColor.a = (1 - distance / RETICLE_FADE) * 255
 
 	render.SetMaterial(getDepthFreeReticle(attachment))
-	render.DrawSprite(position, size, size, color)
-	render.DrawSprite(position, size, size, color)
+	render.DrawSprite(position, size, size, reticleSpriteColor)
+	render.DrawSprite(position, size, size, reticleSpriteColor)
 end
 
 function SWEP:getDifferenceToAimPos(pos, ang, vertDependance, horDependance, dependMod)
