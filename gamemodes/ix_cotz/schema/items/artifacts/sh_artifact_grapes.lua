@@ -20,7 +20,8 @@ ITEM.functions.use = {
     sound = "physics/metal/chain_impact_soft2.wav",
     OnRun = function(item)
     	local player = item.player
-        if ( (item:GetData("cooldown",0) < os.time()) and player:IsOnGround() ) then
+    	local char = item.player:GetCharacter()
+        if ( (item:GetData("cooldown",0) < os.time()) and item.player:IsOnGround() ) then
         	local iterator = 0
         	local pos = player:GetPos()
 
@@ -28,12 +29,13 @@ ITEM.functions.use = {
         	if player:IsStuck() then player:SetPos(pos) end
         	player:SetVelocity( player:EyeAngles():Forward()*Vector(item.leapHorizontalSpeed,item.leapHorizontalSpeed,0) + Vector(0,0,item.leapVerticalSpeed) - player:GetVelocity())
         	item:SetData("cooldown", os.time() + item.useCooldown )
+        	char:SetData("jumppos", pos)
         end
 
         return false
     end,
     OnCanRun = function(item)
-        return !IsValid(item.entity) and item:GetData("cooldown",0) < os.time() and item.invID == item.player:GetCharacter():GetInventory():GetID()
+        return !IsValid(item.entity) and item.player:IsOnGround() and item:GetData("cooldown",0) < os.time() and item.invID == item.player:GetCharacter():GetInventory():GetID()
     end
 }
 
