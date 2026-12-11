@@ -73,6 +73,7 @@ if SERVER then
 		if nextHealTime > CurTime() then
 			return
 		end
+		local recipients = {}
 		for _, entity in pairs(self.healingEntities) do
 			if not IsValid(entity) then
 				table.RemoveByValue(self.healingEntities, entity)
@@ -80,7 +81,8 @@ if SERVER then
 			end
 
 			local radius = ix.config.Get("regenHealRadius", 256)
-			if entity:GetClass() == "ix_vendor_adv" then
+			local protectRadiation = entity:GetClass() == "ix_vendor_adv"
+			if protectRadiation then
 				radius = ix.config.Get(
 					"regenHealRadiusVendorMult",
 					ix.config.Get("regenHealRadius", 256) * VENDOR_RADIUS_MULTIPLIER
@@ -92,16 +94,19 @@ if SERVER then
 					continue
 				end
 
-				self:RegeneratePlayer(client, entity:GetClass() == "ix_vendor_adv")
+				recipients[client] = recipients[client] or protectRadiation
 			end
 		end
 
 		for _, client in player.Iterator() do
 			if client:Alive() and client:GetCharacter() and hook.Run("IsPlayerInSafeZone", client) then
-				self:RegeneratePlayer(client, true)
+				recipients[client] = true
 			end
 		end
 
+		for client, protectRadiation in pairs(recipients) do
+			self:RegeneratePlayer(client, protectRadiation)
+		end
 		nextHealTime = CurTime() + ix.config.Get("regenHealInterval", 8)
 	end
 end

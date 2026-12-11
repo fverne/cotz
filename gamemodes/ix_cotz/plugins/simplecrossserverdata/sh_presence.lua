@@ -33,41 +33,100 @@ function ix.crossserver.GetPresenceText(info, fresh, localPlayer)
 end
 
 if (CLIENT) then
-	local pending
+	local FRESHNESS_SECONDS = 15
+	local ECONOMY_REFRESH = 5
+	local pending, resetRoster
+	local economy, nextEconomyRequest
+
+	local function readRecord(id)
+		local record = {characterID = id}
+		record.profile = util.JSONToTable(net.ReadString()) or {}
+		record.name = net.ReadString()
+		record.pdaavatar = net.ReadString()
+		record.state = net.ReadString()
+		record.map = net.ReadString()
+		record.destination = net.ReadString()
+		record.squadID = net.ReadString()
+		record.squadName = net.ReadString()
+		record.steamID64 = net.ReadString()
+		record.steamName = net.ReadString()
+		record.squadColor = Color(net.ReadUInt(8), net.ReadUInt(8), net.ReadUInt(8))
+		if record.squadID == "" or record.squadID == "NULL" then
+			record.squadColor = PRESENCE_COLORS.unavailable
+		end
+
+		return record
+	end
+
 	net.Receive("cotz/crossserver/roster", function()
 		local changed = net.ReadBool()
 		if (not changed) then ix.crossserver.rosterFresh = CurTime() return end
-		if (net.ReadBool()) then pending = {} end
+		local first = net.ReadBool()
 		local finished = net.ReadBool()
+		local reset = net.ReadBool()
+		if first then
+			pending = {}
+			resetRoster = reset
+		end
+		if not pending then return end
+
 		local count = net.ReadUInt(6)
 		for _ = 1, count do
-			local record = {characterID = net.ReadUInt(32)}
-			record.profile = util.JSONToTable(net.ReadString()) or {}
-			record.name = net.ReadString()
-			record.pdaavatar = net.ReadString()
-			record.state = net.ReadString()
-			record.map = net.ReadString()
-			record.destination = net.ReadString()
-			record.squadID = net.ReadString()
-			record.squadName = net.ReadString()
-			record.steamID64 = net.ReadString()
-			record.steamName = net.ReadString()
-			record.squadColor = Color(net.ReadUInt(8), net.ReadUInt(8), net.ReadUInt(8))
-			if record.squadID == "" or record.squadID == "NULL" then
-				record.squadColor = PRESENCE_COLORS.unavailable
+			local id = net.ReadUInt(32)
+			if net.ReadBool() then
+				pending[id] = false
+			else
+				pending[id] = readRecord(id)
 			end
-			if (pending) then pending[record.characterID] = record end
 		end
-		if (finished and pending) then
-			ix.crossserver.roster = pending
+		if finished then
+			local roster = not resetRoster and ix.crossserver.roster or {}
+			for id, record in pairs(pending) do roster[id] = record or nil end
+			ix.crossserver.roster = roster
 			ix.crossserver.rosterFresh = CurTime()
 			pending = nil
 		end
 	end)
 
+	net.Receive("cotz/crossserver/dossier-economy", function()
+		local client = LocalPlayer()
+		if not economy or not IsValid(client) or not client:IsAdmin()
+			or client:GetCharacter() ~= economy.character then return end
+
+		local requesterID = net.ReadUInt(32)
+		local targetID = net.ReadUInt(32)
+		if requesterID ~= economy.character:GetID() or targetID ~= economy.target then return end
+
+		economy.summary = util.JSONToTable(net.ReadString())
+		economy.received = CurTime()
+	end)
+
+	function ix.crossserver.GetDossierEconomy(id)
+		local client = LocalPlayer()
+		local character = id and IsValid(client) and client:GetCharacter()
+		if not character or not client:IsAdmin() then
+			economy = nil
+			return
+		end
+		if not economy or economy.character ~= character or economy.target ~= id then
+			economy = {character = character, target = id}
+		end
+
+		local now = CurTime()
+		if (economy.nextRefresh or 0) <= now and (nextEconomyRequest or 0) <= now then
+			economy.nextRefresh = now + ECONOMY_REFRESH
+			nextEconomyRequest = now + 0.5
+			net.Start("cotz/crossserver/dossier-economy")
+			net.WriteUInt(id, 32)
+			net.SendToServer()
+		end
+
+		if economy.received and now - economy.received < FRESHNESS_SECONDS then return economy.summary end
+	end
+
 	function ix.crossserver.GetScoreboardRoster(localOnly)
 		local records = {}
-		local fresh = ix.crossserver.rosterFresh ~= nil and CurTime() - ix.crossserver.rosterFresh < 15
+		local fresh = ix.crossserver.rosterFresh ~= nil and CurTime() - ix.crossserver.rosterFresh < FRESHNESS_SECONDS
 		for id, info in pairs(ix.crossserver.roster or {}) do
 			if (not localOnly or (fresh and info.map == game.GetMap())) then
 				local record = table.Copy(info)
@@ -94,9 +153,7 @@ if (CLIENT) then
 							character.GetProgression and character:GetProgression())
 					end
 					records[id] = {
-						profile = {reputation = client:getReputation(),
-							leaderboardStats = stats,
-							economyStats = previous and previous.profile and previous.profile.economyStats},
+						profile = {reputation = client:getReputation(), leaderboardStats = stats},
 						characterID = id, player = client, name = character:GetName(), steamID64 = client:SteamID64(),
 						steamName = client:SteamName(),
 						pdaavatar = character:GetPdaavatar(), map = game.GetMap(), fresh = true,
@@ -125,13 +182,11 @@ if (CLIENT) then
 		local character = LocalPlayer():GetCharacter()
 		local access = ix.townNPCs and ix.townNPCs:GetNetworkAccess(character)
 		for id, record in pairs(records) do
-			local economy = LocalPlayer():IsAdmin() and record.profile and record.profile.economyStats or nil
 			if ix.townNPCs then
 				records[id] = ix.townNPCs:FilterNetworkRecord(character, record, access)
 			end
 			if records[id] then
 				records[id].profile = records[id].profile or {}
-				records[id].profile.economyStats = economy
 			end
 		end
 

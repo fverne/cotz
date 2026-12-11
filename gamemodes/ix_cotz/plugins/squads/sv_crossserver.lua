@@ -362,17 +362,21 @@ function ix.squad.cross.RefreshSquads()
 					end
 					local signature = util.TableToJSON(squad:CollectData())
 					ix.squad.cross.signatures = ix.squad.cross.signatures or {}
-					if (ix.squad.cross.signatures[id] ~= signature) then
+					local changed = ix.squad.cross.signatures[id] ~= signature
+					if changed then
 						ix.squad.cross.signatures[id] = signature
 						squad:Sync(nil, true)
 					end
-					for _, client in ipairs(squad:GetReceivers()) do
+					local receivers = squad:GetReceivers()
+					if #receivers > 0 then
 						net.Start("cotz/squads/presence-fresh")
-							net.WriteString(id)
-						net.Send(client)
-						if (client.ixSquadSnapshot ~= signature) then
+						net.WriteString(id)
+						net.Send(receivers)
+					end
+					for _, client in ipairs(receivers) do
+						if client.ixSquadSnapshot ~= signature then
 							client.ixSquadSnapshot = signature
-							squad:Sync(client, true)
+							if not changed then squad:Sync(client, true) end
 						end
 					end
 				end

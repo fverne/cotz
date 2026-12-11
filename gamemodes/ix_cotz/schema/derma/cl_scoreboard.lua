@@ -487,11 +487,18 @@ function PANEL:Init()
 	self.rows = {}
 end
 
+local function getDossierEconomy(id)
+	if not ix.crossserver or not ix.crossserver.GetDossierEconomy then return end
+	if id and IsValid(ix.gui.menu) and ix.gui.menu:GetActiveTab() ~= "STALKERnet" then id = nil end
+
+	return ix.crossserver.GetDossierEconomy(id)
+end
+
 function PANEL:SelectRecord(record)
 	self.selected = record.characterID
 	self.portrait:SetImage(record.pdaavatar or "vgui/icons/face_31.png")
 	local stats = record.profile.leaderboardStats or {}
-	local economy = record.profile.economyStats
+	local economy = getDossierEconomy(not record.awaitingCharacter and record.characterID or nil)
 	local showEconomy = LocalPlayer():IsAdmin() and not record.awaitingCharacter and economy ~= nil
 	self.economySection:SetVisible(showEconomy)
 	self.economyNote:SetText(economy and economy.startedAt
@@ -551,6 +558,10 @@ function PANEL:SelectRecord(record)
 	end
 end
 
+function PANEL:OnRemove()
+	getDossierEconomy()
+end
+
 function PANEL:PerformLayout(width, height)
 	local scale = math.Clamp(math.min(ScrW() / 1920, ScrH() / 1080), 0.75, 2)
 	if self.fontScale ~= scale then
@@ -604,6 +615,7 @@ function PANEL:Think()
 		self.selected = character and character:GetID()
 	end
 	if not character then
+		getDossierEconomy()
 		for id, row in pairs(self.rows) do row:Remove() self.rows[id] = nil end
 		self.portrait:SetImage("vgui/icons/face_31.png")
 		self.details:SetText("Select a stalker")
@@ -714,6 +726,7 @@ function PANEL:Think()
 		self:SelectRecord(ownRecord)
 	elseif self.selected and not present[self.selected] then
 		self.selected = nil
+		getDossierEconomy()
 		self.portrait:SetImage("vgui/icons/face_31.png")
 		self.details:SetText("Select a stalker")
 		self.steamName:SetText("")

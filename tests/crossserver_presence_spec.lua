@@ -16,15 +16,26 @@ local function copy(value)
 	return result
 end
 table.Copy = copy
-local packets, packet, receiver = {}, nil, nil
+local packets, packet, client = {}, nil, nil
+local clientReceivers, serverReceivers = {}, {}
 local recipients = {}
+function IsValid(value) return type(value) == "table" end
+function LocalPlayer() return client end
 net = {
-	Start = function() packet = {} end,
+	Start = function(name) packet = {name = name} end,
 	Send = function(client)
 		packets[#packets + 1] = packet
 		recipients[packet] = client
 	end,
-	Receive = function(_, callback) receiver = callback end,
+	Receive = function(name, callback)
+		local receivers = SERVER and serverReceivers or clientReceivers
+		receivers[name] = callback
+	end,
+	SendToServer = function()
+		local request = packet
+		net.ReadUInt = function() return request[1] end
+		serverReceivers[request.name](32, client)
+	end,
 }
 local function write(value) packet[#packet + 1] = value end
 net.WriteBool, net.WriteString = write, write
@@ -57,7 +68,7 @@ local character = {
 	GetProgression = function() return liveProgression end,
 }
 local admin = false
-local client = {GetCharacter = function() return character end, IsAdmin = function() return admin end}
+client = {GetCharacter = function() return character end, IsAdmin = function() return admin end}
 player = {GetHumans = function() return {client} end}
 string.ToColor = function() return Color(105, 139, 87) end
 ix = {config = {Add = function() end, Get = function(_, default) return default end}}
@@ -82,14 +93,14 @@ ix.townNPCs = {contacts = {test = {name = "Tester", progression = {{id = "one"}}
 rows[1].progression = encode({lines = {["test/one"] = {completed = true}}})
 ix.crossserver.PublishRoster(rows)
 check(#packets == 3, "large rosters use bounded typed network chunks")
-check(packets[1][4] == 32 and packets[3][4] == 6, "chunk record counts match the payload")
+check(packets[1][5] == 32 and packets[3][5] == 6, "chunk record counts match the payload")
 SERVER, CLIENT = false, true
 dofile(root .. "sh_presence.lua")
 local function receive(values)
 	local index = 0
 	local function read() index = index + 1 return values[index] end
 	net.ReadBool, net.ReadUInt, net.ReadString = read, read, read
-	receiver()
+	clientReceivers[values.name]()
 	check(index == #values, "client consumes exactly the typed packet payload")
 end
 receive(packets[1])
@@ -120,14 +131,17 @@ check(ix.crossserver.rosterFresh == now, "freshness acknowledgements refresh the
 packets = {}
 liveData.leaderboardStats.tasksCompleted = 16
 ix.crossserver.PublishRoster(rows)
-check(#packets == 3 and packets[1][1] == true, "unsaved counter changes publish a replacement snapshot")
+check(#packets == 1 and packets[1][5] == 1 and not packets[1][4], "unsaved changes send only the changed row")
 for _, values in ipairs(packets) do receive(values) end
 check(ix.crossserver.roster[70].profile.leaderboardStats.tasksCompleted == 16,
 	"updated live totals survive the roster round trip")
 packets = {}
 ix.crossserver.PublishRoster({})
-receive(packets[1])
-check(next(ix.crossserver.roster) == nil, "empty snapshots clear disconnected and expired characters")
+for index, values in ipairs(packets) do
+	receive(values)
+	if index < #packets then check(ix.crossserver.roster[70], "incomplete removals leave the roster intact") end
+end
+check(next(ix.crossserver.roster) == nil, "removal deltas clear disconnected and expired characters")
 check(ix.crossserver.GetPresenceText({state = "offline"}, true) == "OFFLINE", "shared labels include offline")
 check(
 	ix.crossserver.GetPresenceText({state = "unknown"}, true) == "STATUS UNAVAILABLE",
@@ -150,7 +164,7 @@ check(ix.crossserver.GetPresenceColor({state = "online"}, true, false).g == 140,
 check(ix.crossserver.GetPresenceColor({state = "online"}, false, false).r == 116,
 	"stale presence stays muted")
 
--- Admin profiles must never contaminate a later ordinary recipient's public snapshot.
+-- Private summaries are requested for one visible character and stay out of public snapshots.
 liveData.economyStats = {progressionEarned = 500, ammoSpent = 120, startedAt = 123}
 rows[1].profile = encode({economyStats = {vendorEarned = 900, repairSpent = 100}})
 rows[1].money = "432"
@@ -162,38 +176,37 @@ ix.crossserver.PublishRoster(rows)
 for _, values in ipairs(packets) do
 	if recipients[values] == client then receive(values) end
 end
-check(ix.crossserver.roster[70].profile.economyStats.cash == 765
-	and ix.crossserver.roster[70].profile.economyStats.progressionEarned == 500,
-	"administrators receive live cash and unsaved economy counters")
-check(ix.crossserver.roster[1].profile.economyStats.cash == 432
-	and ix.crossserver.roster[1].profile.economyStats.vendorEarned == 900,
-	"remote admin totals come from saved character data and money")
-for _, values in ipairs(packets) do
-	if recipients[values] == observer then receive(values) end
-end
 for _, record in pairs(ix.crossserver.roster) do
-	check(record.profile.economyStats == nil, "ordinary recipients receive no private economy payload")
+	check(record.profile.economyStats == nil, "even an admin's public roster contains no economy summaries")
 end
+
+local function requestEconomy(id)
+	packets = {}
+	ix.crossserver.GetDossierEconomy(id)
+	if #packets ~= 1 then return nil end
+	check(recipients[packets[1]] == client, "the selected summary goes only to the requesting admin")
+	receive(packets[1])
+	return ix.crossserver.GetDossierEconomy(id)
+end
+
+local summary = requestEconomy(70)
+check(summary and summary.cash == 765 and summary.progressionEarned == 500,
+	"administrators can request live local economy counters")
+now = now + 1
+summary = requestEconomy(1)
+check(summary and summary.cash == 432 and summary.vendorEarned == 900,
+	"remote economy uses the saved money and counters")
+now = now + 1
+check(not requestEconomy(75) and #packets == 0, "characters outside the visible roster cannot be requested")
 admin = false
-packets = {}
-ix.crossserver.PublishRoster(rows)
-check(packets[1][1] == true, "revoking administrator access replaces the private snapshot")
-for _, values in ipairs(packets) do
-	if recipients[values] == client then receive(values) end
-end
-check(ix.crossserver.roster[70].profile.economyStats == nil, "demotion clears cached admin totals")
+check(not ix.crossserver.GetDossierEconomy(1), "demotion discards cached admin totals")
+net.ReadUInt = function() return 1 end
+serverReceivers["cotz/crossserver/dossier-economy"](32, observer)
+check(#packets == 0, "ordinary clients cannot request private totals directly")
 ix.townNPCs = nil
 admin = true
-packets = {}
+now = now + 1
 ix.crossserver.PublishRoster(rows)
-for _, values in ipairs(packets) do
-	if recipients[values] == client then receive(values) end
-end
-check(ix.crossserver.roster[70].profile.economyStats.cash == 765,
-	"admin reporting also works without town progression filtering")
-for _, values in ipairs(packets) do
-	if recipients[values] == observer then receive(values) end
-end
-check(ix.crossserver.roster[70].profile.economyStats == nil,
-	"disabling town progression cannot expose economy counters to ordinary recipients")
+summary = requestEconomy(70)
+check(summary and summary.cash == 765, "admin reporting also works without town progression filtering")
 print("cross-server presence: " .. checks .. " checks passed")

@@ -125,7 +125,8 @@ player = {GetAll = function() return clients end, GetHumans = function() return 
 hook = {Add = function() end, Run = function(name, client)
 	if (name == "ShouldShowPlayerOnScoreboard" and client.hidden) then return false end
 end}
-net = {Receive = function() end}
+local netReceivers = {}
+net = {Receive = function(name, callback) netReceivers[name] = callback end}
 ix = {
 	gui = {}, option = {Add = function() end}, type = {},
 	cotzUI = {GetScale = function()
@@ -337,15 +338,26 @@ check(otherRecord.player == first and otherRecord.name == first.character:GetNam
 	"public statistics merge with the current local identity and actions")
 local privateProfile = {cash = 400, repairSpent = 30, ammoSpent = 15, startedAt = 123,
 	topFood = {{name = "Bread", amount = 4}}, topSales = {{name = "Artifacts", amount = 800}}}
-ix.crossserver.roster[first.character:GetID()].profile.economyStats = privateProfile
+local requestName, requestedID
+net.Start = function(name) requestName = name end
+net.WriteUInt = function(id) requestedID = id end
+net.SendToServer = function() end
 localClient.admin = true
 local adminRecord = ix.crossserver.GetScoreboardRoster(false)[first.character:GetID()]
+scoreboard:SelectRecord(adminRecord)
+check(requestName == "cotz/crossserver/dossier-economy" and requestedID == first.character:GetID(),
+	"the administrator's selected dossier requests its economy summary")
+local responseIDs = {localClient.character:GetID(), requestedID}
+net.ReadUInt = function() return table.remove(responseIDs, 1) end
+net.ReadString = function() return "economy summary" end
+util.JSONToTable = function() return privateProfile end
+netReceivers[requestName]()
 scoreboard:SelectRecord(adminRecord)
 check(scoreboard.economySection.visible and scoreboard.economySection.margin[2] >= 24,
 	"administrator economy has a clear spacer after public statistics")
 check(scoreboard.economyFields.repairSpent.value.text == "30 RU"
 	and scoreboard.economyFields.ammoSpent.value.text == "15 RU",
-	"local identity merging and town filtering preserve admin economy values")
+	"the selected dossier displays its requested economy values")
 check(scoreboard.economyFields.topFood.value.text == "1. Bread · 4 servings"
 	and scoreboard.economyFields.topSales.value.text == "1. Artifacts · 800 RU",
 	"admin rankings display names, serving counts and category cash payouts")
@@ -354,7 +366,7 @@ scoreboard:SelectRecord(adminRecord)
 check(not scoreboard.economySection.visible and not scoreboard.economyFields.cash.card.visible,
 	"ordinary viewers cannot display even a previously selected admin record")
 check(ix.crossserver.GetScoreboardRoster(false)[first.character:GetID()].profile.economyStats == nil,
-	"demoted clients strip cached private profiles when rebuilding the roster")
+	"the public roster carries no economy summaries")
 ix.crossserver.roster[first.character:GetID()].profile.leaderboardStats.tasksCompleted = 9
 clock = clock + 1
 scoreboard:Think()

@@ -28,6 +28,8 @@ normal Helix character saves cannot overwrite a remote kick, promotion, or disba
 online map, travelling destination, offline and unavailable states for remote members. Updates normally
 propagate within five seconds; crashed sessions expire after 45 seconds. Nearby invitations persist
 across travel and remain available through **Accept invite**.
+On a changed squad roster, local members receive one full update each. Newly loaded members also
+receive an initial copy, and successful polls send a small presence acknowledgement.
 
 `squadID` is now public character metadata. The new public `squadName` variable is display-only,
 with no database column; synchronization derives it from the authoritative squad record. It updates

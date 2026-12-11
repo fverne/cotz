@@ -31,7 +31,6 @@ function PLUGIN:ClearBuffs(client)
 		client:RemoveBuff(name, data[2])
 	end
 
-	client:SetNetVar("buffs", {})
 	client.cotzBuffCharacter = nil
 	client.cotzClottingTime = nil
 	client.cotzClottingCharacter = nil

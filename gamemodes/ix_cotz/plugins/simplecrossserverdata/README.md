@@ -58,9 +58,11 @@ reader and writer together on every map. No database migration is required.
 The dossier card shows the account's Steam name in parentheses below the character name. Local
 entities report it with `SteamName()`; remote rows left-join Helix's saved `ix_players.steam_name`.
 
-Snapshots are polled every five seconds, sent only when changed or needed by a newly loaded character,
-and split into typed chunks of at most 32 records. Clients replace the roster atomically after the
-last chunk; unchanged reads send only a freshness acknowledgement. Failed reads retain cached data.
+The roster is polled every five seconds. Newly loaded characters receive an initial snapshot.
+Subsequent polls send added and changed rows and the IDs of removed rows. Unchanged reads send a
+freshness acknowledgement. The client applies each batch after receiving its final chunk. Chunks
+carry up to 32 entries. Failed reads retain cached data. Deploy the matching reader and writer
+together on every map and reconnect clients when updating the roster format.
 
 Run from the repository root:
 
@@ -125,10 +127,11 @@ Existing characters start with zero history; public task earnings retain their e
 
 `schema/libs/sh_economystats.lua` owns the field list, recording and summary API. Persistent
 `economyStats` character data is written with replication suppressed and excluded from initial owner
-sync. The server attaches only whitelisted summaries to administrator roster snapshots, after public
-filtering. Ordinary players receive none of these totals, including their own. Permission changes
-replace snapshots; the client also hides/strips cached administrator data after demotion.
-Local snapshots use live cash/counters; remote values use the existing character save/poll cadence.
+sync. The open STALKERnet dossier requests an economy summary for its selected character every five
+seconds. The server limits requests and checks the caller's current admin status and roster access.
+The client discards cached results on selection changes, character switches, or demotion.
+Local summaries use cash and counters from the latest roster poll. Remote values follow the existing
+character save and roster poll cadence.
 No SQL migration, reset or first-time setup is needed. Deploy matching code to all map servers.
 
 Run `luatex --luaonly tests/economy_stats_spec.lua`, `tests/character_sync_spec.lua`,

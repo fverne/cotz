@@ -9,6 +9,7 @@ local QUERY_TIMEOUT = 15
 local boot = util.SHA256(game.GetIPAddress() .. SysTime() .. math.random())
 local serial = 0
 util.AddNetworkString("cotz/crossserver/roster")
+util.AddNetworkString("cotz/crossserver/dossier-economy")
 
 ix.config.Add("crossServerPresence", true, "Share character presence across servers using the schema database.", nil, {
 	category = "Cross Server",
@@ -189,9 +190,13 @@ end
 
 local SNAPSHOT_CHUNK = 32
 local ROSTER_STRINGS = {"name", "pdaavatar", "state", "map", "destination", "squadID", "squadName", "steamID64", "steamName"}
+local economyRecords = {}
 
 local function writeRecord(record)
 	net.WriteUInt(record.characterID, 32)
+	net.WriteBool(record.removed == true)
+	if record.removed then return end
+
 	net.WriteString(type(record.profile) == "table" and util.TableToJSON(record.profile) or record.profile or "{}")
 	for _, key in ipairs(ROSTER_STRINGS) do net.WriteString(record[key]) end
 	net.WriteUInt(record.squadColor.r, 8)
@@ -199,18 +204,48 @@ local function writeRecord(record)
 	net.WriteUInt(record.squadColor.b, 8)
 end
 
-local function sendSnapshot(client, records)
+local function sendRoster(client, records, reset)
+	if not reset and #records == 0 then
+		net.Start("cotz/crossserver/roster")
+		net.WriteBool(false)
+		net.Send(client)
+		return
+	end
+
 	for offset = 1, math.max(#records, 1), SNAPSHOT_CHUNK do
 		local last = math.min(offset + SNAPSHOT_CHUNK - 1, #records)
 		net.Start("cotz/crossserver/roster")
 		net.WriteBool(true)
 		net.WriteBool(offset == 1)
 		net.WriteBool(last == #records)
+		net.WriteBool(reset and offset == 1)
 		net.WriteUInt(math.max(last - offset + 1, 0), 6)
 		for index = offset, last do writeRecord(records[index]) end
 		net.Send(client)
 	end
 end
+
+net.Receive("cotz/crossserver/dossier-economy", function(_, client)
+	if not IsValid(client) or not client:IsAdmin() or not ix.crossserver.Enabled() then return end
+	local character = client:GetCharacter()
+	local snapshot = client.ixPresenceSnapshot
+	if not character or type(snapshot) ~= "table" then return end
+
+	local now = CurTime()
+	if (client.ixNextDossierEconomy or 0) > now then return end
+	client.ixNextDossierEconomy = now + 0.25
+
+	local id = net.ReadUInt(32)
+	local record = snapshot[id] and economyRecords[id]
+	if not record then return end
+	local summary = ix.economyStats.GetSummary(record.data, record.cash)
+
+	net.Start("cotz/crossserver/dossier-economy")
+	net.WriteUInt(character:GetID(), 32)
+	net.WriteUInt(id, 32)
+	net.WriteString(util.TableToJSON(summary) or "{}")
+	net.Send(client)
+end)
 
 function ix.crossserver.PublishRoster(rows)
 	local clients = player.GetHumans()
@@ -220,17 +255,20 @@ function ix.crossserver.PublishRoster(rows)
 		if character then characters[character:GetID()] = character end
 	end
 	local records = {}
-	local economyProfiles = {}
+	economyRecords = {}
 	for _, row in ipairs(rows) do
 		local characterID = tonumber(row.character_id)
 		local character = characters[characterID]
 		local data = character and character:GetData() or util.JSONToTable(row.profile or "{}") or {}
 		local progression = character and character.GetProgression and character:GetProgression()
 			or (row.progression and util.JSONToTable(row.progression))
-		economyProfiles[characterID] = ix.economyStats.GetSummary(data, character and character:GetMoney() or row.money)
+		economyRecords[characterID] = {
+			data = {economyStats = data.economyStats},
+			cash = character and character:GetMoney() or row.money,
+		}
 		records[#records + 1] = {
-			profile = util.TableToJSON({leaderboardStats = ix.jobs.GetLeaderboardStats(data, progression),
-				reputation = tonumber(row.reputation) or 0}),
+			profile = {leaderboardStats = ix.jobs.GetLeaderboardStats(data, progression),
+				reputation = tonumber(row.reputation) or 0},
 			characterID = characterID, name = row.name or "",
 			steamID64 = row.steamID64 or "",
 			steamName = row.steamName and row.steamName ~= "NULL" and row.steamName or "",
@@ -245,37 +283,27 @@ function ix.crossserver.PublishRoster(rows)
 	end
 	for _, client in ipairs(clients) do
 		local character = client:GetCharacter()
-		if (character) then
-			local visible = {}
+		if not character then
+			client.ixPresenceSnapshot = nil
+		else
+			local previous = type(client.ixPresenceSnapshot) == "table" and client.ixPresenceSnapshot
+			local visible, changes = {}, {}
 			local access = ix.townNPCs and ix.townNPCs:GetNetworkAccess(character)
 			for _, record in ipairs(records) do
-				local filtered
-				if ix.townNPCs then
-					filtered = ix.townNPCs:FilterNetworkRecord(character, record, access)
-				else
-					filtered = table.Copy(record)
-				end
+				local filtered = record
+				if ix.townNPCs then filtered = ix.townNPCs:FilterNetworkRecord(character, record, access) end
 				if filtered then
-					-- Attach private totals after public entitlement filtering, separately for each receiver.
-					if client:IsAdmin() then
-						filtered = table.Copy(filtered)
-						local profile = filtered.profile
-						if type(profile) == "string" then profile = util.JSONToTable(profile) or {} end
-						filtered.profile = profile
-						profile.economyStats = economyProfiles[record.characterID]
-					end
-					visible[#visible + 1] = filtered
+					local id = record.characterID
+					local signature = util.TableToJSON(filtered)
+					visible[id] = signature
+					if not previous or previous[id] ~= signature then changes[#changes + 1] = filtered end
 				end
 			end
-			local signature = util.TableToJSON(visible)
-			if (client.ixPresenceSnapshot ~= signature) then
-				sendSnapshot(client, visible)
-				client.ixPresenceSnapshot = signature
-			else
-				net.Start("cotz/crossserver/roster")
-				net.WriteBool(false)
-				net.Send(client)
+			for id in pairs(previous or {}) do
+				if not visible[id] then changes[#changes + 1] = {characterID = id, removed = true} end
 			end
+			sendRoster(client, changes, not previous)
+			client.ixPresenceSnapshot = visible
 		end
 	end
 end

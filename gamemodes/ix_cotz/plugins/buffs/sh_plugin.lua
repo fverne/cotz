@@ -5,6 +5,11 @@ PLUGIN.desc = "Sometimes, You get sick or high. DrunkyBlur by Spy."
 PLUGIN.buffs = {}
 
 local playerMeta = FindMetaTable("Player")
+local PASSIVE_BUFF_VAR = "cotzPassiveBuffs"
+local PASSIVE_BUFF_FLAGS = {
+	buff_passivehealthregen = 1,
+	buff_townradprotect = 2,
+}
 
 ix.util.Include("sh_buffs.lua")
 ix.util.Include("sh_buffhooks.lua")
@@ -16,18 +21,24 @@ ix.util.Include("cl_hud.lua")
 -- returns table
 -- This function gets one's all buffs.
 function playerMeta:GetBuffs()
-	return self:GetNetVar( "buffs" ) or {}
+	if SERVER then
+		if not self.cotzBuffs then self.cotzBuffs = table.Copy(self:GetNetVar("buffs", {})) end
+		return self.cotzBuffs
+	end
+
+	return self:GetNetVar("buffs", {})
 end
 
 -- player:AddBuff( string [Buff's unique name] )
 -- returns table or boolean( false )
 -- This function allows you handle buffs
 function playerMeta:HasBuff( strBuff )
-	if (self:GetNetVar( "buffs" ) ~= nil) then
-		return ( self:GetNetVar( "buffs" )[ strBuff ] )
-	else
-		return false
+	local flag = PASSIVE_BUFF_FLAGS[strBuff]
+	if CLIENT and flag then
+		return self == LocalPlayer() and bit.band(self:GetLocalVar(PASSIVE_BUFF_VAR, 0), flag) ~= 0
 	end
+
+	return self:GetBuffs()[strBuff]
 end
 
 function PLUGIN:GetBuff( strBuff )
@@ -35,11 +46,46 @@ function PLUGIN:GetBuff( strBuff )
 end
 
 if (SERVER) then
+	local function getPassiveFlags(client)
+		local flags = 0
+		for name, flag in pairs(PASSIVE_BUFF_FLAGS) do
+			if client:HasBuff(name) then flags = flags + flag end
+		end
+
+		return flags
+	end
+
+	local function syncBuff(client, name)
+		if not PASSIVE_BUFF_FLAGS[name] then
+			local publicBuffs = {}
+			for key, data in pairs(client:GetBuffs()) do
+				if not PASSIVE_BUFF_FLAGS[key] then publicBuffs[key] = data end
+			end
+			client:SetNetVar("buffs", publicBuffs)
+			return
+		end
+
+		if client.cotzPassiveBuffSync or getPassiveFlags(client) == client:GetLocalVar(PASSIVE_BUFF_VAR, 0) then
+			return
+		end
+
+		-- An effect can expire and renew during the same tick.
+		client.cotzPassiveBuffSync = true
+		timer.Simple(0, function()
+			if not IsValid(client) then return end
+			client.cotzPassiveBuffSync = nil
+			local flags = getPassiveFlags(client)
+			if flags ~= client:GetLocalVar(PASSIVE_BUFF_VAR, 0) then
+				client:SetLocalVar(PASSIVE_BUFF_VAR, flags)
+			end
+		end)
+	end
+
 	-- player:AddBuff( string [Buff's unique name], integer [Buff's Duration Time], table [Parameters] )
 	-- This function allows you to add some buffs to player.
 	function playerMeta:AddBuff( strBuff, intDuration, parameter ) 
 		if intDuration < 0 then intDuration = 1000000 end
-		local tblBuffs = self:GetNetVar( "buffs" ) or {}
+		local tblBuffs = self:GetBuffs()
 		local tblBuffInfo = PLUGIN.buffs[strBuff]
 		if tblBuffInfo and tblBuffInfo.onbuffed then
 			if self:HasBuff( strBuff ) then
@@ -49,7 +95,7 @@ if (SERVER) then
 		end
 		tblBuffs[ strBuff ] = { CurTime() + intDuration, parameter }
 		hook.Call( "OnBuffed", GAMEMODE, strBuff, intDuration, parameter )
-		self:SetNetVar( "buffs", tblBuffs )
+		syncBuff(self, strBuff)
 	end
 	
 	function playerMeta:RemoveBuff(buffName, parameters)
@@ -65,7 +111,7 @@ if (SERVER) then
 
 		currentBuffs[buffName] = nil
 		hook.Call("OnDebuffed", GAMEMODE, buffName, nil, parameters)
-		self:SetNetVar("buffs", currentBuffs)
+		syncBuff(self, buffName)
 	end
 	
 	-- player:Think( )

@@ -17,6 +17,10 @@ Existing characters need no reset or SQL migration: missing `buffs` data means n
 The separate `bleedingSeverity` save key and its behavior remain compatible. All timed-effect and
 bleeding lifecycle hooks live in `sv_persistence.lua`, included server-side by `sh_plugin.lua`.
 
+The regeneration scan processes each eligible player once per interval, including when town, bedroll,
+and hideout ranges overlap. The server keeps both passive buff timers and sends the healing and
+town radiation protection icon flags only to the affected player when the flags change.
+
 Bleeding is server-authoritative and independent of timed buffs. A successful, nonfatal bullet or slash
 damage event rolls once, using post-mitigation damage: `min(damage / bleedingChanceScale, 1) ^ bleedingChanceExponent`.
 Defaults are scale 100 and exponent 2. Separate pellet events roll separately; combined damage flags roll once.

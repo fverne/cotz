@@ -79,7 +79,7 @@ assert(load(mysqlSource))()
 dofile("gamemodes/ix_cotz/plugins/simplecrossserverdata/sv_mysql.lua")
 player = {GetHumans = function() return humans end}
 hook = {Run = function() end}
-net = {Start = function() end, WriteString = function() end, WriteTable = function() end,
+net = {Receive = function() end, Start = function() end, WriteString = function() end, WriteTable = function() end,
 	Send = function(value) sent[#sent + 1] = value end}
 ix = {squad = {list = {}, legacyLeaders = {}}, char = {cache = {account = {1, 3}, other = {2}}, loaded = {},
 		vars = {squadID = {}, squadOfficer = {}}},
