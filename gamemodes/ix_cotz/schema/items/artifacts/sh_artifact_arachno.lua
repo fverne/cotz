@@ -20,7 +20,7 @@ ITEM.functions.use = {
     sound = "physics/metal/chain_impact_soft2.wav",
     OnRun = function(item)
     	local player = item.player
-    	local char = player:GetCharacter()
+    	local char = item.player:GetCharacter()
         if ( (item:GetData("cooldown",0) < os.time()) and item.player:IsOnGround() ) then
         	local iterator = 0
         	local pos = player:GetPos()

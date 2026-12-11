@@ -21,7 +21,7 @@ ITEM.functions.use = {
     OnRun = function(item)
     	local player = item.player
     	local char = item.player:GetCharacter()
-        if ( (item:GetData("cooldown",0) < os.time()) and player:IsOnGround() ) then
+        if ( (item:GetData("cooldown",0) < os.time()) and item.player:IsOnGround() ) then
         	local iterator = 0
         	local pos = player:GetPos()
 
