@@ -18,7 +18,7 @@ ITEM.canRepair = true
 ITEM.iconCam = {
 	pos = Vector(2.99477, -225.97188, 0.8849),
 	ang = Angle(0, 90, 0),
-	fov = 3.007,
+	fov = 3.102,
 }
 
 ITEM.pacData = {

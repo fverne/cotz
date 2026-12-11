@@ -7,7 +7,7 @@ ITEM.model = "models/cotz/zona/g28/w_g28.mdl"
 
 ITEM.price = 42000
 ITEM.width = 5
-ITEM.height = 1
+ITEM.height = 2
 ITEM.unloadedweight = 4
 ITEM.bulletweight = 0.02533
 
@@ -20,9 +20,9 @@ ITEM.validAttachments = {}
 ITEM.anomalyInventoryAttachments = true
 
 ITEM.iconCam = {
-	pos = Vector(2.75998, -205.7319, 2.50776),
+	pos = Vector(2.76031, -205.7319, 2.50776),
 	ang = Angle(0, 90, 0),
-	fov = 10.705,
+	fov = 10.704,
 }
 
 ITEM.pacData = {

@@ -9,7 +9,7 @@ ITEM.width = 2
 ITEM.height = 1
 ITEM.flatweight = 0.35
 
-ITEM.weaponID = "zona_eft_saiga9"
+ITEM.weaponID = "zona_saiga9"
 ITEM.componentKind = "barrel"
 ITEM.commissionRate = 0.2
 ITEM.recipe = {

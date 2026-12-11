@@ -22,7 +22,7 @@ end
 ITEM.iconCam = {
 	pos = Vector(-0.85706, -205.26081, -0.87638),
 	ang = Angle(0, 90, 0),
-	fov = 7.793,
+	fov = 8.031,
 }
 
 ITEM.pacData = {

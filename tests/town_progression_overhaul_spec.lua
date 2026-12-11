@@ -66,7 +66,7 @@ for item, seller in pairs({makarov = "gasket", mp153 = "haggler", akms = "vesper
 	attachment_kevlar_2 = "suture", attachment_wpn_addon_scope_po4x34 = "beanstalk", detectorveles = "intern"}) do
 	check(ix.townNPCs.canonicalSellers[item] == seller, "the approved specialist owns " .. item)
 end
-for _, item in ipairs({"toz106_m1", "zona_eft_saiga9", "walkman", "cassette_standart",
+for _, item in ipairs({"toz106_m1", "zona_saiga9", "walkman", "cassette_standart",
 	"sharpening_stone", "sharpening_stone_fine"}) do
 	for _, contact in pairs(ix.townNPCs.contacts) do
 		check(not contact.catalogue[item], "deferred or job-awarded item stays outside progression sales")

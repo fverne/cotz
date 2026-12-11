@@ -405,7 +405,7 @@ ix.progression.itemPools = {
 			.. "weights within 2x."
 		),
 		candidates = {
-			{ item = "zona_eft_saiga9" },
+			{ item = "zona_saiga9" },
 			{ item = "sako85varmint" },
 			{ item = "w9422" },
 		},

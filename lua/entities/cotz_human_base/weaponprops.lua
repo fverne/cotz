@@ -64,7 +64,7 @@ ENT.WeaponProps = {
 		hold = "rifle",
 		hand = RIFLE_HAND,
 	},
-	zona_mp18 = {
+	mp18 = {
 		model = "models/flaymi/anomaly/weapons/w_models/wpn_toz34_w.mdl",
 		hold = "rifle",
 		hand = RIFLE_HAND,
@@ -79,7 +79,7 @@ ENT.WeaponProps = {
 		hold = "pistol",
 		hand = PISTOL_HAND,
 	},
-	zona_eft_obrez = {
+	zona_obrez = {
 		model = "models/flaymi/anomaly/weapons/w_models/wpn_mosin_w.mdl",
 		hold = "rifle",
 		hand = RIFLE_HAND,
@@ -89,7 +89,7 @@ ENT.WeaponProps = {
 		hold = "rifle",
 		hand = RIFLE_HAND,
 	},
-	zona_eft_saiga9 = {
+	zona_saiga9 = {
 		model = "models/flaymi/anomaly/weapons/w_models/wpn_vityaz_w.mdl",
 		hold = "rifle",
 		hand = RIFLE_HAND,

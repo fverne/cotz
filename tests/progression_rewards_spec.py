@@ -134,7 +134,7 @@ class ProgressionRewardsSpec(unittest.TestCase):
         self.assertEqual(len({i for p in packages for i in p["items"] if i.startswith("food_can_")}), 8)
 
     def test_deferred_or_job_awarded_items_have_no_sale_route(self):
-        deferred = {"toz106_m1", "zona_eft_saiga9", "walkman", "cassette_standart",
+        deferred = {"toz106_m1", "zona_saiga9", "walkman", "cassette_standart",
                     "sharpening_stone", "sharpening_stone_fine"}
         for contact in self.data["contacts"].values():
             self.assertFalse(deferred.intersection(contact["catalogue"]))

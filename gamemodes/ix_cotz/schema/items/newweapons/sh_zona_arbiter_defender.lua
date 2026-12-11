@@ -6,8 +6,8 @@ ITEM.category = "ZONA Weapons (12 Gauge)"
 ITEM.model = "models/cotz/zona/arbiter_defender/w_arbiter_defender.mdl"
 
 ITEM.price = 10200
-ITEM.width = 6
-ITEM.height = 1
+ITEM.width = 5
+ITEM.height = 2
 ITEM.unloadedweight = 3
 ITEM.bulletweight = 0.045
 

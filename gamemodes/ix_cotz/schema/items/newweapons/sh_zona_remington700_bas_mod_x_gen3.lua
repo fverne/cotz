@@ -7,7 +7,7 @@ ITEM.model = "models/cotz/zona/remington700_bas_mod_x_gen3/w_remington700_bas_mo
 
 ITEM.price = 36000
 ITEM.width = 6
-ITEM.height = 1
+ITEM.height = 2
 ITEM.unloadedweight = 3.7
 ITEM.bulletweight = 0.02533
 

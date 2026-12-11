@@ -59,6 +59,10 @@ local PROFILES = {
 		"md_gamma_kp_sr2",
 	},
 	weapons = {
+		cw_cotz_zona_kiparis_m1 = {family = "fixed"},
+		cw_cotz_zona_kiparis_m2 = {family = "fixed"},
+		cw_cotz_zona_kiparis_m3 = {family = "fixed"},
+		cw_cotz_zona_m1a1paratrooper = {family = "fixed"},
 		cw_akm = {anomalyModel = true, suppressor = "md_pbs1", mount = "dovetail", optics = {"cw_anomaly_1p29"}},
 		cw_an94k = {anomalyModel = true, suppressor = "md_pbs1", mount = "dovetail", optics = {"cw_anomaly_1p29"}},
 		cw_anomaly_ace21_vmrecoil = {suppressor = "md_saker", railOnly = true},

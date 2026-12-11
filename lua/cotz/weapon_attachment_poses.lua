@@ -20,6 +20,10 @@ return {
 		md_tundra9mm = "models/cw2/attachments/9mmsuppressor.mdl",
 	},
 	weapons = {
+		cw_cotz_zona_kiparis_m1 = {bone = "muzzle_mount"},
+		cw_cotz_zona_kiparis_m2 = {bone = "muzzle_mount"},
+		cw_cotz_zona_kiparis_m3 = {bone = "muzzle_mount"},
+		cw_cotz_zona_m1a1paratrooper = {bone = "muzzle_mount"},
 		cw_akm = {
 			bone = "wpn_body",
 			md_rmr = {0.29, 1.271, 6.093, -89.827, 97.941, 8.372, 0.85, 0.85, 0.85, -3.328, -4.469, 1.929},

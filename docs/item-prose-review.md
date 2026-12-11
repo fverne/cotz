@@ -698,7 +698,7 @@ identified the object adequately. “Rewritten” identifies prose changed in th
 | [x] [`mosin`](../gamemodes/ix_cotz/schema/items/newweapons/sh_mosin.lua) | protected | protected |
 | [x] [`mossberg500`](../gamemodes/ix_cotz/schema/items/newweapons/sh_mossberg500.lua) | protected | protected |
 | [x] [`mp153`](../gamemodes/ix_cotz/schema/items/newweapons/sh_mp153.lua) | protected | protected |
-| [x] `mp18` (merged into [`zona_mp18`](../gamemodes/ix_cotz/schema/items/newweapons/sh_zona_mp18.lua), 2026-12-10) | removed | removed |
+| [x] `mp18` (merged into the ZONA item, now [`mp18`](../gamemodes/ix_cotz/schema/items/newweapons/sh_mp18.lua), 2026-12-10) | removed | removed |
 | [x] [`mp27`](../gamemodes/ix_cotz/schema/items/newweapons/sh_mp27.lua) | protected | protected |
 | [x] [`mp34`](../gamemodes/ix_cotz/schema/items/newweapons/sh_mp34.lua) | protected | protected |
 | [x] [`mp40`](../gamemodes/ix_cotz/schema/items/newweapons/sh_mp40.lua) | protected | protected |
@@ -708,7 +708,7 @@ identified the object adequately. “Rewritten” identifies prose changed in th
 | [x] [`mr96`](../gamemodes/ix_cotz/schema/items/newweapons/sh_mr96.lua) | protected | protected |
 | [x] [`nagantrev`](../gamemodes/ix_cotz/schema/items/newweapons/sh_nagantrev.lua) | protected | protected |
 | [x] [`nitro`](../gamemodes/ix_cotz/schema/items/newweapons/sh_nitro.lua) | rewritten (now a .700 Nitro TOZ-34 conversion, 2026-12-10) | rewritten (now a .700 Nitro TOZ-34 conversion, 2026-12-10) |
-| [x] `obrez` (merged into [`zona_eft_obrez`](../gamemodes/ix_cotz/schema/items/newweapons/sh_zona_eft_obrez.lua), 2026-12-10) | removed | removed |
+| [x] `obrez` (merged into [`zona_obrez`](../gamemodes/ix_cotz/schema/items/newweapons/sh_zona_obrez.lua), 2026-12-10) | removed | removed |
 | [x] [`obrezmalfunction`](../gamemodes/ix_cotz/schema/items/newweapons/sh_obrezmalfunction.lua) | protected | protected |
 | [x] [`p90`](../gamemodes/ix_cotz/schema/items/newweapons/sh_p90.lua) | protected | protected |
 | [x] [`p99`](../gamemodes/ix_cotz/schema/items/newweapons/sh_p99.lua) | protected | protected |
@@ -717,12 +717,12 @@ identified the object adequately. “Rewritten” identifies prose changed in th
 | [x] [`pp1901vityaz`](../gamemodes/ix_cotz/schema/items/newweapons/sh_pp1901vityaz.lua) | protected | protected |
 | [x] [`pp2000`](../gamemodes/ix_cotz/schema/items/newweapons/sh_pp2000.lua) | protected | protected |
 | [x] [`ppsh`](../gamemodes/ix_cotz/schema/items/newweapons/sh_ppsh.lua) | protected | protected |
-| [x] `ptrs` (merged into [`zona_m82a2`](../gamemodes/ix_cotz/schema/items/newweapons/sh_zona_m82a2.lua), 2026-12-10) | removed | removed |
+| [x] `ptrs` (merged into [`m82a2`](../gamemodes/ix_cotz/schema/items/newweapons/sh_m82a2.lua), 2026-12-10) | removed | removed |
 | [x] [`rem870ae`](../gamemodes/ix_cotz/schema/items/newweapons/sh_rem870ae.lua) | protected | protected |
 | [x] [`remmsr`](../gamemodes/ix_cotz/schema/items/newweapons/sh_remmsr.lua) | protected | rewritten — missing/placeholder at cutoff |
 | [x] [`rk95`](../gamemodes/ix_cotz/schema/items/newweapons/sh_rk95.lua) | protected | protected |
 | [x] [`rpk`](../gamemodes/ix_cotz/schema/items/newweapons/sh_rpk.lua) | protected | protected |
-| [x] `ruger1022` (merged into [`zona_eft_saiga9`](../gamemodes/ix_cotz/schema/items/newweapons/sh_zona_eft_saiga9.lua), 2026-12-10) | removed | removed |
+| [x] `ruger1022` (merged into [`zona_saiga9`](../gamemodes/ix_cotz/schema/items/newweapons/sh_zona_saiga9.lua), 2026-12-10) | removed | removed |
 | [x] [`rugermini14`](../gamemodes/ix_cotz/schema/items/newweapons/sh_rugermini14.lua) | protected | protected |
 | [x] [`rugermk3`](../gamemodes/ix_cotz/schema/items/newweapons/sh_rugermk3.lua) | protected | protected |
 | [x] [`saiga12`](../gamemodes/ix_cotz/schema/items/newweapons/sh_saiga12.lua) | protected | protected |
@@ -740,8 +740,8 @@ identified the object adequately. “Rewritten” identifies prose changed in th
 | [x] [`stechaps`](../gamemodes/ix_cotz/schema/items/newweapons/sh_stechaps.lua) | protected | protected |
 | [x] [`sten`](../gamemodes/ix_cotz/schema/items/newweapons/sh_sten.lua) | protected | protected |
 | [x] [`sterling`](../gamemodes/ix_cotz/schema/items/newweapons/sh_sterling.lua) | protected | protected |
-| [x] `stoegerdd` (merged into [`zona_mp43_long`](../gamemodes/ix_cotz/schema/items/newweapons/sh_zona_mp43_long.lua), 2026-12-10) | removed | removed |
-| [x] `stoegerddshort` (merged into [`zona_mp43`](../gamemodes/ix_cotz/schema/items/newweapons/sh_zona_mp43.lua), 2026-12-10) | removed | removed |
+| [x] `stoegerdd` (merged into [`mp43_long`](../gamemodes/ix_cotz/schema/items/newweapons/sh_mp43_long.lua), 2026-12-10) | removed | removed |
+| [x] `stoegerddshort` (merged into [`mp43`](../gamemodes/ix_cotz/schema/items/newweapons/sh_mp43.lua), 2026-12-10) | removed | removed |
 | [x] [`striker`](../gamemodes/ix_cotz/schema/items/newweapons/sh_striker.lua) | protected | protected |
 | [x] [`sv98`](../gamemodes/ix_cotz/schema/items/newweapons/sh_sv98.lua) | protected | protected |
 | [x] [`svd`](../gamemodes/ix_cotz/schema/items/newweapons/sh_svd.lua) | protected | protected |
@@ -752,7 +752,7 @@ identified the object adequately. “Rewritten” identifies prose changed in th
 | [x] [`swr8`](../gamemodes/ix_cotz/schema/items/newweapons/sh_swr8.lua) | protected | protected |
 | [x] [`taurusjudge`](../gamemodes/ix_cotz/schema/items/newweapons/sh_taurusjudge.lua) | protected | protected |
 | [x] [`taurusragingbull`](../gamemodes/ix_cotz/schema/items/newweapons/sh_taurusragingbull.lua) | protected | protected |
-| [x] `tkpd` (merged into [`zona_eft_ak50`](../gamemodes/ix_cotz/schema/items/newweapons/sh_zona_eft_ak50.lua), 2026-12-10) | removed | removed |
+| [x] `tkpd` (merged into [`zona_ak50`](../gamemodes/ix_cotz/schema/items/newweapons/sh_zona_ak50.lua), 2026-12-10) | removed | removed |
 | [x] [`tokarev`](../gamemodes/ix_cotz/schema/items/newweapons/sh_tokarev.lua) | protected | protected |
 | [x] [`toz106`](../gamemodes/ix_cotz/schema/items/newweapons/sh_toz106.lua) | protected | protected |
 | [x] [`toz194`](../gamemodes/ix_cotz/schema/items/newweapons/sh_toz194.lua) | protected | protected |

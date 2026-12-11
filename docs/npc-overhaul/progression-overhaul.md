@@ -242,7 +242,7 @@ Existing owned rooms and paid upgrades remain saved and usable without completin
 The two +2 floor allowances require stages 2 and 4; furnishings require stage 3. Purchases still cost
 their configured roubles/items. Saved paid levels, receipts, inventory dimensions and contents remain.
 
-`ij600`, `lax410` and `zona_eft_saiga9` (formerly `ruger1022`) await later starter allocation. Music awaits later acquisition.
+`ij600`, `lax410` and `zona_saiga9` (formerly `ruger1022`) await later starter allocation. Music awaits later acquisition.
 Sharpening stones remain job rewards without progression sales. Old Timer unlocks
 Cutlery → Cleaning kit → Shovel; cutlery also remains a job reward. All eight canned foods are
 Spicy Lemon job and bonus candidates. His three canned starters remain saleable. Meals and raw meat

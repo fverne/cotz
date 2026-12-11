@@ -1,0 +1,34 @@
+{
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/lua/weapons/cw_cotz_zona_kiparis_m1/shared.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/zona-world-lua-20261211-kiparis/1/shared.lua",
+  "sha256": "c4742c2f45b8dd2ee105fc183534e0526ed12477bd9d69099c62da211bb10eea"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_zona_kiparis_m1.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/zona-world-lua-20261211-kiparis/2/sh_zona_kiparis_m1.lua",
+  "sha256": "f218add8fd3fb21e07973bfc26ca9637c36bcf1b8e01482c004fae02b74c1e8c"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/lua/weapons/cw_cotz_zona_kiparis_m2/shared.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/zona-world-lua-20261211-kiparis/3/shared.lua",
+  "sha256": "6afe04f87c6d98f86261c3182e831f932ca3da827458c91ae682f17eaf048d99"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_zona_kiparis_m2.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/zona-world-lua-20261211-kiparis/4/sh_zona_kiparis_m2.lua",
+  "sha256": "4004199d5897a9ea998240338495cffbbe75005480c1cd87408b5210a5993633"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/lua/weapons/cw_cotz_zona_kiparis_m3/shared.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/zona-world-lua-20261211-kiparis/5/shared.lua",
+  "sha256": "ac39e0950a80909c2121197ae5517383c6016324cde881d12879c00053f15f25"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_zona_kiparis_m3.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/zona-world-lua-20261211-kiparis/6/sh_zona_kiparis_m3.lua",
+  "sha256": "9fedd4adbe5054b131787a55c3e0ed4899157b5e0b282aaf795cb8b3fe9b09b3"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/lua/weapons/cw_cotz_zona_m1a1paratrooper/shared.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/zona-world-lua-20261211-kiparis/7/shared.lua",
+  "sha256": "74084d4e90949dc430fd0289f89010c47e653aeec827606af18e1e75cc61550a"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_zona_m1a1paratrooper.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/zona-world-lua-20261211-kiparis/8/sh_zona_m1a1paratrooper.lua",
+  "sha256": "6863631bd11ca19b71b672cfeb9a39c6b433136a48c88f2961211fa78f166cf2"
+ }
+}

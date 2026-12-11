@@ -1,7 +1,7 @@
 AddCSLuaFile()
-include("weapons/cw_cotz_zona_eft_obrez/shared.lua")
+include("weapons/cw_cotz_zona_shiv/shared.lua")
 
-SWEP.PrintName = "Mercenary Malfunction"
+SWEP.PrintName = "\"Shiv\""
 SWEP.Category = "STALKER Weapons"
 SWEP.CotzGammaHands = true
 

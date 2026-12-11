@@ -7,7 +7,7 @@ ITEM.model = "models/cotz/gamma/world/w_remington700_mod_x_gen3.mdl"
 
 ITEM.price = 36000
 ITEM.width = 6
-ITEM.height = 1
+ITEM.height = 2
 ITEM.unloadedweight = 3.700
 ITEM.bulletweight = 0.025333333
 
@@ -20,7 +20,7 @@ ITEM.validAttachments = {}
 ITEM.anomalyInventoryAttachments = true
 
 ITEM.iconCam = {
-	pos = Vector(8.07969, -204.31952, 3.02874),
+	pos = Vector(8.0797, -204.31952, 3.02873),
 	ang = Angle(0, 90, 0),
 	fov = 10.860,
 }

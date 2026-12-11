@@ -6,8 +6,8 @@ ITEM.category = "ZONA Weapons (7.62x39mm)"
 ITEM.model = "models/cotz/zona/ak_drummag/w_ak_drummag.mdl"
 
 ITEM.price = 37000
-ITEM.width = 6
-ITEM.height = 2
+ITEM.width = 5
+ITEM.height = 3
 ITEM.unloadedweight = 4.5
 ITEM.bulletweight = 0.016
 

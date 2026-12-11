@@ -238,7 +238,8 @@ check(sharpen.OnRun(stone, {1}) == false and ix.poaching.GetSharpness(knife) == 
 check(stone:GetData("quantity") == 2, "fine stone also retains two remaining uses")
 for index = 1, 8 do
 	ITEM = {}
-	dofile("gamemodes/ix_cotz/schema/items/miscweapons/sh_knife" .. index .. ".lua")
+	local prefix = index <= 4 and "" or "gamma_"
+	dofile("gamemodes/ix_cotz/schema/items/miscweapons/sh_" .. prefix .. "knife" .. index .. ".lua")
 	check(ITEM.canRepair == false, "knife is excluded from NPC repair")
 end
 CLIENT = true

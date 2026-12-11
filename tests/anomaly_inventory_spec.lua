@@ -10,6 +10,7 @@ isnumber = function(value) return type(value) == "number" end
 L = function(value) return value end
 include = function(path) return dofile("lua/" .. path) end
 hook = {Add = function() end}
+SortedPairs = pairs
 string.StartWith = function(value, prefix) return value:sub(1, #prefix) == prefix end
 function table.Copy(value)
 	if type(value) ~= "table" then return value end

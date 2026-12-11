@@ -16,7 +16,7 @@ ENT.weapons = {
 	{{"ppsh", { ["durability"] = 5, ["wear"] = 15, ["ammo"] = 7 }}, "weapon_npc_ppsh"},
 	{{"skorpion", { ["durability"] = 5, ["wear"] = 15, ["ammo"] = 5 }}, "weapon_npc_skorpion"},
 	{{"sks_545", { ["durability"] = 5, ["wear"] = 15, ["ammo"] = 3 }}, "weapon_npc_rugermini14"},
-	{{"zona_eft_saiga9", { ["durability"] = 5, ["wear"] = 15, ["ammo"] = 5 }}, "weapon_npc_rugermini14"},
+	{{"zona_saiga9", { ["durability"] = 5, ["wear"] = 15, ["ammo"] = 5 }}, "weapon_npc_rugermini14"},
 }
 
 ENT.alertsounds = {

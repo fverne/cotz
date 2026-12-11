@@ -7,7 +7,7 @@ ITEM.model = "models/cotz/gamma/world/w_toz106_m1.mdl"
 
 ITEM.price = 4000
 ITEM.width = 6
-ITEM.height = 1
+ITEM.height = 2
 ITEM.unloadedweight = 2.6
 ITEM.bulletweight = 0.045
 
@@ -20,9 +20,9 @@ ITEM.validAttachments = {}
 ITEM.anomalyInventoryAttachments = true
 
 ITEM.iconCam = {
-	pos = Vector(4.01323, -266.80245, 0.28707),
+	pos = Vector(4.02277, -266.80245, 0.28707),
 	ang = Angle(0, 90, 0),
-	fov = 8.094,
+	fov = 8.090,
 }
 
 ITEM.pacData = {

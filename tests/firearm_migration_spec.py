@@ -78,7 +78,7 @@ class FirearmMigrationSpec(unittest.TestCase):
 
     def test_existing_item_rows_keep_their_state(self):
         definitions = (ROOT / MIGRATION).read_text()
-        table_names = re.search(r"local RENAME_TABLES = \{([^}]+)}", definitions)[1].split(", ")
+        table_names = re.findall(r"\w+", re.search(r"local RENAME_TABLES = \{([^}]+)}", definitions)[1])
         tables = "\n".join(re.search(rf"local {name} = \{{\n(.*?)\n}}", definitions, re.S)[1]
                            for name in table_names)
         renames = [
@@ -141,7 +141,7 @@ class FirearmMigrationSpec(unittest.TestCase):
                     self.assertEqual(json.loads(row[-1]), saved, original)
 
         for old, new in renames:
-            if old.startswith("gamma_knife"):
+            if old.startswith("gamma_knife") or new.startswith("gamma_knife"):
                 directory = MELEE
             elif new.startswith(("338lapua", "127x99")) or new == "20x70":
                 directory = AMMO

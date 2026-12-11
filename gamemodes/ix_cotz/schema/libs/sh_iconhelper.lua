@@ -53,6 +53,23 @@ local function frameMountedIcon(class, attachments, entity, view, width, height)
 	view.fov = 2 * math.deg(math.atan(spread / MOUNTED_ICON_FILL))
 end
 
+local iconKeys = setmetatable({}, {__mode = "k"})
+
+-- Rendered icons are cached on disk by key, so the key carries what the render depends on (model, camera, size).
+-- A reframed, resized or remodelled item then renders a new icon instead of showing the old file.
+local function getIconKey(item, skin)
+	local model = item:GetModel()
+	local cached = iconKeys[item]
+	if cached and cached.model == model and cached.skin == skin then return cached.key end
+
+	local camera = item.iconCam or {}
+	local signature = table.concat({tostring(model), tostring(item.width), tostring(item.height),
+		tostring(camera.pos), tostring(camera.ang), tostring(camera.fov)}, " ")
+	local key = item.uniqueID .. "_" .. util.CRC(signature) .. (skin and ("_skin_" .. skin) or "")
+	iconKeys[item] = {model = model, skin = skin, key = key}
+	return key
+end
+
 local function getWeaponPreview(item, finish)
 	if not item.isWeapon or not CustomizableWeaponry or not CustomizableWeaponry.DrawCotzWeaponIconAttachments then
 		return
@@ -72,7 +89,7 @@ local function getWeaponPreview(item, finish)
 		local class = item.class
 		local sorted = table.Copy(attachments)
 		table.sort(sorted)
-		local signature = table.concat(sorted, " ") .. model .. skin
+		local signature = table.concat(sorted, " ") .. model .. skin .. getIconKey(item)
 			.. tostring(weapon.WorldAttachmentScale) .. tostring(weapon.WorldAttachmentShift)
 			.. tostring(weapon.WorldAttachmentAngle)
 		local camera = model == itemModel and item.iconCam and table.Copy(item.iconCam) or nil
@@ -113,7 +130,7 @@ function ix.util.GetItemIcon(item)
 		return ix.gearAppearance.GetIcon(item)
 	end
 	local skin = finish and finish.world
-	local key = skin and (item.uniqueID .. "_skin_" .. skin) or item.uniqueID
+	local key = getIconKey(item, skin)
 	local icon = ikon:GetIcon(key)
 	if icon then return icon end
 	ikon:renderIcon(key, item.width, item.height, item:GetModel(), item.iconCam, true, item:GetMaterial(),

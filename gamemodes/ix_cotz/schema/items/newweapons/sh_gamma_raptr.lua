@@ -7,7 +7,7 @@ ITEM.model = "models/cotz/gamma/world/w_raptr.mdl"
 
 ITEM.price = 28400
 ITEM.width = 6
-ITEM.height = 1
+ITEM.height = 2
 ITEM.unloadedweight = 4.3
 ITEM.bulletweight = 0.031
 
@@ -20,7 +20,7 @@ ITEM.validAttachments = {}
 ITEM.anomalyInventoryAttachments = true
 
 ITEM.iconCam = {
-	pos = Vector(5.0407, -329.39806, 2.65628),
+	pos = Vector(5.0407, -329.39806, 2.65627),
 	ang = Angle(0, 90, 0),
 	fov = 7.509,
 }

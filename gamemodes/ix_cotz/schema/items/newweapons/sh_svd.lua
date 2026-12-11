@@ -20,9 +20,9 @@ function ITEM:GetWeight()
 end
 
 ITEM.iconCam = {
-	pos = Vector(16.17473, -204.98703, 1.22877),
+	pos = Vector(16.17473, -204.98703, 0.22842),
 	ang = Angle(0, 90, 0),
-	fov = 12.028,
+	fov = 11.943,
 }
 
 ITEM.pacData = {

@@ -7,7 +7,7 @@ ITEM.model = "models/cotz/zona/eft_aa12_tan/w_eft_aa12_tan.mdl"
 
 ITEM.price = 25000
 ITEM.width = 6
-ITEM.height = 1
+ITEM.height = 2
 ITEM.unloadedweight = 6.2
 ITEM.bulletweight = 0.045
 
@@ -20,7 +20,7 @@ ITEM.validAttachments = {}
 ITEM.anomalyInventoryAttachments = true
 
 ITEM.iconCam = {
-	pos = Vector(14.26275, -228.73854, -2.87076),
+	pos = Vector(14.26275, -228.73854, -2.8706),
 	ang = Angle(0, 90, 0),
 	fov = 10.764,
 }

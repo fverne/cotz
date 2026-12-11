@@ -82,10 +82,15 @@ assert(ix.firearmMigration.ResolveID("sks_545") == "sks_545")
 assert(ix.firearmMigration.ResolveID("gamma_pl15_full_auto") == "gamma_pl15_full_auto")
 assert(ix.firearmMigration.OriginalID("fort17") == "fort12", "existing workshop parts use their original IDs")
 assert(ix.firearmMigration.ResolveID("glock17_bruder") == "glock17")
-for i = 1, 8 do
+for i = 1, 4 do
 	local knifeID = "knife" .. i
 	assert(ix.firearmMigration.ResolveID("gamma_" .. knifeID) == knifeID)
 	assert(ix.firearmMigration.ResolveID(knifeID) == knifeID)
+end
+for i = 5, 8 do
+	local knifeID = "knife" .. i
+	assert(ix.firearmMigration.ResolveID(knifeID) == "gamma_" .. knifeID)
+	assert(ix.firearmMigration.ResolveID("gamma_" .. knifeID) == "gamma_" .. knifeID)
 end
 assert(ix.firearmMigration.OriginalID("glock19") == "glock18")
 local glockStock = {glock18 = 2, glock19_hornet = 1}

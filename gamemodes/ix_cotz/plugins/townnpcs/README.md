@@ -428,7 +428,7 @@ Removed guns (Luger P08, M1917, MR96, R8, Model 29, Mateba, Taurus Judge, .500, 
 1895, DP-28) are no longer sold. Their positions now sell or stock the replacement, or nothing when the
 replacement is already sold earlier. Gasket's `swmodel29` milestone sells the Desert Eagle (.44 Magnum)
 under item ID `taurusragingbull`. The `taurusragingbull` milestone sells the Grizzly, and the later
-`m1911chic` milestone sells the Steppe Eagle (`gamma_desert_eagle_nimble`). Stock deliveries expand the
+`m1911chic` milestone sells the Steppe Eagle (`desert_eagle_nimble`). Stock deliveries expand the
 corresponding reserves. Saved completion uses the existing milestone IDs.
 
 Sidearm order (item IDs):
@@ -445,7 +445,7 @@ Eastern close-range order (item IDs):
 
 ```text
 toz106 → toz34short → ppsh → toz66short → skorpion →
-kiparis → zona_eft_obrez → obrezmalfunction → toz34 → toz66 → toz194 →
+kiparis → zona_obrez → obrezmalfunction → toz34 → toz66 → toz194 →
 mp153 → pp2000 → gepardpdw → pp19 → pp1901vityaz → sr2 →
 saiga12 → saiga410 → toz34special
 ```
@@ -463,16 +463,16 @@ Western close-range order (item IDs):
 
 ```text
 sten → ij600 → mac11 → mp34 → c96carbine → mp40 →
-m3supershort → uzi → zona_mp18 → mp5k → m1887 → zona_mp43 →
+m3supershort → uzi → mp18 → mp5k → m1887 → mp43 →
 mossberg500 → kp31 → sterling → mp9a1 → m3super90 →
-zona_mp43_long → mp5 → ithaca37 → ump45 → ar159mm →
+mp43_long → mp5 → ithaca37 → ump45 → ar159mm →
 m1928 → p90 → striker
 ```
 
 Western rifles order (item IDs):
 
 ```text
-sako85varmint → w9422 → zona_eft_saiga9 → rugermini14 → sako85nato → w1895 →
+sako85varmint → w9422 → zona_saiga9 → rugermini14 → sako85nato → w1895 →
 w9422357 → m16a4 → lr300 → famas → sg552 → l85 →
 g36c → aug → lax44 → sako85 → f2000 → hk416 →
 trg42 → g3a3 → fnfal → m14 → l115

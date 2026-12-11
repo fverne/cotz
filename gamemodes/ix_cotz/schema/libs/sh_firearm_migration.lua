@@ -45,10 +45,6 @@ local INTERIM_IDS = {
 	gamma_knife2 = "knife2",
 	gamma_knife3 = "knife3",
 	gamma_knife4 = "knife4",
-	gamma_knife5 = "knife5",
-	gamma_knife6 = "knife6",
-	gamma_knife7 = "knife7",
-	gamma_knife8 = "knife8",
 	beretta_m9a3 = "m9a3",
 	grizzly_winmag = "grizzly",
 	m4a1_burst = "m16a4",
@@ -81,13 +77,13 @@ local INTERIM_IDS = {
 	weapon_receiver_saigasemi = "weapon_receiver_sks",
 	-- Old guns still on their master models, merged into their GAMMA/ZONA equivalent with their workshop
 	-- parts (2026-12-10).
-	mp18 = "zona_mp18",
-	obrez = "zona_eft_obrez",
-	ptrs = "zona_m82a2",
-	ruger1022 = "zona_eft_saiga9",
-	stoegerdd = "zona_mp43_long",
-	stoegerddshort = "zona_mp43",
-	tkpd = "zona_eft_ak50",
+	-- The old MP18 already uses the surviving item's ID.
+	obrez = "zona_obrez",
+	ptrs = "m82a2",
+	ruger1022 = "zona_saiga9",
+	stoegerdd = "mp43_long",
+	stoegerddshort = "mp43",
+	tkpd = "zona_ak50",
 	weapon_barrel_mp18 = "weapon_barrel_zona_mp18",
 	weapon_barrel_obrez = "weapon_barrel_zona_eft_obrez",
 	weapon_barrel_ptrs = "weapon_barrel_zona_m82a2",
@@ -306,6 +302,7 @@ local SHARED_GUN_IDS = {
 	gamma_svu = "zona_svu",
 	gamma_toz34 = "toz34",
 	gamma_type63 = "zona_type63",
+	gamma_vepr = "saiga12",
 	gamma_vihr = "sr3m",
 	gamma_vintorez_full_auto = "vss",
 	gamma_vintorez_m1 = "zona_vintorez_m1",
@@ -345,7 +342,6 @@ local SHARED_GUN_IDS = {
 	zona_eft_m9a3 = "m9a3",
 	zona_eft_m9a3_black = "m9a3",
 	zona_eft_mosin = "mosin",
-	zona_eft_pb = "pb",
 	zona_eft_pm = "makarov",
 	zona_eft_sv98 = "sv98",
 	zona_eft_trg = "zona_eft_trg_black",
@@ -395,6 +391,7 @@ local SHARED_GUN_IDS = {
 	zona_rpg7 = "gamma_rpg7",
 	zona_rpk74 = "gamma_rpk74",
 	zona_rpk74_16 = "rpk16",
+	zona_shiv = "obrezmalfunction",
 	zona_sig220 = "gamma_sig220_n",
 	zona_sig226 = "brhp",
 	zona_sig550_siber = "sg550",
@@ -507,8 +504,37 @@ local CONVERTED_AMMO = {
 }
 
 local ATTACHMENTS = include("cotz/attachment_registry.lua")
-local RENAME_TABLES = {SUPERSEDED_IDS, INTERIM_IDS, RENAMES, AMMO_RENAMES, CATALOGUE_RENAMES, SHARED_GUN_IDS}
-local ORIGINAL_IDS = {}
+local ITEM_SLUG_RENAMES = {
+	gamma_desert_eagle_nimble = "desert_eagle_nimble",
+	zona_eft_ak50 = "zona_ak50",
+	zona_eft_obrez = "zona_obrez",
+	zona_eft_saiga9 = "zona_saiga9",
+	zona_m82a2 = "m82a2",
+	zona_mp18 = "mp18",
+	zona_mp43 = "mp43",
+	zona_mp43_long = "mp43_long",
+	grizzly_full_auto = "gamma_grizzly_full_auto",
+	knife5 = "gamma_knife5",
+	knife6 = "gamma_knife6",
+	knife7 = "gamma_knife7",
+	knife8 = "gamma_knife8",
+	pb = "zona_pb_eft",
+	zona_eft_pb = "zona_pb_eft",
+}
+
+local RENAME_TABLES = {
+	ITEM_SLUG_RENAMES, SUPERSEDED_IDS, INTERIM_IDS, RENAMES, AMMO_RENAMES, CATALOGUE_RENAMES, SHARED_GUN_IDS,
+}
+local ORIGINAL_IDS = {
+	desert_eagle_nimble = "gamma_desert_eagle_nimble",
+	zona_ak50 = "zona_eft_ak50",
+	zona_obrez = "zona_eft_obrez",
+	zona_saiga9 = "zona_eft_saiga9",
+	m82a2 = "zona_m82a2",
+	mp18 = "zona_mp18",
+	mp43 = "zona_mp43",
+	mp43_long = "zona_mp43_long",
+}
 for oldID, newID in pairs(RENAMES) do
 	ORIGINAL_IDS[newID] = oldID
 end

@@ -84,7 +84,7 @@ ix.randomitems.tables["ix_entbox_drops"] = {
   {250, {"w9422", {["durability"] = 5, ["ammo"] = 13}}},
   {250, {"rugermk3", {["durability"] = 5, ["ammo"] = 8}}},
   {250, {"nagantrev", {["durability"] = 5, ["ammo"] = 4}}},
-  {250, {"zona_eft_saiga9", {["durability"] = 5, ["ammo"] = 4}}},
+  {250, {"zona_saiga9", {["durability"] = 5, ["ammo"] = 4}}},
   {250, {"g2contender", {["durability"] = 5, ["ammo"] = 1}}},
   {250, {"cz52", {["durability"] = 5, ["ammo"] = 6}}},
   {250, {"tokarev", {["durability"] = 5, ["ammo"] = 6}}},

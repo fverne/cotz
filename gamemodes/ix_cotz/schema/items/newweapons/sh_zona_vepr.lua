@@ -7,7 +7,7 @@ ITEM.model = "models/cotz/zona/vepr/w_vepr.mdl"
 
 ITEM.price = 23500
 ITEM.width = 6
-ITEM.height = 1
+ITEM.height = 2
 ITEM.unloadedweight = 4.3
 ITEM.bulletweight = 0.045
 

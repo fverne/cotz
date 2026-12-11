@@ -6,8 +6,8 @@ ITEM.category = "GAMMA Weapons (12 Gauge)"
 ITEM.model = "models/cotz/gamma/world/w_saiga12s_isg.mdl"
 
 ITEM.price = 20600
-ITEM.width = 6
-ITEM.height = 1
+ITEM.width = 5
+ITEM.height = 2
 ITEM.unloadedweight = 3.200
 ITEM.bulletweight = 0.045
 
@@ -20,7 +20,7 @@ ITEM.validAttachments = {}
 ITEM.anomalyInventoryAttachments = true
 
 ITEM.iconCam = {
-	pos = Vector(5.29205, -214.45663, -0.12578),
+	pos = Vector(5.29266, -214.45663, -0.12579),
 	ang = Angle(0, 90, 0),
 	fov = 9.049,
 }

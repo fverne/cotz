@@ -21,7 +21,7 @@ local desertEagle44 = "taurusragingbull"
 local desertEagle44Step = id("gasket", "sidearms/swmodel29")
 local earlySidearm = id("gasket", "sidearms/taurusragingbull")
 local lateSidearm = id("gasket", "sidearms/m1911chic")
-local steppeEagle = "gamma_desert_eagle_nimble"
+local steppeEagle = "desert_eagle_nimble"
 check(not ix.progression.CanBuyItem(sidearmBuyer, gasket.name, desertEagle44), "Desert Eagle .44 starts locked")
 complete(sidearmBuyer, desertEagle44Step)
 check(ix.progression.CanBuyItem(sidearmBuyer, gasket.name, desertEagle44), "Model 29 stage opens Desert Eagle .44 sales")

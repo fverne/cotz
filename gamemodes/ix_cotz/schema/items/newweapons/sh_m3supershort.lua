@@ -6,7 +6,7 @@ ITEM.class = "cw_m3supershort"
 ITEM.exRender = true
 ITEM.weaponCategory = "primary"
 ITEM.price = 7200
-ITEM.width = 2
+ITEM.width = 3
 ITEM.height = 1
 ITEM.canAttach = false
 

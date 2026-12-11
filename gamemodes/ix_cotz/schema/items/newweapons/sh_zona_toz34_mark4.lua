@@ -7,7 +7,7 @@ ITEM.model = "models/cotz/zona/toz34_mark4/w_toz34_mark4.mdl"
 
 ITEM.price = 12000
 ITEM.width = 6
-ITEM.height = 1
+ITEM.height = 2
 ITEM.unloadedweight = 3.2
 ITEM.bulletweight = 0.045
 

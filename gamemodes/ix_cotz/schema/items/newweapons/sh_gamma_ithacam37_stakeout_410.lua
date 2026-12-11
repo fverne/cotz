@@ -7,7 +7,7 @@ ITEM.model = "models/cotz/gamma/world/w_ithacam37_stakeout_20x70.mdl"
 
 ITEM.price = 13500
 ITEM.width = 6
-ITEM.height = 1
+ITEM.height = 2
 ITEM.unloadedweight = 2.26
 ITEM.bulletweight = 0.031
 
@@ -20,7 +20,7 @@ ITEM.validAttachments = {}
 ITEM.anomalyInventoryAttachments = true
 
 ITEM.iconCam = {
-	pos = Vector(10.56386, -244.32067, 1.02074),
+	pos = Vector(10.56387, -244.32067, 1.02039),
 	ang = Angle(0, 90, 0),
 	fov = 7.040,
 }

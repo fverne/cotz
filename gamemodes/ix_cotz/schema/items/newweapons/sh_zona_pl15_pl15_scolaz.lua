@@ -7,7 +7,7 @@ ITEM.model = "models/cotz/gamma/world/w_pl15_pl15_scolaz.mdl"
 
 ITEM.price = 3600
 ITEM.width = 2
-ITEM.height = 1
+ITEM.height = 2
 ITEM.unloadedweight = 0.94
 ITEM.bulletweight = 0.012
 

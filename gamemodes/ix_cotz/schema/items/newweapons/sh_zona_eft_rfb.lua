@@ -7,7 +7,7 @@ ITEM.model = "models/cotz/zona/eft_rfb/w_eft_rfb.mdl"
 
 ITEM.price = 40000
 ITEM.width = 5
-ITEM.height = 1
+ITEM.height = 2
 ITEM.unloadedweight = 3.77
 ITEM.bulletweight = 0.02533
 
@@ -20,9 +20,9 @@ ITEM.validAttachments = {}
 ITEM.anomalyInventoryAttachments = true
 
 ITEM.iconCam = {
-	pos = Vector(6.53542, -204.56345, -1.86331),
+	pos = Vector(6.53542, -204.56345, -1.86506),
 	ang = Angle(0, 90, 0),
-	fov = 7.781,
+	fov = 7.780,
 }
 
 ITEM.pacData = {

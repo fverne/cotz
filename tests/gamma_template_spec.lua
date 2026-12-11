@@ -1,48 +1,7 @@
 -- Loads real GAMMA and ZONA SWEP configs through cotz_weapons/firearm.lua with CW stubs: the Ammo slot follows the
 -- calibre's registered variants, chained shotgun sequences play their second clip's sound, suppressors carry their
 -- third-person shift, and each gun loads its own pack's model.
-CLIENT = true
-SERVER = false
-AddCSLuaFile = function() end
-include = function(path)
-	if path == "cl_hands.lua" then return end
-
-	return dofile("lua/" .. path)
-end
-Vector = function(x, y, z) return {x = x or 0, y = y or 0, z = z or 0} end
-Angle = function(p, y, r) return {p = p or 0, y = y or 0, r = r or 0} end
-table.Copy = function(values)
-	local result = {}
-	for key, value in pairs(values) do
-		result[key] = value
-	end
-	return result
-end
-table.Merge = function(target, source)
-	for key, value in pairs(source) do
-		target[key] = value
-	end
-	return target
-end
-table.GetKeys = function(values)
-	local keys = {}
-	for key in pairs(values) do
-		keys[#keys + 1] = key
-	end
-	return keys
-end
-baseclass = {Get = function() return {} end}
-
-local registered = {}
-CustomizableWeaponry = {
-	ammoTypes = {},
-	addFireSound = function() end,
-	addRegularSound = function() end,
-	addReloadSound = function(_, name) registered[name] = true end,
-}
-game = {AddAmmoType = function() end}
-language = {Add = function() end}
-dofile("lua/cw/shared/cw_ammo.lua")
+local load, registered = dofile("tests/helpers/cw_weapons.lua")
 
 ix = {}
 dofile("gamemodes/ix_cotz/schema/libs/sh_weapontables.lua")
@@ -88,12 +47,6 @@ local function checkAmmo(class, weapon)
 	assert((slot and #slot.atts or 0) == count, class .. " has unexpected ammunition choices")
 end
 
-local function load(class)
-	SWEP = {Primary = {}}
-	dofile("lua/weapons/" .. class .. "/shared.lua")
-	return SWEP
-end
-
 local shotgun = load("cw_cotz_gamma_mp153")
 local slot = shotgun.Attachments["+reload"]
 assert(slot and slot.header == "Ammo", "12 gauge ports get an Ammo slot")
@@ -128,6 +81,17 @@ assert(saigaTwelve.WorldModel == saigaSix.WorldModel and saigaSix.WorldModel == 
 assert(saigaTwelve.Damage == 45 and saigaSix.Damage == 45 and saigaTwenty.Damage == 32)
 assert(saigaTwelve.Primary.ClipSize == 12 and saigaSix.Primary.ClipSize == 6 and saigaTwenty.Primary.ClipSize == 8)
 assert(saigaTwelve.FireDelay == 0.3333333 and saigaSix.FireDelay == 0.24 and saigaTwenty.Primary.Ammo == "20x70MM")
+
+ITEM = {}
+dofile("gamemodes/ix_cotz/schema/items/newweapons/sh_saiga12.lua")
+local saiga = load(ITEM.class)
+local legacySaiga = load("cw_saiga12")
+assert(ITEM.name == "Saiga-12" and saiga.PrintName == ITEM.name and legacySaiga.PrintName == ITEM.name)
+assert(ITEM.model == saiga.WorldModel and legacySaiga.WorldModel == saiga.WorldModel)
+assert(saiga.ViewModel == "models/cotz/gamma/view/c_vepr.mdl" and legacySaiga.ViewModel == saiga.ViewModel)
+assert(saiga.Primary.ClipSize == 6 and not saiga.Chamberable and legacySaiga.Primary.ClipSize == 6)
+assert(ITEM.limitStoredAmmo and saiga.FireDelay == 0.24 and legacySaiga.FireDelay == saiga.FireDelay)
+
 local ppsh = load("cw_cotz_zona_ppsh_bas")
 assert(ppsh.Damage == 39 and ppsh.Primary.ClipSize == 71 and ppsh.FireModes[1] == "auto")
 assert(load("cw_cotz_gamma_beretta").FireDelay == 0.08)
@@ -196,7 +160,8 @@ end
 for _, folder in ipairs({"newweapons", "miscweapons"}) do
 	local directory = "gamemodes/ix_cotz/schema/items/" .. folder .. "/"
 	for name in lfs.dir(directory) do
-		if name:match("^sh_gamma_.*%.lua$") then
+		if name:match("^sh_gamma_.*%.lua$") and not name:match("^sh_gamma_knife[5-8]%.lua$")
+			and name ~= "sh_gamma_grizzly_full_auto.lua" then
 			local file = assert(io.open(directory .. name))
 			local source = file:read("*a")
 			file:close()
