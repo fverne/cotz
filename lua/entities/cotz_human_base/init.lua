@@ -41,6 +41,33 @@ local GROUND_PROBE_UP, GROUND_PROBE_DOWN = Vector(0, 0, 48), Vector(0, 0, 128)
 local ZOMBIE_STEP = 256
 local ZOMBIE_STOP_DISTANCE = 250
 local ZOMBIE_FORWARD_ARC = 30
+-- Flinches stun for the length of the gesture; another flinch must wait until this long after it ends.
+local FLINCH_COOLDOWN = 1
+-- Attackers within 60 degrees of straight behind the NPC hit it in the back.
+local FLINCH_BACK_DOT = -0.5
+-- The STALKER rig tags bip01_neck with hit group 8, which has no engine constant.
+local HITGROUP_NECK = 8
+
+-- Per-hit flinch chance. Definitions may override it; 0 disables flinching.
+ENT.FlinchChance = 0.25
+
+-- Additive m_anm gestures from the extra animation library (docs/human-npc-animations.md), by where the hit landed.
+local FLINCH_GESTURES = {
+	[HITGROUP_HEAD] = {"cotz_flinch_head_01", "cotz_flinch_head_02"},
+	[HITGROUP_NECK] = {"cotz_flinch_head_01", "cotz_flinch_head_02"},
+	[HITGROUP_STOMACH] = {"cotz_flinch_stomach_01", "cotz_flinch_stomach_02"},
+	[HITGROUP_LEFTARM] = {"cotz_flinch_shoulder_l"},
+	[HITGROUP_RIGHTARM] = {"cotz_flinch_shoulder_r"},
+}
+local FLINCH_GENERIC = {"cotz_flinch_01", "cotz_flinch_02"}
+local FLINCH_BACK = {"cotz_flinch_back_01"}
+local FLINCH_BLAST = {"cotz_flinch_phys_01", "cotz_flinch_phys_02"}
+
+-- Bullet hits report their hit group here, in the same tick and just before the damage reaches OnTakeDamage.
+hook.Add("ScaleNPCDamage", "cotz/humanNPC/flinch-hit-group", function(npc, hitGroup)
+	if not npc.FlinchChance then return end
+	npc.flinchHitGroup, npc.flinchHitGroupAt = hitGroup, CurTime()
+end)
 
 local ROLES = {
 	pistolman = {range = 750, burst = 3},
@@ -266,7 +293,7 @@ function ENT:FindEnemyDan()
 end
 
 function ENT:SelectSchedule()
-	if self.cotzSleeping or self.cotzRegrouping or self.cotzPursuitScheduled then return end
+	if self.flinchUntil or self.cotzSleeping or self.cotzRegrouping or self.cotzPursuitScheduled then return end
 	if GetConVar("ai_disabled"):GetBool() or IsValid(self:GetEnemy()) then return end
 	self:SetSchedule(SCHED_PATROL_WALK)
 end
@@ -283,7 +310,9 @@ end
 
 function ENT:STALKERNPCClearAnimation()
 	if self.combatLayer and self:IsValidLayer(self.combatLayer) then self:RemoveLayer(self.combatLayer) end
+	if self.flinchLayer and self:IsValidLayer(self.flinchLayer) then self:RemoveLayer(self.flinchLayer) end
 	self.combatLayer, self.reloadAt, self.swingAt, self.swingTarget = nil, nil, nil, nil
+	self.flinchLayer, self.flinchUntil, self.PlayingAnimation = nil, nil, nil
 	self.crouching, self.sneaking, self.raiseReadyAt, self.noticedUntil = nil, nil, nil, nil
 	if self.aimPitch then
 		self:SetPoseParameter("aim_pitch", 0)
@@ -507,6 +536,10 @@ function ENT:Think()
 	end
 	local now = CurTime()
 	self:NextThink(now + THINK_INTERVAL)
+	if self.flinchUntil then
+		if now < self.flinchUntil then return true end
+		self.flinchLayer, self.flinchUntil, self.PlayingAnimation = nil, nil, nil
+	end
 	local controller = ix and ix.eventController
 	if controller then
 		controller:ValidateCombatEnemy(self)
@@ -576,10 +609,51 @@ function ENT:OnTakeDamage(damage)
 	if self:Health() <= 0 then
 		self.dead = true
 		self:KilledDan(damage)
-	elseif math.random(2) == 1 then
+		return
+	end
+	self:TryFlinch(damage)
+	if math.random(2) == 1 then
 		self:StopSpeechSounds()
 		self:PlayRandomSound(self.hurtsounds)
 	end
+end
+
+function ENT:GetFlinchGestures(damage)
+	if damage:IsDamageType(DMG_BLAST) then return FLINCH_BLAST end
+	local attacker = damage:GetAttacker()
+	if IsValid(attacker) and attacker ~= self then
+		local offset = attacker:GetPos() - self:GetPos()
+		offset.z = 0
+		if offset:GetNormalized():Dot(self:GetForward()) < FLINCH_BACK_DOT then return FLINCH_BACK end
+	end
+	-- Only bullets report a hit group, so other damage, or a group left over from an earlier hit, is generic.
+	if self.flinchHitGroupAt ~= CurTime() then return FLINCH_GENERIC end
+
+	return FLINCH_GESTURES[self.flinchHitGroup] or FLINCH_GENERIC
+end
+
+-- A flinch plays an additive gesture over the idle pose and stuns the NPC: it drops its movement, reload and
+-- melee swing, Think and SelectSchedule do nothing, and the combat controller neither schedules nor retargets
+-- an NPC that plays an animation.
+function ENT:TryFlinch(damage)
+	local now = CurTime()
+	if self.flinchUntil or now < (self.nextFlinch or 0) or math.random() >= self.FlinchChance then return end
+	local gestures = self:GetFlinchGestures(damage)
+	local sequence = self:LookupSequence(gestures[math.random(#gestures)])
+	-- Models without the extra animation library cannot show a flinch, so they are not stunned either.
+	if sequence < 0 then return end
+
+	if self.combatLayer and self:IsValidLayer(self.combatLayer) then self:RemoveLayer(self.combatLayer) end
+	self.combatLayer, self.reloadAt, self.swingAt, self.swingTarget = nil, nil, nil, nil
+	self.combatMovement, self.firingMove, self.sneaking = nil, nil, nil
+	self:StopMoving()
+	self:ClearSchedule()
+	self:EngineScheduleFinish()
+	self:ResetIdealActivity(ACT_IDLE_ANGRY)
+	self.flinchLayer = self:AddGestureSequence(sequence, true)
+	self.flinchUntil = now + self:SequenceDuration(sequence)
+	self.nextFlinch = self.flinchUntil + FLINCH_COOLDOWN
+	self.PlayingAnimation = true
 end
 
 function ENT:StopSpeechSounds()

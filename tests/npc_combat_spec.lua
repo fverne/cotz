@@ -1,6 +1,7 @@
 -- Run from the addon root: luatex --luaonly tests/npc_combat_spec.lua
 -- Engine constants exist before plugin files load; sv_combat.lua captures them at file scope.
 HITGROUP_GENERIC, HITGROUP_HEAD, HITGROUP_CHEST, HITGROUP_STOMACH, HITGROUP_LEFTLEG = 0, 1, 2, 3, 6
+HITGROUP_LEFTARM, HITGROUP_RIGHTARM, DMG_BLAST = 4, 5, 64
 local fixture = dofile("tests/population_performance_spec.lua")
 local manager = fixture.manager
 PLUGIN, ix.eventController = manager, manager
@@ -836,6 +837,8 @@ ACT_HL2MP_IDLE_CROUCH_RPG, ACT_HL2MP_WALK_CROUCH_RPG = 105, 106
 isstring = function(value) return type(value) == "string" end
 isnumber = function(value) return type(value) == "number" end
 SCHED_TAKE_COVER_FROM_ENEMY = 201
+local hooks = {}
+hook = {Add = function(event, _, callback) hooks[event] = callback end}
 ENT = {}
 dofile("lua/entities/cotz_human_base/init.lua")
 local humanBase = ENT
@@ -882,6 +885,7 @@ for path in paths:lines() do
 	check(human:Health() == before, "human damage callback rejects blocked damage before armour minimums")
 	human.cotzSleeping = nil
 	human.SpawnBlood, human.StopSpeechSounds, human.PlayRandomSound = function() end, function() end, function() end
+	human.TryFlinch = function() end
 	local attackingPlayer = targetPlayer(-300)
 	local playerDamage = {
 		GetAttacker = function() return attackingPlayer end,
@@ -1070,7 +1074,7 @@ enemy.TakeDamageInfo = function(_, info)
 	hits = hits + 1
 end
 melee:UpdateMeleeCombat(enemy, manager, 0, 40 ^ 2)
-melee:UpdateMeleeCombat(enemy, manager, 0.5, 90 ^ 2)
+melee:UpdateMeleeCombat(enemy, manager, 0.5, 200 ^ 2)
 check(hits == 0, "a target that leaves reach dodges the swing")
 melee:UpdateMeleeCombat(enemy, manager, 2, 40 ^ 2)
 clear = false
@@ -1208,6 +1212,107 @@ gunman.noticedUntil = nil
 gunman.provokedBy = hunter
 check(not gunman:IsTargetUnaware(hunter), "a target that shot us has engaged us")
 gunman.provokedBy = nil
+
+-- Flinches: a gesture picked by where the hit landed stuns the NPC, and another must wait until a second after.
+local flinchSequences = {}
+for index, name in ipairs({
+	"cotz_flinch_01", "cotz_flinch_02", "cotz_flinch_back_01", "cotz_flinch_head_01", "cotz_flinch_head_02",
+	"cotz_flinch_phys_01", "cotz_flinch_phys_02", "cotz_flinch_shoulder_l", "cotz_flinch_shoulder_r",
+	"cotz_flinch_stomach_01", "cotz_flinch_stomach_02",
+}) do
+	flinchSequences[name] = index
+end
+local flincher = setmetatable(actor("npc_human_bandit_rifleman", 0), {__index = humanBase})
+local layers, gesture, resetActivity = {}, nil, nil
+flincher.LookupSequence = function(_, name) return flinchSequences[name] or -1 end
+flincher.SequenceDuration = function() return 0.5 end
+flincher.AddGestureSequence = function(_, sequence)
+	gesture = sequence
+	layers[#layers + 1] = true
+
+	return #layers
+end
+flincher.IsValidLayer = function(_, layer) return layers[layer] == true end
+flincher.RemoveLayer = function(_, layer) layers[layer] = false end
+flincher.ResetIdealActivity = function(_, activity) resetActivity = activity end
+flincher.GetForward = function() return Vector(1, 0, 0) end
+flincher.FlinchChance = 1
+local shooter = targetPlayer(300)
+local hitType
+local hit = {
+	GetAttacker = function() return shooter end,
+	IsDamageType = function(_, damageType) return damageType == hitType end,
+}
+local function isGesture(...)
+	for _, name in ipairs({...}) do
+		if gesture == flinchSequences[name] then return true end
+	end
+
+	return false
+end
+local function flinchAgain(seconds)
+	advance(seconds)
+	gesture = nil
+	flincher:TryFlinch(hit)
+
+	return gesture ~= nil
+end
+check(hooks.ScaleNPCDamage, "bullet hit groups are recorded for flinches")
+hooks.ScaleNPCDamage(flincher, HITGROUP_HEAD)
+flincher.combatLayer, layers[1] = 1, true
+flincher.reloadAt, flincher.schedule = CurTime() + 1, SCHED_FORCED_GO_RUN
+flincher.combatMovement, flincher.firingMove = SCHED_FORCED_GO_RUN, true
+flincher.stopped = nil
+flincher:TryFlinch(hit)
+check(isGesture("cotz_flinch_head_01", "cotz_flinch_head_02") and flincher.flinchUntil == CurTime() + 0.5,
+	"a head shot plays a head flinch for the length of the gesture")
+check(flincher.PlayingAnimation == true and flincher.stopped and flincher.schedule == nil
+	and resetActivity == ACT_IDLE_ANGRY, "a flinch stops movement and holds the idle pose under the gesture")
+check(layers[1] == false and not flincher.reloadAt and not flincher.combatMovement,
+	"a flinch interrupts the reload gesture and the firing move")
+check(manager:UpdateCombatSchedule(flincher) == nil and flincher.schedule == nil,
+	"the combat controller does not schedule a flinching NPC")
+local acted = false
+flincher.GetEnemy = function() acted = true end
+check(humanBase.Think(flincher) == true and not acted, "a flinching NPC does nothing in Think")
+flincher.SetSchedule = function() acted = true end
+humanBase.SelectSchedule(flincher)
+check(not acted, "a flinching NPC selects no schedule")
+check(not flinchAgain(0.3), "an NPC cannot flinch again while flinching")
+advance(0.3)
+flincher.EndCombatMovement, flincher.FindEnemyDan = function() end, function() end
+humanBase.Think(flincher)
+check(acted and not flincher.flinchUntil and not flincher.PlayingAnimation, "the stun ends with the gesture")
+check(not flinchAgain(0.8), "an NPC cannot flinch again within a second of the last flinch ending")
+check(flinchAgain(0.3), "an NPC can flinch again once the cooldown passes")
+check(isGesture("cotz_flinch_01", "cotz_flinch_02"), "a hit group recorded on an earlier tick plays a generic flinch")
+local function flinchFor(hitGroup, attackerX, damageType)
+	flincher:STALKERNPCClearAnimation()
+	flincher.nextFlinch, gesture, hitType = nil, nil, damageType
+	shooter.position = Vector(attackerX)
+	if hitGroup then hooks.ScaleNPCDamage(flincher, hitGroup) end
+	flincher:TryFlinch(hit)
+end
+flinchFor(HITGROUP_STOMACH, 300)
+check(isGesture("cotz_flinch_stomach_01", "cotz_flinch_stomach_02"), "a stomach hit plays a stomach flinch")
+flinchFor(HITGROUP_LEFTARM, 300)
+check(isGesture("cotz_flinch_shoulder_l"), "a left arm hit plays the left shoulder flinch")
+flinchFor(HITGROUP_RIGHTARM, 300)
+check(isGesture("cotz_flinch_shoulder_r"), "a right arm hit plays the right shoulder flinch")
+flinchFor(HITGROUP_CHEST, 300)
+check(isGesture("cotz_flinch_01", "cotz_flinch_02"), "a chest hit plays a generic flinch")
+flinchFor(HITGROUP_HEAD, -300)
+check(isGesture("cotz_flinch_back_01"), "a hit from behind plays the back flinch")
+flinchFor(nil, 300, DMG_BLAST)
+check(isGesture("cotz_flinch_phys_01", "cotz_flinch_phys_02"), "an explosion plays a physics flinch")
+flincher:STALKERNPCClearAnimation()
+check(not flincher.flinchUntil and not flincher.PlayingAnimation and layers[#layers] == false,
+	"clearing the animation ends a flinch and removes its gesture")
+flincher.nextFlinch, flincher.FlinchChance = nil, 0
+check(not flinchAgain(0), "a flinch chance of 0 disables flinching")
+flincher.FlinchChance = 1
+flincher.LookupSequence = function() return -1 end
+check(not flinchAgain(0) and not flincher.flinchUntil, "models without the flinch gestures are not stunned")
 
 -- Weapon props sit on the right hand's attachment at the placement stored for their weapon.
 function Angle(pitch, yaw, roll) return {pitch = pitch, yaw = yaw, roll = roll} end
