@@ -6,7 +6,7 @@ ITEM.category = "ZONA Weapons (5.56x45mm)"
 ITEM.model = "models/cotz/zona/m4a1_custom/w_m4a1_custom.mdl"
 
 ITEM.price = 24900
-ITEM.width = 4
+ITEM.width = 5
 ITEM.height = 2
 ITEM.unloadedweight = 2.8
 ITEM.bulletweight = 0.01133

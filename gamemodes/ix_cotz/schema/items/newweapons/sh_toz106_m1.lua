@@ -6,8 +6,8 @@ ITEM.exRender = true
 ITEM.class = "cw_cotz_gamma_toz106_m1"
 ITEM.weaponCategory = "primary"
 ITEM.price = 5800
-ITEM.width = 4
-ITEM.height = 1
+ITEM.width = 6
+ITEM.height = 2
 
 ITEM.bulletweight = 0.031
 ITEM.unloadedweight = 3.3
@@ -20,9 +20,9 @@ function ITEM:GetWeight()
 end
 
 ITEM.iconCam = {
-	pos = Vector(4.01323, -266.80245, 0.28707),
+	pos = Vector(4.02277, -266.80245, 0.28707),
 	ang = Angle(0, 90, 0),
-	fov = 8.094,
+	fov = 8.090,
 }
 
 ITEM.pacData = {

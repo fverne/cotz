@@ -6,8 +6,8 @@ ITEM.category = "ZONA Weapons (5.56x45mm)"
 ITEM.model = "models/cotz/zona/eft_m4_adar/w_eft_m4_adar.mdl"
 
 ITEM.price = 24900
-ITEM.width = 4
-ITEM.height = 2
+ITEM.width = 5
+ITEM.height = 1
 ITEM.unloadedweight = 2.75
 ITEM.bulletweight = 0.0185
 
@@ -22,7 +22,7 @@ ITEM.anomalyInventoryAttachments = true
 ITEM.iconCam = {
 	pos = Vector(4.94989, -205.05864, -0.45633),
 	ang = Angle(0, 90, 0),
-	fov = 7.803,
+	fov = 8.217,
 }
 
 ITEM.pacData = {

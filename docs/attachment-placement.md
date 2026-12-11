@@ -70,6 +70,18 @@ GAMMA's remaining sights, suppressors, underbarrel launchers and canted sights a
 - `schema/items/attachments/sh_<id>.lua`: the inventory items.
 - The block between `-- Additional fitted GAMMA attachments.` and its end marker in `sh_weapontables.lua`.
 
+ZONA weapons mount ZONA's own sights. A ZONA scope that has a COTZ inventory item (a GAMMA optic such as
+`md_gamma_d0cter`) uses it. Every other ZONA scope is its own `md_zona_*` attachment with a `zona_optic_*` item,
+so that each gun offers the same sights as in ZONA. The retired CW sights (`md_aimpoint`, `md_eotech`, `md_reflex`, ...)
+are not used, because they have no item. `cotz_assets` `tools/zona_weapons/zona_optic_items.py emit` writes:
+
+- `lua/cotz_zona/attachment_definitions.lua`: CW definitions, registered by `cw_cotz_gamma_extra.lua` with the GAMMA ones.
+- `schema/items/attachments/sh_zona_optic_<name>.lua`: the inventory items. Their icons are
+  `cotz_ui/materials/cotz/attachmenticons/md_zona_*.png`, cut from ZONA's inventory atlas.
+- The block between `-- ZONA optics:` and its end marker in `sh_weapontables.lua`.
+
+The ZONA mounts themselves are in `lua/cotz_zona/attachment_mounts.lua` (`zona_attachments.py` through `zw.py stage`).
+
 Hardware that GAMMA locks behind a technician upgrade is a normal inventory item and installs
 immediately. A class can list several suppressors. Shared attachment meshes keep the fitted position,
 angle and scale for each gun. The model sharing audit checks positions, UVs and normals for every
@@ -88,11 +100,10 @@ fallback adds 45° of roll to the iron-sight pose and shifts the gun aside so th
 past the scope. It uses the mounted optic's bounds to allow extra room for wider housings.
 
 Magnified sights lower the mouse sensitivity while aiming. `SWEP:GetCotzScopeSensitivity()`
-(`cl_cotzintegratedscope.lua`) returns `1 / sqrt(magnification)`, not below 0.1, and `cl_calcview.lua` uses it in place of the
+(`cl_cotzintegratedscope.lua`) returns `1 / magnification`, not below 0.1, and `cl_calcview.lua` uses it in place of the
 generic zoom-based reduction. An integrated scope uses its `CotzFixedScope.zoom` or `AnomalyScopeZoom`, overlay or
 render target alike. A mounted optic uses `att.magnification` or the magnification its description states ("Provides 4x
-magnification.", "Magnification: 4.0x"); an optic's own `OverrideAimMouseSens` applies when it is lower, except the generated
-`1 / magnification`, which this curve replaces. Iron sights,
+magnification.", "Magnification: 4.0x"); an optic's own `OverrideAimMouseSens` applies when it is lower. Iron sights,
 red dots and the backup aim keep full sensitivity.
 
 GAMMA firearm weights, magazine capacities and fire rates follow the enabled GAMMA configuration
@@ -203,7 +214,7 @@ true 0.84 to 0.90), a weapon can name its own fit:
   ways (the CZ-52 and AN-94 pairs, whose sights otherwise landed beyond the muzzle).
 
 The GAMMA firearms set all three: config SWEPs through `attachScale`, `attachShift` and `attachAngle`
-(read by `cotz_gamma/magazine.lua` and `smg.lua`), the PM and TOZ-106 through the `SWEP` fields. The world stage
+(read by `cotz_weapons/firearm.lua` and `smg.lua`), the PM and TOZ-106 through the `SWEP` fields. The world stage
 (`tools/gamma_world` in the asset repository) measures them each time it installs models, in
 `gamma_world_attachments.py`, so a rebuilt or newly imported gun never keeps a fit made for another mesh or muzzle
 point; `weapon_fit.py` is not used for them. For worldmodels built from the idle viewmodel mesh it uses the
@@ -232,6 +243,19 @@ it aligns the barrel and the top of the gun before computing the shift and angle
 no muzzle attachment and a distinguishable barrel tip, it uses the configured `WorldAttachmentBone`
 to follow the worldmodel. Add `--write` to update the accepted fields. Skipped models use the
 shared estimate and may need manual measurements. Check the resulting positions and size in multiplayer.
+
+## Shared attachment IDs for GAMMA and ZONA
+
+The ports use pack-neutral CW names such as `md_cotz_e0t2` and matching Helix items such as `attachment_e0t2`.
+`lua/cotz/attachment_registry.lua` lists the definitions and migration aliases. The asset workspace generates it with
+`work/2026-12-10-weapon-unification/scripts/stage_attachment_registry.py`. The two mount tables and generated
+SWEP configs retain their source names and placement data. `weapon_attachment_profiles.lua` resolves those fits to
+the shared IDs, including old names that stood for different sights on different guns.
+
+Keep the source section in a replacement optic's model filename or set `sourceSection` on its fitted entry
+so the registry can resolve it on restage.
+Reuse a compiled mesh only when the transform preserves the fitted position, scale and recorded aperture.
+Run `tests/run.sh attachment_registry firearm_saved_references weapon_world_attachments` after changing the mapping.
 
 ## Attachment bones
 

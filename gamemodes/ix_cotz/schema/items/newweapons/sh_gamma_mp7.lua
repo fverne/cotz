@@ -6,7 +6,7 @@ ITEM.category = "GAMMA Weapons (5.7x28mm)"
 ITEM.model = "models/cotz/gamma/world/w_mp7.mdl"
 
 ITEM.price = 14500
-ITEM.width = 2
+ITEM.width = 3
 ITEM.height = 2
 ITEM.unloadedweight = 2.1
 ITEM.bulletweight = 0.0045

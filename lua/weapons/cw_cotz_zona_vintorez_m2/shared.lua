@@ -1,7 +1,7 @@
 AddCSLuaFile()
-AddCSLuaFile("cotz_zona/magazine.lua")
+AddCSLuaFile("cotz_weapons/firearm.lua")
 
-include("cotz_zona/magazine.lua")(SWEP, {
+include("cotz_weapons/firearm.lua")(SWEP, {
 	slug = "vintorez_m2",
 	pack = "zona",
 	category = "ZONA Weapons (9x39mm)",
@@ -48,8 +48,8 @@ include("cotz_zona/magazine.lua")(SWEP, {
 	aimAng = Vector(-0.17095, -0.42906, -0.12402),
 	holdPos = Vector(-0.91885, 1.42839, 1.23579),
 	holdAng = Angle(-10, 0, 180),
-	attachScale = 1,
-	attachShift = Vector(2.50479, -0.00141, 0.001),
+	attachScale = 1.1706,
+	attachShift = Vector(2.91243, -0.00193, 0.00048),
 	attachAngle = Angle(0, 0, 0),
 	shots = {"fire_1"},
 	cues = {"draw", "holster", "reload", "reload_empty"},
@@ -61,11 +61,6 @@ include("cotz_zona/magazine.lua")(SWEP, {
 	backupAimPos = Vector(-3.3624, -0.563, 0.4932),
 	backupAimAng = Vector(0.4408, -0.5198, -44.8885),
 	backupSights = {
-		cw_anomaly_1p29 = {Vector(-3.3624, -0.563, 0.4932), Vector(0.4408, -0.5198, -44.8885)},
-		md_acog = {Vector(-3.3624, -0.563, 0.4932), Vector(0.4408, -0.5198, -44.8885)},
-		md_aimpoint = {Vector(-3.3624, -0.563, 0.4932), Vector(0.4408, -0.5198, -44.8885)},
-		md_cmore = {Vector(-3.3624, -0.563, 0.4932), Vector(0.4408, -0.5198, -44.8885)},
-		md_eotech = {Vector(-3.3624, -0.563, 0.4932), Vector(0.4408, -0.5198, -44.8885)},
 		md_gamma_0kp2 = {Vector(-3.3624, -0.563, 0.4932), Vector(0.4408, -0.5198, -44.8885)},
 		md_gamma_1p76 = {Vector(-3.3624, -0.563, 0.4932), Vector(0.4408, -0.5198, -44.8885)},
 		md_gamma_1pn93 = {Vector(-3.3624, -0.563, 0.4932), Vector(0.4408, -0.5198, -44.8885)},
@@ -83,10 +78,25 @@ include("cotz_zona/magazine.lua")(SWEP, {
 		md_gamma_posp = {Vector(-4.2392, -0.5875, 1.3683), Vector(0.556, -0.6517, -44.8895)},
 		md_gamma_spec_alt = {Vector(-3.29, -0.7902, 0.6357), Vector(0.1963, -0.5014, -44.8868)},
 		md_gamma_specter = {Vector(-3.3624, -0.563, 0.4932), Vector(0.4408, -0.5198, -44.8885)},
-		md_kobra = {Vector(-3.3624, -0.563, 0.4932), Vector(0.4408, -0.5198, -44.8885)},
-		md_microt1 = {Vector(-3.3624, -0.563, 0.4932), Vector(0.4408, -0.5198, -44.8885)},
-		md_pso1 = {Vector(-4.4814, -0.5977, 1.609), Vector(0.5255, -0.7509, -44.889)},
-		md_reflex = {Vector(-3.3624, -0.563, 0.4932), Vector(0.4408, -0.5198, -44.8885)},
-		md_rmr = {Vector(-3.3624, -0.563, 0.4932), Vector(0.4408, -0.5198, -44.8885)},
+		md_zona_1p29 = {Vector(-3.3624, -0.563, 0.4932), Vector(0.4408, -0.5198, -44.8885)},
+		md_zona_ac10632 = {Vector(-3.3624, -0.563, 0.4932), Vector(0.4408, -0.5198, -44.8885)},
+		md_zona_acog = {Vector(-3.3624, -0.563, 0.4932), Vector(0.4408, -0.5198, -44.8885)},
+		md_zona_aim_low = {Vector(-3.3624, -0.563, 0.4932), Vector(0.4408, -0.5198, -44.8885)},
+		md_zona_aimpoint = {Vector(-3.3624, -0.563, 0.4932), Vector(0.4408, -0.5198, -44.8885)},
+		md_zona_cmore = {Vector(-3.3624, -0.563, 0.4932), Vector(0.4408, -0.5198, -44.8885)},
+		md_zona_compm4s = {Vector(-3.3624, -0.563, 0.4932), Vector(0.4408, -0.5198, -44.8885)},
+		md_zona_deltapoint = {Vector(-3.3624, -0.563, 0.4932), Vector(0.4408, -0.5198, -44.8885)},
+		md_zona_e0t2 = {Vector(-3.3624, -0.563, 0.4932), Vector(0.4408, -0.5198, -44.8885)},
+		md_zona_ekp8_02 = {Vector(-3.3624, -0.563, 0.4932), Vector(0.4408, -0.5198, -44.8885)},
+		md_zona_eot = {Vector(-3.3624, -0.563, 0.4932), Vector(0.4408, -0.5198, -44.8885)},
+		md_zona_kobra = {Vector(-3.3624, -0.563, 0.4932), Vector(0.4408, -0.5198, -44.8885)},
+		md_zona_okp = {Vector(-3.3624, -0.563, 0.4932), Vector(0.4408, -0.5198, -44.8885)},
+		md_zona_pka = {Vector(-3.3624, -0.563, 0.4932), Vector(0.4408, -0.5198, -44.8885)},
+		md_zona_pritseldob = {Vector(-3.3687, 2.0839, 0.861), Vector(-0.1215, -0.6249, -44.8845)},
+		md_zona_ps01 = {Vector(-4.4814, -0.5977, 1.609), Vector(0.5255, -0.7509, -44.889)},
+		md_zona_pso2 = {Vector(-4.1363, -0.584, 1.2317), Vector(0.5095, -0.6496, -44.889)},
+		md_zona_rmr = {Vector(-3.3624, -0.563, 0.4932), Vector(0.4408, -0.5198, -44.8885)},
+		md_zona_triji = {Vector(-3.3799, -1.3954, 0.717), Vector(0.4185, -0.5582, -44.8883)},
+		md_zona_usp1 = {Vector(-3.3624, -0.563, 0.4932), Vector(0.4408, -0.5198, -44.8885)},
 	},
 })

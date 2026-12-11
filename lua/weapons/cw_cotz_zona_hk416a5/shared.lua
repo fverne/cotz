@@ -1,7 +1,7 @@
 AddCSLuaFile()
-AddCSLuaFile("cotz_zona/magazine.lua")
+AddCSLuaFile("cotz_weapons/firearm.lua")
 
-include("cotz_zona/magazine.lua")(SWEP, {
+include("cotz_weapons/firearm.lua")(SWEP, {
 	slug = "hk416a5",
 	pack = "zona",
 	category = "ZONA Weapons (5.56x45mm)",
@@ -21,15 +21,15 @@ include("cotz_zona/magazine.lua")(SWEP, {
 		NormalHoldType = "ar2",
 		RunHoldType = "passive",
 		SpeedDec = 20,
-		Damage = 80,
+		Damage = 86,
 		Shots = 1,
 		FireDelay = 0.0705882,
 		Recoil = 1.1,
-		HipSpread = 0.1,
-		AimSpread = 0.005,
-		VelocitySensitivity = 3,
-		MaxSpreadInc = 0.09,
-		SpreadPerShot = 0.01,
+		HipSpread = 0.045,
+		AimSpread = 0.004,
+		VelocitySensitivity = 1.8,
+		MaxSpreadInc = 0.08,
+		SpreadPerShot = 0.007,
 		SpreadCooldown = 0.2,
 		DurabilityDamage = 0.005,
 		WearDamage = 0.05,
@@ -50,8 +50,8 @@ include("cotz_zona/magazine.lua")(SWEP, {
 	aimAng = Vector(-1.19084, -0.02526, 0.00053),
 	holdPos = Vector(-2.50225, -5.59715, 3.68603),
 	holdAng = Angle(-10, 0, 180),
-	attachScale = 0.9575,
-	attachShift = Vector(4.94291, -0.03881, 0.67732),
+	attachScale = 1.2522,
+	attachShift = Vector(6.38331, -0.05217, 0.87875),
 	attachAngle = Angle(0, 0, 0),
 	shots = {"fire_1", "fire_2", "fire_3", "fire_4"},
 	cues = {"draw", "holster", "reload", "reload_empty"},

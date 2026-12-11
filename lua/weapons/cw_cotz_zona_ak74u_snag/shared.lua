@@ -1,7 +1,7 @@
 AddCSLuaFile()
-AddCSLuaFile("cotz_zona/magazine.lua")
+AddCSLuaFile("cotz_weapons/firearm.lua")
 
-include("cotz_zona/magazine.lua")(SWEP, {
+include("cotz_weapons/firearm.lua")(SWEP, {
 	slug = "ak74u_snag",
 	pack = "zona",
 	category = "ZONA Weapons (5.45x39mm)",
@@ -23,7 +23,7 @@ include("cotz_zona/magazine.lua")(SWEP, {
 		NormalHoldType = "ar2",
 		RunHoldType = "passive",
 		SpeedDec = 10,
-		Damage = 74,
+		Damage = 70,
 		Shots = 1,
 		FireDelay = 0.0923077,
 		Recoil = 1.45,

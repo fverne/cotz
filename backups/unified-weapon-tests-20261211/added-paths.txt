@@ -1,0 +1,2 @@
+tests/helpers/cw_weapons.lua
+tests/helpers/reload_definitions.lua

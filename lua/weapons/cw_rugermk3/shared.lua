@@ -1,5 +1,5 @@
 AddCSLuaFile()
-include("weapons/cw_cotz_gamma_pb/shared.lua")
+include("weapons/cw_cotz_zona_eft_pb/shared.lua")
 
 SWEP.PrintName = "PB"
 SWEP.Category = "STALKER Weapons"
@@ -15,7 +15,7 @@ SWEP.Damage = 28
 SWEP.FireDelay = 0.15
 SWEP.Recoil = 1.1
 SWEP.SpeedDec = 0
-SWEP.AimSpread = 0.025
+SWEP.AimSpread = 0.015
 SWEP.HipSpread = 0.065
 SWEP.VelocitySensitivity = 2
 SWEP.MaxSpreadInc = 0.4

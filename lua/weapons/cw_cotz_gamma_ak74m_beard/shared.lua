@@ -1,7 +1,7 @@
 AddCSLuaFile()
-AddCSLuaFile("cotz_gamma/magazine.lua")
+AddCSLuaFile("cotz_weapons/firearm.lua")
 
-include("cotz_gamma/magazine.lua")(SWEP, {
+include("cotz_weapons/firearm.lua")(SWEP, {
 	slug = "ak74m_beard",
 	name = "AK-74M \"Venom\"",
 	author = table.concat({

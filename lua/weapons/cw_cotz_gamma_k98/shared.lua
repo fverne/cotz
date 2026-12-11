@@ -1,7 +1,7 @@
 AddCSLuaFile()
-AddCSLuaFile("cotz_gamma/magazine.lua")
+AddCSLuaFile("cotz_weapons/firearm.lua")
 
-include("cotz_gamma/magazine.lua")(SWEP, {
+include("cotz_weapons/firearm.lua")(SWEP, {
 	slug = "k98",
 	name = "Karabiner 98k",
 	author = table.concat({
@@ -28,7 +28,7 @@ include("cotz_gamma/magazine.lua")(SWEP, {
 		VelocitySensitivity = 9,
 		MaxSpreadInc = 0.9,
 		SpreadPerShot = 0.09,
-		SpreadCooldown = 0.25,
+		SpreadCooldown = 0.2,
 		DurabilityDamage = 0.01,
 		WearDamage = 0.33,
 		WearEffect = 0.005,
@@ -41,7 +41,7 @@ include("cotz_gamma/magazine.lua")(SWEP, {
 		Automatic = false,
 		Ammo = "7.92x33MM",
 	},
-	fireModes = {"semi"},
+	fireModes = {"bolt"},
 	fov = 73.5,
 	muzzleEffect = "muzzleflash_ak74",
 	shell = "mainshell",

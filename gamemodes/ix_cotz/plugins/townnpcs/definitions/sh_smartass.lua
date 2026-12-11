@@ -66,7 +66,7 @@ PLUGIN:Register("smartass", {
 			step = "v3/nato-cqb/c96carbine",
 			terms = {nil, 1, "SELLONLY", 1, 48, 1},
 		},
-		stoegerddshort = {
+		mp43 = {
 			step = "v3/nato-cqb/stoegerddshort",
 			terms = {nil, 1, "SELLONLY", 1, 48, 1},
 		},
@@ -74,7 +74,7 @@ PLUGIN:Register("smartass", {
 			step = "v3/nato-cqb/sten",
 			terms = {nil, 1, "SELLONLY", 1, 48, 1},
 		},
-		stoegerdd = {
+		mp43_long = {
 			step = "v3/nato-cqb/stoegerdd",
 			terms = {nil, 1, "SELLONLY", 1, 48, 1},
 		},
@@ -281,7 +281,7 @@ PLUGIN:Register("smartass", {
 				{pool = "town_expansion_99e7f327cb08", quantity = 1, mode = "any"},
 			},
 			stock = {
-				items = {"stoegerddshort"},
+				items = {"mp43"},
 				bonus = 1,
 			},
 			intermissionFor = "v3/nato-cqb/sten",
@@ -377,7 +377,7 @@ PLUGIN:Register("smartass", {
 				{pool = "town_expansion_99e7f327cb08", quantity = 1, mode = "any"},
 			},
 			stock = {
-				items = {"stoegerdd"},
+				items = {"mp43_long"},
 				bonus = 1,
 			},
 			intermissionFor = "v3/nato-cqb/mac11",

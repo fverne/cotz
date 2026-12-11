@@ -2,7 +2,7 @@ ITEM.name = "Kiparis (9x19mm)"
 ITEM.description = "A compact submachine gun chambered for 9x19mm."
 ITEM.longdesc = "The OTs-02 is a blowback submachine gun of conventional design. This one has been fitted for 9x19mm in place of its usual Makarov round."
 ITEM.model = "models/cotz/gamma/world/w_kiparis.mdl"
-ITEM.class = "cw_mp34"
+ITEM.class = "cw_cotz_gamma_kiparis_9x19"
 ITEM.exRender = true
 ITEM.weaponCategory = "primary"
 ITEM.price = 6500
@@ -20,9 +20,9 @@ function ITEM:GetWeight()
 end
 
 ITEM.iconCam = {
-	pos = Vector(2.82625, -204.09564, 0.05114),
+	pos = Vector(-1.03081, -204.09564, 0.17476),
 	ang = Angle(0, 90, 0),
-	fov = 7.8,
+	fov = 7.803,
 }
 
 ITEM.pacData = {
@@ -51,7 +51,7 @@ ITEM.pacData = {
 				["Event"] = "weapon_class",
 				["Invert"] = false,
 				["Name"] = "weapon class find simple\"@@1\"",
-				["Arguments"] = "cw_mp34@@0",
+				["Arguments"] = "cw_cotz_gamma_kiparis_9x19@@0",
 			},
 		},
 	},

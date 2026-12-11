@@ -1,7 +1,7 @@
 AddCSLuaFile()
-AddCSLuaFile("cotz_gamma/magazine.lua")
+AddCSLuaFile("cotz_weapons/firearm.lua")
 
-include("cotz_gamma/magazine.lua")(SWEP, {
+include("cotz_weapons/firearm.lua")(SWEP, {
 	slug = "groza",
 	name = "OC-14 Groza",
 	author = table.concat({
@@ -20,7 +20,7 @@ include("cotz_gamma/magazine.lua")(SWEP, {
 		NormalHoldType = "ar2",
 		RunHoldType = "passive",
 		SpeedDec = 20,
-		Damage = 170,
+		Damage = 160,
 		Shots = 1,
 		FireDelay = 0.0857143,
 		Recoil = 1.7,

@@ -6,8 +6,8 @@ ITEM.category = "ZONA Weapons (7.62x51mm)"
 ITEM.model = "models/cotz/zona/sr25/w_sr25.mdl"
 
 ITEM.price = 42000
-ITEM.width = 6
-ITEM.height = 2
+ITEM.width = 5
+ITEM.height = 1
 ITEM.unloadedweight = 4.31
 ITEM.bulletweight = 0.02533
 
@@ -22,7 +22,7 @@ ITEM.anomalyInventoryAttachments = true
 ITEM.iconCam = {
 	pos = Vector(7.90634, -204.98808, 0.27446),
 	ang = Angle(0, 90, 0),
-	fov = 12.466,
+	fov = 14.442,
 }
 
 ITEM.pacData = {

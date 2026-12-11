@@ -6,7 +6,7 @@ ITEM.category = "ZONA Weapons (9x39mm)"
 ITEM.model = "models/cotz/zona/eft_val_modern/w_eft_val_modern.mdl"
 
 ITEM.price = 45000
-ITEM.width = 4
+ITEM.width = 5
 ITEM.height = 2
 ITEM.unloadedweight = 2.5
 ITEM.bulletweight = 0.02467

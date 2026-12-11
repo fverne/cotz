@@ -1,7 +1,7 @@
 AddCSLuaFile()
-AddCSLuaFile("cotz_zona/magazine.lua")
+AddCSLuaFile("cotz_weapons/firearm.lua")
 
-include("cotz_zona/magazine.lua")(SWEP, {
+include("cotz_weapons/firearm.lua")(SWEP, {
 	slug = "krissvektor",
 	pack = "zona",
 	category = "ZONA Weapons (.45 ACP)",
@@ -20,15 +20,15 @@ include("cotz_zona/magazine.lua")(SWEP, {
 		NormalHoldType = "smg",
 		RunHoldType = "passive",
 		SpeedDec = 5,
-		Damage = 68,
+		Damage = 70,
 		Shots = 1,
 		FireDelay = 0.05,
 		Recoil = 1.3,
-		HipSpread = 0.085,
-		AimSpread = 0.015,
-		VelocitySensitivity = 2,
-		MaxSpreadInc = 0.07,
-		SpreadPerShot = 0.007,
+		HipSpread = 0.035,
+		AimSpread = 0.017,
+		VelocitySensitivity = 1.2,
+		MaxSpreadInc = 0.06,
+		SpreadPerShot = 0.02,
 		SpreadCooldown = 0.2,
 		DurabilityDamage = 0.005,
 		WearDamage = 0.05,
@@ -61,14 +61,16 @@ include("cotz_zona/magazine.lua")(SWEP, {
 	backupAimPos = Vector(-4.371, -2.0742, 0.9862),
 	backupAimAng = Vector(0.2094, -0.9906, -44.6027),
 	backupSights = {
-		md_acog = {Vector(-4.371, -2.0742, 0.9862), Vector(0.2094, -0.9906, -44.6027)},
-		md_aimpoint = {Vector(-4.371, -2.0742, 0.9862), Vector(0.2094, -0.9906, -44.6027)},
-		md_eotech = {Vector(-4.371, -2.0742, 0.9862), Vector(0.2094, -0.9906, -44.6027)},
 		md_gamma_gauss_sight = {Vector(-4.371, -2.0742, 0.9862), Vector(0.2094, -0.9906, -44.6027)},
 		md_gamma_kemper = {Vector(-4.371, -2.0742, 0.9862), Vector(0.2094, -0.9906, -44.6027)},
 		md_gamma_leupold = {Vector(-4.371, -2.0742, 0.9862), Vector(0.2094, -0.9906, -44.6027)},
 		md_gamma_mepro = {Vector(-4.371, -2.0742, 0.9862), Vector(0.2094, -0.9906, -44.6027)},
 		md_gamma_specter = {Vector(-4.371, -2.0742, 0.9862), Vector(0.2094, -0.9906, -44.6027)},
-		md_rmr = {Vector(-4.371, -2.0742, 0.9862), Vector(0.2094, -0.9906, -44.6027)},
+		md_zona_ac10632 = {Vector(-4.371, -2.0742, 0.9862), Vector(0.2094, -0.9906, -44.6027)},
+		md_zona_acog = {Vector(-4.371, -2.0742, 0.9862), Vector(0.2094, -0.9906, -44.6027)},
+		md_zona_aimpoint = {Vector(-4.371, -2.0742, 0.9862), Vector(0.2094, -0.9906, -44.6027)},
+		md_zona_compm4s = {Vector(-4.371, -2.0742, 0.9862), Vector(0.2094, -0.9906, -44.6027)},
+		md_zona_eot = {Vector(-4.371, -2.0742, 0.9862), Vector(0.2094, -0.9906, -44.6027)},
+		md_zona_rmr = {Vector(-4.371, -2.0742, 0.9862), Vector(0.2094, -0.9906, -44.6027)},
 	},
 })

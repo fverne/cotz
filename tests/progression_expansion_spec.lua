@@ -74,9 +74,9 @@ putLine(existing, brassIntro, {active = true, requirementPolicy = 3,
 	requirements = {value_coffee = 4}, complexData = {value_coffee = 1}})
 ix.progression.AssignActiveRequirements(existing)
 local saved = ix.progression.GetLine(existing, brassIntro)
-check(saved.requirements.value_coffee == 4 and saved.complexData.value_coffee == 1
-	and #saved.requirementConversions == 0,
-	"a valid saved assignment is not rerolled merely to match the new contact specialty")
+check(saved.requirements.value_coffee == 1 and saved.complexData.value_coffee == 1
+	and #saved.requirementConversions == 0 and saved.completed,
+	"a valid saved assignment applies the lower target using its existing item and credit")
 local veteran = context.fixture.character()
 putLine(veteran, introduction, {completed = true, completionRewardsPaid = true,
 	requirements = {medic_bandage_1 = 2}, complexData = {medic_bandage_1 = 2}})
@@ -107,14 +107,14 @@ putLine(customer, hagglerID, {
 	active = true, requirementPolicy = 4, requirementModesVersion = 2,
 	requirements = {value_antique_vase = 4}, complexData = {value_antique_vase = 2},
 	selections = {{item = "value_antique_vase", mode = "any", choices = {"value_antique_vase"}}},
-	rewardCredit = {money = 150},
+	rewardCredit = {money = 150, reputation = 0},
 })
 ix.progression.AssignActiveRequirements(customer)
 local opening = ix.progression.GetLine(customer, hagglerID)
-check(opening.requirements.value_antique_vase == 4 and opening.complexData.value_antique_vase == 2,
-	"Haggler's category refresh preserves the existing target and delivered credit")
-check(opening.requirementModesVersion == 3 and opening.rewardCredit.money == 150,
-	"Haggler's refresh retains monetary credit and records its migration")
+check(opening.requirements.value_antique_vase == 1 and opening.complexData.value_antique_vase == 2,
+	"Haggler's category refresh and lower target preserve delivered credit")
+check(opening.requirementModesVersion == 3 and opening.completed and customer.money == 150,
+	"Haggler's refresh pays the preserved credit when the lower target is met")
 for _, itemID in ipairs(opening.selections[1].choices) do
 	check(itemID ~= "value_antique_vase" and ix.progression.GetRequirementKey(hagglerID, itemID, customer),
 		"ordinary supplies satisfy the retained category counter")

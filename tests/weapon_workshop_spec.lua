@@ -66,6 +66,7 @@ ix = {
 	dialogue = {OrderOptions = function(options) return options end},
 }
 Schema = {}
+include = function(path) return dofile("lua/" .. path) end
 dofile("gamemodes/ix_cotz/schema/libs/sh_firearm_migration.lua")
 dofile("gamemodes/ix_cotz/schema/libs/sh_economystats.lua")
 local base = "gamemodes/ix_cotz/plugins/weaponservice/"

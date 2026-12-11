@@ -1,7 +1,7 @@
 AddCSLuaFile()
-AddCSLuaFile("cotz_zona/magazine.lua")
+AddCSLuaFile("cotz_weapons/firearm.lua")
 
-include("cotz_zona/magazine.lua")(SWEP, {
+include("cotz_weapons/firearm.lua")(SWEP, {
 	slug = "eft_trg_black",
 	pack = "zona",
 	category = "ZONA Weapons (.338 Lapua)",
@@ -21,11 +21,11 @@ include("cotz_zona/magazine.lua")(SWEP, {
 		Shots = 1,
 		FireDelay = 1.5,
 		Recoil = 4.8,
-		HipSpread = 0.05,
+		HipSpread = 0.12,
 		AimSpread = 0.005,
-		VelocitySensitivity = 10,
+		VelocitySensitivity = 15,
 		MaxSpreadInc = 0.4,
-		SpreadPerShot = 0.007,
+		SpreadPerShot = 0.1,
 		SpreadCooldown = 0.2,
 		WearDamage = 0.33,
 		WearEffect = 0.005,
@@ -45,8 +45,8 @@ include("cotz_zona/magazine.lua")(SWEP, {
 	aimAng = Vector(1.77517, 3.63819, 0.48258),
 	holdPos = Vector(-0.39404, -2.05088, -0.12976),
 	holdAng = Angle(-10, 0, 180),
-	attachScale = 0.9908,
-	attachShift = Vector(6.23181, -0.00019, 0.08692),
+	attachScale = 1.6402,
+	attachShift = Vector(10.32034, -0.00057, 0.14334),
 	attachAngle = Angle(0, 0, 0),
 	shots = {"fire_1", "fire_2", "fire_3", "fire_4"},
 	cues = {"draw", "holster", "reload", "reload_empty"},

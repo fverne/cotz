@@ -1,7 +1,7 @@
 AddCSLuaFile()
-AddCSLuaFile("cotz_zona/magazine.lua")
+AddCSLuaFile("cotz_weapons/firearm.lua")
 
-include("cotz_zona/magazine.lua")(SWEP, {
+include("cotz_weapons/firearm.lua")(SWEP, {
 	slug = "welrod",
 	pack = "zona",
 	category = "ZONA Weapons (.45 ACP)",
@@ -23,11 +23,11 @@ include("cotz_zona/magazine.lua")(SWEP, {
 		Shots = 1,
 		FireDelay = 2.4,
 		Recoil = 1.4,
-		HipSpread = 0.05,
-		AimSpread = 0.025,
-		VelocitySensitivity = 1.5,
-		MaxSpreadInc = 0.05,
-		SpreadPerShot = 0.017,
+		HipSpread = 0.035,
+		AimSpread = 0.015,
+		VelocitySensitivity = 2,
+		MaxSpreadInc = 0.4,
+		SpreadPerShot = 0.015,
 		SpreadCooldown = 0.2,
 		WearDamage = 0.14,
 		WearEffect = 0.05,
@@ -38,7 +38,7 @@ include("cotz_zona/magazine.lua")(SWEP, {
 		Automatic = false,
 		Ammo = ".45 ACP",
 	},
-	fireModes = {"semi"},
+	fireModes = {"bolt"},
 	fov = 73.5,
 	muzzleEffect = "muzzleflash_ak74",
 	shell = "mainshell",

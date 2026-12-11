@@ -1,7 +1,7 @@
 AddCSLuaFile()
-AddCSLuaFile("cotz_zona/magazine.lua")
+AddCSLuaFile("cotz_weapons/firearm.lua")
 
-include("cotz_zona/magazine.lua")(SWEP, {
+include("cotz_weapons/firearm.lua")(SWEP, {
 	slug = "eft_vihr",
 	pack = "zona",
 	category = "ZONA Weapons (9x39mm)",
@@ -60,13 +60,16 @@ include("cotz_zona/magazine.lua")(SWEP, {
 	backupAimPos = Vector(-3.5747, -0.7282, -0.0508),
 	backupAimAng = Vector(0.2576, 1.5923, -40.1222),
 	backupSights = {
-		cw_anomaly_1p29 = {Vector(-3.5529, -1.0206, 0.9731), Vector(0.6011, 1.5895, -43.3786)},
 		md_gamma_1p59 = {Vector(-3.5747, -0.7282, -0.0508), Vector(0.2576, 1.5923, -40.1222)},
 		md_gamma_1p76 = {Vector(-3.5747, -0.7282, -0.0508), Vector(0.2576, 1.5923, -40.1222)},
 		md_gamma_1p78 = {Vector(-3.8272, -0.9447, 1.0538), Vector(0.79, 1.0757, -42.3678)},
 		md_gamma_posp = {Vector(-3.1988, -1.8637, 0.8869), Vector(0.2576, 1.5923, -40.1222)},
-		md_kobra = {Vector(-3.5747, -0.7282, -0.0508), Vector(0.2576, 1.5923, -40.1222)},
-		md_pso1 = {Vector(-3.1988, -1.8637, 0.8869), Vector(0.2576, 1.5923, -40.1222)},
-		md_reflex = {Vector(-3.5747, -0.7282, -0.0508), Vector(0.2576, 1.5923, -40.1222)},
+		md_zona_1p29 = {Vector(-3.5529, -1.0206, 0.9731), Vector(0.6011, 1.5895, -43.3786)},
+		md_zona_ekp8_02 = {Vector(-3.5747, -0.7282, -0.0508), Vector(0.2576, 1.5923, -40.1222)},
+		md_zona_kobra = {Vector(-3.5747, -0.7282, -0.0508), Vector(0.2576, 1.5923, -40.1222)},
+		md_zona_okp = {Vector(-3.5747, -0.7282, -0.0508), Vector(0.2576, 1.5923, -40.1222)},
+		md_zona_ps01 = {Vector(-3.1988, -1.8637, 0.8869), Vector(0.2576, 1.5923, -40.1222)},
+		md_zona_pso2 = {Vector(-3.5747, -0.7282, -0.0508), Vector(0.2576, 1.5923, -40.1222)},
+		md_zona_usp1 = {Vector(-3.3766, -1.8599, 1.0755), Vector(0.4762, 1.6222, -40.1188)},
 	},
 })

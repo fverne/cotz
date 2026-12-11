@@ -7,7 +7,7 @@ ITEM.previousAmmo = ".45 ACP"
 ITEM.class = "cw_cotz_gamma_eft_mts_255"
 ITEM.weaponCategory = "secondary"
 ITEM.price = 11000
-ITEM.width = 4
+ITEM.width = 6
 ITEM.height = 1
 
 ITEM.bulletweight = 0.031
@@ -21,9 +21,9 @@ function ITEM:GetWeight()
 end
 
 ITEM.iconCam = {
-	pos = Vector(7.26274, -203.30013, 0.06895),
+	pos = Vector(7.26274, -203.30013, 0.06894),
 	ang = Angle(0, 90, 0),
-	fov = 9.866,
+	fov = 10.705,
 }
 
 

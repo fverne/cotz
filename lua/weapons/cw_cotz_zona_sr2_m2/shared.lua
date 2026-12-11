@@ -1,7 +1,7 @@
 AddCSLuaFile()
-AddCSLuaFile("cotz_zona/magazine.lua")
+AddCSLuaFile("cotz_weapons/firearm.lua")
 
-include("cotz_zona/magazine.lua")(SWEP, {
+include("cotz_weapons/firearm.lua")(SWEP, {
 	slug = "sr2_m2",
 	pack = "zona",
 	category = "ZONA Weapons (9x21mm)",
@@ -64,9 +64,6 @@ include("cotz_zona/magazine.lua")(SWEP, {
 	backupAimPos = Vector(-4.2954, -1.9649, 0.8832),
 	backupAimAng = Vector(0.3336, -0.5577, -45.8373),
 	backupSights = {
-		md_aimpoint = {Vector(-4.2954, -1.9649, 0.8832), Vector(0.3336, -0.5577, -45.8373)},
-		md_cmore = {Vector(-4.2954, -1.9649, 0.8832), Vector(0.3336, -0.5577, -45.8373)},
-		md_eotech = {Vector(-4.2954, -1.9649, 0.8832), Vector(0.3336, -0.5577, -45.8373)},
 		md_gamma_0kp2 = {Vector(-4.2954, -1.9649, 0.8832), Vector(0.3336, -0.5577, -45.8373)},
 		md_gamma_1p76 = {Vector(-4.2954, -1.9649, 0.8832), Vector(0.3336, -0.5577, -45.8373)},
 		md_gamma_d0cter = {Vector(-4.2954, -1.9649, 0.8832), Vector(0.3336, -0.5577, -45.8373)},
@@ -74,8 +71,14 @@ include("cotz_zona/magazine.lua")(SWEP, {
 		md_gamma_kemper = {Vector(-4.2954, -1.9649, 0.8832), Vector(0.3336, -0.5577, -45.8373)},
 		md_gamma_mepro = {Vector(-4.2954, -1.9649, 0.8832), Vector(0.3336, -0.5577, -45.8373)},
 		md_gamma_point_aimpro = {Vector(-4.2954, -1.9649, 0.8832), Vector(0.3336, -0.5577, -45.8373)},
-		md_microt1 = {Vector(-4.2954, -1.9649, 0.8832), Vector(0.3336, -0.5577, -45.8373)},
-		md_reflex = {Vector(-4.2954, -1.9649, 0.8832), Vector(0.3336, -0.5577, -45.8373)},
-		md_rmr = {Vector(-4.2954, -1.9649, 0.8832), Vector(0.3336, -0.5577, -45.8373)},
+		md_zona_ac10632 = {Vector(-4.2954, -1.9649, 0.8832), Vector(0.3336, -0.5577, -45.8373)},
+		md_zona_aim_low = {Vector(-4.2954, -1.9649, 0.8832), Vector(0.3336, -0.5577, -45.8373)},
+		md_zona_aimpoint = {Vector(-4.2954, -1.9649, 0.8832), Vector(0.3336, -0.5577, -45.8373)},
+		md_zona_cmore = {Vector(-4.2954, -1.9649, 0.8832), Vector(0.3336, -0.5577, -45.8373)},
+		md_zona_compm4s = {Vector(-4.2954, -1.9649, 0.8832), Vector(0.3336, -0.5577, -45.8373)},
+		md_zona_deltapoint = {Vector(-4.2954, -1.9649, 0.8832), Vector(0.3336, -0.5577, -45.8373)},
+		md_zona_e0t2 = {Vector(-4.2954, -1.9649, 0.8832), Vector(0.3336, -0.5577, -45.8373)},
+		md_zona_eot = {Vector(-4.2954, -1.9649, 0.8832), Vector(0.3336, -0.5577, -45.8373)},
+		md_zona_rmr = {Vector(-4.2954, -1.9649, 0.8832), Vector(0.3336, -0.5577, -45.8373)},
 	},
 })

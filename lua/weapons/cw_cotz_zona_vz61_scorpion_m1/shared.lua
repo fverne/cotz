@@ -1,7 +1,7 @@
 AddCSLuaFile()
-AddCSLuaFile("cotz_zona/magazine.lua")
+AddCSLuaFile("cotz_weapons/firearm.lua")
 
-include("cotz_zona/magazine.lua")(SWEP, {
+include("cotz_weapons/firearm.lua")(SWEP, {
 	slug = "vz61_scorpion_m1",
 	pack = "zona",
 	category = "ZONA Weapons (9x18mm)",
@@ -22,11 +22,11 @@ include("cotz_zona/magazine.lua")(SWEP, {
 		Shots = 1,
 		FireDelay = 0.0666667,
 		Recoil = 0.9,
-		HipSpread = 0.05,
-		AimSpread = 0.02,
-		VelocitySensitivity = 4,
+		HipSpread = 0.06,
+		AimSpread = 0.025,
+		VelocitySensitivity = 5,
 		MaxSpreadInc = 0.05,
-		SpreadPerShot = 0.009,
+		SpreadPerShot = 0.01,
 		SpreadCooldown = 0.2,
 		DurabilityDamage = 0.005,
 		WearDamage = 0.05,
@@ -61,8 +61,8 @@ include("cotz_zona/magazine.lua")(SWEP, {
 	backupAimAng = Vector(0.4841, -0.7973, -41.8856),
 	backupSights = {
 		md_gamma_d0cter = {Vector(-4.3866, -1.1119, 0.7411), Vector(0.4841, -0.7973, -41.8856)},
-		md_microt1 = {Vector(-4.3866, -1.1119, 0.7411), Vector(0.4841, -0.7973, -41.8856)},
-		md_reflex = {Vector(-4.3866, -1.1119, 0.7411), Vector(0.4841, -0.7973, -41.8856)},
-		md_rmr = {Vector(-4.3866, -1.1119, 0.7411), Vector(0.4841, -0.7973, -41.8856)},
+		md_zona_aim_low = {Vector(-4.3866, -1.1119, 0.7411), Vector(0.4841, -0.7973, -41.8856)},
+		md_zona_deltapoint = {Vector(-4.3866, -1.1119, 0.7411), Vector(0.4841, -0.7973, -41.8856)},
+		md_zona_rmr = {Vector(-4.3866, -1.1119, 0.7411), Vector(0.4841, -0.7973, -41.8856)},
 	},
 })

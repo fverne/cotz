@@ -1,29 +1,28 @@
-ITEM.name = "Mauser C96"
-ITEM.description= "A semi-automatic pistol that was originally produced by German arms manufacturer Mauser from 1896 to 1937."
-ITEM.longdesc = "It has a few distinctive characteristics, mainly the integral box magazine in front of the trigger, \nthe long barrel and an iconic grip shaped like the handle of a broom.\nWith its long barrel and high-velocity cartridge, the Mauser C96 had superior range and better penetration than most other pistols of its era."
-ITEM.model = "models/khrcw2/doipack/w_c96.mdl"
-ITEM.class = "cw_c96"
-ITEM.weaponCategory = "secondary"
+ITEM.name = "Mangun's TT-33 (Modern)"
+ITEM.description = "Mangun's TT-33 (Modern), chambered for 7.62x25mm."
+ITEM.longdesc = "A Soviet, semi-automatic pistol developed as a service pistol for the Soviet military to replace the Nagant M1895 revolver. During its lifetime, many communist or Soviet bloc countries made variations of the TT-33 pistol until it was eventually replaced by the Makarov PM in 1952."
+ITEM.category = "GAMMA Weapons (7.62x25mm)"
+
+ITEM.model = "models/cotz/gamma/world/w_tt33_tt_upgr_kit.mdl"
+
 ITEM.price = 3450
 ITEM.width = 2
 ITEM.height = 1
-ITEM.canAttach = true
-ITEM.validAttachments = {"md_rmr","md_tundra9mm"}
-
+ITEM.unloadedweight = 0.854
 ITEM.bulletweight = 0.010625
-ITEM.unloadedweight = 1.13
 
-
-
-
-function ITEM:GetWeight()
-  return self:GetData("weight", self.unloadedweight) + (self.bulletweight * self:GetData("ammo", 0))
-end
+ITEM.class = "cw_cotz_gamma_tt33_modern_tt_upgr_kit"
+ITEM.weaponCategory = "secondary"
+ITEM.noBusiness = true
+ITEM.canRepair = true
+ITEM.canAttach = false
+ITEM.validAttachments = {}
+ITEM.anomalyInventoryAttachments = true
 
 ITEM.iconCam = {
-	pos = Vector(5, -205, -2),
+	pos = Vector(1.94911, -186.74221, 0.43615),
 	ang = Angle(0, 90, 0),
-	fov = 6,
+	fov = 2.995,
 }
 
 ITEM.pacData = {
@@ -35,34 +34,30 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Model"] = "models/khrcw2/doipack/w_c96.mdl",
+						["Angles"] = Angle(-21.645, -95.326, -30.628),
+						["Model"] = "models/cotz/gamma/world/w_tt33_tt_upgr_kit.mdl",
 						["ClassName"] = "model",
-						["Translucent"] = true,
-						["Position"] = Vector(-7.051, 5.344, 2.402),
-						["EditorExpand"] = true,
-						["UniqueID"] = "12513251",
+						["Position"] = Vector(-7.765, 5.489, 2.401),
+						["UniqueID"] = "75519720",
 						["Bone"] = "pelvis",
-						["Name"] = "c96",
-						["Angles"] = Angle(0, 270, -30),
+						["Name"] = "tt33_tt_upgr_kit",
 					},
 				},
 			},
 			["self"] = {
 				["AffectChildrenOnly"] = true,
 				["ClassName"] = "event",
-				["UniqueID"] = "2452423523",
+				["UniqueID"] = "1938253438",
 				["Event"] = "weapon_class",
 				["Invert"] = false,
-				["EditorExpand"] = true,
 				["Name"] = "weapon class find simple\"@@1\"",
-				["Arguments"] = "cw_c96@@0",
+				["Arguments"] = "cw_cotz_gamma_tt33_modern_tt_upgr_kit@@0",
 			},
 		},
 	},
 	["self"] = {
 		["ClassName"] = "group",
-		["UniqueID"] = "15315135",
-		["EditorExpand"] = true,
+		["UniqueID"] = "3935188932",
 	},
 },
 }

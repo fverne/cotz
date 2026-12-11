@@ -1,7 +1,7 @@
 AddCSLuaFile()
-AddCSLuaFile("cotz_gamma/magazine.lua")
+AddCSLuaFile("cotz_weapons/firearm.lua")
 
-include("cotz_gamma/magazine.lua")(SWEP, {
+include("cotz_weapons/firearm.lua")(SWEP, {
 	slug = "mp155",
 	name = "MP-155",
 	author = table.concat({
@@ -17,16 +17,16 @@ include("cotz_gamma/magazine.lua")(SWEP, {
 		NormalHoldType = "ar2",
 		RunHoldType = "passive",
 		SpeedDec = 20,
-		Damage = 40,
+		Damage = 42,
 		Shots = 9,
-		ClumpSpread = 0.01,
+		ClumpSpread = 0.035,
 		FireDelay = 0.1818182,
 		Recoil = 5.5,
-		HipSpread = 0.06,
-		AimSpread = 0.015,
-		VelocitySensitivity = 4,
-		MaxSpreadInc = 0.55,
-		SpreadPerShot = 0.012,
+		HipSpread = 0.07,
+		AimSpread = 0.025,
+		VelocitySensitivity = 0.5,
+		MaxSpreadInc = 0.4,
+		SpreadPerShot = 0.007,
 		SpreadCooldown = 0.2,
 		WearDamage = 0.33,
 		WearEffect = 0.005,

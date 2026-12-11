@@ -1,0 +1,63 @@
+ITEM.name = "M1911"
+ITEM.description= "An American military surplus semi-automatic pistol chambered for .45 ACP."
+ITEM.longdesc = "The M1911 first came into service in the American army in 1911 and has yet to be phased out of production, this pistol is a military surplus from the Vietnam war.\nIt's very reliable even in an area as extreme as the Zone, plus the heavy round has exceptional stopping power against unarmored targets."
+ITEM.model = "models/cotz/gamma/world/w_colt1911.mdl"
+ITEM.exRender = true
+ITEM.class = "cw_cotz_gamma_colt1911"
+ITEM.weaponCategory = "secondary"
+ITEM.price = 6600
+ITEM.width = 2
+ITEM.height = 1
+
+ITEM.bulletweight = 0.020714286
+ITEM.unloadedweight = 1.12
+
+
+
+
+function ITEM:GetWeight()
+  return self:GetData("weight", self.unloadedweight) + (self.bulletweight * self:GetData("ammo", 0))
+end
+
+ITEM.iconCam = {
+	pos = Vector(2.72479, -247.87329, 0.58451),
+	ang = Angle(0, 90, 0),
+	fov = 2.752,
+}
+
+ITEM.pacData = {
+[1] = {
+	["children"] = {
+		[1] = {
+			["children"] = {
+				[1] = {
+					["children"] = {
+					},
+					["self"] = {
+						["Angles"] = Angle(-16.447, -95.444, -31.473),
+						["Model"] = "models/cotz/gamma/world/w_colt1911.mdl",
+						["ClassName"] = "model",
+						["Position"] = Vector(-8.163, 6.146, 1.955),
+						["UniqueID"] = "2116374942",
+						["Bone"] = "pelvis",
+						["Name"] = "colt1911",
+					},
+				},
+			},
+			["self"] = {
+				["AffectChildrenOnly"] = true,
+				["ClassName"] = "event",
+				["UniqueID"] = "2189818605",
+				["Event"] = "weapon_class",
+				["Invert"] = false,
+				["Name"] = "weapon class find simple\"@@1\"",
+				["Arguments"] = "cw_cotz_gamma_colt1911@@0",
+			},
+		},
+	},
+	["self"] = {
+		["ClassName"] = "group",
+		["UniqueID"] = "3525414154",
+	},
+},
+}

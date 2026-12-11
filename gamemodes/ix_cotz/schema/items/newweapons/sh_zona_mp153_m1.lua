@@ -6,8 +6,8 @@ ITEM.category = "ZONA Weapons (12 Gauge)"
 ITEM.model = "models/cotz/zona/mp153_m1/w_mp153_m1.mdl"
 
 ITEM.price = 23500
-ITEM.width = 5
-ITEM.height = 2
+ITEM.width = 6
+ITEM.height = 1
 ITEM.unloadedweight = 3.5
 ITEM.bulletweight = 0.045
 
@@ -20,9 +20,9 @@ ITEM.validAttachments = {}
 ITEM.anomalyInventoryAttachments = true
 
 ITEM.iconCam = {
-	pos = Vector(21.71319, -207.16356, -4.22856),
+	pos = Vector(24.52334, -206.68291, -4.30138),
 	ang = Angle(0, 90, 0),
-	fov = 9.426,
+	fov = 15.612,
 }
 
 ITEM.pacData = {
@@ -37,7 +37,7 @@ ITEM.pacData = {
 						["Angles"] = Angle(6.327, -179.251, -178.795),
 						["Model"] = "models/cotz/zona/mp153_m1/w_mp153_m1.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(26.852, -1.839, -6.733),
+						["Position"] = Vector(29.658, -2.284, -6.486),
 						["UniqueID"] = "2784941504",
 						["Bone"] = "spine 2",
 						["Name"] = "mp153_m1",

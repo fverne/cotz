@@ -20,7 +20,7 @@ function ITEM:GetWeight()
 end
 
 ITEM.iconCam = {
-	pos = Vector(16.95077, -273.3268, 1.3572),
+	pos = Vector(12.82286, -206.76537, 1.02669),
 	ang = Angle(0, 90, 0),
 	fov = 9.084,
 }
@@ -37,7 +37,7 @@ ITEM.pacData = {
 						["Angles"] = Angle(4.247, -179.51, -179.139),
 						["Model"] = "models/cotz/gamma/world/w_wincheaster1300.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(21.637, -5.571, -1.769),
+						["Position"] = Vector(17.542, -5.244, -2.41),
 						["UniqueID"] = "2869942060",
 						["Bone"] = "spine 2",
 						["Name"] = "wincheaster1300",

@@ -74,8 +74,9 @@ favouring items not needed by another category, then adds a fourth type where th
 candidates permit it. `settings.progressionCategoryChoices = {3, 4}` owns this policy. The three physical
 hideout-access hand-ins retain their existing tool choices and one-tool cost.
 
-New category goals require at least the rolled 3–4 supply batches. Whole valuables contribute one
-batch each. Quantity-bearing valuables use the minimum natural spawn quantity, including explicit
+For new category assignments, `quantity` is the final batch target, independent of the choice
+count and contact difficulty. Whole valuables contribute one batch each.
+Quantity-bearing valuables use the minimum natural spawn quantity, including explicit
 loot overrides, rather than inventory capacity: three nuts or four bolts contribute one batch.
 A category offer containing nuts always contains bolts too; neither appears alone. Other examples
 are two capacitors, two 9V batteries or two kerosene units per batch. The generated shared
@@ -92,10 +93,16 @@ player acquisition times. Scientist equipment retains its artifact families and 
 
 Mode version 2 saves accepted subsets and per-item batch costs. Reconnects and later pool/batch edits
 do not reroll them. Unfinished older category requests receive a subset once, retaining their canonical
-keys, delivered credit and money. Outstanding category goals below three rise to three; fulfilled
-categories and completed milestones are not reopened. Previous specific rolls and raw-unit targets
-remain intact. Region-policy conversions run before this migration. No database reset or SQL column
+keys, delivered credit and money. Fulfilled categories and completed milestones stay fulfilled.
+Previous specific rolls and raw-unit targets remain intact. Region-policy conversions run before
+this migration. No database reset or SQL column
 change is required.
+
+Lowering `quantity` also reduces matching unfinished category targets on active deliveries. The
+server matches slots by position and saved pool and preserves credited deliveries and the saved
+subset. A delivery whose targets are met completes through normal progression. Higher quantities
+apply to new assignments.
+See the [authoring guide](../../gamemodes/ix_cotz/plugins/townnpcs/README.md#changing-a-category-hand-in).
 
 The server resolves each donated item to exactly one saved counter, consumes only the remaining
 quantity and prices the actual item supplied. Dialogue, journal text, search and inventory highlights
@@ -148,7 +155,7 @@ The home map always remains eligible. Newly regional goods enter the lowest-quan
 expanded slot before the final quarter and two afterward. Other slots remain local. Intermissions inherit
 the following original milestone's rank and maps; extra graph depth never accelerates this ramp.
 Main deliveries retain their base quantities `1`, `2/1`, `3/2/1` or `4/3/2/1`. Contact difficulty applies
-once, rounding upward; Ledger uses 3×. Branches are optional, so the catalogue total is not one playthrough.
+once to specific-item slots, rounding upward. Branches are optional, so the catalogue total is not one playthrough.
 
 From the third original unlock onward, stock preparation precedes repeated requirement patterns and
 three-/four-slot requests where the previous milestone has eligible shop stock, except at Technut.
@@ -158,7 +165,7 @@ The painting branch, retained suit IDs, request quantities, regional ranks and s
 Retired stock-step records remain saved history. `preserveProgression = true` prevents authoring-tool
 regeneration of these intermissions. Intern, Egghead and
 Beanstalk have preparation between every equipment tier. A preparation delivery requests half the next
-milestone's base units, rounded upward with minimum one, before applying contact difficulty once.
+milestone's base units, rounded upward with minimum one.
 Its reward increases personal capacity for the previous purchase group, including grouped equipment.
 Highest-earned bonuses apply once, up to +4 total (+8 for Brass's ammunition); current stock, refill interval and amount stay unchanged.
 Existing single-item `stock.item` definitions and grouped `stock.items` are both supported.
@@ -235,7 +242,7 @@ Existing owned rooms and paid upgrades remain saved and usable without completin
 The two +2 floor allowances require stages 2 and 4; furnishings require stage 3. Purchases still cost
 their configured roubles/items. Saved paid levels, receipts, inventory dimensions and contents remain.
 
-`ij600`, `lax410` and `ruger1022` await later starter allocation. Music awaits later acquisition.
+`ij600`, `lax410` and `zona_saiga9` (formerly `ruger1022`) await later starter allocation. Music awaits later acquisition.
 Sharpening stones remain job rewards without progression sales. Old Timer unlocks
 Cutlery → Cleaning kit → Shovel; cutlery also remains a job reward. All eight canned foods are
 Spicy Lemon job and bonus candidates. His three canned starters remain saleable. Meals and raw meat
@@ -251,9 +258,9 @@ completed purchases are not revoked. When an intermission's parents were complet
 character initialization activates it without completing it or awarding any benefit automatically.
 
 Requirement policy 4 converts only outstanding ineligible or out-of-region saved inputs. It upgrades
-policy-3 assignments so that opening Swamps work cannot retain later-map-only demands. Eligible saved
-requests retain their exact items and quantities, including locally available requests that predate the
-new specialties. Specialties apply to new rolls without rerolling valid saved assignments.
+policy-3 assignments so that opening Swamps work cannot retain later-map-only demands. The regional
+conversion preserves eligible saved requests, including locally available requests that predate the
+new specialties. Category quantities follow the separate rules above.
 Completed contributions remain credited; converted
 remaining units and their replacement are saved in `requirementConversions`, so reconnects cannot reroll
 or repeat the operation. Completed requests are untouched. Recorded unpaid monetary/reputation credit

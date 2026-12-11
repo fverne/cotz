@@ -16,6 +16,7 @@ local AMMO_CATEGORIES = {
 	["20x70MM"] = "20 Gauge",
 	[".357 Magnum"] = ".357 Magnum",
 	["12.7x55mm"] = "12.7x55mm",
+	["12.7x99MM"] = "12.7x99mm",
 	["5.7x28MM"] = "5.7x28mm",
 	["7.92x33MM"] = "7.92x33mm",
 	[".338 Lapua"] = ".338 Lapua",

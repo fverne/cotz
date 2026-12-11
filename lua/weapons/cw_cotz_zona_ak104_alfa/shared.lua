@@ -1,7 +1,7 @@
 AddCSLuaFile()
-AddCSLuaFile("cotz_zona/magazine.lua")
+AddCSLuaFile("cotz_weapons/firearm.lua")
 
-include("cotz_zona/magazine.lua")(SWEP, {
+include("cotz_weapons/firearm.lua")(SWEP, {
 	slug = "ak104_alfa",
 	pack = "zona",
 	category = "ZONA Weapons (7.62x39mm)",
@@ -21,7 +21,7 @@ include("cotz_zona/magazine.lua")(SWEP, {
 		NormalHoldType = "ar2",
 		RunHoldType = "passive",
 		SpeedDec = 20,
-		Damage = 81,
+		Damage = 83,
 		Shots = 1,
 		FireDelay = 0.1,
 		Recoil = 1.6,
@@ -65,5 +65,6 @@ include("cotz_zona/magazine.lua")(SWEP, {
 	backupSights = {
 		md_gamma_mark8_rmr = {Vector(-3.6028, 1.1985, 0.5266), Vector(0.1495, 0.3654, -39.3724)},
 		md_gamma_spec_alt = {Vector(-3.6121, 0.6638, 0.5203), Vector(0.1516, 0.3646, -39.0463)},
+		md_zona_triji = {Vector(-3.6183, 0.798, 0.5212), Vector(0.1516, 0.3646, -39.0463)},
 	},
 })

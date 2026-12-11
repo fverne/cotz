@@ -6,8 +6,8 @@ ITEM.category = "ZONA Weapons (7.62x25mm)"
 ITEM.model = "models/cotz/zona/ppsh_bas_uptacppsh/w_ppsh_bas_uptacppsh.mdl"
 
 ITEM.price = 17000
-ITEM.width = 5
-ITEM.height = 2
+ITEM.width = 3
+ITEM.height = 1
 ITEM.unloadedweight = 3.9
 ITEM.bulletweight = 0.01063
 

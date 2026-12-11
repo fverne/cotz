@@ -1,7 +1,7 @@
 AddCSLuaFile()
-AddCSLuaFile("cotz_zona/magazine.lua")
+AddCSLuaFile("cotz_weapons/firearm.lua")
 
-include("cotz_zona/magazine.lua")(SWEP, {
+include("cotz_weapons/firearm.lua")(SWEP, {
 	slug = "m4_skryaga",
 	pack = "zona",
 	category = "ZONA Weapons (5.56x45mm)",
@@ -23,14 +23,14 @@ include("cotz_zona/magazine.lua")(SWEP, {
 		NormalHoldType = "ar2",
 		RunHoldType = "passive",
 		SpeedDec = 25,
-		Damage = 83,
+		Damage = 80,
 		Shots = 1,
 		FireDelay = 0.0779221,
 		Recoil = 1.4,
 		HipSpread = 0.1,
 		AimSpread = 0.005,
 		VelocitySensitivity = 3,
-		MaxSpreadInc = 0.1,
+		MaxSpreadInc = 0.09,
 		SpreadPerShot = 0.008,
 		SpreadCooldown = 0.2,
 		DurabilityDamage = 0.005,
@@ -65,5 +65,6 @@ include("cotz_zona/magazine.lua")(SWEP, {
 	backupSights = {
 		md_gamma_mark8_rmr = {Vector(-2.7155, 1.2484, 0.9539), Vector(-0.8834, -0.4435, -45.3995)},
 		md_gamma_spec_alt = {Vector(-2.6681, -0.565, 0.9068), Vector(-0.8834, -0.4435, -45.3995)},
+		md_zona_triji = {Vector(-2.6867, 0.4646, 0.9205), Vector(-0.8834, -0.4435, -45.3995)},
 	},
 })

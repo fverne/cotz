@@ -1,6 +1,6 @@
-ITEM.name = "Mauser C96 Carbine Receiver"
-ITEM.description = "A replacement receiver prepared for the Mauser C96 Carbine."
-ITEM.longdesc = "The action housing and its fitted mechanism are matched to the Mauser C96 Carbine. A technician fits this receiver together with a matching barrel to rebuild the weapon."
+ITEM.name = "APS Stechkin (7.62x25mm) Receiver"
+ITEM.description = "A replacement receiver prepared for the APS Stechkin (7.62x25mm)."
+ITEM.longdesc = "The action housing and its fitted mechanism are matched to the APS Stechkin (7.62x25mm). A technician fits this receiver together with a matching barrel to rebuild the weapon."
 
 ITEM.model = "models/illusion/eftcontainers/weaponparts.mdl"
 

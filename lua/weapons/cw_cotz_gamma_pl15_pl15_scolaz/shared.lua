@@ -1,7 +1,7 @@
 AddCSLuaFile()
-AddCSLuaFile("cotz_gamma/magazine.lua")
+AddCSLuaFile("cotz_weapons/firearm.lua")
 
-include("cotz_gamma/magazine.lua")(SWEP, {
+include("cotz_weapons/firearm.lua")(SWEP, {
 	slug = "pl15_pl15_scolaz",
 	name = "Lebedev PL-15 \"Bearcat\" [Kit #1]",
 	author = table.concat({
@@ -25,14 +25,14 @@ include("cotz_gamma/magazine.lua")(SWEP, {
 		NormalHoldType = "pistol",
 		RunHoldType = "normal",
 		SpeedDec = 0,
-		Damage = 63,
+		Damage = 58,
 		Shots = 1,
 		FireDelay = 0.08,
 		Recoil = 1,
-		HipSpread = 0.05,
-		AimSpread = 0.02,
-		VelocitySensitivity = 2,
-		MaxSpreadInc = 0.08,
+		HipSpread = 0.06,
+		AimSpread = 0.025,
+		VelocitySensitivity = 3,
+		MaxSpreadInc = 0.075,
 		SpreadPerShot = 0.02,
 		SpreadCooldown = 0.2,
 		WearDamage = 0.14,

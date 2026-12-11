@@ -1,7 +1,7 @@
 AddCSLuaFile()
-AddCSLuaFile("cotz_gamma/magazine.lua")
+AddCSLuaFile("cotz_weapons/firearm.lua")
 
-include("cotz_gamma/magazine.lua")(SWEP, {
+include("cotz_weapons/firearm.lua")(SWEP, {
 	slug = "ks23_kaban",
 	name = "KS-23M Drozd",
 	author = table.concat({
@@ -21,7 +21,7 @@ include("cotz_gamma/magazine.lua")(SWEP, {
 		SpeedDec = 15,
 		Damage = 35,
 		Shots = 9,
-		ClumpSpread = 0.03,
+		ClumpSpread = 0.018,
 		FireDelay = 0.4615385,
 		Recoil = 4.2,
 		HipSpread = 0.06,

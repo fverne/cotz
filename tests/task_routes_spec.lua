@@ -15,7 +15,7 @@ for id, definition in pairs(ix.jobs.list) do
 		local maps = definition.fieldMaps or {definition.destinationMap or definition.fieldMap or definition.targetMap}
 		if definition.tier == 3 and (definition.fieldType ~= "courier") then
 			for _, map in ipairs(maps) do check(map == "rp_pripyat_remaster", "hard destination: " .. id) end
-		elseif definition.tier == 2 then
+		elseif definition.tier == 2 and contact.id ~= "boss" then
 			for _, map in ipairs(maps) do check(map ~= contact.map, "medium leaves the home map: " .. id) end
 		end
 		if definition.fieldType == "recovery" or definition.fieldType == "defence" then
@@ -25,6 +25,32 @@ for id, definition in pairs(ix.jobs.list) do
 		end
 	end
 end
+for tier, difficulty in ipairs({"easy", "medium", "hard"}) do
+	local expected = ({
+		{rp_marsh_cs = true, rp_garbage_cotz = true},
+		{rp_waystation = true},
+		{rp_pripyat_remaster = true},
+	})[tier]
+	local category = ix.townNPCs.contacts.boss.categories[difficulty][1]
+	local offered = {}
+	for _, id in ipairs(ix.jobs.jobsbycategory[category]) do
+		local definition = ix.jobs.list[id]
+		local map = definition.targetMap
+		check(not definition.completionOnly and definition.tier == tier and expected[map],
+			"Boss offers only assignments in the tier's regions: " .. id)
+		offered[map] = true
+	end
+	for map in pairs(expected) do
+		check(offered[map], "Boss offers " .. difficulty .. " work in " .. map)
+	end
+end
+local oldBossEasy = ix.jobs.list["cotz/town/v2/boss/easy/bandit"]
+check(oldBossEasy and oldBossEasy.completionOnly and not oldBossEasy.CanAcceptTask(),
+	"Boss's original Easy Garbage order keeps its completion identity")
+local oldBossMedium = {identifier = "cotz/town/v2/boss/medium/bandit", numberRec = 5, targetMap = "rp_garbage_cotz"}
+local bossJournal = ix.jobs.getFormattedDesc(oldBossMedium, true)
+check(bossJournal:find("Garbage", 1, true) and not bossJournal:find("Waystation", 1, true),
+	"Boss's accepted Medium Garbage order keeps its journal destination")
 local medium = ix.jobs.list["cotz/town/v2/ballast/medium/recovery"]
 check(#medium.fieldMaps == 2 and medium.fieldMaps[1] == "rp_garbage_cotz"
 	and medium.fieldMaps[2] == "rp_waystation", "Ballast sends medium recoveries to Garbage or Waystation")

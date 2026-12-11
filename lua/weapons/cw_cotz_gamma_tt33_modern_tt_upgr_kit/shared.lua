@@ -1,7 +1,7 @@
 AddCSLuaFile()
-AddCSLuaFile("cotz_gamma/magazine.lua")
+AddCSLuaFile("cotz_weapons/firearm.lua")
 
-include("cotz_gamma/magazine.lua")(SWEP, {
+include("cotz_weapons/firearm.lua")(SWEP, {
 	slug = "tt33_modern_tt_upgr_kit",
 	name = "Mangun's TT-33 (Modern)",
 	author = table.concat({
@@ -22,11 +22,11 @@ include("cotz_gamma/magazine.lua")(SWEP, {
 		Shots = 1,
 		FireDelay = 0.08,
 		Recoil = 1.55,
-		HipSpread = 0.055,
+		HipSpread = 0.07,
 		AimSpread = 0.025,
 		VelocitySensitivity = 3,
-		MaxSpreadInc = 0.07,
-		SpreadPerShot = 0.03,
+		MaxSpreadInc = 0.075,
+		SpreadPerShot = 0.02,
 		SpreadCooldown = 0.2,
 		WearDamage = 0.14,
 		WearEffect = 0.05,

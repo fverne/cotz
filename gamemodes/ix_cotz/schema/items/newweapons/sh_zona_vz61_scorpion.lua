@@ -7,7 +7,7 @@ ITEM.model = "models/cotz/zona/vz61_scorpion/w_vz61_scorpion.mdl"
 
 ITEM.price = 6300
 ITEM.width = 3
-ITEM.height = 1
+ITEM.height = 2
 ITEM.unloadedweight = 1.44
 ITEM.bulletweight = 0.01
 

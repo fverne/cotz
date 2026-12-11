@@ -6,7 +6,7 @@ ITEM.category = "ZONA Weapons (12 Gauge)"
 ITEM.model = "models/cotz/zona/olympia/w_olympia.mdl"
 
 ITEM.price = 4400
-ITEM.width = 3
+ITEM.width = 6
 ITEM.height = 1
 ITEM.unloadedweight = 5.2
 ITEM.bulletweight = 0.045
@@ -22,7 +22,7 @@ ITEM.anomalyInventoryAttachments = true
 ITEM.iconCam = {
 	pos = Vector(13.47067, -207.53362, -7.36373),
 	ang = Angle(0, 90, 0),
-	fov = 11.389,
+	fov = 11.704,
 }
 
 ITEM.pacData = {

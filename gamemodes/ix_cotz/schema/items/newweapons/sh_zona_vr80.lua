@@ -6,8 +6,8 @@ ITEM.category = "ZONA Weapons (12 Gauge)"
 ITEM.model = "models/cotz/zona/vr80/w_vr80.mdl"
 
 ITEM.price = 20600
-ITEM.width = 5
-ITEM.height = 2
+ITEM.width = 6
+ITEM.height = 1
 ITEM.unloadedweight = 3.6
 ITEM.bulletweight = 0.045
 
@@ -22,7 +22,7 @@ ITEM.anomalyInventoryAttachments = true
 ITEM.iconCam = {
 	pos = Vector(5.16478, -206.20855, -3.95261),
 	ang = Angle(0, 90, 0),
-	fov = 12.465,
+	fov = 18.179,
 }
 
 ITEM.pacData = {

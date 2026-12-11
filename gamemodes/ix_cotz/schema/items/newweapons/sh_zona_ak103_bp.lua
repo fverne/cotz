@@ -6,7 +6,7 @@ ITEM.category = "ZONA Weapons (9x39mm)"
 ITEM.model = "models/cotz/zona/ak103_bp/w_ak103_bp.mdl"
 
 ITEM.price = 39500
-ITEM.width = 5
+ITEM.width = 3
 ITEM.height = 2
 ITEM.unloadedweight = 3.6
 ITEM.bulletweight = 0.02467

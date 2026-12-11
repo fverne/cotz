@@ -16,7 +16,7 @@ ix.npctemplates.templates["technpc"] = {
 		["45acp"] = {nil, 4, SELLANDBUY, 4, 12, 1},
 		["20x70"] = {nil, 4, SELLANDBUY, 4, 12, 1},
 
-		["ruger1022"] = {nil, 1, SELLANDBUY, 1, 48, 1},
+		["zona_saiga9"] = {nil, 1, SELLANDBUY, 1, 48, 1},
 		["rugermk3"] = {nil, 1, SELLANDBUY, 1, 48, 1},
 		["w9422"] = {nil, 1, SELLANDBUY, 1, 48, 1},
 		["sako85varmint"] = {nil, 1, SELLANDBUY, 1, 48, 1},

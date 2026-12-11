@@ -7,7 +7,7 @@ ITEM.model = "models/cotz/zona/val_tac/w_val_tac.mdl"
 
 ITEM.price = 45000
 ITEM.width = 5
-ITEM.height = 1
+ITEM.height = 2
 ITEM.unloadedweight = 2.5
 ITEM.bulletweight = 0.02467
 

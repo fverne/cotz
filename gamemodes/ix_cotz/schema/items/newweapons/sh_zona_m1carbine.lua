@@ -7,7 +7,7 @@ ITEM.model = "models/cotz/zona/m1carbine/w_m1carbine.mdl"
 
 ITEM.price = 28500
 ITEM.width = 5
-ITEM.height = 2
+ITEM.height = 1
 ITEM.unloadedweight = 2.4
 ITEM.bulletweight = 0.01133
 

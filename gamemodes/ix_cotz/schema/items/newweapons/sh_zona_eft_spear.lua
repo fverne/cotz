@@ -6,7 +6,7 @@ ITEM.category = "ZONA Weapons (7.62x51mm)"
 ITEM.model = "models/cotz/zona/eft_spear/w_eft_spear.mdl"
 
 ITEM.price = 40000
-ITEM.width = 6
+ITEM.width = 5
 ITEM.height = 2
 ITEM.unloadedweight = 4
 ITEM.bulletweight = 0.01467
@@ -20,7 +20,7 @@ ITEM.validAttachments = {}
 ITEM.anomalyInventoryAttachments = true
 
 ITEM.iconCam = {
-	pos = Vector(10.79956, -205.05415, -0.17497),
+	pos = Vector(10.79972, -205.05415, -0.17497),
 	ang = Angle(0, 90, 0),
 	fov = 8.404,
 }

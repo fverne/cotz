@@ -1,7 +1,7 @@
 AddCSLuaFile()
-AddCSLuaFile("cotz_gamma/magazine.lua")
+AddCSLuaFile("cotz_weapons/firearm.lua")
 
-include("cotz_gamma/magazine.lua")(SWEP, {
+include("cotz_weapons/firearm.lua")(SWEP, {
 	slug = "remington870",
 	name = "Remington 870",
 	author = table.concat({
@@ -21,14 +21,14 @@ include("cotz_gamma/magazine.lua")(SWEP, {
 		SpeedDec = 20,
 		Damage = 38,
 		Shots = 9,
-		ClumpSpread = 0.018,
+		ClumpSpread = 0.03,
 		FireDelay = 0.6,
 		Recoil = 3,
 		HipSpread = 0.06,
-		AimSpread = 0.005,
-		VelocitySensitivity = 0.5,
-		MaxSpreadInc = 0.4,
-		SpreadPerShot = 0.2,
+		AimSpread = 0.015,
+		VelocitySensitivity = 4,
+		MaxSpreadInc = 0.35,
+		SpreadPerShot = 0.19,
 		SpreadCooldown = 0.2,
 		WearDamage = 0.33,
 		WearEffect = 0.005,

@@ -1,7 +1,7 @@
 AddCSLuaFile()
-AddCSLuaFile("cotz_gamma/magazine.lua")
+AddCSLuaFile("cotz_weapons/firearm.lua")
 
-include("cotz_gamma/magazine.lua")(SWEP, {
+include("cotz_weapons/firearm.lua")(SWEP, {
 	slug = "toz106_m1",
 	name = "TOZ-106",
 	author = table.concat({
@@ -22,14 +22,14 @@ include("cotz_gamma/magazine.lua")(SWEP, {
 		SpeedDec = 10,
 		Damage = 30,
 		Shots = 5,
-		ClumpSpread = 0.03,
+		ClumpSpread = 0.008,
 		FireDelay = 1.7142857,
 		Recoil = 4.5,
 		HipSpread = 0.06,
-		AimSpread = 0.015,
+		AimSpread = 0.006,
 		VelocitySensitivity = 4,
-		MaxSpreadInc = 0.35,
-		SpreadPerShot = 0.19,
+		MaxSpreadInc = 0.4,
+		SpreadPerShot = 0.007,
 		SpreadCooldown = 0.2,
 		WearDamage = 0.33,
 		WearEffect = 0.005,

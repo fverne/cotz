@@ -6,7 +6,7 @@ ITEM.category = "ZONA Weapons (12 Gauge)"
 ITEM.model = "models/cotz/zona/toz34_decor/w_toz34_decor.mdl"
 
 ITEM.price = 4400
-ITEM.width = 3
+ITEM.width = 6
 ITEM.height = 1
 ITEM.unloadedweight = 3.2
 ITEM.bulletweight = 0.045
@@ -22,7 +22,7 @@ ITEM.anomalyInventoryAttachments = true
 ITEM.iconCam = {
 	pos = Vector(11.20136, -204.86011, -1.71378),
 	ang = Angle(0, 90, 0),
-	fov = 12.252,
+	fov = 12.774,
 }
 
 ITEM.pacData = {

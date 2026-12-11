@@ -1,62 +1,18 @@
 AddCSLuaFile()
-AddCSLuaFile("cotz_zona/magazine.lua")
+AddCSLuaFile("cotz_gamma/conversion.lua")
 
-include("cotz_zona/magazine.lua")(SWEP, {
-	slug = "eft_mp7",
-	pack = "zona",
-	category = "ZONA Weapons (9x19mm)",
-	name = "HK MP7A1",
-	author = table.concat({
-		"v1.33 M.H.P. [Hands pack] Wrist Arm Overhaul",
-		"Weapon Escape From Tarkov MP7 by frostychun",
-		"Sound Dark Signal Weapon Pack [Main file]",
-	}, ", "),
-	tuning = {
-		Slot = 3,
-		SlotPos = 0,
-		HoldType = "smg",
-		NormalHoldType = "pistol",
-		RunHoldType = "passive",
-		SpeedDec = 5,
-		Damage = 46,
-		Shots = 1,
-		FireDelay = 0.0631579,
-		Recoil = 1.4,
-		HipSpread = 0.085,
-		AimSpread = 0.025,
-		VelocitySensitivity = 1,
-		MaxSpreadInc = 0.07,
-		SpreadPerShot = 0.007,
-		SpreadCooldown = 0.2,
-		DurabilityDamage = 0.005,
-		WearDamage = 0.05,
-		WearEffect = 0.007,
-		Chamberable = false,
-	},
-	primary = {
-		ClipSize = 40,
-		DefaultClip = 0,
-		Automatic = true,
-		Ammo = "9x19MM",
-	},
-	fireModes = {"auto", "semi"},
-	fov = 73.5,
-	muzzleEffect = "muzzleflash_ak74",
-	shell = "mainshell",
-	shellScale = 1,
-	aimPos = Vector(-0.32515, -4.31148, -0.11934),
-	aimAng = Vector(1.00858, -0.39656, 0.23788),
-	holdPos = Vector(-2.3337, 3.57759, -1.86266),
-	holdAng = Angle(-10, 0, 180),
-	attachScale = 0.997,
-	attachShift = Vector(0.01888, -0.00698, 0.06174),
-	attachAngle = Angle(0, 0, 0),
-	ironsBodygroup = 1,
-	shots = {"fire_1", "fire_2", "fire_3", "fire_4"},
-	cues = {"draw", "holster", "reload", "reload_empty"},
-	deploy = 0.8,
-	holster = 0.416667,
-	reload = 2.4,
-	emptyReload = 2.6,
-	readyTimes = {draw = 0.333333},
+include("cotz_gamma/conversion.lua")(SWEP, "cw_cotz_gamma_mp7", {
+	name = "MP7 (9x19mm)",
+	ammo = "9x19MM",
+	clip = 40,
+	damage = 46,
+	hipSpread = 0.065,
+	aimSpread = 0.025,
+	velocitySensitivity = 2,
+	maxSpread = 0.1,
+	spreadPerShot = 0.016,
 })
+
+SWEP.Recoil = 1.4
+
+SWEP.Chamberable = false

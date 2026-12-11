@@ -1,7 +1,7 @@
 AddCSLuaFile()
-AddCSLuaFile("cotz_zona/magazine.lua")
+AddCSLuaFile("cotz_weapons/firearm.lua")
 
-include("cotz_zona/magazine.lua")(SWEP, {
+include("cotz_weapons/firearm.lua")(SWEP, {
 	slug = "vintorez_isg",
 	pack = "zona",
 	category = "ZONA Weapons (9x39mm)",
@@ -24,11 +24,11 @@ include("cotz_zona/magazine.lua")(SWEP, {
 		Shots = 1,
 		FireDelay = 0.075,
 		Recoil = 2.3,
-		HipSpread = 0.1,
+		HipSpread = 0.15,
 		AimSpread = 0.005,
-		VelocitySensitivity = 6,
-		MaxSpreadInc = 0.4,
-		SpreadPerShot = 0.02,
+		VelocitySensitivity = 3,
+		MaxSpreadInc = 0.09,
+		SpreadPerShot = 0.014,
 		SpreadCooldown = 0.2,
 		DurabilityDamage = 0.005,
 		WearDamage = 0.05,
@@ -49,8 +49,8 @@ include("cotz_zona/magazine.lua")(SWEP, {
 	aimAng = Vector(-0.09918, -1.19472, -44.8666),
 	holdPos = Vector(-0.7247, -3.92157, 1.06671),
 	holdAng = Angle(-10, 0, 180),
-	attachScale = 0.9995,
-	attachShift = Vector(7.13055, 0.00173, -0.00299),
+	attachScale = 1.3142,
+	attachShift = Vector(9.37573, 0.00237, -0.00383),
 	attachAngle = Angle(0, 0, 0),
 	ironsBodygroup = 1,
 	shots = {"fire_1"},
@@ -73,7 +73,6 @@ include("cotz_zona/magazine.lua")(SWEP, {
 	},
 	scope = {zoom = 1, reticle = "models/cotz/zona/vintorez_isg/cotz/reticle"},
 	backupSights = {
-		md_acog = {Vector(-3.643, -1.1685, 1.346), Vector(-0.0992, -1.1947, -44.8666)},
 		md_gamma_1p59 = {Vector(-3.7745, -1.168, 1.3657), Vector(-0.0991, -1.1542, -44.8671)},
 		md_gamma_1pn93 = {Vector(-3.7916, -0.7252, 1.5671), Vector(-0.0992, -1.1947, -44.8666)},
 		md_gamma_1pn93n2_1gs = {Vector(-3.8869, -1.1048, 1.2512), Vector(-0.0584, -1.0733, -44.8683)},
@@ -83,6 +82,8 @@ include("cotz_zona/magazine.lua")(SWEP, {
 		md_gamma_pn23 = {Vector(-3.7622, -1.0303, 1.5155), Vector(-0.0789, -1.1745, -44.867)},
 		md_gamma_posp = {Vector(-3.9694, -1.171, 1.3931), Vector(-0.0991, -1.1542, -44.8671)},
 		md_gamma_specter = {Vector(-3.478, -1.1605, 0.9817), Vector(-0.0992, -1.1947, -44.8666)},
-		md_pso1 = {Vector(-3.9694, -1.171, 1.3931), Vector(-0.0991, -1.1542, -44.8671)},
+		md_zona_acog = {Vector(-3.643, -1.1685, 1.346), Vector(-0.0992, -1.1947, -44.8666)},
+		md_zona_ps01 = {Vector(-3.9694, -1.171, 1.3931), Vector(-0.0991, -1.1542, -44.8671)},
+		md_zona_pso2 = {Vector(-3.7745, -1.168, 1.3657), Vector(-0.0991, -1.1542, -44.8671)},
 	},
 })

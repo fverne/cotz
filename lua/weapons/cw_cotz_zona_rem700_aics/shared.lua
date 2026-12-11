@@ -1,7 +1,7 @@
 AddCSLuaFile()
-AddCSLuaFile("cotz_zona/magazine.lua")
+AddCSLuaFile("cotz_weapons/firearm.lua")
 
-include("cotz_zona/magazine.lua")(SWEP, {
+include("cotz_weapons/firearm.lua")(SWEP, {
 	slug = "rem700_aics",
 	pack = "zona",
 	category = "ZONA Weapons (.338 Lapua)",
@@ -20,14 +20,14 @@ include("cotz_zona/magazine.lua")(SWEP, {
 		NormalHoldType = "ar2",
 		RunHoldType = "passive",
 		SpeedDec = 35,
-		Damage = 450,
+		Damage = 550,
 		Shots = 1,
 		FireDelay = 2,
 		Recoil = 4.8,
-		HipSpread = 0.05,
+		HipSpread = 0.1,
 		AimSpread = 0.005,
-		VelocitySensitivity = 10,
-		MaxSpreadInc = 0.4,
+		VelocitySensitivity = 18,
+		MaxSpreadInc = 0.9,
 		SpreadPerShot = 0.007,
 		SpreadCooldown = 0.2,
 		WearDamage = 0.33,

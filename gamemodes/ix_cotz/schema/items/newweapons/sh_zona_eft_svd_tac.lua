@@ -6,7 +6,7 @@ ITEM.category = "ZONA Weapons (7.62x54mmR)"
 ITEM.model = "models/cotz/zona/eft_svd_tac/w_eft_svd_tac.mdl"
 
 ITEM.price = 7350
-ITEM.width = 3
+ITEM.width = 5
 ITEM.height = 1
 ITEM.unloadedweight = 3.91
 ITEM.bulletweight = 0.022

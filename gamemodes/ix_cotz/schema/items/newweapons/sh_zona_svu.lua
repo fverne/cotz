@@ -7,7 +7,7 @@ ITEM.model = "models/cotz/zona/svu/w_svu.mdl"
 
 ITEM.price = 76000
 ITEM.width = 5
-ITEM.height = 2
+ITEM.height = 1
 ITEM.unloadedweight = 3.81
 ITEM.bulletweight = 0.022
 
@@ -22,7 +22,7 @@ ITEM.anomalyInventoryAttachments = true
 ITEM.iconCam = {
 	pos = Vector(-1.10224, -205.53429, 0.62335),
 	ang = Angle(0, 90, 0),
-	fov = 10.756,
+	fov = 12.494,
 }
 
 ITEM.pacData = {

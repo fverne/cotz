@@ -6,7 +6,7 @@ ITEM.category = "GAMMA Weapons (12 Gauge)"
 ITEM.model = "models/cotz/gamma/world/w_protecta_nimble.mdl"
 
 ITEM.price = 25000
-ITEM.width = 3
+ITEM.width = 6
 ITEM.height = 1
 ITEM.unloadedweight = 4.8
 ITEM.bulletweight = 0.045
@@ -20,9 +20,9 @@ ITEM.validAttachments = {}
 ITEM.anomalyInventoryAttachments = true
 
 ITEM.iconCam = {
-	pos = Vector(5.135, -299.78492, 2.43294),
+	pos = Vector(5.13501, -299.78492, 2.43293),
 	ang = Angle(0, 90, 0),
-	fov = 9.304,
+	fov = 10.935,
 }
 
 ITEM.pacData = {

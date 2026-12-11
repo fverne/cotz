@@ -6,7 +6,7 @@ ITEM.category = "ZONA Weapons (23x75mm)"
 ITEM.model = "models/cotz/zona/ks23_kaban_kab_up/w_ks23_kaban_kab_up.mdl"
 
 ITEM.price = 8000
-ITEM.width = 4
+ITEM.width = 6
 ITEM.height = 1
 ITEM.unloadedweight = 3.6
 ITEM.bulletweight = 0.045
@@ -22,7 +22,7 @@ ITEM.anomalyInventoryAttachments = true
 ITEM.iconCam = {
 	pos = Vector(5.8499, -207.49278, -4.04061),
 	ang = Angle(0, 90, 0),
-	fov = 8.865,
+	fov = 13.110,
 }
 
 ITEM.pacData = {

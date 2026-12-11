@@ -115,8 +115,7 @@ function SWEP:SetupCotzIntegratedScope()
 	end
 end
 
--- Magnified optics lower the mouse sensitivity to 1/sqrt(zoom) while aiming: slower than the hip view, but gentler
--- than the 1/zoom that matches its angular speed.
+-- Magnified optics lower the mouse sensitivity to 1/zoom while aiming, so the lens view turns at the hip-aim angular speed.
 local MIN_AIM_SENSITIVITY = 0.1
 local MAGNIFICATION_PATTERNS = {
 	"[Mm]agnification:%s*([%d%.]+)x",
@@ -140,7 +139,7 @@ function SWEP:GetCotzAttachmentMagnification(att)
 	end
 end
 
--- Mouse sensitivity factor and zoom of the magnified sight the player is aiming through, or nil for irons and red dots.
+-- Mouse sensitivity factor for the magnified sight the player is aiming through, or nil for irons and red dots.
 function SWEP:GetCotzScopeSensitivity()
 	local scope = self:GetCotzIntegratedScope()
 	local zoom = scope and scope.zoom
@@ -149,7 +148,7 @@ function SWEP:GetCotzScopeSensitivity()
 	end
 	if not zoom or zoom <= 1 then return end
 
-	return math.max(1 / math.sqrt(zoom), MIN_AIM_SENSITIVITY), zoom
+	return math.max(1 / zoom, MIN_AIM_SENSITIVITY)
 end
 
 function SWEP:GetCotzIntegratedScope()

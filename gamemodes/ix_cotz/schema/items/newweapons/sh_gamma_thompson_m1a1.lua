@@ -6,7 +6,7 @@ ITEM.category = "GAMMA Weapons (.45 ACP)"
 ITEM.model = "models/cotz/gamma/world/w_thompson_m1a1.mdl"
 
 ITEM.price = 18000
-ITEM.width = 4
+ITEM.width = 3
 ITEM.height = 2
 ITEM.unloadedweight = 4.7
 ITEM.bulletweight = 0.020714286

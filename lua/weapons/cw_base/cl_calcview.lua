@@ -518,12 +518,10 @@ function SWEP:AdjustMouseSensitivity()
 		end
 
 		-- if we're aiming and our aiming position is that of the sight we have installed - decrease our mouse sensitivity
-		local scopeSensitivity, zoom = self:GetCotzScopeSensitivity()
+		local scopeSensitivity = self:GetCotzScopeSensitivity()
 		if scopeSensitivity and not self.dt.M203Active then
-			-- Generated optics set 1 / magnification; the scope's own curve replaces it. A deliberate value still wins.
-			local override = self.OverrideAimMouseSens
-			if override and self.AimPos == self.ActualSightPos and math.abs(override - 1 / zoom) > 0.01 then
-				scopeSensitivity = math.min(scopeSensitivity, override)
+			if self.OverrideAimMouseSens and self.AimPos == self.ActualSightPos then
+				scopeSensitivity = math.min(scopeSensitivity, self.OverrideAimMouseSens)
 			end
 
 			return scopeSensitivity * mod * freeAimMod

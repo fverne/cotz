@@ -6,7 +6,7 @@ ITEM.category = "GAMMA Weapons (23x75mm)"
 ITEM.model = "models/cotz/gamma/world/w_ks23_23_up.mdl"
 
 ITEM.price = 8000
-ITEM.width = 4
+ITEM.width = 3
 ITEM.height = 1
 ITEM.unloadedweight = 3.530
 ITEM.bulletweight = 0.045

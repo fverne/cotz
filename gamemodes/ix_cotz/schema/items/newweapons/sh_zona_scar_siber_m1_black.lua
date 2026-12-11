@@ -6,8 +6,8 @@ ITEM.category = "ZONA Weapons (7.62x51mm)"
 ITEM.model = "models/cotz/zona/scar_siber_m1_black/w_scar_siber_m1_black.mdl"
 
 ITEM.price = 40000
-ITEM.width = 6
-ITEM.height = 2
+ITEM.width = 5
+ITEM.height = 1
 ITEM.unloadedweight = 3.68
 ITEM.bulletweight = 0.02533
 
@@ -20,9 +20,9 @@ ITEM.validAttachments = {}
 ITEM.anomalyInventoryAttachments = true
 
 ITEM.iconCam = {
-	pos = Vector(-7.65936, -205.47334, -1.53646),
+	pos = Vector(-7.65933, -205.47334, -1.53646),
 	ang = Angle(0, 90, 0),
-	fov = 8.341,
+	fov = 11.608,
 }
 
 ITEM.pacData = {

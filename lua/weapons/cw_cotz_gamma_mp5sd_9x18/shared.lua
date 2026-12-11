@@ -4,6 +4,9 @@ AddCSLuaFile("cotz_gamma/conversion.lua")
 include("cotz_gamma/conversion.lua")(SWEP, "cw_cotz_gamma_mp5sd", {
 	name = "MP5SD6 (9x18mm)",
 	ammo = "9x18MM",
-	damage = 49,
-	aimSpread = 0.02,
+	damage = 40,
+	aimSpread = 0.025,
+	hipSpread = 0.06,
+	velocitySensitivity = 5,
+	spreadPerShot = 0.01,
 })

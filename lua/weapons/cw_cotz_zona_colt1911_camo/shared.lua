@@ -1,7 +1,7 @@
 AddCSLuaFile()
-AddCSLuaFile("cotz_zona/magazine.lua")
+AddCSLuaFile("cotz_weapons/firearm.lua")
 
-include("cotz_zona/magazine.lua")(SWEP, {
+include("cotz_weapons/firearm.lua")(SWEP, {
 	slug = "colt1911_camo",
 	pack = "zona",
 	category = "ZONA Weapons (.357 Magnum)",
@@ -42,7 +42,7 @@ include("cotz_zona/magazine.lua")(SWEP, {
 		Automatic = false,
 		Ammo = ".357 Magnum",
 	},
-	fireModes = {"double"},
+	fireModes = {"semi"},
 	fov = 73.5,
 	muzzleEffect = "muzzleflash_ak74",
 	shell = "mainshell",

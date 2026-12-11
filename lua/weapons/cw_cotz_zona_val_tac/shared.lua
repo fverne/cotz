@@ -1,7 +1,7 @@
 AddCSLuaFile()
-AddCSLuaFile("cotz_zona/magazine.lua")
+AddCSLuaFile("cotz_weapons/firearm.lua")
 
-include("cotz_zona/magazine.lua")(SWEP, {
+include("cotz_weapons/firearm.lua")(SWEP, {
 	slug = "val_tac",
 	pack = "zona",
 	category = "ZONA Weapons (9x39mm)",
@@ -23,11 +23,11 @@ include("cotz_zona/magazine.lua")(SWEP, {
 		Shots = 1,
 		FireDelay = 0.0666667,
 		Recoil = 2.3,
-		HipSpread = 0.1,
+		HipSpread = 0.15,
 		AimSpread = 0.005,
-		VelocitySensitivity = 6,
-		MaxSpreadInc = 0.4,
-		SpreadPerShot = 0.02,
+		VelocitySensitivity = 3,
+		MaxSpreadInc = 0.09,
+		SpreadPerShot = 0.014,
 		SpreadCooldown = 0.2,
 		DurabilityDamage = 0.005,
 		WearDamage = 0.05,
@@ -61,15 +61,19 @@ include("cotz_zona/magazine.lua")(SWEP, {
 	backupAimPos = Vector(-3.3624, -0.563, 0.4932),
 	backupAimAng = Vector(0.4408, -0.5198, -44.8885),
 	backupSights = {
-		cw_anomaly_1p29 = {Vector(-4.2237, -0.8736, 1.784), Vector(0.3321, -0.8138, -45.7792)},
 		md_gamma_1p59 = {Vector(-3.3624, -0.563, 0.4932), Vector(0.4408, -0.5198, -44.8885)},
 		md_gamma_1p76 = {Vector(-3.3624, -0.563, 0.4932), Vector(0.4408, -0.5198, -44.8885)},
 		md_gamma_1p78 = {Vector(-3.3624, -0.563, 0.4932), Vector(0.4408, -0.5198, -44.8885)},
 		md_gamma_1pn93 = {Vector(-3.3624, -0.563, 0.4932), Vector(0.4408, -0.5198, -44.8885)},
 		md_gamma_1pn93n2_1gs = {Vector(-3.3624, -0.563, 0.4932), Vector(0.4408, -0.5198, -44.8885)},
 		md_gamma_posp = {Vector(-3.3624, -0.563, 0.4932), Vector(0.4408, -0.5198, -44.8885)},
-		md_kobra = {Vector(-3.3624, -0.563, 0.4932), Vector(0.4408, -0.5198, -44.8885)},
-		md_pso1 = {Vector(-3.3624, -0.563, 0.4932), Vector(0.4408, -0.5198, -44.8885)},
-		md_reflex = {Vector(-3.3624, -0.563, 0.4932), Vector(0.4408, -0.5198, -44.8885)},
+		md_zona_1p29 = {Vector(-4.2237, -0.8736, 1.784), Vector(0.3321, -0.8138, -45.7792)},
+		md_zona_ekp8_02 = {Vector(-3.3624, -0.563, 0.4932), Vector(0.4408, -0.5198, -44.8885)},
+		md_zona_kobra = {Vector(-3.3624, -0.563, 0.4932), Vector(0.4408, -0.5198, -44.8885)},
+		md_zona_okp = {Vector(-3.3624, -0.563, 0.4932), Vector(0.4408, -0.5198, -44.8885)},
+		md_zona_pka = {Vector(-3.3624, -0.563, 0.4932), Vector(0.4408, -0.5198, -44.8885)},
+		md_zona_ps01 = {Vector(-3.3624, -0.563, 0.4932), Vector(0.4408, -0.5198, -44.8885)},
+		md_zona_pso2 = {Vector(-3.3624, -0.563, 0.4932), Vector(0.4408, -0.5198, -44.8885)},
+		md_zona_usp1 = {Vector(-3.3624, -0.563, 0.4932), Vector(0.4408, -0.5198, -44.8885)},
 	},
 })

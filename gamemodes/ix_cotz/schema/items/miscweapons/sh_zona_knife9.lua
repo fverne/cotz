@@ -20,9 +20,9 @@ ITEM.knifetier = 3
 ITEM.isPoachKnife = true
 
 ITEM.iconCam = {
-	pos = Vector(-13.38224, -205.17664, 2.57656),
+	pos = Vector(-13.38224, -205.17664, 2.57104),
 	ang = Angle(0, 90, 0),
-	fov = 4.694,
+	fov = 5.033,
 }
 
 ITEM.pacData = {

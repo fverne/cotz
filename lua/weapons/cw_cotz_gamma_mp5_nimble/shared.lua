@@ -1,7 +1,7 @@
 AddCSLuaFile()
-AddCSLuaFile("cotz_gamma/magazine.lua")
+AddCSLuaFile("cotz_weapons/firearm.lua")
 
-include("cotz_gamma/magazine.lua")(SWEP, {
+include("cotz_weapons/firearm.lua")(SWEP, {
 	slug = "mp5_nimble",
 	name = "MP5A3 \"Frasier\"",
 	author = table.concat({
@@ -20,7 +20,7 @@ include("cotz_gamma/magazine.lua")(SWEP, {
 		NormalHoldType = "smg",
 		RunHoldType = "passive",
 		SpeedDec = 5,
-		Damage = 66,
+		Damage = 68,
 		Shots = 1,
 		FireDelay = 0.1,
 		Recoil = 1.2,

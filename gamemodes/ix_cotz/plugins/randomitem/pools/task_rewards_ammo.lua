@@ -128,5 +128,5 @@ ix.randomitems.tables["task_reward_ammo_04_aphp"] = {
     {250, {"700nitro", {["quantity"] = 4}}}, -- doesnt have ap or hp
     {250, {"127x55", {["quantity"] = 30}}}, -- doesnt have ap or hp
     {250, {"93x64", {["quantity"] = 30}}}, -- doesnt have ap or hp
-    {250, {"145x114", {["quantity"] = 30}}},
+    {250, {"127x99", {["quantity"] = 30}}},
 }

@@ -6,8 +6,8 @@ ITEM.category = "ZONA Weapons (7.62x51mm)"
 ITEM.model = "models/cotz/zona/m1a_magpul/w_m1a_magpul.mdl"
 
 ITEM.price = 36000
-ITEM.width = 6
-ITEM.height = 2
+ITEM.width = 5
+ITEM.height = 1
 ITEM.unloadedweight = 5.35
 ITEM.bulletweight = 0.02533
 

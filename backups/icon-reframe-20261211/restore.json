@@ -1,0 +1,1010 @@
+{
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/miscweapons/sh_zona_knife9.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/1/sh_zona_knife9.lua",
+  "sha256": "71912f79e8c6ab779f58b847181a9849b644a28d8f6f620f2e7c6be7a2a23b04"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_ak12.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/2/sh_ak12.lua",
+  "sha256": "fca2cf2cecc7bc2b6a6be35abcb609c1a1557e19b8c5a80cfc7540233c9ab8f2"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_brhp.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/3/sh_brhp.lua",
+  "sha256": "72a209c206e7459c421e0f41904f7a3da42c63cc3e429b8885c96b08f5df13e1"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_c96carbine.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/4/sh_c96carbine.lua",
+  "sha256": "fb44a7c9e4a7cf46b3b880ec401b0cc1a5939989ce357f802e37eb2df20062cf"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_cz52.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/5/sh_cz52.lua",
+  "sha256": "5f3bf1a51a9eb27a2e2db05cc0188af4223718c51d089d86f08a8c9cc28dc6c0"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_fiveseven.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/6/sh_fiveseven.lua",
+  "sha256": "09221b24597b2532ebbac8e4a8f0bc34f0c6acd9dd23183239d5e85e02fe9db9"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_fort17.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/7/sh_fort17.lua",
+  "sha256": "194dead8509aff56cc965907997ea05bfde246b97f6c551ba33d657b5838ca3f"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_g2contender.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/8/sh_g2contender.lua",
+  "sha256": "de2f9e6b53b7a764df3778b5cd0d7b52436e08e59e1808d5b025419ec41dc363"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_g2contender500.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/9/sh_g2contender500.lua",
+  "sha256": "d49cd12463bec570cd3fa541f4d6902c847085860b8c9a322139b8c4793a997e"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_gamma_ace52.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/10/sh_gamma_ace52.lua",
+  "sha256": "070029a21aa0dc66270467bacc8b36207989ec7619082b9facc2a3885801079e"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_gamma_ak101.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/11/sh_gamma_ak101.lua",
+  "sha256": "b2b77038efd495b8d255d749936f001d59befad7cbbd09c8c4c3eaf2a3dfd6dc"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_gamma_ak12_m1_556x45.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/12/sh_gamma_ak12_m1_556x45.lua",
+  "sha256": "38eae226a5ec7e5e93729bd710efe484aff75212be3cf4b21900db431840ce80"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_gamma_ak5c_bas.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/13/sh_gamma_ak5c_bas.lua",
+  "sha256": "70db167572f1f3f58bef6b6050f13cbcd7a35792d0b183424ffb623f0d53605e"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_gamma_ak5c_bas_5c_tik.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/14/sh_gamma_ak5c_bas_5c_tik.lua",
+  "sha256": "a0d73c48e6248f372063bc158b6d1a8aa2dcd3205122382f7362be55684be6e2"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_gamma_ak74_pmc.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/15/sh_gamma_ak74_pmc.lua",
+  "sha256": "45a857d8bd3322c15aa6bb089375e432a8426f66b3508f2bfb135379430fcb70"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_gamma_ak74_pmc_556x45.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/16/sh_gamma_ak74_pmc_556x45.lua",
+  "sha256": "a98b458ace12657b0c4d9e26be6d820891cfc7caec2f818025f6df633f446bb5"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_gamma_ak74m_beard.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/17/sh_gamma_ak74m_beard.lua",
+  "sha256": "41146f48cab75588d1dec83f8a148a8aa0fe2dfefbb8b574b0e30f2d9d56cdde"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_gamma_ak74m_beard_556x45.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/18/sh_gamma_ak74m_beard_556x45.lua",
+  "sha256": "195e1b990fee85d01fd6be7c07979a2ebc4335b2bfd1a8dabcbed81e392fe24a"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_gamma_ak74u_n1.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/19/sh_gamma_ak74u_n1.lua",
+  "sha256": "12d7d7bee8ec5e6e01969f22df4c3c62259180a612182391237a5764e6d2872a"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_gamma_aps_9x19.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/20/sh_gamma_aps_9x19.lua",
+  "sha256": "5372cf2e837634c7e9af34328d43ba7eb155e4244148095781aefb2d310d3b09"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_gamma_ar15_freedom.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/21/sh_gamma_ar15_freedom.lua",
+  "sha256": "d987780b0529cfc1dc06f10a658c334fb059d0188dce80c98f0e585b37abcc17"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_gamma_ash12_sup.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/22/sh_gamma_ash12_sup.lua",
+  "sha256": "72c7ffb6cdac804be4f2b590e030fe639fc23e86526fdad68165919ed777b586"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_gamma_aug_merc.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/23/sh_gamma_aug_merc.lua",
+  "sha256": "d298d7b56821c8a94b90944dd92d969f546b2004bb5f92718227aa93e1bbe481"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_gamma_benelli_m1014.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/24/sh_gamma_benelli_m1014.lua",
+  "sha256": "81b4c5ebbe49520e87db251ae479ef03c2e79ee240f8abfb0bcb7db0e87ff98e"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_gamma_beretta_9x18.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/25/sh_gamma_beretta_9x18.lua",
+  "sha256": "d1a3fbd5517a1b7b56e2d9483c213e96adc5e965fd5eb4d942733adf6b8f9cf3"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_gamma_beretta_alt_full_auto.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/26/sh_gamma_beretta_alt_full_auto.lua",
+  "sha256": "53e9427e1790ec7d6dc05e452c1ec9522e5740f95bed913961098a8a675c3858"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_gamma_beretta_camo_9x18.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/27/sh_gamma_beretta_camo_9x18.lua",
+  "sha256": "bfc80836760bc8645e0e99b8e1dc73254091c43eefaa7b5e33cd43f207b2daac"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_gamma_beretta_camo_full_auto.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/28/sh_gamma_beretta_camo_full_auto.lua",
+  "sha256": "44c44523767234615c09b502fcd4d40202d79fa5bf70671899a32cf10da06aa4"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_gamma_beretta_full_auto.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/29/sh_gamma_beretta_full_auto.lua",
+  "sha256": "602a156ddbbf1990ad773f4c016142896953ed94d9074dfbb10d7ecabeb67d1e"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_gamma_beretta_modern_full_auto.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/30/sh_gamma_beretta_modern_full_auto.lua",
+  "sha256": "ca650135a292832d71b9c7c464d224952e60d0f13d857486c5c3b87c2efe5e68"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_gamma_bizon_762x25.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/31/sh_gamma_bizon_762x25.lua",
+  "sha256": "523d94e23cd543acf377c8cb097a5a81aa04301f9a2104a7e91864910f0adffe"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_gamma_bizon_9x19.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/32/sh_gamma_bizon_9x19.lua",
+  "sha256": "7e73520ea188a36cdb080cc45cb49f4ed3e2b2a8c5a693620b4c763fdb349ce9"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_gamma_colt1911_custom.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/33/sh_gamma_colt1911_custom.lua",
+  "sha256": "d259e8f6eb3f4441787724a49e99ed042f776bafc00a04ddbff4bc546af60480"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_gamma_colt1911_full_auto.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/34/sh_gamma_colt1911_full_auto.lua",
+  "sha256": "1974df5c1bbffdbc05826be8abdd08033b15e8a3858b1f338fbe8b2e166a3a09"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_gamma_cz75_9x18.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/35/sh_gamma_cz75_9x18.lua",
+  "sha256": "a805f13d8193546916c4638149bf7edc48d3db2d94168f1b22fe15a4b8413a72"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_gamma_cz75_auto_9x18.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/36/sh_gamma_cz75_auto_9x18.lua",
+  "sha256": "c5de3bedce13d93ff838af06c79f21457c703b1b9e43ffd86fbc68ccd53a8fbb"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_gamma_dtmdr_black.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/37/sh_gamma_dtmdr_black.lua",
+  "sha256": "1953f668d5f8ac7307cf03f2181282e72b1bae0a577c0c612370eadf104f2172"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_gamma_dtmdr_black_sup.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/38/sh_gamma_dtmdr_black_sup.lua",
+  "sha256": "3d23f85e6f6c89ed7f192cc13bc10c9e609cf7825101351cba88609eb9236225"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_gamma_fn57_full_auto.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/39/sh_gamma_fn57_full_auto.lua",
+  "sha256": "906cb2d05080dd7fb50c6818a3a74751a335600611ac23605ac7107dd07c05de"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_gamma_fnx45_custom.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/40/sh_gamma_fnx45_custom.lua",
+  "sha256": "b7ffc47a256f74f3bc5b7798cb3a2c88d0dd08588b7245d8ad626214836e43d5"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_gamma_fnx45_custom_full_auto.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/41/sh_gamma_fnx45_custom_full_auto.lua",
+  "sha256": "4f65aac1b9b7853b278d8220f3a1b908c7ad0aa853dc5f441ffb690ebd31e91e"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_gamma_fort17_9x19.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/42/sh_gamma_fort17_9x19.lua",
+  "sha256": "48104512291302c6a41d453311980f933c7b5a394149e0ce93dc80d435d9347a"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_gamma_glock.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/43/sh_gamma_glock.lua",
+  "sha256": "cb0c8c4d882e1efcdfadae297b92ff107ede6719153192c3de4e0b4109f9dbbb"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_gamma_glock17_m1_full_auto.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/44/sh_gamma_glock17_m1_full_auto.lua",
+  "sha256": "a3139c855908edb55d318b90ee8706604afd2bcc124be9978106f103eadd13ad"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_gamma_glock_9x18.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/45/sh_gamma_glock_9x18.lua",
+  "sha256": "aa954e35774b988646ab62b19ddea1543fe5ce6cf9e6b9202992a8f8135503f7"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_gamma_glock_custom.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/46/sh_gamma_glock_custom.lua",
+  "sha256": "8bf0701190c38bb32ef581cc58209f9fb4e73d9dd09349bbc91480d9f660e2e9"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_gamma_glock_custom_9x18.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/47/sh_gamma_glock_custom_9x18.lua",
+  "sha256": "40bcef3210592eb3f118feadc32940b7752c02c5ebd909490d96bac7f867af03"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_gamma_hk417.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/48/sh_gamma_hk417.lua",
+  "sha256": "4fd1fb688ddb4f1d8172d4474909e80df3ffe91e60de1e0438174cbbfc991d7b"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_gamma_howa20.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/49/sh_gamma_howa20.lua",
+  "sha256": "30ee2f441dc8ee2141a9cba8f892ed9590e4a5e42de171ca44a1edffb56a625c"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_gamma_ithacam37_stakeout_410.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/50/sh_gamma_ithacam37_stakeout_410.lua",
+  "sha256": "7d110a64bddbf2d92270eb0eb0db427503ff4bf1ea8c06c6152dc4ab4c9a203b"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_gamma_k98_mauser_kit.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/51/sh_gamma_k98_mauser_kit.lua",
+  "sha256": "15a6b1c2f94b3bc8926a1644a2c0eb8b9b08205b456f81ff57be8d3c4c8f52af"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_gamma_korth.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/52/sh_gamma_korth.lua",
+  "sha256": "292004a6288156af07bb9c4195605741320963da1f8dca3ca3562a3bd1459dcf"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_gamma_korth_custom.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/53/sh_gamma_korth_custom.lua",
+  "sha256": "4cf9e7292b77eeeef20f68fa462c8f15265deb26155f5b270c43336a108cce5b"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_gamma_korth_custom_full_auto.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/54/sh_gamma_korth_custom_full_auto.lua",
+  "sha256": "31ad57de9d7aea49c9ae0b3590ed3393f359d55a3a7cd09bc52289284b65efdf"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_gamma_korth_full_auto.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/55/sh_gamma_korth_full_auto.lua",
+  "sha256": "449f6e2a4c7ae07d6e4f72e42650d72346b6d1fb25612311d64fe38eb8393df0"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_gamma_ks23.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/56/sh_gamma_ks23.lua",
+  "sha256": "5d645e431f713fef46f47489c999e9f7bf297c3d13f7e362b19a2bead26448a3"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_gamma_ks23_kaban.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/57/sh_gamma_ks23_kaban.lua",
+  "sha256": "ded3867e613be6bf1c3a7bdeb487b3f7dc327cf0b6aab5127380e5315828e0ea"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_gamma_ksg23.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/58/sh_gamma_ksg23.lua",
+  "sha256": "e57160c97e6e6e9ffb002a1413493b810443bc40bf190a0196cc0b939a3ad4f2"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_gamma_m45a1.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/59/sh_gamma_m45a1.lua",
+  "sha256": "014b2389b8372c7167b54ee8854c2490252b9817674ea9d5f0d1f025ef8c52c1"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_gamma_m45a1_full_auto.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/60/sh_gamma_m45a1_full_auto.lua",
+  "sha256": "43d3de138e77e1158221e20b63cbb9ebca153c544456d7c74c5a631c223edcc6"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_gamma_mac10_9x19.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/61/sh_gamma_mac10_9x19.lua",
+  "sha256": "27e9727b57c556a8aaf3d3509bbd2859858e23f68998cd9daac11e70582b37e9"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_gamma_mossberg590_rail.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/62/sh_gamma_mossberg590_rail.lua",
+  "sha256": "a39a5999a47966f8fec9e9c7d2be221fdea05631b7400fffe582178f68f7bdc5"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_gamma_mp443_9x18.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/63/sh_gamma_mp443_9x18.lua",
+  "sha256": "33fe1f5d2cdff528884e5f57e60010dd7dfb8198b54463ca9840154525961e1f"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_gamma_mp5_kurtz_9x18.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/64/sh_gamma_mp5_kurtz_9x18.lua",
+  "sha256": "07e0d4c6f3dde843a10a0e60308d32fb821028da7b40b80cc87255475827ebf9"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_gamma_oc33.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/65/sh_gamma_oc33.lua",
+  "sha256": "728ab4a7102baf0c6ac82af339aaacc9707df83c07c680f09d2470fe287e3e4c"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_gamma_oc33_9x19.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/66/sh_gamma_oc33_9x19.lua",
+  "sha256": "90569318367e002734faed24487982cd46bebbda89a078736e60fbda5dcc499d"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_gamma_p90_gs.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/67/sh_gamma_p90_gs.lua",
+  "sha256": "4ceb05ac9cc3199d9e3e93bdb659e0969fe7cfb0e3013d554f0ea27aa927b359"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_gamma_pl15_full_auto.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/68/sh_gamma_pl15_full_auto.lua",
+  "sha256": "8fc38c653b52596bfcbdfa579fb37f14c07ae607cde1843a07fcae21264e716d"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_gamma_pl15_tan.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/69/sh_gamma_pl15_tan.lua",
+  "sha256": "3f7de03379f9fc149287ba943ef3ccf980e2811caab139ba2295870b293e55ab"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_gamma_pm_custom_9x19.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/70/sh_gamma_pm_custom_9x19.lua",
+  "sha256": "a631368f792c979a6303504a0363f632a0899a2f5d646488290c58f94adfa549"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_gamma_pmm_bas.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/71/sh_gamma_pmm_bas.lua",
+  "sha256": "876bf1f61d467325b250aeaef4079072b223db8789ef1d3e053d6e5d9ff4e6c2"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_gamma_pmm_bas_9x19.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/72/sh_gamma_pmm_bas_9x19.lua",
+  "sha256": "0374da0902daa2a906b47e3dbe2e1952493b23afadc9ac5a8c13e4975d4e426d"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_gamma_protecta_nimble.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/73/sh_gamma_protecta_nimble.lua",
+  "sha256": "d4b57f19e278fc67d4f62f74021d6038a3d8a32d44bd452f182a7aebfb29b3d3"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_gamma_raptr.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/74/sh_gamma_raptr.lua",
+  "sha256": "dc0f56204200fe87a667bd41996f3575f58da659a98288ff09ea5763d3a016df"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_gamma_remington700_archangel.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/75/sh_gamma_remington700_archangel.lua",
+  "sha256": "74e89cdb3aa42174662aab62c445fc17d22aeaa39cdc420b21f269b45fcacca9"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_gamma_remington700_lapua700.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/76/sh_gamma_remington700_lapua700.lua",
+  "sha256": "75cbfd13caf9674393158daf727f85c61b8eb71f4b9630fed6675a9b9d6f545e"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_gamma_remington700_mod_x_gen3.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/77/sh_gamma_remington700_mod_x_gen3.lua",
+  "sha256": "a84c8eb96b931393b0426a6d35dd15d7894956a8f51da252cfafdc43fda06172"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_gamma_saiga12s_isg.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/78/sh_gamma_saiga12s_isg.lua",
+  "sha256": "dbe7fbfc75fa31fd83c9a2cffbf880f1f6741ead85fbc9959bbd9931abc15341"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_gamma_scar_siber.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/79/sh_gamma_scar_siber.lua",
+  "sha256": "8ac9afcb6922b29c88571d682da1751c73321bb7e0ba117c4492f1e4409d2745"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_gamma_sig220_n.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/80/sh_gamma_sig220_n.lua",
+  "sha256": "dfc86d655aed7442f3be2bcf8bb75d5090e868c52eb34a2bf3b8e5c81505981d"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_gamma_sig220_u2p2g0r.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/81/sh_gamma_sig220_u2p2g0r.lua",
+  "sha256": "347b3dc471ddadb88c3e0e1ee838ff1f14b6bc4f7e6f455957faac4679d6bda0"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_gamma_sks_tac.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/82/sh_gamma_sks_tac.lua",
+  "sha256": "ec64ab52e27d83a10ff5e5ef67e1ed747d7e773514366c29f51c67267374d01d"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_gamma_sks_tac_762x54r.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/83/sh_gamma_sks_tac_762x54r.lua",
+  "sha256": "1af8a322131a913b22ce00b89533cad41df3fd011514c3781b804eeb23eff55a"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_gamma_spas12.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/84/sh_gamma_spas12.lua",
+  "sha256": "11c69a7837f3c722c78e19fb72592f0adc8be58343f71523670b9e140bcd93f7"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_gamma_sr1m.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/85/sh_gamma_sr1m.lua",
+  "sha256": "13aad4dc9258d1f2d901d27bba804f99c4e76abf9690c70949a5aab571c8b9d3"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_gamma_sr1m_full_auto.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/86/sh_gamma_sr1m_full_auto.lua",
+  "sha256": "559db72e1a1bf5d12a7e0db9e3f3cf7139c9803aabba7e00b95843c3bde62340"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_gamma_sr1m_gurza_up.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/87/sh_gamma_sr1m_gurza_up.lua",
+  "sha256": "54237bfd2768bc361e462b7ab783ba22d71d2bab91a42bf493e57250f3df3b35"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_gamma_sr1m_gurza_up_full_auto.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/88/sh_gamma_sr1m_gurza_up_full_auto.lua",
+  "sha256": "44eba65432de53656a20c52d5528851962c11fc4bc0ca33dfd5ef39d24f70621"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_gamma_sr1m_sr1upgr1.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/89/sh_gamma_sr1m_sr1upgr1.lua",
+  "sha256": "9eed8d0bd331150c5c500f1087c190c02da5198a6ea42ce339ce3fa552a26708"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_gamma_sr1m_sr1upgr1_full_auto.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/90/sh_gamma_sr1m_sr1upgr1_full_auto.lua",
+  "sha256": "857726cd5ea5a15a048a68249b5e2c6c17c547ec172fcf446ed715a0fe1f4fd9"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_gamma_steyr_scout_big.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/91/sh_gamma_steyr_scout_big.lua",
+  "sha256": "8e9b82f5b0487e319156ea403470f0a5cb23276857a520eb85c8260e45e1342f"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_gamma_svds_pmc.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/92/sh_gamma_svds_pmc.lua",
+  "sha256": "4e4122d7deadb19affa3e90663a724d8fa4d39f250ffe7829ceca55e8af94545"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_gamma_toz106_m1_12x76.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/93/sh_gamma_toz106_m1_12x76.lua",
+  "sha256": "0495c4d43d224c9c4f89930e52207ba89bbaaf5ea5ca60b04f6e56b8f1cc9552"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_gamma_toz34_12x76.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/94/sh_gamma_toz34_12x76.lua",
+  "sha256": "612b73c302f64cf8a41d99dc7da6b31ca210ac5cb911bfca4f1ce8b28bfcc2f9"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_gamma_toz34_mark4_23.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/95/sh_gamma_toz34_mark4_23.lua",
+  "sha256": "8cca1be61027c7e7bf4d3449f5c1ace0788480de8908b4bb195d5a907d18d873"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_gamma_udp9_45acp.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/96/sh_gamma_udp9_45acp.lua",
+  "sha256": "732d8de00c7576d7fc0901f2620492603909505317622aa361540fe253d3cfa4"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_gamma_ump45_custom.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/97/sh_gamma_ump45_custom.lua",
+  "sha256": "0b39ea73a3cd11717aa48ffe198da473020b6b77211cb4a453a627585c8b9e76"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_gamma_usp.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/98/sh_gamma_usp.lua",
+  "sha256": "704ba8f3b9c0a2a73666a28838bdb3f5cdafc3063105507810854fe5397c0d70"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_gamma_usp_full_auto.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/99/sh_gamma_usp_full_auto.lua",
+  "sha256": "dff06e1b8871a4d086db799a539fd87f7bbcd6a0aa1cc7c9eaf7a896cb4ee33c"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_gamma_usp_tac.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/100/sh_gamma_usp_tac.lua",
+  "sha256": "ec41d9dc47d78530c7f48f2489b63b33966a9dc712802e07470e5c024cf4adfd"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_gamma_usp_tac_45.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/101/sh_gamma_usp_tac_45.lua",
+  "sha256": "c82ebb8b3fcdc9e7049229b3638bfa56834c964eec63913d33930a78fe84f4ed"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_gamma_usp_tac_45_full_auto.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/102/sh_gamma_usp_tac_45_full_auto.lua",
+  "sha256": "972f70480783895c9788f4c37342477b53f9343448f2120347f8c10c745e33e1"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_gamma_usp_tac_full_auto.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/103/sh_gamma_usp_tac_full_auto.lua",
+  "sha256": "6dfc545bc41e291c46b84f31c8e29adfab0306daf0cdc6517f45945c89039b81"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_gamma_vepr.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/104/sh_gamma_vepr.lua",
+  "sha256": "479735aba3ad57bd7d3686cc349b70742375753843c1155da0c6e04f561ad257"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_gamma_vintorez_isg.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/105/sh_gamma_vintorez_isg.lua",
+  "sha256": "66e507b22b41f1367d9db2554324c2cb4bd579a697f261e917e1449e36278c82"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_gamma_xm4_admin.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/106/sh_gamma_xm4_admin.lua",
+  "sha256": "435e8dcfb0f77754c22be319c4cb7b48ad91bd8728e339794c8c7a20249e5d62"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_glock17.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/107/sh_glock17.lua",
+  "sha256": "2e18ed31f919f175704500072e89f843a0fad8b0de2938e99502754f522baa47"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_glock19.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/108/sh_glock19.lua",
+  "sha256": "334352fe4766ea874cdd98ade7999f6fe65f5684ccb7946c0e816f78a234a64d"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_kiparis.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/109/sh_kiparis.lua",
+  "sha256": "de043731085321eb8fe7c8dff13510046471f4d2876cee8f68e9e6c7a38e194f"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_lax44.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/110/sh_lax44.lua",
+  "sha256": "fd9609a4857b4e84074ad6870502aa7164e8b24e754301ad4973e7897f723f0c"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_m14.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/111/sh_m14.lua",
+  "sha256": "0bf3307672de8a7a6b4d60a70ff9629a18be28985802a315c3c91bf21c313ef3"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_m1911.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/112/sh_m1911.lua",
+  "sha256": "cec89fd6c45ce6dd5e61a84e7dd3fab6b3de73d38b542309ba592957e3b0dd15"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_m9a3.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/113/sh_m9a3.lua",
+  "sha256": "27bb6cf19073ab7bdc23b3c988b473a1933a9c8ae8ac229d18966c977694a8c5"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_mac10.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/114/sh_mac10.lua",
+  "sha256": "319da9bea83d19987807e89ca05d1c0d1d75383fb37d300d0d22e3ec17d37ca3"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_makarov.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/115/sh_makarov.lua",
+  "sha256": "59883d04c4c60f818f0669d97d42c6578e01e178cf45ea91712568910b491883"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_mp34.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/116/sh_mp34.lua",
+  "sha256": "479302c22c721e4616d6ae8d7ec6bf39ad793c4638bb13b5418091f80f4b9111"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_mp412.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/117/sh_mp412.lua",
+  "sha256": "1b5f48e0b71ea21ae54516e3ecd482f3b5e9123ddc2b38c4ed71bdce902272e3"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_mp5k.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/118/sh_mp5k.lua",
+  "sha256": "c72bea92978d843008347aaa322f3ef5e96042a6d59c480f97d5b77fac27829c"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_mts255.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/119/sh_mts255.lua",
+  "sha256": "059f6b14de52da4a29700e3ad2edf5a0500dfbf0772a58e438fccac666963bee"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_nagantrev.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/120/sh_nagantrev.lua",
+  "sha256": "93796492c63df27f871fdffbab059691e121284f1f274db69c136bafe6165c67"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_nitro.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/121/sh_nitro.lua",
+  "sha256": "49a53af4dc2dd3990b7d71b18aacb452d913a0aa593bbc29273e24e199eaae91"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_obrezmalfunction.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/122/sh_obrezmalfunction.lua",
+  "sha256": "f8d148872a24f162834c153bd78f45493c9c609081abb64baf674ed86a3100aa"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_p90.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/123/sh_p90.lua",
+  "sha256": "0e4ffa14090f02a8e71e228b8c2e31de85b917488a9df281b1a32663981fef4f"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_p99.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/124/sh_p99.lua",
+  "sha256": "6e8ed0bde72ee509593a02f77c121cb0325e5c546ebf572fe7f7be5af3d8b2a3"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_pp19.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/125/sh_pp19.lua",
+  "sha256": "4b530585e4cc87bc3873d8c8bdffaa2e5d94f6a9429d7b36c9b6494e8490aa71"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_rugermini14.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/126/sh_rugermini14.lua",
+  "sha256": "7fb2af668729fc0b69ed14f057fd12d00f0002a43a09696f79cda997d18e44a9"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_sa58.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/127/sh_sa58.lua",
+  "sha256": "215f929e139cbfecdb0d5e4f6a65c1119cc2e575b25510379c16364c6a032a99"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_skorpion.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/128/sh_skorpion.lua",
+  "sha256": "9f4722658729fff41d766a1119760ee2b3c0b95af1b47de05462558bf19c4457"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_skorpion_9x19.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/129/sh_skorpion_9x19.lua",
+  "sha256": "76ce22ee191429c8524b47f3bd0ab4fc1999b868130c9c3ccab6f3447c77a916"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_stechaps.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/130/sh_stechaps.lua",
+  "sha256": "1d72c5f26384409684af73a95f54ff38ffcd0c17dc2c4bb14c3c65e98a248df3"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_svd.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/131/sh_svd.lua",
+  "sha256": "884a6694732641e2a7525ce883e4e8fc9fab55e3e532e4e04358ee36be90e555"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_toz106_m1.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/132/sh_toz106_m1.lua",
+  "sha256": "0a3965134997cf59b761e305b6120b0474e2c38b730be5b6e26bbcd38e397fbb"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_toz34.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/133/sh_toz34.lua",
+  "sha256": "39ac293c4cbca106f2a1a7f71569c7fd7f529525e86e325a2f11ca2225c88b15"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_toz34special.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/134/sh_toz34special.lua",
+  "sha256": "ce22551278831ad47b729f148857592f5ffb9b3f53d7bc43053ec9e13d31a912"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_udp9.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/135/sh_udp9.lua",
+  "sha256": "ca8700dbbb3160f2f61dfa7c716c56e83d4002f28032e75ff84af0944b4a7c05"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_ump45.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/136/sh_ump45.lua",
+  "sha256": "c13e8e019b374eae19799418ba996048670fcd2f6f9689d62a05481b90a7a2a6"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_uzi_micro.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/137/sh_uzi_micro.lua",
+  "sha256": "1c01849bfa6e682f3b17f78cc0622e5e14fb12193aacd80659b84d4ecfa6f899"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_uzi_mini.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/138/sh_uzi_mini.lua",
+  "sha256": "89a8c07bad08e3fbb3784a852f007bb7060dbfa7ed9e108cd447ecdd34184925"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_w9422.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/139/sh_w9422.lua",
+  "sha256": "acf722dbe34575f7c6e0db48afbba22a511ba0326b4bb3e48c11e4dcdbf4678e"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_winchester1873.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/140/sh_winchester1873.lua",
+  "sha256": "69722279e50c81be4250241dec3b99aab01df2ee0a3f40d5aed0fbf86359b73a"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_zona_ak104_alfa.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/141/sh_zona_ak104_alfa.lua",
+  "sha256": "fdf2860655d54b904352dc20728f637a50daf0190ceb53f1088dfc71db4b0875"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_zona_ak5c_isg.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/142/sh_zona_ak5c_isg.lua",
+  "sha256": "f830afe07e7fab473617b4ac5c7c7d07076066e5434992b76ad3d7b2aa1da7af"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_zona_ak74u_snag.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/143/sh_zona_ak74u_snag.lua",
+  "sha256": "920e4ccc3271abf76d955a64f4656c4e09eb886b3843a7d809f6d4d04445f31b"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_zona_ak_drummag.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/144/sh_zona_ak_drummag.lua",
+  "sha256": "e5a15fe80221c897f164ed9a7a72ab46c8e385b680768f9949eafed7ea0ad581"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_zona_aps_bas.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/145/sh_zona_aps_bas.lua",
+  "sha256": "31f1d762674f98920c13a43eb278255f6a489e8849f1a0f4a624266924987d5f"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_zona_arbiter_bushmaster.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/146/sh_zona_arbiter_bushmaster.lua",
+  "sha256": "4eb6a6bb75132c3da5ba33b345d756ec6c85130d96fe42c2f005c1595ac375f9"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_zona_arbiter_defender.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/147/sh_zona_arbiter_defender.lua",
+  "sha256": "10d43a15bd4b86d2cdecbdfa4a9e0d8424431abbb4009a5068ae78dc147ea99a"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_zona_aug_a1_custom_bas.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/148/sh_zona_aug_a1_custom_bas.lua",
+  "sha256": "270b901b4234b8e3ce25ee4e5d96fb11f692b434509385bd03655b4939fb7b0d"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_zona_aug_a3_bas.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/149/sh_zona_aug_a3_bas.lua",
+  "sha256": "043d59d5d9715a3381ae3ba5bcecb40c8b0d52133e7a5df242426b93d8dfec21"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_zona_aug_a3_custom_bas.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/150/sh_zona_aug_a3_custom_bas.lua",
+  "sha256": "cc06836d6e664e0a7bb3bfb16b5407633d15c4a756cb38880efcf0236c77f423"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_zona_beretta.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/151/sh_zona_beretta.lua",
+  "sha256": "33b7e287f184415c8673d8db47e5838b72ba242001a5a83967fb7e2a728cf4dd"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_zona_beretta_1301.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/152/sh_zona_beretta_1301.lua",
+  "sha256": "971e34251f5b36b934901ea307defc8fe05148105ebf0552c187ea0b824e76c0"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_zona_beretta_camo.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/153/sh_zona_beretta_camo.lua",
+  "sha256": "e5b56c70f04496d91b76d9a49cf48a355d4f3546ed7e10dbed26262e97f21b1f"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_zona_beretta_modern.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/154/sh_zona_beretta_modern.lua",
+  "sha256": "77b9a7fbd6d00c00dcc75a4ec1bc544fb6f667190afb7989bff03e2937365c05"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_zona_brushgun.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/155/sh_zona_brushgun.lua",
+  "sha256": "3d979cb965785f7b7095dad7d99b38cb1491365edb432894bc36fa5d05c55dca"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_zona_colt1911_alt.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/156/sh_zona_colt1911_alt.lua",
+  "sha256": "f114bbe1641903606ac7ab6593831d82324488d2ed1d698cae4c85d7eb05da71"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_zona_colt1911_camo.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/157/sh_zona_colt1911_camo.lua",
+  "sha256": "91628f9f93b0506955d9bd6d82d0746e7852b95adf60355331647e97a58f4219"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_zona_colt1911_custom.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/158/sh_zona_colt1911_custom.lua",
+  "sha256": "6378d6044b9197b8dc3dc65e856c60a17fe8162820d5082ef8235ccc21be4800"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_zona_colt1911_modern.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/159/sh_zona_colt1911_modern.lua",
+  "sha256": "b7bbf066d15457c5f9e7fa68b744fa02fc819aa48f1e366504a82f317dbb1cdd"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_zona_colt1911_n.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/160/sh_zona_colt1911_n.lua",
+  "sha256": "7cf8488319af515da33d87ab846461491072a89e656334878881ed8f5dd41f9b"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_zona_colt1911_new.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/161/sh_zona_colt1911_new.lua",
+  "sha256": "d38b9040cb2a70384bb4a64575b8db8f1631b34f82f4746e8b212ec3f010016c"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_zona_cz52.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/162/sh_zona_cz52.lua",
+  "sha256": "4035fef7507e9f28280a102f1778799a340bfd72937518c91db867cde1ba5d56"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_zona_cz75.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/163/sh_zona_cz75.lua",
+  "sha256": "e3ae0d2e87291be1dd3bd53fcbf1513dac6e6cb59a1bef6b52186756b8857e8b"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_zona_cz75_auto.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/164/sh_zona_cz75_auto.lua",
+  "sha256": "a17ad6a6e2defb1c41fc702a1a59dac6907c27bbc551a33f86d6eea219834868"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_zona_eft_aa12_tan.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/165/sh_zona_eft_aa12_tan.lua",
+  "sha256": "310b98b79574d77f4a88b1f19675ffcb455bf88b7a74d1419e638e74888f069f"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_zona_eft_glock19.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/166/sh_zona_eft_glock19.lua",
+  "sha256": "c5fa529f68b69efd5e8e705482c0dc6432b36d9fcbccb8e3ed2fffdb9253b249"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_zona_eft_m4_adar.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/167/sh_zona_eft_m4_adar.lua",
+  "sha256": "f025689e0915edd34aca24083db8c63507d4b986b0f7a4e8869afe9d260a9b8a"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_zona_eft_obrez.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/168/sh_zona_eft_obrez.lua",
+  "sha256": "984830d7ddb81fa224fd222b09ca0390b9adc78ea6f7bb9c2c1bbb0c4bd944c5"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_zona_eft_pm_tac.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/169/sh_zona_eft_pm_tac.lua",
+  "sha256": "b33f22fea2fc4ef1cdd93b2f99e896217f2a0fd7752731da7785e6525cb73b90"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_zona_eft_rfb.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/170/sh_zona_eft_rfb.lua",
+  "sha256": "7620c071aca1aa2d108768be0ae68f3cadf69827e87382fd1ec95d4002165884"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_zona_eft_spear.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/171/sh_zona_eft_spear.lua",
+  "sha256": "599c707b92c7be3d90ea66f2a5bf1b0a1ce79736cbcdf54ec5c6169c7b45d3eb"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_zona_eft_sv98_custom.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/172/sh_zona_eft_sv98_custom.lua",
+  "sha256": "73082a5f0225c14385e48c8e4a2de9d7fcfc860292828ebb7a5f4ac18549c814"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_zona_eft_vintorez_alt.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/173/sh_zona_eft_vintorez_alt.lua",
+  "sha256": "1bbd28ace875fe9d1148b7fff9047d0b3cf2767cbc37e4adc961c26a4f75e261"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_zona_fn57_bas.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/174/sh_zona_fn57_bas.lua",
+  "sha256": "5a4cefe290189f84feb7944c79c7b0a1aa803f6ec4f1ba27508725bc105c21a2"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_zona_fort.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/175/sh_zona_fort.lua",
+  "sha256": "19018504e9e3dceacaa5e292606a21d426b0092e6bb9c31857afca11bd348779"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_zona_fort_snag.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/176/sh_zona_fort_snag.lua",
+  "sha256": "3e099c07d158dfb251e5fccfe39e17bfe0e1334c22e18880960724ef1a984c19"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_zona_g28.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/177/sh_zona_g28.lua",
+  "sha256": "00dabdd5099d26386af986c04c751578283b51d4a2a5843aca2b3479d17c2aac"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_zona_g43.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/178/sh_zona_g43.lua",
+  "sha256": "c32ebb38fd46522b508ff21fb2a279b72e7de3a03ba64274291bf82d5fa1b210"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_zona_glock17.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/179/sh_zona_glock17.lua",
+  "sha256": "f32926998c5bbdc3fc8f94b5be1ca1a7919c69cfa8f3ac1b583b4acce7d222d0"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_zona_glock_modern.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/180/sh_zona_glock_modern.lua",
+  "sha256": "4116df086627355dbd6b9ec44427b23b768f8e9d85a69bb4a36173e761d5805b"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_zona_gsh18.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/181/sh_zona_gsh18.lua",
+  "sha256": "63eb4805016a4b5a91e61c5b32239b9e00536f403c9d5dfda7822cc7a2db44f9"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_zona_hk416a5.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/182/sh_zona_hk416a5.lua",
+  "sha256": "6db7f6fa1e699c77832906f115c63b352b97ba00ca6ff316506fd2f496f668ed"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_zona_hk416a5_5c_tik.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/183/sh_zona_hk416a5_5c_tik.lua",
+  "sha256": "5a39954c6e51e9033974f34cb626febb1a1255c9611bd63ecdfd1369e68085e7"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_zona_ithacam37_stakeout.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/184/sh_zona_ithacam37_stakeout.lua",
+  "sha256": "0be02a544bddc6e2189653667e5ce707f8527ffadae199ed41f7074cd02b3a83"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_zona_izh18.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/185/sh_zona_izh18.lua",
+  "sha256": "f3d4ce14676329ffe67e99605487c9897dc1672ecf19bd8e9f9253493307141b"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_zona_kar98_retrotac.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/186/sh_zona_kar98_retrotac.lua",
+  "sha256": "e145988ac2a2d47316cd38eb3760164285829954aec33f034eca7a9180813a08"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_zona_karabiner98k.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/187/sh_zona_karabiner98k.lua",
+  "sha256": "67dc1296cb8f85ab2bab2284faf7669e1358ce360a984f464dce3da1f007f052"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_zona_karabiner98k_silen98.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/188/sh_zona_karabiner98k_silen98.lua",
+  "sha256": "90a8c6156d986dd165256676d41a48e8add71f853e472197b07c8ca3fc3ee9ea"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_zona_kiparis_m1.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/189/sh_zona_kiparis_m1.lua",
+  "sha256": "30e8d645861b2641de13d4eb882e38729e7ee7fe5d7b617a39cee3e5f481ce45"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_zona_kiparis_m2.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/190/sh_zona_kiparis_m2.lua",
+  "sha256": "86f63714f1411158800ae7939b1e484c553eb5bbaa19dc4e22f5e0cbc55c5970"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_zona_kiparis_m3.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/191/sh_zona_kiparis_m3.lua",
+  "sha256": "82db52d5aad5003585411bb55afe08fc84778974e13b685e2f093a91edfd3de5"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_zona_ks23_kaban_kab_up.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/192/sh_zona_ks23_kaban_kab_up.lua",
+  "sha256": "282c334564d7b3155c8780c5574b41b152cce3cd7a3185d813db68e9f0f0fbf7"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_zona_ks23_vorkuta.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/193/sh_zona_ks23_vorkuta.lua",
+  "sha256": "e52341eb31ad656ce6bc4400b925efc2f97906516847304b456de4e96931fb81"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_zona_l85_m3.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/194/sh_zona_l85_m3.lua",
+  "sha256": "fb824bb7101b0cb8aaab8df3f64d1c9dc733d33a962bd493db2572ac5b7bf431"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_zona_m110.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/195/sh_zona_m110.lua",
+  "sha256": "ce0cc0eae86745bbc98a38178d3c70962eeba62ca63a1ef91ffcddb378fa1a46"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_zona_m4_skryaga.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/196/sh_zona_m4_skryaga.lua",
+  "sha256": "e9613568455fd6f1f19d1dd829405bf533f04e47b322a5b34b1ec1e52d125346"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_zona_m4_tac.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/197/sh_zona_m4_tac.lua",
+  "sha256": "9a628d1550457398a0b3e917c678b290c34417e3a6428b12bb0b277497182a6f"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_zona_mctac50.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/198/sh_zona_mctac50.lua",
+  "sha256": "df047e8687e1408de0c77a9e1f28b6a6b7a5b45f914e60dbbf19d9f7396f2dbf"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_zona_mossberg590a1.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/199/sh_zona_mossberg590a1.lua",
+  "sha256": "898809681d60f8dcfb6d220c51b8bf38b7a2ccdbe96422c3b6d817e25d6ef4fa"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_zona_mp153_m1.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/200/sh_zona_mp153_m1.lua",
+  "sha256": "0aafcab86ccd3fd3a837c4b30cfcbfc5e1142d0ba5797d663eb3e2b8c8a191c3"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_zona_mp443.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/201/sh_zona_mp443.lua",
+  "sha256": "c1f5cf1ead97c607b584316a3c1410e16cc61ff97450ae2a4b63c00ac43313b9"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_zona_olympia.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/202/sh_zona_olympia.lua",
+  "sha256": "00d17f00fb7231f40645f3ba7df49107fd95e15244ab5250ac719e275c65c3a2"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_zona_pkm_zenit_shorty.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/203/sh_zona_pkm_zenit_shorty.lua",
+  "sha256": "22a5aeabcb2b81fa3e2a24e6e85b30d0e49c883c4c7b24e6a4468a72480fd142"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_zona_pkp_tac_siber.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/204/sh_zona_pkp_tac_siber.lua",
+  "sha256": "860e42b938c9143d01584f8bae2b7ffe25935a3a1bc8519d8cc1e58b657a7aac"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_zona_pl15.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/205/sh_zona_pl15.lua",
+  "sha256": "532215b3c90750620961f31df77e7ec379065b0202c374e9155b3175c5e37a9a"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_zona_pl15_pl15_scolaz.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/206/sh_zona_pl15_pl15_scolaz.lua",
+  "sha256": "2b7f15d07d3b2ecaf1106cefe7e895833f6b59354262de8298c18506ec53af7b"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_zona_pl15_tan_pl15_scolaz.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/207/sh_zona_pl15_tan_pl15_scolaz.lua",
+  "sha256": "327f9b126d917a08296c9f5ba1abd1d849b5810dffa4aa611428a2452242aad3"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_zona_pm.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/208/sh_zona_pm.lua",
+  "sha256": "c6b7587888e687745a54044ef6c831c819520092b07353821d6709649560ecce"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_zona_pm_bas.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/209/sh_zona_pm_bas.lua",
+  "sha256": "f1915d0abf17d80ebbd1b53c8fd999c1ff33e07ccb7c2a691222e14488e5c4e6"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_zona_pm_custom.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/210/sh_zona_pm_custom.lua",
+  "sha256": "2e21e750a07baaf7e4cb861df7ed45e31f1b8d8f27bad3f26d1b8d51c5321012"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_zona_pmm.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/211/sh_zona_pmm.lua",
+  "sha256": "bff998c43d4f3a31a0dacea79da02fa6fc1c55985a4ffdcf14b18c83b222e7bf"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_zona_rem700_aics.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/212/sh_zona_rem700_aics.lua",
+  "sha256": "ad0510ada74511e6e149e5ea5ad3f7a48bf9f0f3a4a96b35eedfc4cd0431237b"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_zona_rem700_mcmillan.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/213/sh_zona_rem700_mcmillan.lua",
+  "sha256": "99ccaa8cb2870d1419e5afa3c1ca679ac946e56bfd25d03179d3aca249db5440"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_zona_remington700_bas.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/214/sh_zona_remington700_bas.lua",
+  "sha256": "3fa835e2f2ba0bcbdaabab4495e8225d7d5858eae434584d0e388a780902d9a6"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_zona_remington700_bas_lapua700.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/215/sh_zona_remington700_bas_lapua700.lua",
+  "sha256": "0e8d9d28fa9b8c0fb570ee4dfb6afed851db779295bacb1c52114aa3a41d6b5b"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_zona_remington700_bas_magpul_pro.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/216/sh_zona_remington700_bas_magpul_pro.lua",
+  "sha256": "3d028b3cf13b4137294578e6953a2aa2cc8d68fc92127e0c05a68f71683a92e4"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_zona_remington700_bas_mod_x_gen3.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/217/sh_zona_remington700_bas_mod_x_gen3.lua",
+  "sha256": "7fbef05484fd29f95b0945defdfa28c6903536249634af3bc6f287964bbf3e20"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_zona_rg_6.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/218/sh_zona_rg_6.lua",
+  "sha256": "93f3d938287246f9a6224d15440278432cc842d206dfc01804fff0fd30897feb"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_zona_scar_siber_m1.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/219/sh_zona_scar_siber_m1.lua",
+  "sha256": "d64f0ef009c86d96123672748f673256d1a236dbcf2e61c6ba700be598d1b3ad"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_zona_scar_siber_m1_black.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/220/sh_zona_scar_siber_m1_black.lua",
+  "sha256": "95a57428b7bd9ff2f441f528701c7c03b0f2ecb346270efee38121f3167888b6"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_zona_scar_siber_m2.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/221/sh_zona_scar_siber_m2.lua",
+  "sha256": "2d48ea30812d400b0df284e4240d4b1e628961d4cf1487ef20b047dac56e9954"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_zona_scar_siber_m2_custom.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/222/sh_zona_scar_siber_m2_custom.lua",
+  "sha256": "195664487091a36565ea799b121518be0dea2bf647344a13f45fcf42a944bb5b"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_zona_sig220_custom.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/223/sh_zona_sig220_custom.lua",
+  "sha256": "cfe806c0c01b34ac344f72f9738a470f19efe4d692ebba3fa735bf6f9009f011"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_zona_sig220_n.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/224/sh_zona_sig220_n.lua",
+  "sha256": "42d05f2c365c2ae9b23d5ef8139795f0503f56ca932f8dc29d8d59b497bb9098"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_zona_sig220_nimble.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/225/sh_zona_sig220_nimble.lua",
+  "sha256": "0680862fb1a901ebdc241ced882887ad6b3ecae1d091c79651aca01df4c38779"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_zona_sig550_tac_siber.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/226/sh_zona_sig550_tac_siber.lua",
+  "sha256": "590bf348279f22922930edd439ff36e241c08b32f0e55c4a80bd99bdfc9931fb"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_zona_sig552_isg_siber.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/227/sh_zona_sig552_isg_siber.lua",
+  "sha256": "d2781ad8434e261fe0c5eade620afd5e02a97f1df8a08e30a944077ac780d093"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_zona_sig552_siber.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/228/sh_zona_sig552_siber.lua",
+  "sha256": "efa4860503d216a6ab9912c4313ac563f9217cc2cf913ebd0b93b750c405e2eb"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_zona_sig552_tac_siber.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/229/sh_zona_sig552_tac_siber.lua",
+  "sha256": "9fb2b5cea6be4407e0423e1633fd61f77674b09c05e73f97d989bff690fc3f74"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_zona_sr25.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/230/sh_zona_sr25.lua",
+  "sha256": "69031805aa5e5ba2eb2a417187480690fa81227b9491e3b9430af03b18adbb5c"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_zona_sr2_m2.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/231/sh_zona_sr2_m2.lua",
+  "sha256": "a83bb4789672c6f8503b241fbc02ef3f7ec9f628a9dbd955225f03af951c8cae"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_zona_svd_nimble.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/232/sh_zona_svd_nimble.lua",
+  "sha256": "1ba0e38538e9da02e9736e4d78fc70f738e2810b76c3f18bf17f260d77bf107d"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_zona_svds.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/233/sh_zona_svds.lua",
+  "sha256": "39dbb3fd68022b34be17d2d957a2c7f81dc71a368247d3280b3e6ce95df4a83a"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_zona_svu.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/234/sh_zona_svu.lua",
+  "sha256": "91a1c7ec23a8998ae8960ae632160488bb1f2a8f67c895325384bff9d30dfa2a"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_zona_svu_pmc.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/235/sh_zona_svu_pmc.lua",
+  "sha256": "8c56aee05a2430e3ac220ef3548dd85fed0b43eb9a5a4a57efd8803d272e7baf"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_zona_tavorx95_j.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/236/sh_zona_tavorx95_j.lua",
+  "sha256": "b925a3052c6eb63d6cbfb2fdaffffd84fe770a58420d76e255d6645713145f23"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_zona_tavorx95_j9mm.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/237/sh_zona_tavorx95_j9mm.lua",
+  "sha256": "ba43f99caccfb7026da0ec1dcca39712c97dfdc4e8deab87c9d1dfdb15cdcc56"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_zona_toz34_bull.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/238/sh_zona_toz34_bull.lua",
+  "sha256": "f82d1906c5457b8827f66e5ac84d6971efc0b7964bf091f8f8f40aa012cf76c1"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_zona_toz34_decor.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/239/sh_zona_toz34_decor.lua",
+  "sha256": "a7b806acde9e703fba06f4f11f861dab02ea64dd89a66d37e81769cbccdcbeaa"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_zona_toz34_mark4.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/240/sh_zona_toz34_mark4.lua",
+  "sha256": "daa09ccdf0223168f394a2623b44ccb179fcc442555bb32e13d1f47a7aa0eebd"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_zona_trg.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/241/sh_zona_trg.lua",
+  "sha256": "544192fdf3c08f7c6d632b070c882eba964bf34a32c59dc4cb98bb9824f2d353"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_zona_usp.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/242/sh_zona_usp.lua",
+  "sha256": "be3d526cf6b2148055b0f2bc5a55cebcc3e7853db1006beae8dd05e6f416bbda"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_zona_usp_custom.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/243/sh_zona_usp_custom.lua",
+  "sha256": "fe7bf62c48ff2979bd0833e9acaf33319b7500644d59c03c7d47ee6fd73dded5"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_zona_usp_match.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/244/sh_zona_usp_match.lua",
+  "sha256": "d7e425495c08d7dc8edccdc02805a4a0f6af4e9d6c2f73054b8df4d13521ad49"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_zona_usp_tac.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/245/sh_zona_usp_tac.lua",
+  "sha256": "20791b33a624c948ed382e1115ff9ec9511987ee0a2f60d05fb57212a6a26070"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_zona_vepr.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/246/sh_zona_vepr.lua",
+  "sha256": "e78be09f1d67703907c98b4f4784f8a7a2818f9c2d1ed96193703ef95996e019"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_zona_vintorez_m1.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/247/sh_zona_vintorez_m1.lua",
+  "sha256": "d27fbf38f18b64ccd0cab829fb174b050a4404ee0fd32783dc5950fc186e2580"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_zona_vintorez_m2.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/248/sh_zona_vintorez_m2.lua",
+  "sha256": "d289e8478a9a7c88306e2c7368f567fcb15dc9b282c680f82d2abcd1e3d196bb"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_zona_vr80.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/249/sh_zona_vr80.lua",
+  "sha256": "42aa3d0457ca91b8885f6d9832dde83c257c7e825f3b0771329369240f4b630b"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_zona_vz61_scorpion.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/250/sh_zona_vz61_scorpion.lua",
+  "sha256": "d42b2e1f0285dfbf46357ca49b469ecff8c36844a0b34f66946bb31a3fba22de"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_zona_vz61_scorpion_m1.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/251/sh_zona_vz61_scorpion_m1.lua",
+  "sha256": "2199a7215192db0d636ab5e70d7c0975a106f97c29e0cf97bac67ecd36f749c4"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/gamemodes/ix_cotz/schema/items/newweapons/sh_zona_walther_p99.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/icon-reframe-20261211/252/sh_zona_walther_p99.lua",
+  "sha256": "b5bbd1f72709a4d760d0c46bbd4fae9893cc2029a54a0e9688736ee7c38a82ad"
+ }
+}

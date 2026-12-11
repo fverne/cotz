@@ -1,7 +1,7 @@
 AddCSLuaFile()
-AddCSLuaFile("cotz_zona/magazine.lua")
+AddCSLuaFile("cotz_weapons/firearm.lua")
 
-include("cotz_zona/magazine.lua")(SWEP, {
+include("cotz_weapons/firearm.lua")(SWEP, {
 	slug = "eft_vintorez",
 	pack = "zona",
 	category = "ZONA Weapons (9x39mm)",
@@ -46,8 +46,8 @@ include("cotz_zona/magazine.lua")(SWEP, {
 	aimAng = Vector(0.2773, 1.01223, 0.0049),
 	holdPos = Vector(-3.48424, 0.248, 4.95306),
 	holdAng = Angle(-10, 0, 180),
-	attachScale = 1,
-	attachShift = Vector(-1.71485, 0.00012, -0.00264),
+	attachScale = 1.1921,
+	attachShift = Vector(-2.28932, -0.00053, 0.00359),
 	attachAngle = Angle(0, 0, 0),
 	shots = {"fire_1"},
 	cues = {"draw", "holster", "reload", "reload_empty"},

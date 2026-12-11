@@ -3,7 +3,7 @@ ITEM.description= "A compact machine pistol. Fires 9x19mm."
 ITEM.longdesc = "The Machine Pistol 9 is a Swiss-made submachinegun from the early 2000s, it is light and compact.\nIt features a drop, trigger and ambidextrious safety switch alongside a rapid automatic action."
 ITEM.model = "models/cotz/gamma/world/w_mp9.mdl"
 ITEM.exRender = true
-ITEM.class = "cw_mp9a1"
+ITEM.class = "cw_cotz_gamma_mp9"
 ITEM.weaponCategory = "primary"
 ITEM.price = 11100
 ITEM.width = 2
@@ -51,7 +51,7 @@ ITEM.pacData = {
 				["Event"] = "weapon_class",
 				["Invert"] = false,
 				["Name"] = "weapon class find simple\"@@1\"",
-				["Arguments"] = "cw_mp9a1@@0",
+				["Arguments"] = "cw_cotz_gamma_mp9@@0",
 			},
 		},
 	},

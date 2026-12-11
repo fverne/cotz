@@ -1,7 +1,7 @@
 AddCSLuaFile()
-AddCSLuaFile("cotz_zona/magazine.lua")
+AddCSLuaFile("cotz_weapons/firearm.lua")
 
-include("cotz_zona/magazine.lua")(SWEP, {
+include("cotz_weapons/firearm.lua")(SWEP, {
 	slug = "sharps_j",
 	pack = "zona",
 	category = "ZONA Weapons (.700 Nitro Express)",
@@ -25,11 +25,11 @@ include("cotz_zona/magazine.lua")(SWEP, {
 		Shots = 1,
 		FireDelay = 0.2,
 		Recoil = 35.5,
-		HipSpread = 0.027,
-		AimSpread = 0.001,
-		VelocitySensitivity = 8,
-		MaxSpreadInc = 0.06,
-		SpreadPerShot = 0.01,
+		HipSpread = 0.12,
+		AimSpread = 0.003,
+		VelocitySensitivity = 6,
+		MaxSpreadInc = 0.1,
+		SpreadPerShot = 0.02,
 		SpreadCooldown = 0.2,
 		WearDamage = 0.33,
 		WearEffect = 0.005,

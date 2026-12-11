@@ -6,8 +6,8 @@ ITEM.category = "ZONA Weapons (.700 Nitro Express)"
 ITEM.model = "models/cotz/zona/brushgun/w_brushgun.mdl"
 
 ITEM.price = 800000
-ITEM.width = 7
-ITEM.height = 2
+ITEM.width = 6
+ITEM.height = 1
 ITEM.unloadedweight = 4.3
 ITEM.bulletweight = 0.03
 
@@ -20,9 +20,9 @@ ITEM.validAttachments = {}
 ITEM.anomalyInventoryAttachments = true
 
 ITEM.iconCam = {
-	pos = Vector(17.38164, -217.13458, -6.75264),
+	pos = Vector(17.38382, -217.13458, -6.75726),
 	ang = Angle(0, 90, 0),
-	fov = 12.924,
+	fov = 15.245,
 }
 
 ITEM.pacData = {

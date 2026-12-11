@@ -1,28 +1,29 @@
-ITEM.name = "Winchester 9422"
-ITEM.description= "A classic lever-action rifle. Fires .22LR."
-ITEM.longdesc = "A modified version of the Winchester rifle. It is a traditional lever-action with exposed hammer, straight grip, tube magazine and barrel bands."
-ITEM.model = ("models/weapons/tfa_nmrih/w_fa_win1892.mdl")
-ITEM.class = "cw_w9422"
-ITEM.weaponCategory = "primary"
+ITEM.name = "Winchester Model 1873 (7.62x25mm)"
+ITEM.description = "Winchester Model 1873 converted to fire 7.62x25mm ammunition."
+ITEM.longdesc = "The conversion takes 7.62x25mm ammunition. Check the chambering before loading rounds intended for a standard Winchester Model 1873."
+ITEM.category = "GAMMA Weapons (7.62x25mm)"
+
+ITEM.model = "models/cotz/gamma/world/w_winchester1873.mdl"
+
 ITEM.price = 5000
 ITEM.width = 6
 ITEM.height = 1
-ITEM.validAttachments = {"md_microt1","md_eotech","md_aimpoint","md_cmore","md_schmidt_shortdot","md_reflex","md_nightforce_nxs","md_tundra9mm"}
+ITEM.unloadedweight = 4.3
+ITEM.bulletweight = 0.010625
 
-ITEM.bulletweight = 0.0025
-ITEM.unloadedweight = 2.6
-
-
-
-
-function ITEM:GetWeight()
-  return self:GetData("weight", self.unloadedweight) + (self.bulletweight * self:GetData("ammo", 0))
-end
+ITEM.class = "cw_cotz_gamma_winchester1873_762x25"
+ITEM.weaponCategory = "primary"
+ITEM.previousAmmo = ".22LR"
+ITEM.noBusiness = true
+ITEM.canRepair = true
+ITEM.canAttach = false
+ITEM.validAttachments = {}
+ITEM.anomalyInventoryAttachments = true
 
 ITEM.iconCam = {
-	pos = Vector(13, -205, 0),
-	ang = Angle(0, 90, -0),
-	fov = 11.5,
+	pos = Vector(8.17117, -218.87081, -0.38788),
+	ang = Angle(0, 90, 0),
+	fov = 14.931,
 }
 
 ITEM.pacData = {
@@ -34,34 +35,30 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(0, 180, 180),
-						["Position"] = Vector(15.528, -3.515, -3.556),
-						["Model"] = "models/weapons/tfa_nmrih/w_fa_win1892.mdl",
+						["Angles"] = Angle(6.329, -179.248, -178.796),
+						["Model"] = "models/cotz/gamma/world/w_winchester1873.mdl",
 						["ClassName"] = "model",
-						["Translucent"] = true,
-						["EditorExpand"] = true,
-						["UniqueID"] = "8544325421",
+						["Position"] = Vector(13.006, -5.229, -4.34),
+						["UniqueID"] = "2086711672",
 						["Bone"] = "spine 2",
-						["Name"] = "w9422",
+						["Name"] = "winchester1873",
 					},
 				},
 			},
 			["self"] = {
 				["AffectChildrenOnly"] = true,
 				["ClassName"] = "event",
-				["UniqueID"] = "1036853672",
+				["UniqueID"] = "191332846",
 				["Event"] = "weapon_class",
 				["Invert"] = false,
-				["EditorExpand"] = true,
 				["Name"] = "weapon class find simple\"@@1\"",
-				["Arguments"] = "cw_w9422@@0",
+				["Arguments"] = "cw_cotz_gamma_winchester1873_762x25@@0",
 			},
 		},
 	},
 	["self"] = {
 		["ClassName"] = "group",
-		["UniqueID"] = "8537651483",
-		["EditorExpand"] = true,
+		["UniqueID"] = "2456735828",
 	},
 },
 }

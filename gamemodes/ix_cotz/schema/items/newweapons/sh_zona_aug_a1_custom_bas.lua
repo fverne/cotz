@@ -6,7 +6,7 @@ ITEM.category = "ZONA Weapons (5.56x45mm)"
 ITEM.model = "models/cotz/zona/aug_a1_custom_bas/w_aug_a1_custom_bas.mdl"
 
 ITEM.price = 28500
-ITEM.width = 4
+ITEM.width = 5
 ITEM.height = 2
 ITEM.unloadedweight = 3.2
 ITEM.bulletweight = 0.01133
@@ -20,9 +20,9 @@ ITEM.validAttachments = {}
 ITEM.anomalyInventoryAttachments = true
 
 ITEM.iconCam = {
-	pos = Vector(-1.81431, -204.24271, 1.55072),
+	pos = Vector(-4.87169, -204.24271, 1.55072),
 	ang = Angle(0, 90, 0),
-	fov = 10.458,
+	fov = 8.752,
 }
 
 ITEM.pacData = {

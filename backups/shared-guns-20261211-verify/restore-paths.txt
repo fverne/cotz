@@ -1,0 +1,5 @@
+tests/gamma_template_spec.lua
+tests/firearm_migration_spec.py
+tests/firearm_saved_references_spec.lua
+lua/cotz_weapon_chands/cl_grips.lua
+lua/weapons/cw_cotz_zona_toz34/shared.lua

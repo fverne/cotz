@@ -20,9 +20,9 @@ ITEM.validAttachments = {}
 ITEM.anomalyInventoryAttachments = true
 
 ITEM.iconCam = {
-	pos = Vector(1.01473, -204.98099, -0.014),
+	pos = Vector(1.65018, -204.70298, 0.19717),
 	ang = Angle(0, 90, 0),
-	fov = 2.863,
+	fov = 3.765,
 }
 
 ITEM.pacData = {
@@ -37,7 +37,7 @@ ITEM.pacData = {
 						["Angles"] = Angle(-21.647, -95.327, -30.627),
 						["Model"] = "models/cotz/zona/eft_deagle/w_eft_deagle.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(-6.827, 4.498, 2.667),
+						["Position"] = Vector(-7.118, 5.104, 2.397),
 						["UniqueID"] = "4406503707",
 						["Bone"] = "pelvis",
 						["Name"] = "eft_deagle",

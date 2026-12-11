@@ -1,7 +1,7 @@
 AddCSLuaFile()
-AddCSLuaFile("cotz_zona/magazine.lua")
+AddCSLuaFile("cotz_weapons/firearm.lua")
 
-include("cotz_zona/magazine.lua")(SWEP, {
+include("cotz_weapons/firearm.lua")(SWEP, {
 	slug = "arbiter_defender",
 	pack = "zona",
 	category = "ZONA Weapons (12 Gauge)",
@@ -19,20 +19,20 @@ include("cotz_zona/magazine.lua")(SWEP, {
 		NormalHoldType = "ar2",
 		RunHoldType = "passive",
 		SpeedDec = 15,
-		Damage = 38,
+		Damage = 42,
 		Shots = 9,
 		FireDelay = 0.75,
 		Recoil = 4.5,
 		HipSpread = 0.06,
-		AimSpread = 0.015,
+		AimSpread = 0.005,
 		VelocitySensitivity = 4,
 		MaxSpreadInc = 0.35,
-		SpreadPerShot = 0.19,
+		SpreadPerShot = 0.2,
 		SpreadCooldown = 0.2,
 		WearDamage = 0.33,
 		WearEffect = 0.005,
 		Chamberable = true,
-		ClumpSpread = 0.03,
+		ClumpSpread = 0.02,
 	},
 	primary = {
 		ClipSize = 10,

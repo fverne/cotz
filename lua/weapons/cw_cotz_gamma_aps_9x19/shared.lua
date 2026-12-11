@@ -6,6 +6,9 @@ include("cotz_gamma/conversion.lua")(SWEP, "cw_cotz_gamma_aps", {
 	ammo = "9x19MM",
 	fireDelay = 0.097561,
 	clip = 16,
-	damage = 55,
+	damage = 58,
 	aimSpread = 0.025,
+	hipSpread = 0.06,
+	maxSpread = 0.075,
+	spreadPerShot = 0.02,
 })

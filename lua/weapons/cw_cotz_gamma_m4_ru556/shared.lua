@@ -1,7 +1,7 @@
 AddCSLuaFile()
-AddCSLuaFile("cotz_gamma/magazine.lua")
+AddCSLuaFile("cotz_weapons/firearm.lua")
 
-include("cotz_gamma/magazine.lua")(SWEP, {
+include("cotz_weapons/firearm.lua")(SWEP, {
 	slug = "m4_ru556",
 	name = "Ruger SR-556",
 	author = table.concat({
@@ -25,15 +25,15 @@ include("cotz_gamma/magazine.lua")(SWEP, {
 		NormalHoldType = "ar2",
 		RunHoldType = "passive",
 		SpeedDec = 20,
-		Damage = 80,
+		Damage = 78,
 		Shots = 1,
 		FireDelay = 0.0857143,
 		Recoil = 1.3,
-		HipSpread = 0.045,
-		AimSpread = 0.004,
-		VelocitySensitivity = 1.8,
-		MaxSpreadInc = 0.08,
-		SpreadPerShot = 0.007,
+		HipSpread = 0.1,
+		AimSpread = 0.005,
+		VelocitySensitivity = 3,
+		MaxSpreadInc = 0.1,
+		SpreadPerShot = 0.01,
 		SpreadCooldown = 0.2,
 		DurabilityDamage = 0.005,
 		WearDamage = 0.05,

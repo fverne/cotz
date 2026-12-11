@@ -152,11 +152,14 @@ def expand_contacts(contacts):
                         "branchIndex": index + 1, "branchLength": len(branch),
                         "acquisitionMaps": step["acquisitionMaps"], "requirementPolicy": POLICY,
                     }
-                    # Rebuilding requirements must not replace an authored stock conversation.
-                    authored_text = existing.get(intermission["id"], {})
+                    authored_step = existing.get(intermission["id"], {})
                     for field in ("briefing", "completion"):
-                        if field in authored_text:
-                            intermission[field] = authored_text[field]
+                        if field in authored_step:
+                            intermission[field] = authored_step[field]
+                    for generated, authored_slot in zip(intermission["requirements"],
+                                                        authored_step.get("requirements", [])):
+                        if authored_slot.get("exactBatches"):
+                            generated.update(quantity=authored_slot["quantity"], exactBatches=True)
                     for item in targets:
                         ranks[item] = bonus
                     output.append(intermission)
@@ -334,6 +337,9 @@ def author_requirements(data, rates, sources):
                 pool = get_pool(items, label, slot_maps, index,
                                 data["pools"][artifact_pool]["tier"] if artifact_pool else None)
                 requirement = {"pool": pool, "quantity": slot["quantity"], "mode": mode}
+                if slot.get("exactBatches"):
+                    assert mode == "any", (slug, step["id"], "Exact batches require a category slot")
+                    requirement["exactBatches"] = True
                 if artifact_pool:
                     requirement["artifactPool"] = artifact_pool
                 slots.append(requirement)

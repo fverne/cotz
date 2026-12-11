@@ -1,30 +1,29 @@
-﻿ITEM.name = "G2 Contender"
-ITEM.description= "A markmanship pistol chambered in .45 ACP."
-ITEM.longdesc = "Outside of the zone, it is mainly used in marksmanship competitions, as its high accuracy makes it very suited for it. The only issue is its low ammo capacity, as only a single round can be fired at a time. Some STALKERs have been using this with 20-gauge buckshot as a fairly cost and weight effective shotgun."
-ITEM.model = "models/cw2/pistols/w_contender.mdl"
-ITEM.class = "cw_contender"
-ITEM.weaponCategory = "secondary"
-ITEM.width = 3
+ITEM.name = "Baikal IZH 18 (.45 ACP / 20 gauge)"
+ITEM.description = "Baikal IZH 18 converted to fire .45 ACP cartridges or 20-gauge buckshot."
+ITEM.longdesc = "The conversion takes .45 ACP or 20-gauge buckshot. Check the chambering before loading rounds intended for a standard Baikal IZH 18."
+ITEM.category = "ZONA Weapons (.45 ACP)"
+
+ITEM.model = "models/cotz/zona/izh18/w_izh18.mdl"
+
 ITEM.price = 600
+ITEM.width = 6
 ITEM.height = 1
-ITEM.validAttachments = {"md_aimpoint", "md_eotech", "md_microt1", "md_saker"}
-
+ITEM.unloadedweight = 2.7
 ITEM.bulletweight = 0.020714286
-ITEM.unloadedweight = 1.5
 
-
-
-
-function ITEM:GetWeight()
-  return self:GetData("weight", self.unloadedweight) + (self.bulletweight * self:GetData("ammo", 0))
-end
+ITEM.class = "cw_cotz_zona_izh18_45acp"
+ITEM.weaponCategory = "secondary"
+ITEM.noBusiness = true
+ITEM.canRepair = true
+ITEM.canAttach = false
+ITEM.validAttachments = {}
+ITEM.anomalyInventoryAttachments = true
 
 ITEM.iconCam = {
-	pos = Vector(5, 200, -1),
-	ang = Angle(0, -90, 10),
-	fov = 7,
+	pos = Vector(14.60265, -208.35849, -5.45992),
+	ang = Angle(0, 90, 0),
+	fov = 13.787,
 }
-
 
 ITEM.pacData = {
 [1] = {
@@ -35,35 +34,30 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Model"] = "models/cw2/pistols/w_contender.mdl",
+						["Angles"] = Angle(6.327, -179.251, -178.795),
+						["Model"] = "models/cotz/zona/izh18/w_izh18.mdl",
 						["ClassName"] = "model",
-						["Translucent"] = true,
-						["Position"] = Vector(-8.75, 2.084, 0.609),
-						["AngleOffset"] = Angle(0, -10.5, 0),
-						["EditorExpand"] = true,
-						["UniqueID"] = "3544121191",
-						["Bone"] = "pelvis",
-						["Name"] = "conted",
-						["Angles"] = Angle(0, 90, 0),
+						["Position"] = Vector(19.909, -0.761, -8.765),
+						["UniqueID"] = "2113919453",
+						["Bone"] = "spine 2",
+						["Name"] = "izh18",
 					},
 				},
 			},
 			["self"] = {
 				["AffectChildrenOnly"] = true,
 				["ClassName"] = "event",
-				["UniqueID"] = "1083322402",
+				["UniqueID"] = "184084811",
 				["Event"] = "weapon_class",
 				["Invert"] = false,
-				["EditorExpand"] = true,
 				["Name"] = "weapon class find simple\"@@1\"",
-				["Arguments"] = "cw_contender@@0",
+				["Arguments"] = "cw_cotz_zona_izh18_45acp@@0",
 			},
 		},
 	},
 	["self"] = {
 		["ClassName"] = "group",
-		["UniqueID"] = "11227443",
-		["EditorExpand"] = true,
+		["UniqueID"] = "2482092273",
 	},
 },
 }

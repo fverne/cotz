@@ -1,5 +1,5 @@
 AddCSLuaFile()
-include("weapons/cw_cotz_gamma_uzi_micro/shared.lua")
+include("weapons/cw_cotz_zona_uzi_micro/shared.lua")
 
 SWEP.PrintName = "IMI Micro Uzi"
 SWEP.Category = "STALKER Weapons"
@@ -17,9 +17,9 @@ SWEP.FireDelay = 0.05
 SWEP.Recoil = 1.4
 SWEP.SpeedDec = 5
 SWEP.AimSpread = 0.025
-SWEP.HipSpread = 0.085
-SWEP.VelocitySensitivity = 1
-SWEP.MaxSpreadInc = 0.07
+SWEP.HipSpread = 0.08
+SWEP.VelocitySensitivity = 3
+SWEP.MaxSpreadInc = 0.05
 SWEP.SpreadPerShot = 0.007
 SWEP.SpreadCooldown = 0.2
 SWEP.DurabilityDamage = 0.005

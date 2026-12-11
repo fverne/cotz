@@ -1,5 +1,7 @@
 SERVER = true
 ix, Schema = {}, {}
+include = function(path) return dofile("lua/" .. path) end
+SortedPairs = pairs
 dofile("gamemodes/ix_cotz/schema/libs/sh_firearm_migration.lua")
 
 function table.Copy(source)
@@ -73,17 +75,22 @@ assert(saves == 5, "a second load makes no writes")
 local drops = {{"fort12", {ammo = 2}}, {"ppsh", {ammo = 16}}, {"gamma_ak12_custom", {ammo = 40}}}
 ix.firearmMigration.MigrateDroppedItems(drops)
 assert(drops[1][1] == "fort17" and drops[1][2].ammo == 2 and drops[2][1] == "ppsh")
-assert(drops[3][1] == "gamma_ak12_m1" and drops[3][2].ammo == 40 and drops[3][2].limitStoredAmmo)
+assert(drops[3][1] == "ak12" and drops[3][2].ammo == 40 and drops[3][2].limitStoredAmmo)
 ix.firearmMigration.MigrateDroppedItems(drops)
-assert(drops[3][1] == "gamma_ak12_m1" and drops[3][2].limitStoredAmmo)
+assert(drops[3][1] == "ak12" and drops[3][2].limitStoredAmmo)
 assert(ix.firearmMigration.ResolveID("sks_545") == "sks_545")
 assert(ix.firearmMigration.ResolveID("gamma_pl15_full_auto") == "gamma_pl15_full_auto")
 assert(ix.firearmMigration.OriginalID("fort17") == "fort12", "existing workshop parts use their original IDs")
 assert(ix.firearmMigration.ResolveID("glock17_bruder") == "glock17")
-for i = 1, 8 do
+for i = 1, 4 do
 	local knifeID = "knife" .. i
 	assert(ix.firearmMigration.ResolveID("gamma_" .. knifeID) == knifeID)
 	assert(ix.firearmMigration.ResolveID(knifeID) == knifeID)
+end
+for i = 5, 8 do
+	local knifeID = "knife" .. i
+	assert(ix.firearmMigration.ResolveID(knifeID) == "gamma_" .. knifeID)
+	assert(ix.firearmMigration.ResolveID("gamma_" .. knifeID) == "gamma_" .. knifeID)
 end
 assert(ix.firearmMigration.OriginalID("glock19") == "glock18")
 local glockStock = {glock18 = 2, glock19_hornet = 1}
@@ -177,7 +184,6 @@ local rows = {
 }
 local updates, deleted, queries = {}, {}, {}
 util = {JSONToTable = function(value) return value end}
-SortedPairs = pairs
 math.Clamp = function(value, minimum, maximum) return math.max(minimum, math.min(maximum, value)) end
 ix.weapontables = {ammotypes = {[".357 Magnum"] = {uID = "357magnum"}}, attachments = {md_test = {uID = "sight"}}}
 ix.item = {list = {["357magnumap"] = {price = 1000, ammoAmount = 80}, sight = {price = 2000}}}
@@ -223,7 +229,7 @@ queries = {}
 ix.firearmMigration.ReplaceRemovedItemRows()
 assert(#queries == 0, "the item table converts once")
 
--- Retired optics become GAMMA optics the gun can take, or go back to the owner.
+-- Saved optics retain their actual identities, even when the new weapon cannot mount them.
 table.HasValue = function(values, target)
 	for _, value in pairs(values) do if value == target then return true end end
 
@@ -234,9 +240,10 @@ table.Add = function(target, source)
 
 	return target
 end
-ix.item.list.scoped = {validAttachments = {"md_gamma_posp", "md_gamma_1p63", "md_saker"}}
+ix.item.list.scoped = {class = "cw_cotz_gamma_howa20"}
 ix.item.list.bare = {validAttachments = {}}
 ix.item.list.m16a4 = {validAttachments = {"md_gamma_uh2"}}
+ix.item.list.zona_ak5c_isg = {class = "cw_cotz_zona_ak5c_isg"}
 rows = {
 	{item_id = 1, unique_id = "scoped", inventory_owner = "7",
 		data = {attachments = {"md_pso1", "md_kobra", "md_saker"}}},
@@ -244,6 +251,8 @@ rows = {
 	{item_id = 3, unique_id = "shortdot", data = {}},
 	{item_id = 4, unique_id = "m4a1", inventory_owner = "7", data = {attachments = {"md_eotech"}}},
 	{item_id = 5, unique_id = "mr96", inventory_owner = "7", data = {attachments = {"md_rmr"}}},
+	{item_id = 6, unique_id = "zona_ak5c_isg", inventory_owner = "7",
+		data = {attachments = {"md_eotech"}, cotzLegacyWeaponID = "gamma_ak5c_isg", cotzFinish = "gamma_ak5c_isg"}},
 }
 local characterData
 util.TableToJSON = function(value) return value end
@@ -266,14 +275,28 @@ end
 updates, deleted, queries, stored = {}, {}, {}, {}
 ix.firearmMigration.ReplaceRemovedItemRows()
 local fitted = updates[1].data.attachments
-assert(fitted[1] == "md_gamma_posp" and fitted[2] == "md_gamma_1p63" and fitted[3] == "md_saker")
-assert(#updates[2].data.attachments == 0)
-assert(updates[3].unique_id == "gamma_optic_zf3x", "loose optics are swapped in place")
-assert(updates[4].unique_id == "m16a4" and updates[4].data.attachments[1] == "md_gamma_uh2")
-assert(characterData.kept and #characterData.cotzReturnedOptics == 2)
-assert(characterData.cotzReturnedOptics[1] == "gamma_optic_zf3x")
-assert(characterData.cotzReturnedOptics[2] == "gamma_optic_d0cter")
+assert(fitted[1] == "md_cotz_ps01" and fitted[2] == "md_cotz_ekp8_02" and fitted[3] == "md_saker")
+assert(updates[2].data.attachments[1] == "md_cotz_gee36", "the sight can still be detached")
+assert(updates[3].unique_id == "attachment_gee36", "loose optics are swapped in place")
+assert(updates[4].unique_id == "m16a4" and updates[4].data.attachments[1] == "md_cotz_eot")
+assert(updates[6].unique_id == "zona_ak5c_isg" and updates[6].data.attachments[1] == "md_cotz_eot")
+assert(updates[6].data.cotzLegacyWeaponID == nil and updates[6].data.cotzFinish == "gamma_ak5c_isg")
+assert(characterData.kept and #characterData.cotzReturnedOptics == 1)
+assert(characterData.cotzReturnedOptics[1] == "attachment_rmr")
 assert(queries[1] == "UPDATE ix_characters SET money = COALESCE(money, 0) + 2520 WHERE id = 7", queries[1])
+
+-- A server that already bought back its retired weapons still converts the new attachment aliases.
+updates, queries = {}, {}
+rows = {
+	{item_id = 6, unique_id = "gamma_optic_0kp2", data = {attachmentFootprint = true, durability = 83}},
+	{item_id = 7, unique_id = "gamma_optic_0kp2", data = {durability = 82}},
+	{item_id = 8, unique_id = "attachment_0kp2", data = {cotzAttachmentFootprint = {2, 1}}},
+}
+ix.firearmMigration.ReplaceRemovedItemRows()
+assert(updates[6].unique_id == "attachment_0kp2" and updates[6].data.cotzAttachmentFootprint[1] == 2)
+assert(updates[7].unique_id == "attachment_0kp2" and updates[7].data.cotzAttachmentFootprint[1] == 1)
+assert(updates[6].data.durability == 83 and updates[7].data.durability == 82)
+assert(not updates[8] and #queries == 0, "rows already moved to the registry stay intact")
 
 local room, added = 1, {}
 local owedData = {cotzReturnedOptics = {"gamma_optic_zf3x", "gamma_optic_d0cter"}}
@@ -292,7 +315,7 @@ local returning = {
 }
 local client = {Notify = function() end}
 ix.firearmMigration.ReturnOptics(client, returning)
-assert(added[1] == "gamma_optic_zf3x" and owedData.cotzReturnedOptics[1] == "gamma_optic_d0cter")
+assert(added[1] == "attachment_gee36" and owedData.cotzReturnedOptics[1] == "gamma_optic_d0cter")
 room = 1
 ix.firearmMigration.ReturnOptics(client, returning)
-assert(added[2] == "gamma_optic_d0cter" and owedData.cotzReturnedOptics == nil)
+assert(added[2] == "attachment_d0cter" and owedData.cotzReturnedOptics == nil)

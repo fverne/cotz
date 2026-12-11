@@ -7,7 +7,7 @@ ITEM.model = "models/cotz/zona/rem700_aics/w_rem700_aics.mdl"
 
 ITEM.price = 65000
 ITEM.width = 6
-ITEM.height = 2
+ITEM.height = 1
 ITEM.unloadedweight = 7
 ITEM.bulletweight = 0.044
 
@@ -22,7 +22,7 @@ ITEM.anomalyInventoryAttachments = true
 ITEM.iconCam = {
 	pos = Vector(16.66286, -205.33229, 2.03332),
 	ang = Angle(0, 90, 0),
-	fov = 12.170,
+	fov = 15.831,
 }
 
 ITEM.pacData = {

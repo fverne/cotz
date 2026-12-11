@@ -6,7 +6,7 @@ ITEM.category = "ZONA Weapons (9x19mm)"
 ITEM.model = "models/cotz/zona/mp9_j/w_mp9_j.mdl"
 
 ITEM.price = 3500
-ITEM.width = 3
+ITEM.width = 2
 ITEM.height = 2
 ITEM.unloadedweight = 2.1
 ITEM.bulletweight = 0.012

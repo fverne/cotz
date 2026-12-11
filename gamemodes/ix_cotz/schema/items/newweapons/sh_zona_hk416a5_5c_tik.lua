@@ -6,7 +6,7 @@ ITEM.category = "ZONA Weapons (5.56x45mm)"
 ITEM.model = "models/cotz/zona/hk416a5_5c_tik/w_hk416a5_5c_tik.mdl"
 
 ITEM.price = 24900
-ITEM.width = 4
+ITEM.width = 5
 ITEM.height = 2
 ITEM.unloadedweight = 4.7
 ITEM.bulletweight = 0.01133
@@ -20,9 +20,9 @@ ITEM.validAttachments = {}
 ITEM.anomalyInventoryAttachments = true
 
 ITEM.iconCam = {
-	pos = Vector(13.14933, -206.87265, -4.07073),
+	pos = Vector(14.31472, -206.65845, -3.98635),
 	ang = Angle(0, 90, 0),
-	fov = 7.548,
+	fov = 10.726,
 }
 
 ITEM.pacData = {
@@ -37,7 +37,7 @@ ITEM.pacData = {
 						["Angles"] = Angle(6.327, -179.251, -178.795),
 						["Model"] = "models/cotz/zona/hk416a5_5c_tik/w_hk416a5_5c_tik.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(18.327, -2.238, -7.514),
+						["Position"] = Vector(19.478, -2.435, -7.298),
 						["UniqueID"] = "3648049270",
 						["Bone"] = "spine 2",
 						["Name"] = "hk416a5_5c_tik",

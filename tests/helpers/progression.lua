@@ -151,6 +151,7 @@ local function character()
 		GetPos = function()
 			return position
 		end,
+		Notify = function() end,
 		addReputation = function(_, amount)
 			char.reputation = (char.reputation or 0) + amount
 		end,

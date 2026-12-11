@@ -1,7 +1,7 @@
 AddCSLuaFile()
-AddCSLuaFile("cotz_zona/magazine.lua")
+AddCSLuaFile("cotz_weapons/firearm.lua")
 
-include("cotz_zona/magazine.lua")(SWEP, {
+include("cotz_weapons/firearm.lua")(SWEP, {
 	slug = "pkp_tac_siber",
 	pack = "zona",
 	category = "ZONA Weapons (7.62x54mmR)",
@@ -63,10 +63,6 @@ include("cotz_zona/magazine.lua")(SWEP, {
 	backupAimPos = Vector(-2.4351, 2.8962, -0.1212),
 	backupAimAng = Vector(0.6869, -0.4393, -38.9657),
 	backupSights = {
-		md_acog = {Vector(-2.4351, 2.8962, -0.1212), Vector(0.6869, -0.4393, -38.9657)},
-		md_aimpoint = {Vector(-2.4351, 2.8962, -0.1212), Vector(0.6869, -0.4393, -38.9657)},
-		md_cmore = {Vector(-2.4351, 2.8962, -0.1212), Vector(0.6869, -0.4393, -38.9657)},
-		md_eotech = {Vector(-2.4351, 2.8962, -0.1212), Vector(0.6869, -0.4393, -38.9657)},
 		md_gamma_0kp2 = {Vector(-2.4351, 2.8962, -0.1212), Vector(0.6869, -0.4393, -38.9657)},
 		md_gamma_1p76 = {Vector(-2.4351, 2.8962, -0.1212), Vector(0.6869, -0.4393, -38.9657)},
 		md_gamma_d0cter = {Vector(-2.4351, 2.8962, -0.1212), Vector(0.6869, -0.4393, -38.9657)},
@@ -79,8 +75,15 @@ include("cotz_zona/magazine.lua")(SWEP, {
 		md_gamma_pn23 = {Vector(-2.4351, 2.8962, -0.1212), Vector(0.6869, -0.4393, -38.9657)},
 		md_gamma_point_aimpro = {Vector(-2.4351, 2.8962, -0.1212), Vector(0.6869, -0.4393, -38.9657)},
 		md_gamma_specter = {Vector(-2.4351, 2.8962, -0.1212), Vector(0.6869, -0.4393, -38.9657)},
-		md_microt1 = {Vector(-2.4351, 2.8962, -0.1212), Vector(0.6869, -0.4393, -38.9657)},
-		md_reflex = {Vector(-2.4351, 2.8962, -0.1212), Vector(0.6869, -0.4393, -38.9657)},
-		md_rmr = {Vector(-2.4351, 2.8962, -0.1212), Vector(0.6869, -0.4393, -38.9657)},
+		md_zona_ac10632 = {Vector(-2.4351, 2.8962, -0.1212), Vector(0.6869, -0.4393, -38.9657)},
+		md_zona_acog = {Vector(-2.4351, 2.8962, -0.1212), Vector(0.6869, -0.4393, -38.9657)},
+		md_zona_aim_low = {Vector(-2.4351, 2.8962, -0.1212), Vector(0.6869, -0.4393, -38.9657)},
+		md_zona_aimpoint = {Vector(-2.4351, 2.8962, -0.1212), Vector(0.6869, -0.4393, -38.9657)},
+		md_zona_cmore = {Vector(-2.4351, 2.8962, -0.1212), Vector(0.6869, -0.4393, -38.9657)},
+		md_zona_compm4s = {Vector(-2.4351, 2.8962, -0.1212), Vector(0.6869, -0.4393, -38.9657)},
+		md_zona_deltapoint = {Vector(-2.4351, 2.8962, -0.1212), Vector(0.6869, -0.4393, -38.9657)},
+		md_zona_e0t2 = {Vector(-2.4351, 2.8962, -0.1212), Vector(0.6869, -0.4393, -38.9657)},
+		md_zona_eot = {Vector(-2.4351, 2.8962, -0.1212), Vector(0.6869, -0.4393, -38.9657)},
+		md_zona_rmr = {Vector(-2.4351, 2.8962, -0.1212), Vector(0.6869, -0.4393, -38.9657)},
 	},
 })

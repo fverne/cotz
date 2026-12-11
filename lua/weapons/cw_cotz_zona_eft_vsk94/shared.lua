@@ -1,7 +1,7 @@
 AddCSLuaFile()
-AddCSLuaFile("cotz_zona/magazine.lua")
+AddCSLuaFile("cotz_weapons/firearm.lua")
 
-include("cotz_zona/magazine.lua")(SWEP, {
+include("cotz_weapons/firearm.lua")(SWEP, {
 	slug = "eft_vsk94",
 	pack = "zona",
 	category = "ZONA Weapons (9x39mm)",
@@ -18,7 +18,7 @@ include("cotz_zona/magazine.lua")(SWEP, {
 		NormalHoldType = "ar2",
 		RunHoldType = "passive",
 		SpeedDec = 20,
-		Damage = 170,
+		Damage = 160,
 		Shots = 1,
 		FireDelay = 0.0857143,
 		Recoil = 1.7,
@@ -49,8 +49,8 @@ include("cotz_zona/magazine.lua")(SWEP, {
 	aimAng = Vector(-0.08688, 1.08581, -0.00165),
 	holdPos = Vector(-3.78513, -6.57965, 4.0546),
 	holdAng = Angle(-10, 0, 180),
-	attachScale = 0.9993,
-	attachShift = Vector(0.03793, -0.00182, -0.00259),
+	attachScale = 1.8771,
+	attachShift = Vector(0.06854, -0.00352, -0.00473),
 	attachAngle = Angle(0, 0, 0),
 	shots = {"fire_1"},
 	cues = {"draw", "holster", "reload", "reload_empty"},

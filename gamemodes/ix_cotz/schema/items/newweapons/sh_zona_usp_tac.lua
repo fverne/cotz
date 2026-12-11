@@ -7,7 +7,7 @@ ITEM.model = "models/cotz/zona/usp_tac/w_usp_tac.mdl"
 
 ITEM.price = 7400
 ITEM.width = 2
-ITEM.height = 1
+ITEM.height = 2
 ITEM.unloadedweight = 0.96
 ITEM.bulletweight = 0.012
 

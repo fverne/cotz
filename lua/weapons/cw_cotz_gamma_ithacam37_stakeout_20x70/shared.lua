@@ -1,7 +1,7 @@
 AddCSLuaFile()
-AddCSLuaFile("cotz_gamma/magazine.lua")
+AddCSLuaFile("cotz_weapons/firearm.lua")
 
-include("cotz_gamma/magazine.lua")(SWEP, {
+include("cotz_weapons/firearm.lua")(SWEP, {
 	slug = "ithacam37_stakeout_20x70",
 	name = "Ithaca M37 Stakeout",
 	author = table.concat({
@@ -17,16 +17,16 @@ include("cotz_gamma/magazine.lua")(SWEP, {
 		NormalHoldType = "ar2",
 		RunHoldType = "passive",
 		SpeedDec = 15,
-		Damage = 42,
+		Damage = 32,
 		Shots = 5,
-		ClumpSpread = 0.03,
+		ClumpSpread = 0.014,
 		FireDelay = 0.6818182,
 		Recoil = 4.2,
-		HipSpread = 0.06,
+		HipSpread = 0.08,
 		AimSpread = 0.005,
-		VelocitySensitivity = 4,
-		MaxSpreadInc = 0.35,
-		SpreadPerShot = 0.2,
+		VelocitySensitivity = 0.5,
+		MaxSpreadInc = 0.1,
+		SpreadPerShot = 0.06,
 		SpreadCooldown = 0.2,
 		WearDamage = 0.33,
 		WearEffect = 0.005,

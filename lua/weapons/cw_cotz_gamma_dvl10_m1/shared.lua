@@ -1,7 +1,7 @@
 AddCSLuaFile()
-AddCSLuaFile("cotz_gamma/magazine.lua")
+AddCSLuaFile("cotz_weapons/firearm.lua")
 
-include("cotz_gamma/magazine.lua")(SWEP, {
+include("cotz_weapons/firearm.lua")(SWEP, {
 	slug = "dvl10_m1",
 	name = "DVL-10 M1 Saboteur",
 	author = table.concat({
@@ -20,15 +20,15 @@ include("cotz_gamma/magazine.lua")(SWEP, {
 		NormalHoldType = "ar2",
 		RunHoldType = "passive",
 		SpeedDec = 25,
-		Damage = 210,
+		Damage = 450,
 		Shots = 1,
 		FireDelay = 1.5,
 		Recoil = 6,
-		HipSpread = 0.1,
+		HipSpread = 0.12,
 		AimSpread = 0.005,
-		VelocitySensitivity = 12,
+		VelocitySensitivity = 15,
 		MaxSpreadInc = 0.4,
-		SpreadPerShot = 0.007,
+		SpreadPerShot = 0.1,
 		SpreadCooldown = 0.2,
 		WearDamage = 0.1,
 		WearEffect = 0.05,

@@ -6,7 +6,7 @@ ITEM.category = "ZONA Weapons (7.62x39mm)"
 ITEM.model = "models/cotz/zona/eft_vpo_215/w_eft_vpo_215.mdl"
 
 ITEM.price = 7350
-ITEM.width = 3
+ITEM.width = 6
 ITEM.height = 1
 ITEM.unloadedweight = 3.89
 ITEM.bulletweight = 0.016

@@ -1,0 +1,422 @@
+{
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/lua/cotz/weapon_finishes.lua": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/weapon-finishes-20261211/105/weapon_finishes.lua",
+  "sha256": "7bcbc1671465996293364fb283f0957c49088b75c320a08ce6969c52a59cf0f2"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz_gamma_nato_models/models/cotz/gamma/view/c_ar15_freedom.mdl": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/weapon-finishes-20261211/35/c_ar15_freedom.mdl",
+  "sha256": "52a5023191993d7b8d6395fdcb223bc513ac8ae711a65500a1d6eeb7ec5b44fd"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz_gamma_nato_models/models/cotz/gamma/view/c_beretta_alt.mdl": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/weapon-finishes-20261211/37/c_beretta_alt.mdl",
+  "sha256": "d8c2b551693156b8eb79310a5427413f22f9de927296d91cd4a26bbacc29b6e5"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz_gamma_nato_models/models/cotz/gamma/view/c_dtmdr_black.mdl": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/weapon-finishes-20261211/45/c_dtmdr_black.mdl",
+  "sha256": "6f40768bfc37d23d9fe3a1684bf9f56ba775181f561fd1891fe695704d6334c1"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz_gamma_nato_models/models/cotz/gamma/view/c_spas12.mdl": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/weapon-finishes-20261211/83/c_spas12.mdl",
+  "sha256": "e4e4899e45e91b5d233896cb8885b18914135f06b075fa74397773eb2ae37a4d"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz_gamma_nato_models/models/cotz/gamma/view/c_uzi.mdl": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/weapon-finishes-20261211/97/c_uzi.mdl",
+  "sha256": "6cc3f3f41f4e1549d435fca4ea6dca3e195cc98fa13d9ddefd158b523d0ccf91"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz_gamma_nato_models/models/cotz/gamma/view/c_uzi_mini.mdl": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/weapon-finishes-20261211/101/c_uzi_mini.mdl",
+  "sha256": "7f9cfbc620f74587bf8d509332fa1f2a405991601b1ed54a75606397214b0d23"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz_gamma_nato_models/models/cotz/gamma/world/w_beretta_alt.mdl": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/weapon-finishes-20261211/39/w_beretta_alt.mdl",
+  "sha256": "9689d3ff39e88e55fe16b3d724fb50571782e95fb914b4ec54a1f2cfad0e63bf"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz_gamma_nato_models/models/cotz/gamma/world/w_dtmdr_black.mdl": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/weapon-finishes-20261211/47/w_dtmdr_black.mdl",
+  "sha256": "13990b6a5cb583cf18737bfd0a0a4fe4ffd90f96d470ef29a9a77bf15030a87d"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz_gamma_nato_models/models/cotz/gamma/world/w_sig552.mdl": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/weapon-finishes-20261211/31/w_sig552.mdl",
+  "sha256": "323a2d2f7f07cf09ed6df88fc9c4a5ba40c1dc91ae67f2f3ee606e4c2407edd5"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz_gamma_nato_models/models/cotz/gamma/world/w_spas12.mdl": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/weapon-finishes-20261211/85/w_spas12.mdl",
+  "sha256": "cf9cf661b2116f2441192052cd126ba295ca667ea556248260d23ad061324752"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz_gamma_nato_models/models/cotz/gamma/world/w_usp.mdl": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/weapon-finishes-20261211/95/w_usp.mdl",
+  "sha256": "d574d0d55b22774688813a6074ac3ad3e525706acbaf928d561ed0232f1012e6"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz_gamma_nato_models/models/cotz/gamma/world/w_uzi.mdl": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/weapon-finishes-20261211/99/w_uzi.mdl",
+  "sha256": "1c23b1e9a08cfccc271e649efb80e1296f7ce95318b68ea486d4d323d530b6d8"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz_gamma_nato_models/models/cotz/gamma/world/w_uzi_mini.mdl": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/weapon-finishes-20261211/103/w_uzi_mini.mdl",
+  "sha256": "9ad6882d8fe7cfa8c91507a6d60fe9b6b171eabde8ec55e7c9f301d8242b11c8"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz_gamma_pact_models/models/cotz/gamma/view/c_bizon.mdl": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/weapon-finishes-20261211/41/c_bizon.mdl",
+  "sha256": "e63b72d3206d9494a5d36f4e68e5bad8648cf6b260e4bc9fa010a14bbd4c29f5"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz_gamma_pact_models/models/cotz/gamma/view/c_pmm_bas.mdl": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/weapon-finishes-20261211/79/c_pmm_bas.mdl",
+  "sha256": "b47c511143ada872978be7ad0ef3c127ccfdc3b2abdcce729040db13d19ac2b7"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz_gamma_pact_models/models/cotz/gamma/view/c_sr2_veresk.mdl": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/weapon-finishes-20261211/87/c_sr2_veresk.mdl",
+  "sha256": "c787b5f257aadf5e6cc458609c2fba269ea46de52d1c8982e2c20b35244442ae"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz_gamma_pact_models/models/cotz/gamma/world/w_bizon.mdl": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/weapon-finishes-20261211/43/w_bizon.mdl",
+  "sha256": "37491c8bdeedb7bae9e90debb220e2de29cef984a96a1f531f68c1907c872729"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz_gamma_pact_models/models/cotz/gamma/world/w_ks23.mdl": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/weapon-finishes-20261211/63/w_ks23.mdl",
+  "sha256": "bd2d6a768a5487d682c6fd2a0a06c86a8f897ee2c50ea2109de863258f089d38"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz_gamma_pact_models/models/cotz/gamma/world/w_ks23_23_up.mdl": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/weapon-finishes-20261211/65/w_ks23_23_up.mdl",
+  "sha256": "1d08dd0135867ab67549a5e2481572ae982a52f2afaa8a176068957d2c479dd5"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz_gamma_pact_models/models/cotz/gamma/world/w_pmm_bas.mdl": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/weapon-finishes-20261211/81/w_pmm_bas.mdl",
+  "sha256": "089bc1764c049f69cb0318f5cedaf38aca6217cb30fe7070e6950a6fafa4c358"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz_gamma_pact_models/models/cotz/gamma/world/w_sr2_veresk.mdl": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/weapon-finishes-20261211/89/w_sr2_veresk.mdl",
+  "sha256": "915ceadf8d5c56eda1c27d54e9a202a74dbfa1e504f768a5f6e6aa5bdd6e6b64"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz_gamma_pact_models/models/cotz/gamma/world/w_toz106_m1.mdl": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/weapon-finishes-20261211/93/w_toz106_m1.mdl",
+  "sha256": "a7249fe47bea5ee008f921f643ddcee9688ee2a5fca5ff11b306e5dc8dafa605"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz_zona_weapons/models/cotz/zona/ak5c_isg/c_ak5c_isg.mdl": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/weapon-finishes-20261211/1/c_ak5c_isg.mdl",
+  "sha256": "9d86957c61f0b69937bde8af73580a369e1b70dc7b5215c307762fee5fd4362a"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz_zona_weapons/models/cotz/zona/beretta_camo/c_beretta_camo.mdl": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/weapon-finishes-20261211/3/c_beretta_camo.mdl",
+  "sha256": "5d6bdb081c3ee8296bdcf6e621c73729ab6d52945e21956b67ef85c37620c953"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz_zona_weapons/models/cotz/zona/beretta_camo/w_beretta_camo.mdl": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/weapon-finishes-20261211/5/w_beretta_camo.mdl",
+  "sha256": "ce931193e568341e4a979c0fca46b51f991214c24b8fa1d6e582e056d9dcb3cf"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz_zona_weapons/models/cotz/zona/bm16/c_bm16.mdl": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/weapon-finishes-20261211/7/c_bm16.mdl",
+  "sha256": "ae4ece422730dc653f8ab395b0a71a90a6ecb31510652db225708ad3f65df94f"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz_zona_weapons/models/cotz/zona/bm16/w_bm16.mdl": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/weapon-finishes-20261211/9/w_bm16.mdl",
+  "sha256": "126ac08fe44c999885a3a50677015b8e1df8900bdc296f7d5519a259116430f8"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz_zona_weapons/models/cotz/zona/bm16_full/c_bm16_full.mdl": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/weapon-finishes-20261211/11/c_bm16_full.mdl",
+  "sha256": "2751d44f943f774dac7248a1452424af766efd1282e9f0c0887621e017084a2f"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz_zona_weapons/models/cotz/zona/bm16_full/w_bm16_full.mdl": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/weapon-finishes-20261211/13/w_bm16_full.mdl",
+  "sha256": "c0bf10ec788cce4edbcf53253d28a135843b542d63ed2c337aebe001b021de48"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz_zona_weapons/models/cotz/zona/cz75/w_cz75.mdl": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/weapon-finishes-20261211/15/w_cz75.mdl",
+  "sha256": "4d54770dec916b3811c0f3ff644ce4ac6617fd6e3a45ae9da03c54e49db00035"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz_zona_weapons/models/cotz/zona/eft_trg_black/c_eft_trg_black.mdl": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/weapon-finishes-20261211/49/c_eft_trg_black.mdl",
+  "sha256": "1fb7be244d485e5fcbf31ee414f79bfe7f7a13bc6500b18c26e7ddf6441f8f31"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz_zona_weapons/models/cotz/zona/eft_trg_black/w_eft_trg_black.mdl": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/weapon-finishes-20261211/51/w_eft_trg_black.mdl",
+  "sha256": "5c351a0a58bda0f1f6a64e7a1f075eddf95c2f3b19850769adc150fd08cc2a5c"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz_zona_weapons/models/cotz/zona/fnp45/c_fnp45.mdl": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/weapon-finishes-20261211/53/c_fnp45.mdl",
+  "sha256": "1d697be25134ecc49915afea40a839d774b1aaf636412cd5d930c3cc88e80aee"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz_zona_weapons/models/cotz/zona/fnp45/w_fnp45.mdl": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/weapon-finishes-20261211/55/w_fnp45.mdl",
+  "sha256": "8e1800630034b92dadc76df2b90f6019b71bc1e1d9a174f5f39eab9e18d95d04"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz_zona_weapons/models/cotz/zona/fnx45_alt/c_fnx45_alt.mdl": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/weapon-finishes-20261211/57/c_fnx45_alt.mdl",
+  "sha256": "9dd52f20bf4bd921d0066c9a9915951115ee647ba3b7b55ddd5da264365f5d03"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz_zona_weapons/models/cotz/zona/fnx45_alt/w_fnx45_alt.mdl": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/weapon-finishes-20261211/59/w_fnx45_alt.mdl",
+  "sha256": "ac442c98eb555e1f181b5c61f474fa0f875f2bdf27625f1ed2cd79ab5a422fe5"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz_zona_weapons/models/cotz/zona/grot_short/c_grot_short.mdl": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/weapon-finishes-20261211/17/c_grot_short.mdl",
+  "sha256": "26f9402ee411245ba5f77ce25b7260e8225e1f7200c5f91c3abb170c63397676"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz_zona_weapons/models/cotz/zona/grot_short/w_grot_short.mdl": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/weapon-finishes-20261211/19/w_grot_short.mdl",
+  "sha256": "60d63d8d664bdd6172b2925364db843b4c726f987bd75bd5233c8a862aaf4ae1"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz_zona_weapons/models/cotz/zona/gsh18/w_gsh18.mdl": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/weapon-finishes-20261211/61/w_gsh18.mdl",
+  "sha256": "06511a503db142588b252a629db3c89dc095a736cba141531803753de6928038"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz_zona_weapons/models/cotz/zona/ithacam37_trench/c_ithacam37_trench.mdl": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/weapon-finishes-20261211/21/c_ithacam37_trench.mdl",
+  "sha256": "0bd17c09bfd76ccd3c2376b22aefc6fc6b5ed0ed11657265b8960f4272246f8b"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz_zona_weapons/models/cotz/zona/kiparis/w_kiparis.mdl": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/weapon-finishes-20261211/23/w_kiparis.mdl",
+  "sha256": "54636db85406e9ae7da341d8b8fb17acc1233e84b55478ac700f2ac26b211df1"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz_zona_weapons/models/cotz/zona/kiparis_saw/c_kiparis_saw.mdl": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/weapon-finishes-20261211/25/c_kiparis_saw.mdl",
+  "sha256": "a2fd8fb633d9b90dc17fc6ef1d30e5d68cfaa7f2105a6ebccdfcaa4c38f28bb5"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz_zona_weapons/models/cotz/zona/m3super90blk/c_m3super90blk.mdl": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/weapon-finishes-20261211/67/c_m3super90blk.mdl",
+  "sha256": "78e233ed208cde7194c5f5498f10d85a5d7c2f3f03999995655a4760ba9bc84d"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz_zona_weapons/models/cotz/zona/m3super90blk/w_m3super90blk.mdl": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/weapon-finishes-20261211/69/w_m3super90blk.mdl",
+  "sha256": "d02a590289e0bfa544856c2fe72b0b5200d2ca63008647aa9abebb9f874da369"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz_zona_weapons/models/cotz/zona/mp5_tan/c_mp5_tan.mdl": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/weapon-finishes-20261211/71/c_mp5_tan.mdl",
+  "sha256": "adf814687d3b1e4e37dc159f79c689b17899f95bb737db1d624c864cca8c8aa2"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz_zona_weapons/models/cotz/zona/mp5_tan/w_mp5_tan.mdl": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/weapon-finishes-20261211/73/w_mp5_tan.mdl",
+  "sha256": "40c3cb9ecb8d87b3266e289e59e4686dfeee0aa1d2bdb2777a61bf239d66ee97"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz_zona_weapons/models/cotz/zona/olympia/c_olympia.mdl": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/weapon-finishes-20261211/75/c_olympia.mdl",
+  "sha256": "6f5137eb812339b84142635a04441e42e6bf61af1ca8d7b47bd9bb39a75a10c6"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz_zona_weapons/models/cotz/zona/olympia/w_olympia.mdl": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/weapon-finishes-20261211/77/w_olympia.mdl",
+  "sha256": "015beb36a3b4450883ae61a2464920f44749104b6a6c3db8e4b732ac3d416e6e"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz_zona_weapons/models/cotz/zona/remington700_bas/c_remington700_bas.mdl": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/weapon-finishes-20261211/27/c_remington700_bas.mdl",
+  "sha256": "96498eb1a154471d04fe79dcd030e4d8bd0ed36beacea0d63b5c74dbf12dc37f"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz_zona_weapons/models/cotz/zona/remington700_bas/w_remington700_bas.mdl": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/weapon-finishes-20261211/29/w_remington700_bas.mdl",
+  "sha256": "0701951d6ea57f40d4efb32e002d73e2eff94b564c73f65340ee3eb96cd04b1a"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz_zona_weapons/models/cotz/zona/svu/c_svu.mdl": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/weapon-finishes-20261211/33/c_svu.mdl",
+  "sha256": "bba564a0369c91aceef506e35b58fe68de30ec09589b00ad9d6489c700923079"
+ },
+ "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz_zona_weapons/models/cotz/zona/svu/w_svu.mdl": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/weapon-finishes-20261211/91/w_svu.mdl",
+  "sha256": "be194b18a230a0a8f07fb8a328a34262b5c2c89a25aa10a1e69df6ab126be879"
+ },
+ "/home/fverne/Documents/cotz_assets/packs/gamma_weapons/addon_ready/cotz_gamma_pm/models/cotz/gamma/view/c_ar15_freedom.mdl": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/weapon-finishes-20261211/36/c_ar15_freedom.mdl",
+  "sha256": "52a5023191993d7b8d6395fdcb223bc513ac8ae711a65500a1d6eeb7ec5b44fd"
+ },
+ "/home/fverne/Documents/cotz_assets/packs/gamma_weapons/addon_ready/cotz_gamma_pm/models/cotz/gamma/view/c_beretta_alt.mdl": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/weapon-finishes-20261211/38/c_beretta_alt.mdl",
+  "sha256": "d8c2b551693156b8eb79310a5427413f22f9de927296d91cd4a26bbacc29b6e5"
+ },
+ "/home/fverne/Documents/cotz_assets/packs/gamma_weapons/addon_ready/cotz_gamma_pm/models/cotz/gamma/view/c_bizon.mdl": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/weapon-finishes-20261211/42/c_bizon.mdl",
+  "sha256": "e63b72d3206d9494a5d36f4e68e5bad8648cf6b260e4bc9fa010a14bbd4c29f5"
+ },
+ "/home/fverne/Documents/cotz_assets/packs/gamma_weapons/addon_ready/cotz_gamma_pm/models/cotz/gamma/view/c_dtmdr_black.mdl": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/weapon-finishes-20261211/46/c_dtmdr_black.mdl",
+  "sha256": "6f40768bfc37d23d9fe3a1684bf9f56ba775181f561fd1891fe695704d6334c1"
+ },
+ "/home/fverne/Documents/cotz_assets/packs/gamma_weapons/addon_ready/cotz_gamma_pm/models/cotz/gamma/view/c_pmm_bas.mdl": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/weapon-finishes-20261211/80/c_pmm_bas.mdl",
+  "sha256": "b47c511143ada872978be7ad0ef3c127ccfdc3b2abdcce729040db13d19ac2b7"
+ },
+ "/home/fverne/Documents/cotz_assets/packs/gamma_weapons/addon_ready/cotz_gamma_pm/models/cotz/gamma/view/c_spas12.mdl": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/weapon-finishes-20261211/84/c_spas12.mdl",
+  "sha256": "e4e4899e45e91b5d233896cb8885b18914135f06b075fa74397773eb2ae37a4d"
+ },
+ "/home/fverne/Documents/cotz_assets/packs/gamma_weapons/addon_ready/cotz_gamma_pm/models/cotz/gamma/view/c_sr2_veresk.mdl": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/weapon-finishes-20261211/88/c_sr2_veresk.mdl",
+  "sha256": "c787b5f257aadf5e6cc458609c2fba269ea46de52d1c8982e2c20b35244442ae"
+ },
+ "/home/fverne/Documents/cotz_assets/packs/gamma_weapons/addon_ready/cotz_gamma_pm/models/cotz/gamma/view/c_uzi.mdl": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/weapon-finishes-20261211/98/c_uzi.mdl",
+  "sha256": "6cc3f3f41f4e1549d435fca4ea6dca3e195cc98fa13d9ddefd158b523d0ccf91"
+ },
+ "/home/fverne/Documents/cotz_assets/packs/gamma_weapons/addon_ready/cotz_gamma_pm/models/cotz/gamma/view/c_uzi_mini.mdl": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/weapon-finishes-20261211/102/c_uzi_mini.mdl",
+  "sha256": "7f9cfbc620f74587bf8d509332fa1f2a405991601b1ed54a75606397214b0d23"
+ },
+ "/home/fverne/Documents/cotz_assets/packs/gamma_weapons/addon_ready/cotz_gamma_pm/models/cotz/gamma/world/w_beretta_alt.mdl": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/weapon-finishes-20261211/40/w_beretta_alt.mdl",
+  "sha256": "9689d3ff39e88e55fe16b3d724fb50571782e95fb914b4ec54a1f2cfad0e63bf"
+ },
+ "/home/fverne/Documents/cotz_assets/packs/gamma_weapons/addon_ready/cotz_gamma_pm/models/cotz/gamma/world/w_bizon.mdl": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/weapon-finishes-20261211/44/w_bizon.mdl",
+  "sha256": "37491c8bdeedb7bae9e90debb220e2de29cef984a96a1f531f68c1907c872729"
+ },
+ "/home/fverne/Documents/cotz_assets/packs/gamma_weapons/addon_ready/cotz_gamma_pm/models/cotz/gamma/world/w_dtmdr_black.mdl": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/weapon-finishes-20261211/48/w_dtmdr_black.mdl",
+  "sha256": "13990b6a5cb583cf18737bfd0a0a4fe4ffd90f96d470ef29a9a77bf15030a87d"
+ },
+ "/home/fverne/Documents/cotz_assets/packs/gamma_weapons/addon_ready/cotz_gamma_pm/models/cotz/gamma/world/w_ks23.mdl": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/weapon-finishes-20261211/64/w_ks23.mdl",
+  "sha256": "bd2d6a768a5487d682c6fd2a0a06c86a8f897ee2c50ea2109de863258f089d38"
+ },
+ "/home/fverne/Documents/cotz_assets/packs/gamma_weapons/addon_ready/cotz_gamma_pm/models/cotz/gamma/world/w_ks23_23_up.mdl": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/weapon-finishes-20261211/66/w_ks23_23_up.mdl",
+  "sha256": "1d08dd0135867ab67549a5e2481572ae982a52f2afaa8a176068957d2c479dd5"
+ },
+ "/home/fverne/Documents/cotz_assets/packs/gamma_weapons/addon_ready/cotz_gamma_pm/models/cotz/gamma/world/w_pmm_bas.mdl": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/weapon-finishes-20261211/82/w_pmm_bas.mdl",
+  "sha256": "089bc1764c049f69cb0318f5cedaf38aca6217cb30fe7070e6950a6fafa4c358"
+ },
+ "/home/fverne/Documents/cotz_assets/packs/gamma_weapons/addon_ready/cotz_gamma_pm/models/cotz/gamma/world/w_sig552.mdl": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/weapon-finishes-20261211/32/w_sig552.mdl",
+  "sha256": "323a2d2f7f07cf09ed6df88fc9c4a5ba40c1dc91ae67f2f3ee606e4c2407edd5"
+ },
+ "/home/fverne/Documents/cotz_assets/packs/gamma_weapons/addon_ready/cotz_gamma_pm/models/cotz/gamma/world/w_spas12.mdl": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/weapon-finishes-20261211/86/w_spas12.mdl",
+  "sha256": "cf9cf661b2116f2441192052cd126ba295ca667ea556248260d23ad061324752"
+ },
+ "/home/fverne/Documents/cotz_assets/packs/gamma_weapons/addon_ready/cotz_gamma_pm/models/cotz/gamma/world/w_sr2_veresk.mdl": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/weapon-finishes-20261211/90/w_sr2_veresk.mdl",
+  "sha256": "915ceadf8d5c56eda1c27d54e9a202a74dbfa1e504f768a5f6e6aa5bdd6e6b64"
+ },
+ "/home/fverne/Documents/cotz_assets/packs/gamma_weapons/addon_ready/cotz_gamma_pm/models/cotz/gamma/world/w_toz106_m1.mdl": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/weapon-finishes-20261211/94/w_toz106_m1.mdl",
+  "sha256": "a7249fe47bea5ee008f921f643ddcee9688ee2a5fca5ff11b306e5dc8dafa605"
+ },
+ "/home/fverne/Documents/cotz_assets/packs/gamma_weapons/addon_ready/cotz_gamma_pm/models/cotz/gamma/world/w_usp.mdl": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/weapon-finishes-20261211/96/w_usp.mdl",
+  "sha256": "d574d0d55b22774688813a6074ac3ad3e525706acbaf928d561ed0232f1012e6"
+ },
+ "/home/fverne/Documents/cotz_assets/packs/gamma_weapons/addon_ready/cotz_gamma_pm/models/cotz/gamma/world/w_uzi.mdl": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/weapon-finishes-20261211/100/w_uzi.mdl",
+  "sha256": "1c23b1e9a08cfccc271e649efb80e1296f7ce95318b68ea486d4d323d530b6d8"
+ },
+ "/home/fverne/Documents/cotz_assets/packs/gamma_weapons/addon_ready/cotz_gamma_pm/models/cotz/gamma/world/w_uzi_mini.mdl": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/weapon-finishes-20261211/104/w_uzi_mini.mdl",
+  "sha256": "9ad6882d8fe7cfa8c91507a6d60fe9b6b171eabde8ec55e7c9f301d8242b11c8"
+ },
+ "/home/fverne/Documents/cotz_assets/packs/zona_weapons/addon_ready/cotz_zona_weapons/models/cotz/zona/ak5c_isg/c_ak5c_isg.mdl": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/weapon-finishes-20261211/2/c_ak5c_isg.mdl",
+  "sha256": "9d86957c61f0b69937bde8af73580a369e1b70dc7b5215c307762fee5fd4362a"
+ },
+ "/home/fverne/Documents/cotz_assets/packs/zona_weapons/addon_ready/cotz_zona_weapons/models/cotz/zona/beretta_camo/c_beretta_camo.mdl": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/weapon-finishes-20261211/4/c_beretta_camo.mdl",
+  "sha256": "5d6bdb081c3ee8296bdcf6e621c73729ab6d52945e21956b67ef85c37620c953"
+ },
+ "/home/fverne/Documents/cotz_assets/packs/zona_weapons/addon_ready/cotz_zona_weapons/models/cotz/zona/beretta_camo/w_beretta_camo.mdl": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/weapon-finishes-20261211/6/w_beretta_camo.mdl",
+  "sha256": "ce931193e568341e4a979c0fca46b51f991214c24b8fa1d6e582e056d9dcb3cf"
+ },
+ "/home/fverne/Documents/cotz_assets/packs/zona_weapons/addon_ready/cotz_zona_weapons/models/cotz/zona/bm16/c_bm16.mdl": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/weapon-finishes-20261211/8/c_bm16.mdl",
+  "sha256": "ae4ece422730dc653f8ab395b0a71a90a6ecb31510652db225708ad3f65df94f"
+ },
+ "/home/fverne/Documents/cotz_assets/packs/zona_weapons/addon_ready/cotz_zona_weapons/models/cotz/zona/bm16/w_bm16.mdl": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/weapon-finishes-20261211/10/w_bm16.mdl",
+  "sha256": "126ac08fe44c999885a3a50677015b8e1df8900bdc296f7d5519a259116430f8"
+ },
+ "/home/fverne/Documents/cotz_assets/packs/zona_weapons/addon_ready/cotz_zona_weapons/models/cotz/zona/bm16_full/c_bm16_full.mdl": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/weapon-finishes-20261211/12/c_bm16_full.mdl",
+  "sha256": "2751d44f943f774dac7248a1452424af766efd1282e9f0c0887621e017084a2f"
+ },
+ "/home/fverne/Documents/cotz_assets/packs/zona_weapons/addon_ready/cotz_zona_weapons/models/cotz/zona/bm16_full/w_bm16_full.mdl": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/weapon-finishes-20261211/14/w_bm16_full.mdl",
+  "sha256": "c0bf10ec788cce4edbcf53253d28a135843b542d63ed2c337aebe001b021de48"
+ },
+ "/home/fverne/Documents/cotz_assets/packs/zona_weapons/addon_ready/cotz_zona_weapons/models/cotz/zona/cz75/w_cz75.mdl": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/weapon-finishes-20261211/16/w_cz75.mdl",
+  "sha256": "4d54770dec916b3811c0f3ff644ce4ac6617fd6e3a45ae9da03c54e49db00035"
+ },
+ "/home/fverne/Documents/cotz_assets/packs/zona_weapons/addon_ready/cotz_zona_weapons/models/cotz/zona/eft_trg_black/c_eft_trg_black.mdl": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/weapon-finishes-20261211/50/c_eft_trg_black.mdl",
+  "sha256": "1fb7be244d485e5fcbf31ee414f79bfe7f7a13bc6500b18c26e7ddf6441f8f31"
+ },
+ "/home/fverne/Documents/cotz_assets/packs/zona_weapons/addon_ready/cotz_zona_weapons/models/cotz/zona/eft_trg_black/w_eft_trg_black.mdl": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/weapon-finishes-20261211/52/w_eft_trg_black.mdl",
+  "sha256": "5c351a0a58bda0f1f6a64e7a1f075eddf95c2f3b19850769adc150fd08cc2a5c"
+ },
+ "/home/fverne/Documents/cotz_assets/packs/zona_weapons/addon_ready/cotz_zona_weapons/models/cotz/zona/fnp45/c_fnp45.mdl": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/weapon-finishes-20261211/54/c_fnp45.mdl",
+  "sha256": "1d697be25134ecc49915afea40a839d774b1aaf636412cd5d930c3cc88e80aee"
+ },
+ "/home/fverne/Documents/cotz_assets/packs/zona_weapons/addon_ready/cotz_zona_weapons/models/cotz/zona/fnp45/w_fnp45.mdl": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/weapon-finishes-20261211/56/w_fnp45.mdl",
+  "sha256": "8e1800630034b92dadc76df2b90f6019b71bc1e1d9a174f5f39eab9e18d95d04"
+ },
+ "/home/fverne/Documents/cotz_assets/packs/zona_weapons/addon_ready/cotz_zona_weapons/models/cotz/zona/fnx45_alt/c_fnx45_alt.mdl": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/weapon-finishes-20261211/58/c_fnx45_alt.mdl",
+  "sha256": "9dd52f20bf4bd921d0066c9a9915951115ee647ba3b7b55ddd5da264365f5d03"
+ },
+ "/home/fverne/Documents/cotz_assets/packs/zona_weapons/addon_ready/cotz_zona_weapons/models/cotz/zona/fnx45_alt/w_fnx45_alt.mdl": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/weapon-finishes-20261211/60/w_fnx45_alt.mdl",
+  "sha256": "ac442c98eb555e1f181b5c61f474fa0f875f2bdf27625f1ed2cd79ab5a422fe5"
+ },
+ "/home/fverne/Documents/cotz_assets/packs/zona_weapons/addon_ready/cotz_zona_weapons/models/cotz/zona/grot_short/c_grot_short.mdl": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/weapon-finishes-20261211/18/c_grot_short.mdl",
+  "sha256": "26f9402ee411245ba5f77ce25b7260e8225e1f7200c5f91c3abb170c63397676"
+ },
+ "/home/fverne/Documents/cotz_assets/packs/zona_weapons/addon_ready/cotz_zona_weapons/models/cotz/zona/grot_short/w_grot_short.mdl": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/weapon-finishes-20261211/20/w_grot_short.mdl",
+  "sha256": "60d63d8d664bdd6172b2925364db843b4c726f987bd75bd5233c8a862aaf4ae1"
+ },
+ "/home/fverne/Documents/cotz_assets/packs/zona_weapons/addon_ready/cotz_zona_weapons/models/cotz/zona/gsh18/w_gsh18.mdl": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/weapon-finishes-20261211/62/w_gsh18.mdl",
+  "sha256": "06511a503db142588b252a629db3c89dc095a736cba141531803753de6928038"
+ },
+ "/home/fverne/Documents/cotz_assets/packs/zona_weapons/addon_ready/cotz_zona_weapons/models/cotz/zona/ithacam37_trench/c_ithacam37_trench.mdl": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/weapon-finishes-20261211/22/c_ithacam37_trench.mdl",
+  "sha256": "0bd17c09bfd76ccd3c2376b22aefc6fc6b5ed0ed11657265b8960f4272246f8b"
+ },
+ "/home/fverne/Documents/cotz_assets/packs/zona_weapons/addon_ready/cotz_zona_weapons/models/cotz/zona/kiparis/w_kiparis.mdl": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/weapon-finishes-20261211/24/w_kiparis.mdl",
+  "sha256": "54636db85406e9ae7da341d8b8fb17acc1233e84b55478ac700f2ac26b211df1"
+ },
+ "/home/fverne/Documents/cotz_assets/packs/zona_weapons/addon_ready/cotz_zona_weapons/models/cotz/zona/kiparis_saw/c_kiparis_saw.mdl": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/weapon-finishes-20261211/26/c_kiparis_saw.mdl",
+  "sha256": "a2fd8fb633d9b90dc17fc6ef1d30e5d68cfaa7f2105a6ebccdfcaa4c38f28bb5"
+ },
+ "/home/fverne/Documents/cotz_assets/packs/zona_weapons/addon_ready/cotz_zona_weapons/models/cotz/zona/m3super90blk/c_m3super90blk.mdl": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/weapon-finishes-20261211/68/c_m3super90blk.mdl",
+  "sha256": "78e233ed208cde7194c5f5498f10d85a5d7c2f3f03999995655a4760ba9bc84d"
+ },
+ "/home/fverne/Documents/cotz_assets/packs/zona_weapons/addon_ready/cotz_zona_weapons/models/cotz/zona/m3super90blk/w_m3super90blk.mdl": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/weapon-finishes-20261211/70/w_m3super90blk.mdl",
+  "sha256": "d02a590289e0bfa544856c2fe72b0b5200d2ca63008647aa9abebb9f874da369"
+ },
+ "/home/fverne/Documents/cotz_assets/packs/zona_weapons/addon_ready/cotz_zona_weapons/models/cotz/zona/mp5_tan/c_mp5_tan.mdl": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/weapon-finishes-20261211/72/c_mp5_tan.mdl",
+  "sha256": "adf814687d3b1e4e37dc159f79c689b17899f95bb737db1d624c864cca8c8aa2"
+ },
+ "/home/fverne/Documents/cotz_assets/packs/zona_weapons/addon_ready/cotz_zona_weapons/models/cotz/zona/mp5_tan/w_mp5_tan.mdl": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/weapon-finishes-20261211/74/w_mp5_tan.mdl",
+  "sha256": "40c3cb9ecb8d87b3266e289e59e4686dfeee0aa1d2bdb2777a61bf239d66ee97"
+ },
+ "/home/fverne/Documents/cotz_assets/packs/zona_weapons/addon_ready/cotz_zona_weapons/models/cotz/zona/olympia/c_olympia.mdl": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/weapon-finishes-20261211/76/c_olympia.mdl",
+  "sha256": "6f5137eb812339b84142635a04441e42e6bf61af1ca8d7b47bd9bb39a75a10c6"
+ },
+ "/home/fverne/Documents/cotz_assets/packs/zona_weapons/addon_ready/cotz_zona_weapons/models/cotz/zona/olympia/w_olympia.mdl": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/weapon-finishes-20261211/78/w_olympia.mdl",
+  "sha256": "015beb36a3b4450883ae61a2464920f44749104b6a6c3db8e4b732ac3d416e6e"
+ },
+ "/home/fverne/Documents/cotz_assets/packs/zona_weapons/addon_ready/cotz_zona_weapons/models/cotz/zona/remington700_bas/c_remington700_bas.mdl": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/weapon-finishes-20261211/28/c_remington700_bas.mdl",
+  "sha256": "96498eb1a154471d04fe79dcd030e4d8bd0ed36beacea0d63b5c74dbf12dc37f"
+ },
+ "/home/fverne/Documents/cotz_assets/packs/zona_weapons/addon_ready/cotz_zona_weapons/models/cotz/zona/remington700_bas/w_remington700_bas.mdl": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/weapon-finishes-20261211/30/w_remington700_bas.mdl",
+  "sha256": "0701951d6ea57f40d4efb32e002d73e2eff94b564c73f65340ee3eb96cd04b1a"
+ },
+ "/home/fverne/Documents/cotz_assets/packs/zona_weapons/addon_ready/cotz_zona_weapons/models/cotz/zona/svu/c_svu.mdl": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/weapon-finishes-20261211/34/c_svu.mdl",
+  "sha256": "bba564a0369c91aceef506e35b58fe68de30ec09589b00ad9d6489c700923079"
+ },
+ "/home/fverne/Documents/cotz_assets/packs/zona_weapons/addon_ready/cotz_zona_weapons/models/cotz/zona/svu/w_svu.mdl": {
+  "file": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz/backups/weapon-finishes-20261211/92/w_svu.mdl",
+  "sha256": "be194b18a230a0a8f07fb8a328a34262b5c2c89a25aa10a1e69df6ab126be879"
+ }
+}

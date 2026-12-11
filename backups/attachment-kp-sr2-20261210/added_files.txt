@@ -1,0 +1,5 @@
+models/cotz/gamma/attachments/gamma_kp_sr2_kp_sr2_610c5360fd.mdl
+models/cotz/gamma/attachments/gamma_kp_sr2_kp_sr2_610c5360fd.vvd
+models/cotz/gamma/attachments/gamma_kp_sr2_kp_sr2_610c5360fd.dx90.vtx
+materials/cotz/attachmenticons/md_gamma_kp_sr2.png (cotz_ui)
+lua/cw/shared/attachments/md_gamma_kp_sr2.lua

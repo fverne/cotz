@@ -1,7 +1,7 @@
 AddCSLuaFile()
-AddCSLuaFile("cotz_gamma/magazine.lua")
+AddCSLuaFile("cotz_weapons/firearm.lua")
 
-include("cotz_gamma/magazine.lua")(SWEP, {
+include("cotz_weapons/firearm.lua")(SWEP, {
 	slug = "groza_nimble",
 	name = "OTs-14 Groza \"Storm\"",
 	author = table.concat({
@@ -22,14 +22,14 @@ include("cotz_gamma/magazine.lua")(SWEP, {
 		NormalHoldType = "ar2",
 		RunHoldType = "passive",
 		SpeedDec = 20,
-		Damage = 81,
+		Damage = 78,
 		Shots = 1,
 		FireDelay = 0.08,
 		Recoil = 1.4,
-		HipSpread = 0.13,
-		AimSpread = 0.005,
-		VelocitySensitivity = 8,
-		MaxSpreadInc = 0.11,
+		HipSpread = 0.09,
+		AimSpread = 0.008,
+		VelocitySensitivity = 3,
+		MaxSpreadInc = 0.1,
 		SpreadPerShot = 0.012,
 		SpreadCooldown = 0.2,
 		DurabilityDamage = 0.005,

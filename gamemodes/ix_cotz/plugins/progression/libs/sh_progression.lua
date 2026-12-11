@@ -293,6 +293,34 @@ if SERVER then
 		return ix.progression.AddProgressionValue(character, progressionID, -amount)
 	end
 
+	function ix.progression.HasMetDeliveryRequirements(line)
+		if not line.requirements or not next(line.requirements) then return false end
+		local delivered = line.complexData or {}
+		for itemID, count in pairs(line.requirements) do
+			if (delivered[itemID] or 0) < count then return false end
+		end
+
+		return true
+	end
+
+	function ix.progression.TryCompleteDelivery(character, progressionID)
+		if not canAdvance(character, progressionID)
+			or not ix.progression.HasMetDeliveryRequirements(ix.progression.GetLine(character, progressionID)) then
+			return false
+		end
+		local definition = ix.progression.definitions[progressionID]
+		ix.progression.SetCompleted(character, progressionID)
+		ix.progression.PayCompletionRewards(character, progressionID)
+		if definition.OnComplete then definition.OnComplete(character) end
+		if definition.completionMessage then
+			local message = definition.completionMessage
+			if not definition.townContact then message = character:GetName() .. ", " .. message end
+			ix.progression.Notify(character, definition.keyNpc, message)
+		end
+
+		return true
+	end
+
 	function ix.progression.AddComplexProgressionValue(character, progressionID, data)
 		if not canAdvance(character, progressionID) or not istable(data) then
 			return false
@@ -305,35 +333,15 @@ if SERVER then
 			return false
 		end
 		local line = ix.progression.GetLine(character, progressionID)
-		local definition = ix.progression.definitions[progressionID]
 		amount = math.min(math.floor(amount), required - (line.complexData[itemID] or 0))
 		if amount <= 0 then
 			return false
 		end
 		line.complexData[itemID] = (line.complexData[itemID] or 0) + amount
-		local completed = true
-		for id, count in pairs(ix.progression.GetRequirements(character, progressionID)) do
-			if (line.complexData[id] or 0) < count then
-				completed = false
-			end
-		end
 		updateLine(character, progressionID, function(stored)
 			stored.complexData = line.complexData
 		end)
-		if completed then
-			ix.progression.SetCompleted(character, progressionID)
-			ix.progression.PayCompletionRewards(character, progressionID)
-			local definition = ix.progression.definitions[progressionID]
-			if definition.OnComplete then
-				definition.OnComplete(character)
-			end
-			if definition.completionMessage then
-				local message = definition.completionMessage
-				if not definition.townContact then message = character:GetName() .. ", " .. message end
-				ix.progression.Notify(character, definition.keyNpc,
-					message)
-			end
-		end
+		ix.progression.TryCompleteDelivery(character, progressionID)
 
 		return amount
 	end

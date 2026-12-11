@@ -3,7 +3,7 @@ ITEM.description= "A fully-automatic handgun with a large magazine. Fires 9x18mm
 ITEM.longdesc = "When the Stetchkin automatic pistol was phased out of Soviet army service, a few hundred mysteriously made their way into the Zone.\nIt's low weight, fully automatic capacity and concealability makes it an useful alternative to a submachinegun.\nAutomatic fire makes recoil control an issue."
 ITEM.model = "models/cotz/gamma/world/w_aps.mdl"
 ITEM.exRender = true
-ITEM.class = "cw_stechaps"
+ITEM.class = "cw_cotz_gamma_aps"
 ITEM.weaponCategory = "secondary"
 ITEM.price =  7500
 ITEM.width = 2
@@ -46,7 +46,7 @@ ITEM.pacData = {
 				["Event"] = "weapon_class",
 				["Invert"] = false,
 				["Name"] = "weapon class find simple\"@@1\"",
-				["Arguments"] = "cw_stechaps@@0",
+				["Arguments"] = "cw_cotz_gamma_aps@@0",
 			},
 		},
 	},
@@ -58,7 +58,7 @@ ITEM.pacData = {
 }
 
 ITEM.iconCam = {
-	pos = Vector(2.76262, -110.51568, 0.94472),
+	pos = Vector(2.76261, -110.51568, 0.94471),
 	ang = Angle(0, 90, 0),
-	fov = 6.093,
+	fov = 6.644,
 }

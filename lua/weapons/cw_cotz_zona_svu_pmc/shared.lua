@@ -1,7 +1,7 @@
 AddCSLuaFile()
-AddCSLuaFile("cotz_zona/magazine.lua")
+AddCSLuaFile("cotz_weapons/firearm.lua")
 
-include("cotz_zona/magazine.lua")(SWEP, {
+include("cotz_weapons/firearm.lua")(SWEP, {
 	slug = "svu_pmc",
 	pack = "zona",
 	category = "ZONA Weapons (7.62x54mmR)",
@@ -24,15 +24,15 @@ include("cotz_zona/magazine.lua")(SWEP, {
 		NormalHoldType = "ar2",
 		RunHoldType = "passive",
 		SpeedDec = 30,
-		Damage = 190,
+		Damage = 200,
 		Shots = 1,
 		FireDelay = 0.2,
 		Recoil = 1.7,
-		HipSpread = 0.12,
-		AimSpread = 0.003,
-		VelocitySensitivity = 6,
+		HipSpread = 0.17,
+		AimSpread = 0.0015,
+		VelocitySensitivity = 1.6,
 		MaxSpreadInc = 0.1,
-		SpreadPerShot = 0.02,
+		SpreadPerShot = 0.01,
 		SpreadCooldown = 0.2,
 		DurabilityDamage = 0.005,
 		WearDamage = 0.05,
@@ -85,8 +85,6 @@ include("cotz_zona/magazine.lua")(SWEP, {
 	backupAimPos = Vector(-5.3808, -3.1821, 1.0427),
 	backupAimAng = Vector(0.5763, -0.9311, -42.9745),
 	backupSights = {
-		cw_anomaly_1p29 = {Vector(-5.3808, -3.1821, 1.0427), Vector(0.5763, -0.9311, -42.9745)},
-		md_acog = {Vector(-5.3808, -3.1821, 1.0427), Vector(0.5763, -0.9311, -42.9745)},
 		md_gamma_1p59 = {Vector(-5.3808, -3.1821, 1.0427), Vector(0.5763, -0.9311, -42.9745)},
 		md_gamma_1pn93 = {Vector(-5.3808, -3.1821, 1.0427), Vector(0.5763, -0.9311, -42.9745)},
 		md_gamma_gauss_sight = {Vector(-5.3808, -3.1821, 1.0427), Vector(0.5763, -0.9311, -42.9745)},
@@ -95,6 +93,9 @@ include("cotz_zona/magazine.lua")(SWEP, {
 		md_gamma_pn23 = {Vector(-5.3808, -3.1821, 1.0427), Vector(0.5763, -0.9311, -42.9745)},
 		md_gamma_posp = {Vector(-5.3808, -3.1821, 1.0427), Vector(0.5763, -0.9311, -42.9745)},
 		md_gamma_specter = {Vector(-5.3808, -3.1821, 1.0427), Vector(0.5763, -0.9311, -42.9745)},
-		md_pso1 = {Vector(-5.3808, -3.1821, 1.0427), Vector(0.5763, -0.9311, -42.9745)},
+		md_zona_1p29 = {Vector(-5.3808, -3.1821, 1.0427), Vector(0.5763, -0.9311, -42.9745)},
+		md_zona_acog = {Vector(-5.3808, -3.1821, 1.0427), Vector(0.5763, -0.9311, -42.9745)},
+		md_zona_ps01 = {Vector(-5.3808, -3.1821, 1.0427), Vector(0.5763, -0.9311, -42.9745)},
+		md_zona_pso2 = {Vector(-5.3808, -3.1821, 1.0427), Vector(0.5763, -0.9311, -42.9745)},
 	},
 })

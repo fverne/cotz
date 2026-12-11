@@ -1,7 +1,7 @@
 AddCSLuaFile()
-AddCSLuaFile("cotz_zona/magazine.lua")
+AddCSLuaFile("cotz_weapons/firearm.lua")
 
-include("cotz_zona/magazine.lua")(SWEP, {
+include("cotz_weapons/firearm.lua")(SWEP, {
 	slug = "rpk",
 	pack = "zona",
 	category = "ZONA Weapons (7.62x39mm)",
@@ -21,7 +21,7 @@ include("cotz_zona/magazine.lua")(SWEP, {
 		NormalHoldType = "ar2",
 		RunHoldType = "passive",
 		SpeedDec = 25,
-		Damage = 83,
+		Damage = 82,
 		Shots = 1,
 		FireDelay = 0.1,
 		Recoil = 1.65,

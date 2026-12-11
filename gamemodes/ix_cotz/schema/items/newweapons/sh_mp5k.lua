@@ -3,7 +3,7 @@ ITEM.description= "A small, black submachinegun. Fires 9x19mm."
 ITEM.longdesc = "A shorter version of the German MP5 submachinegun, mostly identical to the original. It lacks the stock and thus suffers from higher recoil.\nHowever, the gun is very compact and can be easily hidden under most jackets, making it a formidable backup solution.\nThe shorter design means that the bolt is lighter, leading to a higher rate of fire."
 ITEM.model = "models/cotz/gamma/world/w_mp5_kurtz.mdl"
 ITEM.exRender = true
-ITEM.class = "cw_mp5k"
+ITEM.class = "cw_cotz_gamma_mp5_kurtz"
 ITEM.limitStoredAmmo = true
 ITEM.weaponCategory = "primary"
 ITEM.width = 2
@@ -21,9 +21,9 @@ function ITEM:GetWeight()
 end
 
 ITEM.iconCam = {
-	pos = Vector(0.77168, -264.26607, 1.3459),
+	pos = Vector(4.1455, -264.26607, 1.78643),
 	ang = Angle(0, 90, 0),
-	fov = 3.723,
+	fov = 3.618,
 }
 
 ITEM.pacData = {
@@ -52,7 +52,7 @@ ITEM.pacData = {
 				["Event"] = "weapon_class",
 				["Invert"] = false,
 				["Name"] = "weapon class find simple\"@@1\"",
-				["Arguments"] = "cw_mp5k@@0",
+				["Arguments"] = "cw_cotz_gamma_mp5_kurtz@@0",
 			},
 		},
 	},

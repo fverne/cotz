@@ -1,7 +1,7 @@
 AddCSLuaFile()
-AddCSLuaFile("cotz_zona/magazine.lua")
+AddCSLuaFile("cotz_weapons/firearm.lua")
 
-include("cotz_zona/magazine.lua")(SWEP, {
+include("cotz_weapons/firearm.lua")(SWEP, {
 	slug = "eft_glock_fischer",
 	pack = "zona",
 	category = "ZONA Weapons (9x19mm)",
@@ -19,15 +19,15 @@ include("cotz_zona/magazine.lua")(SWEP, {
 		NormalHoldType = "pistol",
 		RunHoldType = "normal",
 		SpeedDec = 0,
-		Damage = 58,
+		Damage = 63,
 		Shots = 1,
 		FireDelay = 0.192926,
 		Recoil = 1.3,
 		HipSpread = 0.05,
-		AimSpread = 0.025,
-		VelocitySensitivity = 1.5,
-		MaxSpreadInc = 0.05,
-		SpreadPerShot = 0.017,
+		AimSpread = 0.02,
+		VelocitySensitivity = 2,
+		MaxSpreadInc = 0.08,
+		SpreadPerShot = 0.02,
 		SpreadCooldown = 0.2,
 		DurabilityDamage = 0.01,
 		WearDamage = 0.14,
@@ -63,9 +63,9 @@ include("cotz_zona/magazine.lua")(SWEP, {
 	backupAimPos = Vector(-3.145, -0.6493, -0.5595),
 	backupAimAng = Vector(0.3872, -0.0923, -40.5237),
 	backupSights = {
-		md_aimpoint = {Vector(-3.145, -0.6493, -0.5595), Vector(0.3872, -0.0923, -40.5237)},
 		md_gamma_he510 = {Vector(-3.145, -0.6493, -0.5595), Vector(0.3872, -0.0923, -40.5237)},
 		md_gamma_point_aimpro = {Vector(-3.145, -0.6493, -0.5595), Vector(0.3872, -0.0923, -40.5237)},
-		md_microt1 = {Vector(-3.145, -0.6493, -0.5595), Vector(0.3872, -0.0923, -40.5237)},
+		md_zona_ac10632 = {Vector(-3.145, -0.6493, -0.5595), Vector(0.3872, -0.0923, -40.5237)},
+		md_zona_aim_low = {Vector(-3.145, -0.6493, -0.5595), Vector(0.3872, -0.0923, -40.5237)},
 	},
 })

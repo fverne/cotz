@@ -1,7 +1,7 @@
 AddCSLuaFile()
-AddCSLuaFile("cotz_zona/magazine.lua")
+AddCSLuaFile("cotz_weapons/firearm.lua")
 
-include("cotz_zona/magazine.lua")(SWEP, {
+include("cotz_weapons/firearm.lua")(SWEP, {
 	slug = "eft_deagle",
 	pack = "zona",
 	category = "ZONA Weapons (.357 Magnum)",
@@ -40,7 +40,7 @@ include("cotz_zona/magazine.lua")(SWEP, {
 		Automatic = false,
 		Ammo = ".357 Magnum",
 	},
-	fireModes = {"double"},
+	fireModes = {"semi"},
 	fov = 73.5,
 	muzzleEffect = "muzzleflash_ak74",
 	shell = "mainshell",
@@ -49,8 +49,8 @@ include("cotz_zona/magazine.lua")(SWEP, {
 	aimAng = Vector(0.29268, 0.42311, 4.96544),
 	holdPos = Vector(-0.79848, 4.86078, 0.22167),
 	holdAng = Angle(-7, 0, 180),
-	attachScale = 1,
-	attachShift = Vector(-0.29069, -0.00023, -0.00119),
+	attachScale = 1.3128,
+	attachShift = Vector(-0.39896, -0.00031, -0.00435),
 	attachAngle = Angle(0, 0, 0),
 	shots = {"fire_1", "fire_2", "fire_3", "fire_4"},
 	cues = {"draw", "holster", "reload", "reload_empty"},

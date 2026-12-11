@@ -6,7 +6,7 @@ ITEM.category = "ZONA Weapons (5.56x45mm)"
 ITEM.model = "models/cotz/zona/sig552_tac_siber/w_sig552_tac_siber.mdl"
 
 ITEM.price = 24900
-ITEM.width = 4
+ITEM.width = 5
 ITEM.height = 2
 ITEM.unloadedweight = 3.7
 ITEM.bulletweight = 0.01133
@@ -20,9 +20,9 @@ ITEM.validAttachments = {}
 ITEM.anomalyInventoryAttachments = true
 
 ITEM.iconCam = {
-	pos = Vector(-6.62882, -205.31429, -0.38402),
+	pos = Vector(-6.62882, -205.31429, -0.92063),
 	ang = Angle(0, 90, 0),
-	fov = 8.015,
+	fov = 7.899,
 }
 
 ITEM.pacData = {

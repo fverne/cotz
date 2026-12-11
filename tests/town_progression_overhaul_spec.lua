@@ -41,10 +41,14 @@ for slug, contact in pairs(ix.townNPCs.contacts) do
 				"cross-branch prerequisites belong to the explicitly linked contacts")
 		end
 		for index, slot in ipairs(step.requirements) do
-			local quantity = step.id == "v3/hideout/access" and 1
-				or math.ceil(slot.quantity * contact.difficultyMultiplier)
+			local quantity = math.ceil(slot.quantity * contact.difficultyMultiplier)
+			if step.id == "v3/hideout/access" then
+				quantity = 1
+			elseif slot.mode == "any" and not step.hideoutLevel then
+				quantity = slot.quantity
+			end
 			check(ix.progression.definitions[id].requirementSlots[index].quantity
-				== quantity, "delivery effort scales once while initial access takes exactly one tool")
+				== quantity, "category delivery targets use authored quantities and initial access takes one tool")
 		end
 	end
 	for _, item in ipairs(contact.supplies) do
@@ -59,10 +63,10 @@ end
 for item, seller in pairs({makarov = "gasket", mp153 = "haggler", akms = "vesper",
 	mp5a3 = "smartass", sa58 = "quartermaster", sako85 = "spoor", suit_seva = "egghead",
 	suit_skat9 = "technut", backpack_2_large = "wake", drug_morphine = "spool",
-	attachment_kevlar_2 = "suture", gamma_optic_po4x34 = "beanstalk", detectorveles = "intern"}) do
+	attachment_kevlar_2 = "suture", attachment_wpn_addon_scope_po4x34 = "beanstalk", detectorveles = "intern"}) do
 	check(ix.townNPCs.canonicalSellers[item] == seller, "the approved specialist owns " .. item)
 end
-for _, item in ipairs({"toz106_m1", "ruger1022", "walkman", "cassette_standart",
+for _, item in ipairs({"toz106_m1", "zona_saiga9", "walkman", "cassette_standart",
 	"sharpening_stone", "sharpening_stone_fine"}) do
 	for _, contact in pairs(ix.townNPCs.contacts) do
 		check(not contact.catalogue[item], "deferred or job-awarded item stays outside progression sales")
@@ -183,9 +187,11 @@ for _, item in ipairs(ix.townNPCs.regularAmmoChain) do
 end
 check(baseStock("12gaugesg") == 2 and table.concat(tiers["12gaugesg"], "/") == "4/5",
 	"slugs share the buckshot stock targets")
+-- Renamed ammunition keeps the saved progression step IDs of the item it replaced.
+local SAVED_STEP_ITEMS = {["20x70"] = "45acp41", ["127x99"] = "145x114"}
 local previous
 for _, item in ipairs(ix.townNPCs.regularAmmoChain) do
-	local milestone = item == "20x70" and "45acp41" or item
+	local milestone = SAVED_STEP_ITEMS[item] or item
 	local id = stepID("brass", "regular-ammo", milestone)
 	check(ix.progression.definitions[id] ~= nil, "every authored calibre retains a Brass milestone")
 	if previous then check(depends(id, previous), "regular ammo follows the authored chain exactly") end

@@ -88,48 +88,48 @@ PLUGIN:Register("beanstalk", {
 			step = "v3/suppressors/sakersuppressor",
 			terms = {nil, 1, "SELLONLY", 1, 48, 1},
 		},
-		gamma_optic_d0cter = {
-			step = "v3/red-dots/trijiconrmr",
+		attachment_d0cter = {
+			step = "v3/red-dots/attachment_rmr",
 			terms = {nil, 1, "SELLONLY", 1, 48, 1},
 		},
-		gamma_optic_ekp8_18 = {
-			step = "v3/red-dots/kobra",
+		attachment_ekp8_18 = {
+			step = "v3/red-dots/attachment_ekp8_02",
 			terms = {nil, 1, "SELLONLY", 1, 48, 1},
 		},
-		gamma_optic_aim_acro = {
-			step = "v3/red-dots/microt1",
+		attachment_aim_acro = {
+			step = "v3/red-dots/attachment_aim_low",
 			terms = {nil, 1, "SELLONLY", 1, 48, 1},
 		},
-		gamma_optic_uh2 = {
-			step = "v3/red-dots/eotech",
+		attachment_uh2 = {
+			step = "v3/red-dots/attachment_e0t2",
 			terms = {nil, 1, "SELLONLY", 1, 48, 1},
 		},
-		gamma_optic_he510 = {
-			step = "v3/red-dots/cmore",
+		attachment_he510 = {
+			step = "v3/red-dots/attachment_cmore",
 			terms = {nil, 1, "SELLONLY", 1, 48, 1},
 		},
-		gamma_optic_point_aimpro = {
-			step = "v3/red-dots/aimpoint",
+		attachment_point_aimpro = {
+			step = "v3/red-dots/attachment_aimpoint",
 			terms = {nil, 1, "SELLONLY", 1, 48, 1},
 		},
-		gamma_optic_romeo8 = {
-			step = "v3/optics/kingarmsmr",
+		attachment_romeo8 = {
+			step = "v3/optics/attachment_deltapoint",
 			terms = {nil, 1, "SELLONLY", 1, 48, 1},
 		},
-		gamma_optic_po4x34 = {
-			step = "v3/optics/pso1",
+		attachment_wpn_addon_scope_po4x34 = {
+			step = "v3/optics/attachment_ps01",
 			terms = {nil, 1, "SELLONLY", 1, 48, 1},
 		},
-		gamma_optic_zf3x = {
-			step = "v3/optics/shortdot",
+		attachment_gee36 = {
+			step = "v3/optics/attachment_gee36",
 			terms = {nil, 1, "SELLONLY", 1, 48, 1},
 		},
-		gamma_optic_specter = {
-			step = "v3/optics/acog",
+		attachment_specter = {
+			step = "v3/optics/attachment_acog",
 			terms = {nil, 1, "SELLONLY", 1, 48, 1},
 		},
-		gamma_optic_leupold = {
-			step = "v3/optics/nightforce",
+		attachment_leupold = {
+			step = "v3/optics/attachment_leupold",
 			terms = {nil, 1, "SELLONLY", 1, 48, 1},
 		},
 	},
@@ -354,7 +354,7 @@ PLUGIN:Register("beanstalk", {
 			categoryOnly = false,
 		},
 		{
-			id = "v3/red-dots/trijiconrmr",
+			id = "v3/red-dots/attachment_rmr",
 			branch = "red-dots",
 			name = "Docter Sight",
 			kind = "delivery",
@@ -376,21 +376,21 @@ PLUGIN:Register("beanstalk", {
 			categoryOnly = true,
 		},
 		{
-			id = "v3/red-dots/kobra/stock",
+			id = "v3/red-dots/attachment_ekp8_02/stock",
 			branch = "red-dots",
 			name = "Docter Sight stock increase",
 			kind = "delivery",
-			requires = {"v3/red-dots/trijiconrmr"},
+			requires = {"v3/red-dots/attachment_rmr"},
 			briefing = "The Docter allowance needs its own reserve order. Bring these research materials and I'll increase the capacity. I appreciate a request small enough to finish discussing without losing the original question.",
 			completion = "Docter stock capacity increased. A reserve arranged, with the usual refill still to follow.",
 			requirements = {
 				{pool = "town_expansion_c81d136325a3", quantity = 1, mode = "any"},
 			},
 			stock = {
-				items = {"gamma_optic_d0cter"},
+				items = {"attachment_d0cter"},
 				bonus = 1,
 			},
-			intermissionFor = "v3/red-dots/kobra",
+			intermissionFor = "v3/red-dots/attachment_ekp8_02",
 			branchIndex = 2,
 			branchLength = 6,
 			acquisitionMaps = {"rp_marsh_cs"},
@@ -398,11 +398,11 @@ PLUGIN:Register("beanstalk", {
 			categoryOnly = true,
 		},
 		{
-			id = "v3/red-dots/kobra",
+			id = "v3/red-dots/attachment_ekp8_02",
 			branch = "red-dots",
 			name = "EKP 8-18 sight",
 			kind = "delivery",
-			requires = {"v3/red-dots/trijiconrmr", "v3/red-dots/kobra/stock"},
+			requires = {"v3/red-dots/attachment_rmr", "v3/red-dots/attachment_ekp8_02/stock"},
 			briefing = "The EKP 8-18 purchase route is next. Complete the research delivery listed here. You're welcome to prefer the sight without giving me a theory of why every other choice is mistaken; I get enough of that when Egghead and I agree on the result.",
 			completion = "The EKP 8-18 is available to purchase. That was a useful delivery and a mercifully uncomplicated agreement.",
 			requirements = {
@@ -420,11 +420,11 @@ PLUGIN:Register("beanstalk", {
 			categoryOnly = true,
 		},
 		{
-			id = "v3/red-dots/microt1/stock",
+			id = "v3/red-dots/attachment_aim_low/stock",
 			branch = "red-dots",
 			name = "EKP 8-18 sight stock increase",
 			kind = "delivery",
-			requires = {"v3/red-dots/kobra"},
+			requires = {"v3/red-dots/attachment_ekp8_02"},
 			briefing = "I'd like to put more room in the EKP 8-18 reserve before the ACRO. The list covers that capacity increase. No fresh sight appears just because I've found a better place to write the allowance.",
 			completion = "Your EKP 8-18 allowance has increased. The stock itself will refill normally.",
 			requirements = {
@@ -432,10 +432,10 @@ PLUGIN:Register("beanstalk", {
 				{pool = "town_expansion_2543f03b06bc", quantity = 1, mode = "any"},
 			},
 			stock = {
-				items = {"gamma_optic_ekp8_18"},
+				items = {"attachment_ekp8_18"},
 				bonus = 1,
 			},
-			intermissionFor = "v3/red-dots/microt1",
+			intermissionFor = "v3/red-dots/attachment_aim_low",
 			branchIndex = 3,
 			branchLength = 6,
 			acquisitionMaps = {"rp_marsh_cs"},
@@ -443,11 +443,11 @@ PLUGIN:Register("beanstalk", {
 			categoryOnly = false,
 		},
 		{
-			id = "v3/red-dots/microt1",
+			id = "v3/red-dots/attachment_aim_low",
 			branch = "red-dots",
 			name = "Aimpoint ACRO",
 			kind = "delivery",
-			requires = {"v3/red-dots/kobra", "v3/red-dots/microt1/stock"},
+			requires = {"v3/red-dots/attachment_ekp8_02", "v3/red-dots/attachment_aim_low/stock"},
 			briefing = "The ACRO is available through this research order. I like small equipment until I need to find it under a stack of notes. Bring the supplies listed here and we can open the purchase arrangement without adding to that particular experiment.",
 			completion = "ACRO purchase access is complete. I'll keep this delivery somewhere less ambitious than the paper pile.",
 			requirements = {
@@ -471,11 +471,11 @@ PLUGIN:Register("beanstalk", {
 			categoryOnly = false,
 		},
 		{
-			id = "v3/red-dots/eotech/stock",
+			id = "v3/red-dots/attachment_e0t2/stock",
 			branch = "red-dots",
 			name = "Aimpoint ACRO stock increase",
 			kind = "delivery",
-			requires = {"v3/red-dots/microt1"},
+			requires = {"v3/red-dots/attachment_aim_low"},
 			briefing = "This order concerns the ACRO reserve. Complete it and the stock capacity rises. I've put the heading first so neither of us confuses it with the UH-1 request while discussing something more interesting.",
 			completion = "The ACRO reserve is larger now. Heading and result agree, which is always pleasing.",
 			requirements = {
@@ -483,10 +483,10 @@ PLUGIN:Register("beanstalk", {
 				{pool = "town_expansion_a93997bc4506", quantity = 1, mode = "any"},
 			},
 			stock = {
-				items = {"gamma_optic_aim_acro"},
+				items = {"attachment_aim_acro"},
 				bonus = 1,
 			},
-			intermissionFor = "v3/red-dots/eotech",
+			intermissionFor = "v3/red-dots/attachment_e0t2",
 			branchIndex = 4,
 			branchLength = 6,
 			acquisitionMaps = {"rp_marsh_cs", "rp_garbage_cotz", "rp_waystation"},
@@ -494,11 +494,11 @@ PLUGIN:Register("beanstalk", {
 			categoryOnly = false,
 		},
 		{
-			id = "v3/red-dots/eotech",
+			id = "v3/red-dots/attachment_e0t2",
 			branch = "red-dots",
 			name = "UH-1 holographic sight",
 			kind = "delivery",
-			requires = {"v3/red-dots/microt1", "v3/red-dots/eotech/stock"},
+			requires = {"v3/red-dots/attachment_aim_low", "v3/red-dots/attachment_e0t2/stock"},
 			briefing = "For the UH-1, bring this delivery. I have no objection to enthusiasm about equipment; I share it often enough. I'd simply like us to establish the supplies before enthusiasm becomes an assumption that an arrangement has already been made.",
 			completion = "The UH-1 purchase arrangement is ready. The required materials are all here.",
 			requirements = {
@@ -522,11 +522,11 @@ PLUGIN:Register("beanstalk", {
 			categoryOnly = false,
 		},
 		{
-			id = "v3/red-dots/cmore/stock",
+			id = "v3/red-dots/attachment_cmore/stock",
 			branch = "red-dots",
 			name = "UH-1 holographic sight stock increase",
 			kind = "delivery",
-			requires = {"v3/red-dots/eotech"},
+			requires = {"v3/red-dots/attachment_e0t2"},
 			briefing = "The UH-1 reserve could use these research supplies. This increases your allowance rather than changing the sight. It is perfectly acceptable to want a dependable reserve of something you already like.",
 			completion = "Your UH-1 stock capacity has increased. Refill remains as usual.",
 			requirements = {
@@ -535,10 +535,10 @@ PLUGIN:Register("beanstalk", {
 				{pool = "town_expansion_42f95bf26576", quantity = 1, mode = "any"},
 			},
 			stock = {
-				items = {"gamma_optic_uh2"},
+				items = {"attachment_uh2"},
 				bonus = 1,
 			},
-			intermissionFor = "v3/red-dots/cmore",
+			intermissionFor = "v3/red-dots/attachment_cmore",
 			branchIndex = 5,
 			branchLength = 6,
 			acquisitionMaps = {
@@ -551,11 +551,11 @@ PLUGIN:Register("beanstalk", {
 			categoryOnly = false,
 		},
 		{
-			id = "v3/red-dots/cmore",
+			id = "v3/red-dots/attachment_cmore",
 			branch = "red-dots",
 			name = "HE510C Railway",
 			kind = "delivery",
-			requires = {"v3/red-dots/eotech", "v3/red-dots/cmore/stock"},
+			requires = {"v3/red-dots/attachment_e0t2", "v3/red-dots/attachment_cmore/stock"},
 			briefing = "The HE510C Railway is the next sight I can make available. Bring the listed research order here. When you return, put it beside the trays rather than on the notes, please; I have finally reached a stage where the order of both makes sense to me.",
 			completion = "You can purchase the HE510C now. And I can still read the notes underneath the delivery, thank you.",
 			requirements = {
@@ -590,11 +590,11 @@ PLUGIN:Register("beanstalk", {
 			categoryOnly = false,
 		},
 		{
-			id = "v3/red-dots/aimpoint/stock",
+			id = "v3/red-dots/attachment_aimpoint/stock",
 			branch = "red-dots",
 			name = "HE510C Railway stock increase",
 			kind = "delivery",
-			requires = {"v3/red-dots/cmore"},
+			requires = {"v3/red-dots/attachment_cmore"},
 			briefing = "I'd like to expand the HE510C reserve before the final sight order. These supplies provide the larger allowance. I should resist the temptation to call it a small request before you've read it; you're the one bringing it back.",
 			completion = "HE510C capacity increased. You have the larger allowance, with normal restocking.",
 			requirements = {
@@ -604,10 +604,10 @@ PLUGIN:Register("beanstalk", {
 				{pool = "town_expansion_daac7c31b7d8", quantity = 1, mode = "any"},
 			},
 			stock = {
-				items = {"gamma_optic_he510"},
+				items = {"attachment_he510"},
 				bonus = 1,
 			},
-			intermissionFor = "v3/red-dots/aimpoint",
+			intermissionFor = "v3/red-dots/attachment_aimpoint",
 			branchIndex = 6,
 			branchLength = 6,
 			acquisitionMaps = {
@@ -620,11 +620,11 @@ PLUGIN:Register("beanstalk", {
 			categoryOnly = false,
 		},
 		{
-			id = "v3/red-dots/aimpoint",
+			id = "v3/red-dots/attachment_aimpoint",
 			branch = "red-dots",
 			name = "Aimpoint PRO",
 			kind = "delivery",
-			requires = {"v3/red-dots/cmore", "v3/red-dots/aimpoint/stock"},
+			requires = {"v3/red-dots/attachment_cmore", "v3/red-dots/attachment_aimpoint/stock"},
 			briefing = "The Aimpoint PRO closes this sight line. This is the complete research delivery for its purchase access. There's satisfaction in finishing a sequence properly, even if I immediately think of another question. You are under no obligation to stay for that question.",
 			completion = "The Aimpoint PRO is available to buy. The sight arrangements are complete; I will leave that fact unqualified for a moment.",
 			requirements = {
@@ -665,7 +665,7 @@ PLUGIN:Register("beanstalk", {
 			categoryOnly = false,
 		},
 		{
-			id = "v3/optics/kingarmsmr",
+			id = "v3/optics/attachment_deltapoint",
 			branch = "optics",
 			name = "SIG Romeo8",
 			kind = "delivery",
@@ -687,21 +687,21 @@ PLUGIN:Register("beanstalk", {
 			categoryOnly = true,
 		},
 		{
-			id = "v3/optics/pso1/stock",
+			id = "v3/optics/attachment_ps01/stock",
 			branch = "optics",
 			name = "SIG Romeo8 stock increase",
 			kind = "delivery",
-			requires = {"v3/optics/kingarmsmr"},
+			requires = {"v3/optics/attachment_deltapoint"},
 			briefing = "Before the PO4x34, there's the SIG Romeo8 reserve. Bring the supplies here and the capacity will increase. I like a little room for an ordinary replacement without having to turn it into a new discussion of equipment.",
 			completion = "Your SIG Romeo8 stock allowance is larger. Actual stock will follow its normal refill.",
 			requirements = {
 				{pool = "town_expansion_de7b35dd9b7f", quantity = 1, mode = "any"},
 			},
 			stock = {
-				items = {"gamma_optic_romeo8"},
+				items = {"attachment_romeo8"},
 				bonus = 1,
 			},
-			intermissionFor = "v3/optics/pso1",
+			intermissionFor = "v3/optics/attachment_ps01",
 			branchIndex = 2,
 			branchLength = 5,
 			acquisitionMaps = {"rp_marsh_cs"},
@@ -709,11 +709,11 @@ PLUGIN:Register("beanstalk", {
 			categoryOnly = false,
 		},
 		{
-			id = "v3/optics/pso1",
+			id = "v3/optics/attachment_ps01",
 			branch = "optics",
 			name = "PO4x34",
 			kind = "delivery",
-			requires = {"v3/optics/kingarmsmr", "v3/optics/pso1/stock"},
+			requires = {"v3/optics/attachment_deltapoint", "v3/optics/attachment_ps01/stock"},
 			briefing = "For the PO4x34, complete the research order below. I sometimes spend too long on the interesting equipment and too little on the practical request. This is my attempt to put the list where you can finish reading it before I begin again.",
 			completion = "The PO4x34 purchase route is open. I'll take the completed list before explaining anything further.",
 			requirements = {
@@ -731,11 +731,11 @@ PLUGIN:Register("beanstalk", {
 			categoryOnly = false,
 		},
 		{
-			id = "v3/optics/shortdot/stock",
+			id = "v3/optics/attachment_gee36/stock",
 			branch = "optics",
 			name = "PO4x34 stock increase",
 			kind = "delivery",
-			requires = {"v3/optics/pso1"},
+			requires = {"v3/optics/attachment_ps01"},
 			briefing = "The PO4x34 reserve needs these supplies. This is the allowance for an optic already available to you. I have kept it separate from the ZF 3x arrangement because my earlier notes were beginning to read like two conversations at once.",
 			completion = "PO4x34 stock capacity is increased. One conversation successfully concluded.",
 			requirements = {
@@ -743,10 +743,10 @@ PLUGIN:Register("beanstalk", {
 				{pool = "town_expansion_a93997bc4506", quantity = 1, mode = "any"},
 			},
 			stock = {
-				items = {"gamma_optic_po4x34"},
+				items = {"attachment_wpn_addon_scope_po4x34"},
 				bonus = 1,
 			},
-			intermissionFor = "v3/optics/shortdot",
+			intermissionFor = "v3/optics/attachment_gee36",
 			branchIndex = 3,
 			branchLength = 5,
 			acquisitionMaps = {"rp_marsh_cs", "rp_garbage_cotz", "rp_waystation"},
@@ -754,11 +754,11 @@ PLUGIN:Register("beanstalk", {
 			categoryOnly = false,
 		},
 		{
-			id = "v3/optics/shortdot",
+			id = "v3/optics/attachment_gee36",
 			branch = "optics",
 			name = "ZF 3x",
 			kind = "delivery",
-			requires = {"v3/optics/pso1", "v3/optics/shortdot/stock"},
+			requires = {"v3/optics/attachment_ps01", "v3/optics/attachment_gee36/stock"},
 			briefing = "The ZF 3x is the next optic on offer through a research delivery. Bring what's listed here. You can tell me how you chose it afterwards, if you wish; an equipment preference needn't be defended before it becomes a purchase.",
 			completion = "The ZF 3x can be purchased here now. The delivery is settled, so the preference can remain yours.",
 			requirements = {
@@ -782,11 +782,11 @@ PLUGIN:Register("beanstalk", {
 			categoryOnly = false,
 		},
 		{
-			id = "v3/optics/acog/stock",
+			id = "v3/optics/attachment_acog/stock",
 			branch = "optics",
 			name = "ZF 3x stock increase",
 			kind = "delivery",
-			requires = {"v3/optics/shortdot"},
+			requires = {"v3/optics/attachment_gee36"},
 			briefing = "This smaller order increases the ZF 3x reserve. It does not put another optic into current stock immediately. I prefer mentioning the dull limitation here to discovering it during somebody's otherwise carefully prepared departure.",
 			completion = "ZF 3x stock allowance increased. Current availability still depends on the shelf.",
 			requirements = {
@@ -795,10 +795,10 @@ PLUGIN:Register("beanstalk", {
 				{pool = "town_expansion_42f95bf26576", quantity = 1, mode = "any"},
 			},
 			stock = {
-				items = {"gamma_optic_zf3x"},
+				items = {"attachment_gee36"},
 				bonus = 1,
 			},
-			intermissionFor = "v3/optics/acog",
+			intermissionFor = "v3/optics/attachment_acog",
 			branchIndex = 4,
 			branchLength = 5,
 			acquisitionMaps = {
@@ -811,11 +811,11 @@ PLUGIN:Register("beanstalk", {
 			categoryOnly = false,
 		},
 		{
-			id = "v3/optics/acog",
+			id = "v3/optics/attachment_acog",
 			branch = "optics",
 			name = "SpecterDR Sight",
 			kind = "delivery",
-			requires = {"v3/optics/shortdot", "v3/optics/acog/stock"},
+			requires = {"v3/optics/attachment_gee36", "v3/optics/attachment_acog/stock"},
 			briefing = "For the SpecterDR, I need the complete research request. Take a moment to check every entry. I have been known to follow an interesting object away from a nearly finished task, so I won't criticise the extra minute you spend being thorough.",
 			completion = "SpecterDR purchase access is ready. Every entry is received; I can stop hovering over the request.",
 			requirements = {
@@ -850,11 +850,11 @@ PLUGIN:Register("beanstalk", {
 			categoryOnly = false,
 		},
 		{
-			id = "v3/optics/nightforce/stock",
+			id = "v3/optics/attachment_leupold/stock",
 			branch = "optics",
 			name = "SpecterDR Sight stock increase",
 			kind = "delivery",
-			requires = {"v3/optics/acog"},
+			requires = {"v3/optics/attachment_acog"},
 			briefing = "The SpecterDR reserve comes before the Mark 8 purchase arrangement. These research supplies increase your allowance for the optic already unlocked. There's no need to bring an extra sample merely because I looked interested.",
 			completion = "Your SpecterDR reserve capacity has increased. Exactly the delivery we agreed, thank you.",
 			requirements = {
@@ -864,10 +864,10 @@ PLUGIN:Register("beanstalk", {
 				{pool = "town_expansion_daac7c31b7d8", quantity = 1, mode = "any"},
 			},
 			stock = {
-				items = {"gamma_optic_specter"},
+				items = {"attachment_specter"},
 				bonus = 1,
 			},
-			intermissionFor = "v3/optics/nightforce",
+			intermissionFor = "v3/optics/attachment_leupold",
 			branchIndex = 5,
 			branchLength = 5,
 			acquisitionMaps = {
@@ -880,11 +880,11 @@ PLUGIN:Register("beanstalk", {
 			categoryOnly = false,
 		},
 		{
-			id = "v3/optics/nightforce",
+			id = "v3/optics/attachment_leupold",
 			branch = "optics",
 			name = "Leupold Mark 8",
 			kind = "delivery",
-			requires = {"v3/optics/acog", "v3/optics/nightforce/stock"},
+			requires = {"v3/optics/attachment_acog", "v3/optics/attachment_leupold/stock"},
 			briefing = "The Mark 8 is the final optic arrangement here. Bring the research materials on this list. I'd like to finish the practical terms plainly, then leave room for your account of the journey instead of turning the return into another explanation of mine.",
 			completion = "The Mark 8 purchase route is open. That's the optics line completed. Please, take your time putting the pack down.",
 			requirements = {

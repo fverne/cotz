@@ -1,7 +1,7 @@
 AddCSLuaFile()
-AddCSLuaFile("cotz_gamma/magazine.lua")
+AddCSLuaFile("cotz_weapons/firearm.lua")
 
-include("cotz_gamma/magazine.lua")(SWEP, {
+include("cotz_weapons/firearm.lua")(SWEP, {
 	slug = "saiga12s_isg",
 	name = "KS-12",
 	author = table.concat({
@@ -22,16 +22,16 @@ include("cotz_gamma/magazine.lua")(SWEP, {
 		NormalHoldType = "ar2",
 		RunHoldType = "passive",
 		SpeedDec = 20,
-		Damage = 45,
+		Damage = 42,
 		Shots = 9,
-		ClumpSpread = 0.014,
+		ClumpSpread = 0.035,
 		FireDelay = 0.15,
 		Recoil = 3,
-		HipSpread = 0.08,
-		AimSpread = 0.005,
+		HipSpread = 0.07,
+		AimSpread = 0.025,
 		VelocitySensitivity = 0.5,
-		MaxSpreadInc = 0.1,
-		SpreadPerShot = 0.06,
+		MaxSpreadInc = 0.4,
+		SpreadPerShot = 0.007,
 		SpreadCooldown = 0.2,
 		DurabilityDamage = 0.005,
 		WearDamage = 0.05,

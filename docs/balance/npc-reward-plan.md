@@ -621,7 +621,7 @@ Generated from the current source. All base items and active barter outputs are 
 
 ### Hoarder (`raritynpc`)
 
-**Base sales:** `500magnum`, `50ae`, `57x28`, `93x64`, `127x55`, `145x114`, `700nitro`, `338lapua`, `12gaugemg`, `12gaugedt`
+**Base sales:** `500magnum`, `50ae`, `57x28`, `93x64`, `127x55`, `127x99`, `700nitro`, `338lapua`, `12gaugemg`, `12gaugedt`
 
 **Explicit buy-only entries:** None declared.
 

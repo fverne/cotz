@@ -318,6 +318,7 @@ return {
 	["models/cotz/gamma/attachments/gamma_kemper_kemper_ced14aac9f.mdl"] = Vector(),
 	["models/cotz/gamma/attachments/gamma_kemper_kemper_f00152423a.mdl"] = Vector(),
 	["models/cotz/gamma/attachments/gamma_kemper_kemper_fa99c89ccd.mdl"] = Vector(),
+	["models/cotz/gamma/attachments/gamma_kp_sr2_kp_sr2_610c5360fd.mdl"] = Vector(),
 	["models/cotz/gamma/attachments/gamma_lco1_lco1_d8dd402ee2.mdl"] = Vector(),
 	["models/cotz/gamma/attachments/gamma_leupold_leupold_077029f540.mdl"] = Vector(),
 	["models/cotz/gamma/attachments/gamma_leupold_leupold_10d406df87.mdl"] = Vector(),

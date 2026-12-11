@@ -148,6 +148,12 @@ if SERVER then
 	--     end
 	-- end
 
+	function PLUGIN:CanPlayerUseCharacter(client, character)
+		if self.BlowoutVars.BlowoutStarted then
+			return false, "You cannot load a character while a blowout is ongoing."
+		end
+	end
+
 	function PLUGIN:PlayerSpawn(client)
 		if not client:GetCharacter() then
 			return

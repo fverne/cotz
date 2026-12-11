@@ -1,10 +1,10 @@
 AddCSLuaFile()
-AddCSLuaFile("cotz_zona/magazine.lua")
+AddCSLuaFile("cotz_weapons/firearm.lua")
 
-include("cotz_zona/magazine.lua")(SWEP, {
+include("cotz_weapons/firearm.lua")(SWEP, {
 	slug = "m82a2",
 	pack = "zona",
-	category = "ZONA Weapons (.338 Lapua)",
+	category = "ZONA Weapons (12.7x99mm)",
 	name = "Barrett M82A2",
 	author = table.concat({
 		"v1.33 M.H.P. [Hands pack] Wrist Arm Overhaul",
@@ -18,13 +18,13 @@ include("cotz_zona/magazine.lua")(SWEP, {
 		NormalHoldType = "ar2",
 		RunHoldType = "passive",
 		SpeedDec = 35,
-		Damage = 450,
+		Damage = 1750,
 		Shots = 1,
 		FireDelay = 0.6,
 		Recoil = 4.8,
-		HipSpread = 0.05,
+		HipSpread = 0.04,
 		AimSpread = 0.005,
-		VelocitySensitivity = 10,
+		VelocitySensitivity = 30,
 		MaxSpreadInc = 0.4,
 		SpreadPerShot = 0.007,
 		SpreadCooldown = 0.2,
@@ -35,9 +35,9 @@ include("cotz_zona/magazine.lua")(SWEP, {
 		ClipSize = 10,
 		DefaultClip = 0,
 		Automatic = false,
-		Ammo = ".338 Lapua",
+		Ammo = "12.7x99MM",
 	},
-	fireModes = {"bolt"},
+	fireModes = {"semi"},
 	fov = 73.5,
 	muzzleEffect = "muzzleflash_ak74",
 	shell = "mainshell",

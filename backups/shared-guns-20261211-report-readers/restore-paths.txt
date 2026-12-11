@@ -1,0 +1,2 @@
+docs/npc-overhaul/tools/ammo_progression.py
+tests/human_weaponprops_spec.lua

@@ -2,8 +2,7 @@ name: Weekly production release
 
 on:
   schedule:
-    - cron: '58 5 * * 5'
-      timezone: Europe/Copenhagen
+    - cron: '58 4 * * 5'
   workflow_dispatch:
 
 permissions:

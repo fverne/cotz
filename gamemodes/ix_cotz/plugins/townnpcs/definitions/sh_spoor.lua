@@ -75,7 +75,7 @@ PLUGIN:Register("spoor", {
 			step = "v3/slow-rifles/sako85nato",
 			terms = {nil, 1, "SELLONLY", 1, 48, 1},
 		},
-		obrez = {
+		zona_obrez = {
 			step = "v3/slow-rifles/obrez",
 			terms = {nil, 1, "SELLONLY", 1, 48, 1},
 		},
@@ -278,7 +278,7 @@ PLUGIN:Register("spoor", {
 				{pool = "town_expansion_46860f28a864", quantity = 1, mode = "any"},
 			},
 			stock = {
-				items = {"obrez"},
+				items = {"zona_obrez"},
 				bonus = 1,
 			},
 			intermissionFor = "v3/slow-rifles/w9422357",

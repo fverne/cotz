@@ -18,6 +18,16 @@ ITEM.DropOnDeath = false
 ITEM.canAttach = false
 ITEM.canRepair = false
 
+ITEM.exRender = true
+ITEM.width = 1
+ITEM.height = 1
+ITEM.iconCam = {
+	pos = Vector(39.88, -20.28, 194.93),
+	ang = Angle(77.21, 149.79, 0),
+	fov = 2.72
+}
+
+
 function ITEM:CanTransfer(oldInventory, inventory)
 	local character = SERVER and ix.char.loaded[self:GetData("fieldOwner")]
 		or CLIENT and LocalPlayer():GetCharacter()

@@ -25,6 +25,7 @@ end
 ix.util.PlayerActionInterrupt = function(client) client:SetNetVar("IsPoaching", false) end
 ix.util.GetMutantMeatWeight = function(_, tier) return tier + 1 end
 local pluginPath = "gamemodes/ix_cotz/plugins/mutantpoaching/"
+include = function(path) return dofile("lua/" .. path) end
 dofile("gamemodes/ix_cotz/schema/libs/sh_weapontables.lua")
 dofile(pluginPath .. "sh_sharpness.lua")
 dofile(pluginPath .. "sv_plugin.lua")
@@ -237,7 +238,8 @@ check(sharpen.OnRun(stone, {1}) == false and ix.poaching.GetSharpness(knife) == 
 check(stone:GetData("quantity") == 2, "fine stone also retains two remaining uses")
 for index = 1, 8 do
 	ITEM = {}
-	dofile("gamemodes/ix_cotz/schema/items/miscweapons/sh_knife" .. index .. ".lua")
+	local prefix = index <= 4 and "" or "gamma_"
+	dofile("gamemodes/ix_cotz/schema/items/miscweapons/sh_" .. prefix .. "knife" .. index .. ".lua")
 	check(ITEM.canRepair == false, "knife is excluded from NPC repair")
 end
 CLIENT = true

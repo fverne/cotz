@@ -7,7 +7,7 @@ ITEM.model = "models/cotz/gamma/world/w_oc33.mdl"
 
 ITEM.price = 8500
 ITEM.width = 2
-ITEM.height = 1
+ITEM.height = 2
 ITEM.unloadedweight = 1.15
 ITEM.bulletweight = 0.010666667
 

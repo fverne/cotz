@@ -22,6 +22,32 @@ ITEM.canAttach = true
 ITEM.unloadedweight = 0
 
 local ATTACHMENT_PROFILES = include("cotz/weapon_attachment_profiles.lua")
+local WEAPON_FINISHES = include("cotz/weapon_finishes.lua")
+
+function ITEM:GetFinishAppearance()
+	local finishes = WEAPON_FINISHES and WEAPON_FINISHES[self.uniqueID]
+	local finish = finishes and finishes[self:GetData("cotzFinish")]
+	if finish and finish.class == self.class then return finish end
+end
+
+function ITEM:GetSkin()
+	local finish = self:GetFinishAppearance()
+
+	return finish and finish.world or self.skin or 0
+end
+
+local function applyFinish(item, weapon)
+	if not weapon.SetCotzFinishView then return end
+
+	local finish = item:GetFinishAppearance()
+	if not finish then return end
+
+	if finish.view then weapon:SetCotzFinishView(finish.view + 1) end
+	if finish.world then
+		weapon:SetCotzFinishWorld(finish.world + 1)
+		weapon:SetSkin(finish.world)
+	end
+end
 
 function ITEM:OnRegistered()
 	local profile = ATTACHMENT_PROFILES.GetForModel(self.class, self.model)
@@ -429,6 +455,7 @@ function ITEM:Equip(client)
 	local weapon = client:Give(self.class, !self.isGrenade)
 
 	if (IsValid(weapon)) then
+		applyFinish(self, weapon)
 		self:PrepareStoredAmmo(client, weapon)
 		local ammoType = weapon:GetPrimaryAmmoType()
 
@@ -591,6 +618,7 @@ function ITEM:OnLoadout()
 		local weapon = client:Give(self.class)
 
 		if (IsValid(weapon)) then
+			applyFinish(self, weapon)
 			client:RemoveAmmo(weapon:Clip1(), weapon:GetPrimaryAmmoType())
 			client.carryWeapons[self.weaponCategory] = weapon
 

@@ -302,6 +302,18 @@ Test("specialized storage rejects other item families and inventory-bearing bags
 	assert(not PLUGIN:ContainerAccepts(record, "weapon", item))
 	item.isWeapon = true
 	assert(PLUGIN:ContainerAccepts(record, "weapon", item))
+	item.isAmmo, item.isWeapon = nil, nil
+	item.base = "base_attachments"
+	assert(PLUGIN:ContainerAccepts(record, "weapon", item))
+	item.base = "base_weaponsalvage"
+	item.isWeaponServiceItem = true
+	assert(PLUGIN:ContainerAccepts(record, "weapon", item))
+	item.base = "base_weaponcomponents"
+	assert(PLUGIN:ContainerAccepts(record, "weapon", item))
+	assert(not PLUGIN:ContainerAccepts(record, "ammo", item))
+	item.isBag = true
+	assert(not PLUGIN:ContainerAccepts(record, "weapon", item))
+	item.isBag = nil
 	assert(not PLUGIN:ContainerAccepts(record, "medical", item))
 	item.base = "base_aid"
 	assert(PLUGIN:ContainerAccepts(record, "medical", item))

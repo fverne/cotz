@@ -1,6 +1,6 @@
-ITEM.name = "Accurate Reloading .700 Nitro Express Receiver"
-ITEM.description = "A replacement receiver prepared for the Accurate Reloading .700 Nitro Express."
-ITEM.longdesc = "The action housing and its fitted mechanism are matched to the Accurate Reloading .700 Nitro Express. A technician fits this receiver together with a matching barrel to rebuild the weapon."
+ITEM.name = "TOZ-34 (decorated) (.700 Nitro Express) Receiver"
+ITEM.description = "A replacement receiver prepared for the TOZ-34 (decorated) (.700 Nitro Express)."
+ITEM.longdesc = "The action housing and its fitted mechanism are matched to the TOZ-34 (decorated) (.700 Nitro Express). A technician fits this receiver together with a matching barrel to rebuild the weapon."
 
 ITEM.model = "models/illusion/eftcontainers/weaponparts.mdl"
 

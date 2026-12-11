@@ -14,3 +14,5 @@ loading constraints, and active equivalents. Keep new backups here rather than i
 
 The four replaced knife definitions are in [items/knives](items/knives/), with their NMRiH SWEPs in
 [weapons/knives](weapons/knives/). The active `knife1` through `knife4` IDs now use GAMMA knives.
+
+The `placeholder_zona_*.lua` files in [items/newweapons](items/newweapons/) record four deferred weapon ports.

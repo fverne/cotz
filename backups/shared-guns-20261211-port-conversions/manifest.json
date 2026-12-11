@@ -1,0 +1,10 @@
+{
+ "checkout": "/home/fverne/.steam/steam/steamapps/common/GarrysMod/garrysmod/addons/cotz",
+ "edited": [
+  "gamemodes/ix_cotz/schema/items/newweapons/sh_zona_ak74u_m1_isg.lua",
+  "gamemodes/ix_cotz/schema/items/newweapons/sh_zona_eft_mp7.lua",
+  "lua/weapons/cw_cotz_zona_ak74u_m1_isg/shared.lua",
+  "lua/weapons/cw_cotz_zona_eft_mp7/shared.lua"
+ ],
+ "removed": []
+}

@@ -7,7 +7,7 @@ ITEM.class = "cw_skorpion"
 ITEM.weaponCategory = "primary"
 ITEM.price = 6200
 ITEM.width = 3
-ITEM.height = 1
+ITEM.height = 2
 
 ITEM.bulletweight = 0.010666667
 ITEM.unloadedweight = 1.30
@@ -20,7 +20,7 @@ function ITEM:GetWeight()
 end
 
 ITEM.iconCam = {
-	pos = Vector(5.01607, -242.92094, 1.84332),
+	pos = Vector(5.01608, -242.92094, 1.84331),
 	ang = Angle(0, 90, 0),
 	fov = 4.052,
 }

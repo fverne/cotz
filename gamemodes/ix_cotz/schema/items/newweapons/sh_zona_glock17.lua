@@ -22,7 +22,7 @@ ITEM.anomalyInventoryAttachments = true
 ITEM.iconCam = {
 	pos = Vector(1.04651, -204.8639, -0.48466),
 	ang = Angle(0, 90, 0),
-	fov = 3.080,
+	fov = 3.294,
 }
 
 ITEM.pacData = {

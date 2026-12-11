@@ -7,7 +7,7 @@ ITEM.model = "models/cotz/zona/kedr/w_kedr.mdl"
 
 ITEM.price = 6300
 ITEM.width = 3
-ITEM.height = 1
+ITEM.height = 2
 ITEM.unloadedweight = 1.6
 ITEM.bulletweight = 0.01
 

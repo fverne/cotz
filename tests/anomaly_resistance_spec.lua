@@ -41,6 +41,7 @@ ix = {
 	config = {Add = function() end, Get = function(_, default) return default end},
 	temp = {Corpses = {}},
 }
+include = function(path) return dofile("lua/" .. path) end
 dofile("gamemodes/ix_cotz/schema/libs/sh_weapontables.lua")
 ix.armortables.upgrades.broad = {ar = 0.05, far = 2}
 ix.armortables.attachments.broad = {ar = 0.2, far = 50}

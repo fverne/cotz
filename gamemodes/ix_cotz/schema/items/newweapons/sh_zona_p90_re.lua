@@ -20,9 +20,9 @@ ITEM.validAttachments = {}
 ITEM.anomalyInventoryAttachments = true
 
 ITEM.iconCam = {
-	pos = Vector(-0.69446, -204.72077, 1.73389),
+	pos = Vector(-0.97833, -204.42943, 2.15767),
 	ang = Angle(0, 90, 0),
-	fov = 5.549,
+	fov = 6.596,
 }
 
 ITEM.pacData = {
@@ -37,7 +37,7 @@ ITEM.pacData = {
 						["Angles"] = Angle(6.327, -179.251, -178.795),
 						["Model"] = "models/cotz/zona/p90_re/w_p90_re.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(3.951, -4.455, -3.227),
+						["Position"] = Vector(3.626, -4.742, -2.831),
 						["UniqueID"] = "4665487069",
 						["Bone"] = "spine 2",
 						["Name"] = "p90_re",

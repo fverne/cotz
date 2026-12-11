@@ -6,7 +6,7 @@ ITEM.category = "ZONA Weapons (12.7x55mm)"
 ITEM.model = "models/cotz/zona/eft_rsh12/w_eft_rsh12.mdl"
 
 ITEM.price = 19000
-ITEM.width = 3
+ITEM.width = 2
 ITEM.height = 1
 ITEM.unloadedweight = 2.2
 ITEM.bulletweight = 0.075

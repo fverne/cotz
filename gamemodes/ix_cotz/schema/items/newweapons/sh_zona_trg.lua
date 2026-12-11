@@ -7,7 +7,7 @@ ITEM.model = "models/cotz/zona/trg/w_trg.mdl"
 
 ITEM.price = 65000
 ITEM.width = 6
-ITEM.height = 2
+ITEM.height = 1
 ITEM.unloadedweight = 4.68
 ITEM.bulletweight = 0.044
 
@@ -20,9 +20,9 @@ ITEM.validAttachments = {}
 ITEM.anomalyInventoryAttachments = true
 
 ITEM.iconCam = {
-	pos = Vector(15.4762, -205.59798, 1.78756),
+	pos = Vector(15.47625, -205.59798, 1.78756),
 	ang = Angle(0, 90, 0),
-	fov = 14.296,
+	fov = 15.120,
 }
 
 ITEM.pacData = {

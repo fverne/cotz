@@ -1,7 +1,7 @@
 AddCSLuaFile()
-AddCSLuaFile("cotz_gamma/magazine.lua")
+AddCSLuaFile("cotz_weapons/firearm.lua")
 
-include("cotz_gamma/magazine.lua")(SWEP, {
+include("cotz_weapons/firearm.lua")(SWEP, {
 	slug = "p90gamma",
 	name = "FN P90 (P90GAMMA)",
 	author = table.concat({
@@ -48,8 +48,8 @@ include("cotz_gamma/magazine.lua")(SWEP, {
 	holdPos = Vector(0.059, 3.833, -0.65573),
 	holdAng = Angle(-10, 0, 180),
 	ironsBodygroup = 1,
-	attachScale = 1.4538,
-	attachShift = Vector(0.1881, -0.313, 0.2698),
+	attachScale = 1.2268,
+	attachShift = Vector(0.1587, -0.2641, 0.2277),
 	attachAngle = Angle(0, 0, 0),
 	hipRoll = -12.12573,
 	hipPivot = Vector(17.62939, -1.87622, -3.98095),

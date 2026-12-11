@@ -36,8 +36,8 @@ ix.npctemplates.templates["unisgnpc"] = {
 		["mp5k"] = {nil, 1, SELLANDBUY, 1, 48, 1},
 		["pp2000"] = {nil, 1, SELLANDBUY, 1, 48, 1},
 
-		["stoegerdd"] = {nil, 1, SELLANDBUY, 1, 48, 1},
-		["stoegerddshort"] = {nil, 1, SELLANDBUY, 1, 48, 1},
+		["mp43_long"] = {nil, 1, SELLANDBUY, 1, 48, 1},
+		["mp43"] = {nil, 1, SELLANDBUY, 1, 48, 1},
 		["m3supershort"] = {nil, 1, SELLANDBUY, 1, 48, 1},
 
 		["m9a3"] = {nil, 1, SELLANDBUY, 1, 48, 1},

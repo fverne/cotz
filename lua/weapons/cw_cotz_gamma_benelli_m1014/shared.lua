@@ -1,7 +1,7 @@
 AddCSLuaFile()
-AddCSLuaFile("cotz_gamma/magazine.lua")
+AddCSLuaFile("cotz_weapons/firearm.lua")
 
-include("cotz_gamma/magazine.lua")(SWEP, {
+include("cotz_weapons/firearm.lua")(SWEP, {
 	slug = "benelli_m1014",
 	name = "M1014",
 	author = table.concat({
@@ -23,14 +23,14 @@ include("cotz_gamma/magazine.lua")(SWEP, {
 		SpeedDec = 10,
 		Damage = 42,
 		Shots = 9,
-		ClumpSpread = 0.025,
+		ClumpSpread = 0.035,
 		FireDelay = 0.1714286,
 		Recoil = 3.9,
-		HipSpread = 0.06,
-		AimSpread = 0.005,
-		VelocitySensitivity = 4,
-		MaxSpreadInc = 0.35,
-		SpreadPerShot = 0.18,
+		HipSpread = 0.07,
+		AimSpread = 0.025,
+		VelocitySensitivity = 0.5,
+		MaxSpreadInc = 0.4,
+		SpreadPerShot = 0.007,
 		SpreadCooldown = 0.2,
 		WearDamage = 0.33,
 		WearEffect = 0.005,

@@ -6,7 +6,7 @@ ITEM.category = "ZONA Weapons (7.92x33mm)"
 ITEM.model = "models/cotz/zona/g43/w_g43.mdl"
 
 ITEM.price = 19000
-ITEM.width = 6
+ITEM.width = 5
 ITEM.height = 1
 ITEM.unloadedweight = 4.33
 ITEM.bulletweight = 0.02467
@@ -22,7 +22,7 @@ ITEM.anomalyInventoryAttachments = true
 ITEM.iconCam = {
 	pos = Vector(14.64317, -205.11623, -4.09466),
 	ang = Angle(0, 90, 0),
-	fov = 12.361,
+	fov = 14.586,
 }
 
 ITEM.pacData = {

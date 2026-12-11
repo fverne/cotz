@@ -1,6 +1,6 @@
-ITEM.name = "G2 Contender (.500 Magnum) Receiver"
-ITEM.description = "A replacement receiver prepared for the G2 Contender (.500 Magnum)."
-ITEM.longdesc = "The action housing and its fitted mechanism are matched to the G2 Contender (.500 Magnum). A technician fits this receiver together with a matching barrel to rebuild the weapon."
+ITEM.name = "Baikal IZH 18 (23x75mm) Receiver"
+ITEM.description = "A replacement receiver prepared for the Baikal IZH 18 (23x75mm)."
+ITEM.longdesc = "The action housing and its fitted mechanism are matched to the Baikal IZH 18 (23x75mm). A technician fits this receiver together with a matching barrel to rebuild the weapon."
 
 ITEM.model = "models/illusion/eftcontainers/weaponparts.mdl"
 

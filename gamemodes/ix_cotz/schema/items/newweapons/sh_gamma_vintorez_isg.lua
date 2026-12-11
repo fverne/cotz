@@ -6,8 +6,8 @@ ITEM.category = "GAMMA Weapons (9x39mm)"
 ITEM.model = "models/cotz/gamma/world/w_vintorez_isg.mdl"
 
 ITEM.price = 45000
-ITEM.width = 5
-ITEM.height = 1
+ITEM.width = 3
+ITEM.height = 2
 ITEM.unloadedweight = 3.100
 ITEM.bulletweight = 0.026428571
 
@@ -20,9 +20,9 @@ ITEM.validAttachments = {}
 ITEM.anomalyInventoryAttachments = true
 
 ITEM.iconCam = {
-	pos = Vector(4.44955, -223.83122, 1.57083),
+	pos = Vector(5.83988, -294.53613, 2.06703),
 	ang = Angle(0, 90, 0),
-	fov = 7.705,
+	fov = 7.698,
 }
 
 ITEM.pacData = {
@@ -37,7 +37,7 @@ ITEM.pacData = {
 						["Angles"] = Angle(6.329, -179.248, -178.796),
 						["Model"] = "models/cotz/gamma/world/w_vintorez_isg.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(9.076, -4.929, -2.811),
+						["Position"] = Vector(10.421, -5.159, -2.158),
 						["UniqueID"] = "4095277514",
 						["Bone"] = "spine 2",
 						["Name"] = "vintorez_isg",

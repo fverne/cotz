@@ -1,17 +1,18 @@
 ITEM.name = "McMillan Tac-50"
-ITEM.description = "McMillan Tac-50, chambered for .338 Lapua."
-ITEM.longdesc = "The McMillan Tac-50 is a renowned and highly effective sniper rifle known for its exceptional long-range precision and power. Manufactured by McMillan Firearms in the United States, this bolt-action sniper rifle is chambered in .50 BMG (Browning Machine Gun) caliber, making it capable of delivering remarkable accuracy and stopping power at extreme distances. It features a robust construction, with a durable fiberglass stock and a heavy, free-floating match-grade barrel that ensures consistent accuracy. The Tac-50 is widely used by military and law enforcement agencies worldwide and is favored for its ability to engage targets at distances exceeding 1,500 meters, making it an indispensable tool for long-range sniping missions. Rechambered in 12.7x55 by Zone techs for easier access to ammunition."
-ITEM.category = "ZONA Weapons (.338 Lapua)"
+ITEM.description = "McMillan Tac-50, chambered for 12.7x99mm."
+ITEM.longdesc = "The McMillan Tac-50 is a renowned and highly effective sniper rifle known for its exceptional long-range precision and power. Manufactured by McMillan Firearms in the United States, this bolt-action sniper rifle is chambered in .50 BMG (Browning Machine Gun) caliber, making it capable of delivering remarkable accuracy and stopping power at extreme distances. It features a robust construction, with a durable fiberglass stock and a heavy, free-floating match-grade barrel that ensures consistent accuracy. The Tac-50 is widely used by military and law enforcement agencies worldwide and is favored for its ability to engage targets at distances exceeding 1,500 meters, making it an indispensable tool for long-range sniping missions."
+ITEM.category = "ZONA Weapons (12.7x99mm)"
 
 ITEM.model = "models/cotz/zona/mctac50/w_mctac50.mdl"
 
 ITEM.price = 65000
 ITEM.width = 6
-ITEM.height = 2
+ITEM.height = 1
 ITEM.unloadedweight = 7
 ITEM.bulletweight = 0.022
 
 ITEM.class = "cw_cotz_zona_mctac50"
+ITEM.previousAmmo = ".338 Lapua"
 ITEM.weaponCategory = "primary"
 ITEM.noBusiness = true
 ITEM.canRepair = true
@@ -20,9 +21,9 @@ ITEM.validAttachments = {}
 ITEM.anomalyInventoryAttachments = true
 
 ITEM.iconCam = {
-	pos = Vector(14.38906, -205.34598, 2.11309),
+	pos = Vector(13.98324, -205.34598, 1.97982),
 	ang = Angle(0, 90, 0),
-	fov = 12.758,
+	fov = 16.626,
 }
 
 ITEM.pacData = {

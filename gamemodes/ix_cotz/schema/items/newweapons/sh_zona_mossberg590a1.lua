@@ -6,7 +6,7 @@ ITEM.category = "ZONA Weapons (12 Gauge)"
 ITEM.model = "models/cotz/zona/mossberg590a1/w_mossberg590a1.mdl"
 
 ITEM.price = 10200
-ITEM.width = 4
+ITEM.width = 6
 ITEM.height = 1
 ITEM.unloadedweight = 3
 ITEM.bulletweight = 0.045
@@ -20,9 +20,9 @@ ITEM.validAttachments = {}
 ITEM.anomalyInventoryAttachments = true
 
 ITEM.iconCam = {
-	pos = Vector(32.1809, -206.77504, -3.31287),
+	pos = Vector(32.1809, -206.77504, -4.22842),
 	ang = Angle(0, 90, 0),
-	fov = 11.775,
+	fov = 13.007,
 }
 
 ITEM.pacData = {

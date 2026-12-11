@@ -1,7 +1,7 @@
 AddCSLuaFile()
-AddCSLuaFile("cotz_zona/magazine.lua")
+AddCSLuaFile("cotz_weapons/firearm.lua")
 
-include("cotz_zona/magazine.lua")(SWEP, {
+include("cotz_weapons/firearm.lua")(SWEP, {
 	slug = "mp43_long",
 	pack = "zona",
 	category = "ZONA Weapons (12 Gauge)",
@@ -19,21 +19,21 @@ include("cotz_zona/magazine.lua")(SWEP, {
 		HoldType = "ar2",
 		NormalHoldType = "ar2",
 		RunHoldType = "passive",
-		SpeedDec = 0,
+		SpeedDec = 5,
 		Damage = 35,
 		Shots = 9,
-		FireDelay = 0.06,
-		Recoil = 4.7,
+		FireDelay = 0.08,
+		Recoil = 3,
 		HipSpread = 0.06,
 		AimSpread = 0.006,
-		VelocitySensitivity = 6,
-		MaxSpreadInc = 0.4,
-		SpreadPerShot = 0.3,
+		VelocitySensitivity = 3,
+		MaxSpreadInc = 0.035,
+		SpreadPerShot = 0.2,
 		SpreadCooldown = 0.2,
 		WearDamage = 0.33,
 		WearEffect = 0.005,
 		Chamberable = false,
-		ClumpSpread = 0.0425,
+		ClumpSpread = 0.01,
 	},
 	primary = {
 		ClipSize = 2,
@@ -41,7 +41,7 @@ include("cotz_zona/magazine.lua")(SWEP, {
 		Automatic = false,
 		Ammo = "12 Gauge",
 	},
-	fireModes = {"break"},
+	fireModes = {"break", "2burst"},
 	fov = 73.5,
 	muzzleEffect = "muzzleflash_ak74",
 	shell = "mainshell",

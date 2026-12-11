@@ -1,7 +1,7 @@
 AddCSLuaFile()
-AddCSLuaFile("cotz_gamma/magazine.lua")
+AddCSLuaFile("cotz_weapons/firearm.lua")
 
-include("cotz_gamma/magazine.lua")(SWEP, {
+include("cotz_weapons/firearm.lua")(SWEP, {
 	slug = "ash12",
 	name = "ShAK-12",
 	author = table.concat({
@@ -21,11 +21,11 @@ include("cotz_gamma/magazine.lua")(SWEP, {
 		Shots = 1,
 		FireDelay = 0.12,
 		Recoil = 2.6,
-		HipSpread = 0.11,
-		AimSpread = 0.005,
-		VelocitySensitivity = 3,
+		HipSpread = 0.17,
+		AimSpread = 0.0015,
+		VelocitySensitivity = 1.6,
 		MaxSpreadInc = 0.1,
-		SpreadPerShot = 0.007,
+		SpreadPerShot = 0.01,
 		SpreadCooldown = 0.2,
 		DurabilityDamage = 0.005,
 		WearDamage = 0.05,

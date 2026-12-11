@@ -6,7 +6,7 @@ ITEM.category = "ZONA Weapons (23x75mm)"
 ITEM.model = "models/cotz/zona/ks23_vorkuta/w_ks23_vorkuta.mdl"
 
 ITEM.price = 8000
-ITEM.width = 4
+ITEM.width = 6
 ITEM.height = 1
 ITEM.unloadedweight = 3.9
 ITEM.bulletweight = 0.045
@@ -20,9 +20,9 @@ ITEM.validAttachments = {}
 ITEM.anomalyInventoryAttachments = true
 
 ITEM.iconCam = {
-	pos = Vector(2.82425, -207.64795, -4.30221),
+	pos = Vector(2.82425, -207.64795, -4.84069),
 	ang = Angle(0, 90, 0),
-	fov = 8.865,
+	fov = 11.196,
 }
 
 ITEM.pacData = {

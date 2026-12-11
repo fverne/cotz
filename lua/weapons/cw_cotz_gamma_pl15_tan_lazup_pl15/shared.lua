@@ -1,7 +1,7 @@
 AddCSLuaFile()
-AddCSLuaFile("cotz_gamma/magazine.lua")
+AddCSLuaFile("cotz_weapons/firearm.lua")
 
-include("cotz_gamma/magazine.lua")(SWEP, {
+include("cotz_weapons/firearm.lua")(SWEP, {
 	slug = "pl15_tan_lazup_pl15",
 	name = "Lebedev PL-15 9x19 pistol (Laser)",
 	author = table.concat({
@@ -23,9 +23,9 @@ include("cotz_gamma/magazine.lua")(SWEP, {
 		Shots = 1,
 		FireDelay = 0.08,
 		Recoil = 1.2,
-		HipSpread = 0.05,
-		AimSpread = 0.02,
-		VelocitySensitivity = 2,
+		HipSpread = 0.06,
+		AimSpread = 0.025,
+		VelocitySensitivity = 3,
 		MaxSpreadInc = 0.075,
 		SpreadPerShot = 0.02,
 		SpreadCooldown = 0.2,

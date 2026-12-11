@@ -188,6 +188,7 @@ check(equipment[#equipment].items[1].item == "rifle", "earned equipment can appe
 check(#equipment[#equipment].items == 2 and equipment[#equipment].items[2].data.quantity == 15,
 	"equipment choice contains one weapon and its visible budget remainder")
 ix.item.list.c96 = {name = "C96", price = 60, isWeapon = true}
+ix.taskRewards.settings.weaponRewardPlaceholders.c96 = true
 ix.progression.definitions.gunGate.vendorUnlocks[1].args[1] = "c96"
 check(ix.progression.CanBuyItem(owner, "'Old Timer'", "c96"), "placeholder purchase access still works")
 for _, choice in ipairs(ix.taskRewards.BuildChoices(owner, "'Old Timer'", 75, "gear")) do
@@ -195,6 +196,7 @@ for _, choice in ipairs(ix.taskRewards.BuildChoices(owner, "'Old Timer'", 75, "g
 end
 ix.progression.definitions.gunGate = nil
 ix.item.list.c96 = nil
+ix.taskRewards.settings.weaponRewardPlaceholders.c96 = nil
 
 for _, poolFile in ipairs({"task_rewards_weapons", "reward_generic_valuable"}) do
 	dofile("gamemodes/ix_cotz/plugins/randomitem/pools/" .. poolFile .. ".lua")

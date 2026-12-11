@@ -118,7 +118,8 @@ end
 
 function SWEP:ApplyCotzSightView(attachment)
 	if not CLIENT or not self.cotzAttachmentDefinitions then return end
-	if not attachment.isCotzGammaOptic and not table.HasValue(PROFILES.sights, attachment.name) then return end
+	if not attachment.isCotzGammaOptic
+		and not table.HasValue(PROFILES.sights, attachment.cotzSource or attachment.name) then return end
 
 	local native = self.AnomalyAttachmentOrder and table.HasValue(self.AnomalyAttachmentOrder, attachment.name)
 	if native then return end
@@ -221,7 +222,23 @@ local function addMountedModels(weapon, mounts)
 			local definition = weapon:GetCotzAttachment(CustomizableWeaponry:findAttachment(mount.id))
 			if definition then
 				addMountedModel(weapon, kind, mount, definition)
+				if mount.id ~= mount.sourceID then
+					weapon.AttachmentModelsVM[mount.sourceID] = nil
+				end
 			end
+		end
+	end
+end
+
+local function addEmbeddedOptics(weapon, class)
+	for legacy, id in SortedPairs(PROFILES.GetEmbeddedOptics(class, weapon.ViewModel) or {}) do
+		local model = weapon.AttachmentModelsVM[legacy]
+		local attachment = weapon:GetCotzAttachment(CustomizableWeaponry:findAttachment(id))
+		if model and attachment and attachment.aimPos then
+			weapon.AttachmentModelsVM[id] = model
+			weapon.AttachmentModelsVM[legacy] = nil
+			weapon[attachment.aimPos[1]] = model.cotzAimPos
+			weapon[attachment.aimPos[2]] = model.cotzAimAng
 		end
 	end
 end
@@ -230,6 +247,15 @@ function SWEP:BuildCotzAttachmentModels(class)
 	if not PROFILES.GetForModel(class, self.ViewModel) then return end
 
 	addModels(self, PROFILES.GetSourceClass(class, self.ViewModel))
+	addEmbeddedOptics(self, class)
+	local suppressor = self.CotzEmbeddedSuppressor
+	if suppressor then
+		local id = PROFILES.ResolveAttachmentID(suppressor, class)
+		if id ~= suppressor and self.AttachmentModelsVM[suppressor] then
+			self.AttachmentModelsVM[id] = self.AttachmentModelsVM[suppressor]
+			self.AttachmentModelsVM[suppressor] = nil
+		end
+	end
 	local mounts = PROFILES.GetExtraMounts(class, self.ViewModel)
 	if mounts then addMountedModels(self, mounts) end
 end
@@ -238,10 +264,12 @@ local function setAdditionalSlot(weapon, mounts, header)
 	if not mounts then return end
 
 	local choices = {}
+	local previous = {}
 	for _, mount in ipairs(mounts) do
 		choices[#choices + 1] = mount.id
+		previous[mount.sourceID] = true
 	end
-	setSlot(weapon, function(id) return table.HasValue(choices, id) end, header, choices)
+	setSlot(weapon, function(id) return previous[id] or table.HasValue(choices, id) end, header, choices)
 end
 
 local function applyAnomalyAdapters(weapon, suppressors)
@@ -298,6 +326,8 @@ function SWEP:ApplyCotzAttachmentProfile()
 	local suppressors = PROFILES.GetSuppressors(class, self.ViewModel)
 	local mounts = PROFILES.GetExtraMounts(class, self.ViewModel)
 	self.cotzAttachmentDefinitions = {}
+	local sourceClass = PROFILES.GetSourceClass(class, self.ViewModel)
+	local isPorted = string.StartWith(sourceClass, "cw_cotz_gamma_") or string.StartWith(sourceClass, "cw_cotz_zona_")
 	local choices = {}
 	for _, id in ipairs(PROFILES.GetSights(class, self.ViewModel)) do
 		local definition = CustomizableWeaponry:findAttachment(id)
@@ -313,6 +343,7 @@ function SWEP:ApplyCotzAttachmentProfile()
 	self.Attachments = table.Copy(self.Attachments)
 	setSlot(self, function(id)
 		return table.HasValue(choices, id)
+			or isPorted and CustomizableWeaponry.sights[id] ~= nil
 			or string.StartWith(id, "cw_anomaly_") and CustomizableWeaponry.sights[id] ~= nil
 	end, "Sight", choices)
 	-- Some legacy integrally suppressed variants use CW slots for their fixed muzzle models.
@@ -335,6 +366,13 @@ function SWEP:ApplyCotzAttachmentProfile()
 	end
 
 	if CLIENT then
+		if isPorted and self.BackupSights then
+			local backup = {}
+			for id, pose in SortedPairs(self.BackupSights) do
+				backup[PROFILES.ResolveAttachmentID(id, sourceClass)] = pose
+			end
+			self.BackupSights = backup
+		end
 		self:BuildCotzAttachmentModels(class)
 	end
 	if self.ApplyAnomalyAttachments then

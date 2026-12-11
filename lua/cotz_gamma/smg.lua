@@ -2,11 +2,14 @@ AddCSLuaFile("cotz_gamma/categories.lua")
 AddCSLuaFile("cotz_gamma/ammo.lua")
 AddCSLuaFile("cotz_gamma/model_setup.lua")
 AddCSLuaFile("cotz_gamma/ads_recoil.lua")
+AddCSLuaFile("cotz_gamma/hip_pose.lua")
 
 local weaponCategory = include("cotz_gamma/categories.lua")
 local applyAmmoVariants = include("cotz_gamma/ammo.lua")
 local applyModels = include("cotz_gamma/model_setup.lua")
 local applyAdsRecoil = include("cotz_gamma/ads_recoil.lua")
+-- Per-gun hip placement matching the ZONA viewmodels (cotz_assets work/2026-12-10-weapon-unification).
+local applyHipPose = include("cotz_gamma/hip_pose.lua")
 
 -- Sound levels (dB) of COTZ's other CW weapons, so GAMMA shots carry as far; suppressed shots carry less far.
 local FIRE_SOUND_LEVEL = 105
@@ -145,5 +148,7 @@ return function(weapon, config)
 				viewModel:SetPlaybackRate(aim and 0 or 1)
 			end
 		end
+
+		applyHipPose(weapon, config.slug)
 	end
 end

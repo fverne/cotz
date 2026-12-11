@@ -3,7 +3,7 @@ ITEM.description = "RPK-16 LMG converted to fire 5.56x45mm ammunition."
 ITEM.longdesc = "The conversion takes 5.56x45mm ammunition. Check the chambering before loading rounds intended for a standard RPK-16 LMG."
 ITEM.category = "GAMMA Weapons (5.56x45mm)"
 
-ITEM.model = "models/cotz/gamma/world/w_rpk74_16.mdl"
+ITEM.model = "models/cotz/zona/rpk74_16/w_rpk74_16.mdl"
 
 ITEM.price = 37500
 ITEM.width = 6
@@ -20,7 +20,7 @@ ITEM.validAttachments = {}
 ITEM.anomalyInventoryAttachments = true
 
 ITEM.iconCam = {
-	pos = Vector(5.64263, -204.37865, 0.39839),
+	pos = Vector(7.04042, -205.04432, -1.45558),
 	ang = Angle(0, 90, 0),
 	fov = 10.358,
 }
@@ -34,11 +34,11 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/w_rpk74_16.mdl",
+						["Angles"] = Angle(6.327, -179.251, -178.795),
+						["Model"] = "models/cotz/zona/rpk74_16/w_rpk74_16.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(10.425, -4.796, -3.576),
-						["UniqueID"] = "1049559542",
+						["Position"] = Vector(11.987, -4.094, -5.55),
+						["UniqueID"] = "5052765576",
 						["Bone"] = "spine 2",
 						["Name"] = "rpk74_16",
 					},
@@ -47,7 +47,7 @@ ITEM.pacData = {
 			["self"] = {
 				["AffectChildrenOnly"] = true,
 				["ClassName"] = "event",
-				["UniqueID"] = "1628663284",
+				["UniqueID"] = "1497759222",
 				["Event"] = "weapon_class",
 				["Invert"] = false,
 				["Name"] = "weapon class find simple\"@@1\"",
@@ -57,7 +57,7 @@ ITEM.pacData = {
 	},
 	["self"] = {
 		["ClassName"] = "group",
-		["UniqueID"] = "3481688508",
+		["UniqueID"] = "2271233940",
 	},
 },
 }

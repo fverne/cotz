@@ -1,9 +1,9 @@
 ITEM.name = "TOZ BM-16 Sawnoff"
 ITEM.description= "A sawn-off hunting shotgun. Fires 12 gauge."
 ITEM.longdesc = "This sawn-off double barrelled shotgun is a must-have in many rookies eyes.\nIt dispatches mutants and unarmored stalkers with ease, and is cheap to keep supplied with ammo."
-ITEM.model = "models/cotz/gamma/world/w_bm16.mdl"
+ITEM.model = "models/cotz/zona/bm16/w_bm16.mdl"
 ITEM.exRender = true
-ITEM.class = "cw_toz66short"
+ITEM.class = "cw_cotz_zona_bm16"
 ITEM.weaponCategory = "primary"
 ITEM.price = 4400
 ITEM.width = 3
@@ -20,9 +20,9 @@ function ITEM:GetWeight()
 end
 
 ITEM.iconCam = {
-	pos = Vector(6.14462, -179.96168, 0.43081),
+	pos = Vector(4.96534, -205.18165, 0.46878),
 	ang = Angle(0, 90, 0),
-	fov = 6.695,
+	fov = 5.924,
 }
 
 ITEM.pacData = {
@@ -34,11 +34,11 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(4.247, -179.51, -179.139),
-						["Model"] = "models/cotz/gamma/world/w_bm16.mdl",
+						["Angles"] = Angle(6.327, -179.251, -178.795),
+						["Model"] = "models/cotz/zona/bm16/w_bm16.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(10.929, -5.57, -3.495),
-						["UniqueID"] = "3551267258",
+						["Position"] = Vector(9.711, -3.946, -3.87),
+						["UniqueID"] = "4721004027",
 						["Bone"] = "spine 2",
 						["Name"] = "bm16",
 					},
@@ -47,17 +47,17 @@ ITEM.pacData = {
 			["self"] = {
 				["AffectChildrenOnly"] = true,
 				["ClassName"] = "event",
-				["UniqueID"] = "2762684716",
+				["UniqueID"] = "1837909381",
 				["Event"] = "weapon_class",
 				["Invert"] = false,
 				["Name"] = "weapon class find simple\"@@1\"",
-				["Arguments"] = "cw_toz66short@@0",
+				["Arguments"] = "cw_cotz_zona_bm16@@0",
 			},
 		},
 	},
 	["self"] = {
 		["ClassName"] = "group",
-		["UniqueID"] = "1034053782",
+		["UniqueID"] = "2738487271",
 	},
 },
 }

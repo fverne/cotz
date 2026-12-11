@@ -671,9 +671,8 @@ end
 
 function SWEP:createCustomVM(mdl)
 	self.CW_VM = self:createManagedCModel(mdl, RENDERGROUP_BOTH)
-	if self.CotzViewModelSkin then
-		self.CW_VM:SetSkin(self.CotzViewModelSkin)
-	end
+	local skin = self:GetCotzViewModelSkin()
+	if skin then self.CW_VM:SetSkin(skin) end
 	self.CW_VM:SetNoDraw(true)
 	self.CW_VM:SetupBones()
 
@@ -2055,9 +2054,8 @@ function SWEP:DrawWorldModel()
 
 			if IsValid(wm) then
 				wm:SetNoDraw(true)
-				if self.CotzWorldModelSkin then
-					wm:SetSkin(self.CotzWorldModelSkin)
-				end
+				local skin = self:GetCotzWorldModelSkin()
+				if skin then wm:SetSkin(skin) end
 				CustomizableWeaponry.cmodels:add(wm, self)
 				self.WMEnt = wm
 			end

@@ -6,7 +6,7 @@ ITEM.category = "ZONA Weapons (7.62x54mmR)"
 ITEM.model = "models/cotz/zona/svds/w_svds.mdl"
 
 ITEM.price = 44000
-ITEM.width = 6
+ITEM.width = 5
 ITEM.height = 1
 ITEM.unloadedweight = 4.4
 ITEM.bulletweight = 0.022
@@ -20,9 +20,9 @@ ITEM.validAttachments = {}
 ITEM.anomalyInventoryAttachments = true
 
 ITEM.iconCam = {
-	pos = Vector(16.74409, -204.87524, 1.15825),
+	pos = Vector(16.74409, -204.87524, 0.26595),
 	ang = Angle(0, 90, 0),
-	fov = 11.690,
+	fov = 11.603,
 }
 
 ITEM.pacData = {

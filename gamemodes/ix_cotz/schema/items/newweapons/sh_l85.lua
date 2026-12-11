@@ -3,7 +3,7 @@ ITEM.description= "A bullpup assault rifle. Fires 5.56x45mm."
 ITEM.longdesc = "The standard rifle for the British armed forces. This rifle was designed to be fitted with various attachments."
 ITEM.model = "models/cotz/gamma/world/w_l85.mdl"
 ITEM.exRender = true
-ITEM.class = "cw_l85"
+ITEM.class = "cw_cotz_gamma_l85_m2"
 ITEM.weaponCategory = "primary"
 ITEM.price = 24600
 ITEM.width = 4
@@ -51,7 +51,7 @@ ITEM.pacData = {
 				["Event"] = "weapon_class",
 				["Invert"] = false,
 				["Name"] = "weapon class find simple\"@@1\"",
-				["Arguments"] = "cw_l85@@0",
+				["Arguments"] = "cw_cotz_gamma_l85_m2@@0",
 			},
 		},
 	},
