@@ -116,20 +116,26 @@ aps.sendWeaponAnim = function(self, name)
 end
 aps:fireAnimFunc()
 assert(viewModel.sequence == "fire_aim")
+aps:suppressIdleSwayWhileAiming(viewModel)
+assert(viewModel.sequence == "fire_aim", "holding aim lets the shot animation finish")
 viewModel.cycle = 1
 aps:suppressIdleSwayWhileAiming(viewModel)
 assert(viewModel.sequence == "idle_aim" and viewModel.rate == 0, "holding aim returns to aimed idle")
 
+aps.dt.State = CW_IDLE
+viewModel.cycle = 0
+aps:suppressIdleSwayWhileAiming(viewModel)
+assert(viewModel.sequence == "idle" and viewModel.rate == 1, "releasing aim while idle lowers the viewmodel")
+
+aps.dt.State = CW_AIMING
 aps:fireAnimFunc()
 aps.dt.State = CW_IDLE
 viewModel.cycle = 0.5
 aps:suppressIdleSwayWhileAiming(viewModel)
-assert(viewModel.sequence == "fire_aim", "releasing aim lets the shot animation finish")
-viewModel.cycle = 1
-aps:suppressIdleSwayWhileAiming(viewModel)
-assert(viewModel.sequence == "idle" and viewModel.rate == 1, "releasing aim after a shot returns to hip idle")
+assert(viewModel.sequence == "idle" and viewModel.rate == 1, "releasing aim mid-shot returns to hip idle immediately")
 
 viewModel.sequence = aps.Animations.reload
+viewModel.cycle = 1
 aps:suppressIdleSwayWhileAiming(viewModel)
 assert(viewModel.sequence == aps.Animations.reload, "the reload retains its final pose at the hip")
 
@@ -141,9 +147,19 @@ sig:fireAnimFunc()
 assert(viewModel.sequence == sig.Animations.fire_aim_last)
 sig.Clip1 = function() return 0 end
 sig.dt.State = CW_IDLE
+viewModel.cycle = 0.5
 sig:suppressIdleSwayWhileAiming(viewModel)
 assert(viewModel.sequence == sig.Animations.idle_empty and viewModel.rate == 1,
-	"releasing aim after the last round returns to empty hip idle")
+	"releasing aim during the last shot returns to empty hip idle immediately")
+
+local benelli = load("cw_cotz_gamma_benelli_m1014")
+benelli.dt = {State = CW_IDLE}
+benelli.Clip1 = function() return 2 end
+benelli.sendWeaponAnim = aps.sendWeaponAnim
+benelli:fireAnimFunc()
+assert(viewModel.sequence == benelli.Animations.fire_aim, "the Benelli shares its hip and aimed shot clip")
+benelli:suppressIdleSwayWhileAiming(viewModel)
+assert(viewModel.sequence == benelli.Animations.fire, "the shared clip continues playing during hip fire")
 
 local adar = load("cw_cotz_zona_adar2_15")
 assert(adar.Primary.Ammo == "5.56x45MM" and adar.Primary.ClipSize == 30 and adar.FireModes[1] == "semi")

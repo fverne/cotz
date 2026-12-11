@@ -350,15 +350,19 @@ return function(weapon, config)
 		end
 
 		-- Aiming takes over from any finished sequence so the sights line up after draw, reload or hip fire.
-		-- Aimed shots can end in an aim pose, so they also need to hand over to hip idle when aim is released.
+		-- On release, switch out of aim-only clips immediately. Shared shot clips can play through at the hip.
 		function weapon:suppressIdleSwayWhileAiming(viewModel)
 			local current = viewModel:GetSequenceName(viewModel:GetSequence())
 			local aim = self.dt.State == CW_AIMING
 			local animations = self.Animations
 			if not idleSequences[current] then
 				local aimedShot = current == animations.fire_aim or current == animations.fire_aim_last
-					or current == animations.fire_last -- Shared fallback for the last round.
-				if not (aim or aimedShot) or viewModel:GetCycle() < IDLE_TAKEOVER_CYCLE then return end
+				local sharedShot = current == animations.fire_last or (aimedShot and current == animations.fire)
+				if aim or sharedShot then
+					if viewModel:GetCycle() < IDLE_TAKEOVER_CYCLE then return end
+				elseif not aimedShot then
+					return
+				end
 			end
 
 			local name = aim and "idle_aim" or "idle"

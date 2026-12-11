@@ -240,8 +240,8 @@ staging script keeps its source in `templates/firearm.lua`. A single-fire gun is
 fires at 40 rpm or less, else semi-automatic, unless its action is a break, pump, lever or revolver.
 New GAMMA ports use `lua/cotz_gamma/actions.lua` for weapon-specific reload states and
 `lua/cotz_gamma/melee.lua` to configure melee weapons on `cw_cotz_melee_base`.
-When a player releases aim after firing, the shared firearm viewmodel switches to hip idle as the shot animation
-finishes. Guns with an empty idle animation use it after the last round.
+Releasing aim lowers the viewmodel immediately, including during an aimed shot. Aim-only clips switch to hip idle
+on release. Shot clips shared by both poses can finish playing as the weapon lowers.
 GAMMA guns and melee weapons use `cotz_gamma/draw_ready_times.lua` to unlock actions once
 the current draw sequence reaches its settling motion. The draw continues if no action interrupts it.
 The table follows the compiled viewmodel and its sequence, including empty and one-round variants.
