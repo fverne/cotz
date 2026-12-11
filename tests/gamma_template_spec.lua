@@ -98,6 +98,53 @@ assert(load("cw_cotz_gamma_beretta").FireDelay == 0.08)
 assert(load("cw_cotz_gamma_beretta_9x18").Damage == 50)
 assert(load("cw_cotz_gamma_remington700_archangel").Damage == 220)
 
+CW_IDLE = 0
+CW_AIMING = 2
+local aps = load("cw_cotz_gamma_aps")
+aps.dt = {State = CW_AIMING}
+aps.Clip1 = function() return 5 end
+local viewModel = {
+	cycle = 0,
+	GetSequence = function() return 0 end,
+	GetSequenceName = function(self) return self.sequence end,
+	GetCycle = function(self) return self.cycle end,
+	ResetSequence = function(self, sequence) self.sequence = sequence end,
+	SetPlaybackRate = function(self, rate) self.rate = rate end,
+}
+aps.sendWeaponAnim = function(self, name)
+	viewModel.sequence = self.Animations[name]
+end
+aps:fireAnimFunc()
+assert(viewModel.sequence == "fire_aim")
+viewModel.cycle = 1
+aps:suppressIdleSwayWhileAiming(viewModel)
+assert(viewModel.sequence == "idle_aim" and viewModel.rate == 0, "holding aim returns to aimed idle")
+
+aps:fireAnimFunc()
+aps.dt.State = CW_IDLE
+viewModel.cycle = 0.5
+aps:suppressIdleSwayWhileAiming(viewModel)
+assert(viewModel.sequence == "fire_aim", "releasing aim lets the shot animation finish")
+viewModel.cycle = 1
+aps:suppressIdleSwayWhileAiming(viewModel)
+assert(viewModel.sequence == "idle" and viewModel.rate == 1, "releasing aim after a shot returns to hip idle")
+
+viewModel.sequence = aps.Animations.reload
+aps:suppressIdleSwayWhileAiming(viewModel)
+assert(viewModel.sequence == aps.Animations.reload, "the reload retains its final pose at the hip")
+
+local sig = load("cw_cotz_gamma_sig220_u2p2g0r")
+sig.dt = {State = CW_AIMING}
+sig.Clip1 = function() return 1 end
+sig.sendWeaponAnim = aps.sendWeaponAnim
+sig:fireAnimFunc()
+assert(viewModel.sequence == sig.Animations.fire_aim_last)
+sig.Clip1 = function() return 0 end
+sig.dt.State = CW_IDLE
+sig:suppressIdleSwayWhileAiming(viewModel)
+assert(viewModel.sequence == sig.Animations.idle_empty and viewModel.rate == 1,
+	"releasing aim after the last round returns to empty hip idle")
+
 local adar = load("cw_cotz_zona_adar2_15")
 assert(adar.Primary.Ammo == "5.56x45MM" and adar.Primary.ClipSize == 30 and adar.FireModes[1] == "semi")
 assert(adar.Damage == 75 and adar.AimSpread == 0.005 and adar.HipSpread == 0.12)

@@ -38,8 +38,8 @@ local HIP_ROLL_SPEED = 120
 -- ZONA's meshes sit closer to and higher than GAMMA's. Hip height matches GAMMA's median; no roll is added.
 local VIEW_DOWN = 0.8
 local VIEW_PUSH_SPEED = 20
--- Cycle at which a finished non-looping sequence hands over to idle_aim while aiming.
-local AIM_TAKEOVER_CYCLE = 0.99
+-- Cycle at which a non-looping sequence can hand over to idle.
+local IDLE_TAKEOVER_CYCLE = 0.99
 local STATE_SUFFIXES = {"_empty", "_one"}
 -- Sound levels (dB) of COTZ's other CW weapons, so these shots carry as far; suppressed shots carry less far.
 local FIRE_SOUND_LEVEL = 105
@@ -349,18 +349,22 @@ return function(weapon, config)
 			end
 		end
 
-		-- Some guns carry their aim pose in idle_aim (ZONA's M1A, PKM and IZH-18 move about 4 units), while draw,
-		-- reload and hip shots end in the hip pose. Aiming therefore also takes over from any finished sequence,
-		-- not only an idle one, or the sights stay off until the next aimed shot. Replaces actions.lua's version.
+		-- Aiming takes over from any finished sequence so the sights line up after draw, reload or hip fire.
+		-- Aimed shots can end in an aim pose, so they also need to hand over to hip idle when aim is released.
 		function weapon:suppressIdleSwayWhileAiming(viewModel)
 			local current = viewModel:GetSequenceName(viewModel:GetSequence())
 			local aim = self.dt.State == CW_AIMING
-			if not idleSequences[current] and not (aim and viewModel:GetCycle() >= AIM_TAKEOVER_CYCLE) then return end
+			local animations = self.Animations
+			if not idleSequences[current] then
+				local aimedShot = current == animations.fire_aim or current == animations.fire_aim_last
+					or current == animations.fire_last -- Shared fallback for the last round.
+				if not (aim or aimedShot) or viewModel:GetCycle() < IDLE_TAKEOVER_CYCLE then return end
+			end
 
 			local name = aim and "idle_aim" or "idle"
 			local clip = self:Clip1()
 			local suffix = clip == 0 and "_empty" or (clip == 1 and "_one")
-			local sequence = suffix and self.Animations[name .. suffix] or self.Animations[name]
+			local sequence = suffix and animations[name .. suffix] or animations[name]
 			if sequence and current ~= sequence then
 				viewModel:ResetSequence(sequence)
 				viewModel:SetPlaybackRate(aim and 0 or 1)
