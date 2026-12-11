@@ -16,6 +16,7 @@ function PLUGIN:OnScreenSizeChanged()
 end
 
 function PLUGIN:HUDPaint()
+	if ix.option.Get("disablehud", false) then return end
 	local severity = LocalPlayer():GetLocalVar("bleedingSeverity", 0)
 	if LocalPlayer():Alive() and LocalPlayer():GetCharacter() and severity > 0 then
 		local fraction = math.Clamp(severity / ix.config.Get("bleedingMaximum", 100), 0, 1)
