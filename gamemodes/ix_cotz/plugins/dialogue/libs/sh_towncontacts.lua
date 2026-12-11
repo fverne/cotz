@@ -83,7 +83,16 @@ local function configureProgression(dialogue, contact)
 	dialogue.addTopic("TownProgression", {
 		statement = contact.dialogue.progressionPrompt,
 		response = contact.dialogue.progression,
-		preCallback = function(_, client, target)
+		preCallback = function(self, client, target)
+			if CLIENT then
+				local character = client:GetCharacter()
+				self.response = contact.dialogue.progression
+				if #ix.progression.GetActiveProgressions(character, contact.name) == 0 then
+					self.response = ix.townNPCs:DescribeBlockedProgression(character, contact) or self.response
+				end
+
+				return
+			end
 			if not SERVER or not ix.townNPCs:CanInteract(client, target)
 				or target:GetDisplayName() ~= contact.name then return end
 			if CurTime() < (client.cotzTownDiscoveryNext or 0) then return end

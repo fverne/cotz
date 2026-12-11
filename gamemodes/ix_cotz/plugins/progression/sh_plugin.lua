@@ -91,10 +91,10 @@ function PLUGIN:CreateMenuButtons(tabs)
 		intro:DockMargin(0, 16, 0, 0)
 		intro:SetAutoStretchVertical(true)
 
+		local character = LocalPlayer():GetCharacter()
+		local known = character:GetData("knownProgressionTopics", {})
 		local npcIdentifiers = {}
 		for name in pairs(ix.townNPCs and ix.townNPCs.byName or {}) do
-			local character = LocalPlayer():GetCharacter()
-			local known = character:GetData("knownProgressionTopics", {})
 			local discovered = false
 			for id in pairs(known) do
 				local definition = ix.progression.definitions[id]
@@ -124,7 +124,7 @@ function PLUGIN:CreateMenuButtons(tabs)
 				for _, reward in ipairs(definition.stockUnlocks or {}) do
 					if reward.npc == npcIdentifier then
 						for _, itemID in ipairs(reward.items) do
-							local bonus = ix.progression.GetStockBonus(LocalPlayer():GetCharacter(), npcIdentifier, itemID)
+							local bonus = ix.progression.GetStockBonus(character, npcIdentifier, itemID)
 							if bonus > 0 then
 								capacityItems[itemID] = bonus
 							end
@@ -149,7 +149,7 @@ function PLUGIN:CreateMenuButtons(tabs)
 				label:SetAutoStretchVertical(true)
 			end
 
-			local earned = ix.progression.GetEarnedServiceText(LocalPlayer():GetCharacter(), npcIdentifier)
+			local earned = ix.progression.GetEarnedServiceText(character, npcIdentifier)
 			searchText[#searchText + 1] = earned
 			if earned ~= "" then
 				local label = card:Add("DLabel")
@@ -161,18 +161,13 @@ function PLUGIN:CreateMenuButtons(tabs)
 				label:SetAutoStretchVertical(true)
 			end
 
-			local activeProgressions = 0
-			for _, v in
-				pairs(ix.progression.GetKnownActiveProgressions(LocalPlayer():GetCharacter(), npcIdentifier))
-			do
-				local definition = ix.progression.definitions[v]
+			local requests = ix.progression.GetKnownActiveProgressions(character, npcIdentifier)
+			for _, id in ipairs(requests) do
+				local definition = ix.progression.definitions[id]
 				searchText[#searchText + 1] = definition.name
-				local character = LocalPlayer():GetCharacter()
 				local progressionStatus = definition.requirementSlots
-						and ix.progression.GetComplexProgressionValue(character, v)
-					or ix.progression.GetLine(character, v)
-
-				activeProgressions = activeProgressions + 1
+						and ix.progression.GetComplexProgressionValue(character, id)
+					or ix.progression.GetLine(character, id)
 
 				local spacer = card:Add("DPanel")
 				spacer:Dock(TOP)
@@ -213,7 +208,26 @@ function PLUGIN:CreateMenuButtons(tabs)
 				end
 			end
 
-			if activeProgressions == 0 and #capacityText == 0 and earned == "" then
+			local status
+			if #requests == 0 then
+				if #ix.progression.GetActiveProgressions(character, npcIdentifier) > 0 then
+					status = "Ask this contact about their next request."
+				else
+					status = ix.townNPCs:DescribeBlockedProgression(character, ix.townNPCs.byName[npcIdentifier])
+				end
+			end
+			if status then
+				searchText[#searchText + 1] = status
+				local label = card:Add("DLabel")
+				label:SetFont("cotzUISmall")
+				label:SetTextColor(ix.cotzUI.colors.muted)
+				label:SetWrap(true)
+				label:SetText(status)
+				label:Dock(TOP)
+				label:SetAutoStretchVertical(true)
+			end
+
+			if #requests == 0 and #capacityText == 0 and earned == "" and not status then
 				card:Remove()
 			else
 				cards[#cards + 1] = {panel = card, text = string.lower(table.concat(searchText, "\n"))}

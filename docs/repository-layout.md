@@ -240,6 +240,11 @@ staging script keeps its source in `templates/firearm.lua`. A single-fire gun is
 fires at 40 rpm or less, else semi-automatic, unless its action is a break, pump, lever or revolver.
 New GAMMA ports use `lua/cotz_gamma/actions.lua` for weapon-specific reload states and
 `lua/cotz_gamma/melee.lua` to configure melee weapons on `cw_cotz_melee_base`.
+GAMMA's fitted hip pose in `lua/cotz_gamma/hip_pose.lua` keeps the fitted grip placement and on-screen roll
+while pointing each firearm toward the center of the view. The hip transform eases out during ADS.
+Three pistols with a tilted empty-idle animation have a separate correction in both hip and aimed idle.
+After running the ZONA hip fit, run `refit_alignment.py` from the asset repository's `gamma-aim-alignment`
+task before generating the Lua table.
 Releasing aim lowers the viewmodel immediately, including during an aimed shot. Aim-only clips switch to hip idle
 on release. Shot clips shared by both poses can finish playing as the weapon lowers.
 GAMMA guns and melee weapons use `cotz_gamma/draw_ready_times.lua` to unlock actions once

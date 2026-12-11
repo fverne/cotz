@@ -152,6 +152,34 @@ function PLUGIN:BuildProgressions()
 	self:BuildCatalogue()
 end
 
+local function describeBlockedStep(character, definition)
+	local hints = {}
+	for _, id in ipairs(definition.prerequisites) do
+		if not ix.progression.IsCompleted(character, id) then
+			local required = ix.progression.definitions[id]
+			if not required or not required.townContact or required.townContact == definition.townContact then
+				return
+			end
+			hints[#hints + 1] = string.format("Complete %s with %s in %s to open %s.",
+				required.name, required.keyNpc, ix.jobs.GetMapName(required.progMap), definition.name)
+		end
+	end
+	if #hints > 0 then return table.concat(hints, "\n") end
+end
+
+function PLUGIN:DescribeBlockedProgression(character, contact)
+	local hints = {}
+	for _, step in ipairs(contact.progression) do
+		local id = self:StepID(contact.id, step.id)
+		local definition = ix.progression.definitions[id]
+		if definition and not ix.progression.IsCompleted(character, id) then
+			local hint = describeBlockedStep(character, definition)
+			if hint then hints[#hints + 1] = hint end
+		end
+	end
+	if #hints > 0 then return table.concat(hints, "\n\n") end
+end
+
 function PLUGIN:OnCompleted(character, id)
 	local step = self.steps[id]
 	if not step then return end

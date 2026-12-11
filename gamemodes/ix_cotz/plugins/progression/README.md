@@ -62,6 +62,11 @@ dividers separate the heading and earned benefits from each progression section.
 requirements and rewards wrap inside the card. A search bar stays above the list and filters contact
 cards as you type, matching names, visible requests, required items and rewards without regard to case.
 Clearing the search restores all discovered cards; undiscovered topics remain hidden.
+When a previously discussed contact has no visible request, the card prompts the player to ask about
+any newly available work. If the contact is waiting on another town contact's progression, the card
+and progression conversation name the next order and the prerequisite. For example, after Latch's
+EO-20 stock increase, complete Spool's Riot Helmet order in Garbage to open Latch's old Russian
+Operator Helmet order.
 
 Town requests use each contact's explicit core/support specialty pools rather than a global theme
 rotation. Swamps branches' first two original milestones and all work below 45% use only Swamps-sourced

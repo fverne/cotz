@@ -69,6 +69,41 @@ local function complete(id)
 	record.lines[id] = {completed = true}
 	ix.progression.SetCharacterProgression(fresh, record)
 end
+
+local latch = target("'Latch'")
+local latchTopic = ix.dialogue.list.latchnpc.tree.TownProgression
+local latchContact = ix.townNPCs.contacts.latch
+local operator = ix.townNPCs:StepID("latch", latchContact.catalogue.helm_operator_rus_2.step)
+local riot = ix.townNPCs:StepID("spool", ix.townNPCs.contacts.spool.catalogue.headwear_riot.step)
+for _, step in ipairs(latchContact.progression) do
+	if ix.townNPCs:StepID("latch", step.id) == operator .. "/stock" then break end
+	complete(ix.townNPCs:StepID("latch", step.id))
+end
+ix.progression.AssignActiveRequirements(fresh)
+local latchOptions = latchTopic:GetDynamicOptions(client, latch)
+check(#latchOptions == 1 and latchOptions[1].dyndata.identifier == operator .. "/stock",
+	"EO-20 purchase access immediately opens Latch's stock order")
+local notify = ix.dialogue.notify
+ix.dialogue.notify = function() end
+ix.progression.SetCompleted(fresh, operator .. "/stock")
+check(#latchTopic:GetDynamicOptions(client, latch) == 0,
+	"Spool's Riot Helmet still gates Latch's next hand-in")
+SERVER, CLIENT = false, true
+latchTopic:preCallback(client, latch)
+check(latchTopic.response:find("Riot Helmet", 1, true) and latchTopic.response:find("'Spool'", 1, true)
+	and latchTopic.response:find("Russian Operator Helmet (old)", 1, true),
+	"Latch explains the next order and which contact can unblock it")
+SERVER, CLIENT = true, false
+ix.progression.SetCompleted(fresh, riot)
+ix.dialogue.notify = notify
+SERVER, CLIENT = false, true
+latchTopic:preCallback(client, latch)
+latchOptions = latchTopic:GetDynamicOptions(client, latch)
+check(#latchOptions == 1 and latchOptions[1].dyndata.identifier == operator
+	and latchTopic.response == latchContact.dialogue.progression,
+	"finishing Spool's prerequisite restores Latch's order and clears the hint")
+SERVER, CLIENT = true, false
+
 ix.pac = {}
 local technut = target("'Technut'")
 local customize = ix.dialogue.list.technpc.tree.CustomizeGear

@@ -12,6 +12,51 @@ local tabs = {tasks = function() end, squads = function() end, settings = functi
 PLUGIN:CreateMenuButtons(tabs)
 check(type(tabs.progression) == "function" and not PLUGIN.PopulateHelpMenu,
 	"Progression registers in the main menu instead of the encyclopedia")
+
+local npc, completed = "'Latch'", "eo20"
+local character = {GetData = function() return {[completed] = true} end}
+LocalPlayer = function() return {GetCharacter = function() return character end} end
+ix.progression.definitions[completed] = {keyNpc = npc}
+ix.progression.CanUseNPC = function() return true end
+ix.progression.GetEarnedServiceText = function() return "" end
+ix.progression.GetKnownActiveProgressions = function() return {} end
+local active, blocker = {}, "Complete Riot Helmet with 'Spool' in Garbage to open Russian Operator Helmet (old)."
+ix.progression.GetActiveProgressions = function() return active end
+ix.townNPCs = {
+	byName = {[npc] = {}},
+	DescribeBlockedProgression = function() return blocker end,
+}
+local function noOp() end
+local function renderCard()
+	local card, labels
+	local function makeControl()
+		return setmetatable({Add = makeControl, SetText = function(_, value) labels[value] = true end},
+			{__index = function() return noOp end})
+	end
+	labels = {}
+	ix.cotzUI = {
+		Scale = function(value) return value end,
+		StyleEntry = function(entry) return entry end,
+		StyleScroll = noOp,
+		SetHeight = noOp,
+		colors = {},
+		Card = function()
+			card = makeControl()
+			card.Remove = function() card.removed = true end
+			return card
+		end,
+	}
+	tabs.progression(makeControl())
+
+	return card.removed ~= true, labels
+end
+local shown, labels = renderCard()
+check(shown and labels[blocker], "a known contact's card shows which request will unblock progression")
+active = {"eo20/stock"}
+shown, labels = renderCard()
+check(shown and labels["Ask this contact about their next request."] and not labels[blocker],
+	"the card prompts the player to discuss newly available work")
+
 local panel
 Vector = function() return {} end
 DEFINE_BASECLASS = function() end
