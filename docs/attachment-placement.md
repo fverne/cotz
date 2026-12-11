@@ -81,6 +81,9 @@ are not used, because they have no item. `cotz_assets` `tools/zona_weapons/zona_
 - The block between `-- ZONA optics:` and its end marker in `sh_weapontables.lua`.
 
 The ZONA mounts themselves are in `lua/cotz_zona/attachment_mounts.lua` (`zona_attachments.py` through `zw.py stage`).
+Both mount files load numbered tables from their `attachment_mounts/` directories and send those tables to clients.
+Keep each generated part under 49,000 bytes when regenerating the mounts so it stays within Garry's Mod's
+client Lua download limit; update the corresponding loader when the number of parts changes.
 
 Hardware that GAMMA locks behind a technician upgrade is a normal inventory item and installs
 immediately. A class can list several suppressors. Shared attachment meshes keep the fitted position,
