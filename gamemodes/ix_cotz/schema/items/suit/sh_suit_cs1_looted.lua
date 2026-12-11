@@ -18,7 +18,7 @@ ITEM.fullRepairCost = 7330
 ITEM.meleeDamageBonus = 0.139
 
 ITEM.isGasmask = false
-ITEM.isHelmet = true
+ITEM.isHelmet = false
 
 ITEM.br = 0.133
 ITEM.fbr = 1

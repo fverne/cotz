@@ -17,7 +17,7 @@ ITEM.repairCost = ITEM.price/100*1 -- cost to repair from 0% durability
 ITEM.fullRepairCost = 7330
 
 ITEM.isGasmask = false
-ITEM.isHelmet = true
+ITEM.isHelmet = false
 
 ITEM.br = 0.114
 ITEM.fbr = 1
