@@ -35,28 +35,29 @@ under `packs/humannpc_anims/` and `work/2026-12-11-humannpc-legends-anims/`. Add
 
 ## Flinching
 
-`cotz_human_base` uses the eleven m_anm flinch gestures. Each hit that does not kill the NPC has an
-`ENT.FlinchChance` chance (0.25 by default) of a flinch. A definition can override the chance, and 0 disables
-flinching. The gesture depends on the hit:
+`cotz_human_base` flinches when it is hit. Each hit that does not kill the NPC has an `ENT.FlinchChance` chance
+(0.25 by default) of a flinch. A definition can override the chance, and 0 disables flinching. The flinch depends
+on the hit:
 
-| Hit | Gestures |
+| Hit | Sequences |
 | --- | --- |
-| Explosion (`DMG_BLAST`) | `cotz_flinch_phys_01`, `_02` |
-| Attacker within 60° of straight behind | `cotz_flinch_back_01` |
-| Head or neck | `cotz_flinch_head_01`, `_02` |
-| Stomach (pelvis hitbox) | `cotz_flinch_stomach_01`, `_02` |
-| Left arm, right arm | `cotz_flinch_shoulder_l`, `cotz_flinch_shoulder_r` |
-| Chest, legs, and damage without a hit group | `cotz_flinch_01`, `_02` |
+| Explosion (`DMG_BLAST`) | `cotz_physflinch1`, `cotz_physflinch2` |
+| Attacker within 60° of straight behind | `cotz_flinchgut` |
+| Head or neck | `cotz_flinchhead`, `cotz_flinch_head_02` |
+| Stomach (pelvis hitbox) | `cotz_flinchgut` |
+| Left arm, right arm | `cotz_flinchleft`, `cotz_flinchright` |
+| Chest, legs, and damage without a hit group | `cotz_flinchbig`, `cotz_flinchsmall` |
 
 Only bullets report a hit group. A `ScaleNPCDamage` hook records it on the NPC in the same tick, before the damage
 reaches `OnTakeDamage`.
 
-A flinch stuns the NPC for the length of the gesture, 0.3–1 s. The NPC stops moving and loses its schedule,
-its reload, and a melee swing in progress. It holds the idle pose under the gesture. `Think` and `SelectSchedule`
-do nothing until the gesture ends. The NPC sets `PlayingAnimation` while it flinches, so the combat controller
-neither schedules nor retargets it. It cannot flinch again during the gesture or for 1 s after it. An
-interrupted reload starts again after the stun. A model without the library cannot play a flinch, so it is
-never stunned.
+The flinch plays as a gesture layer at half speed, and the NPC is stunned for the slowed length: about 1.1–1.9 s.
+The NPC stops moving and loses its schedule, its reload, and a melee swing in progress. It holds the idle pose
+under the gesture. Until the flinch ends, `Think` only holds the NPC in place, every 0.1 s: it drops any
+schedule or movement that starts, and keeps the facing the NPC had when it was hit. `SelectSchedule` does
+nothing. The NPC sets `PlayingAnimation` while it flinches, so the combat controller neither schedules, regroups,
+nor retargets it. It cannot flinch again during the flinch or for 1 s after it. An interrupted reload starts again
+after the stun. A model without the library cannot play a flinch, so it is never stunned.
 
 ## Sequences
 
@@ -135,9 +136,9 @@ round trip of the compiled model. Check the following in multiplayer before you 
 - Each sequence plays on a bandit, a mercenary, a soldier, and a zombified model, including a model without eye
   bones.
 - Gesture flinches look right while the NPC runs, aims, or stands still.
-- Shots to the head, stomach, each arm, and the back, and an explosion, play the matching flinch. The NPC
-  stops, does not shoot or swing until the flinch ends, and then resumes its fight. A flinching NPC on a
-  pursuit resumes the pursuit.
+- Shots to the head, stomach, each arm, and the back, and an explosion, play the matching flinch at half speed.
+  The NPC stands still without turning, does not shoot or swing until the flinch ends, and then resumes its
+  fight. A flinching NPC on a pursuit resumes the pursuit.
 - Blending between a STALKER sequence and a ported one does not pop or twist the body.
 - The hands and the thumbs face the right way. The left hand's orientation was calibrated from finger
   geometry and differs from the rig's `ValveBiped.Bip01_L_Hand` helper.

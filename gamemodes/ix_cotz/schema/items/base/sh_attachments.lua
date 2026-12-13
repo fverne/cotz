@@ -20,21 +20,14 @@ function ITEM:PrepareInventoryItemData(data)
 	return data
 end
 
-function ITEM:ApplyInventoryFootprint()
-	local migrated = self.data.cotzAttachmentFootprint
-	if migrated then
-		self.width, self.height = migrated[1], migrated[2]
-		return
-	end
+-- Read by ix.item.New's footprint lookup (schema/libs/sh_item.lua); nil keeps the definition's size.
+function ITEM:GetInventoryFootprint()
+	local data = self.data or {}
+	local migrated = data.cotzAttachmentFootprint
+	if migrated then return migrated[1], migrated[2] end
 
 	local legacy = self.legacyAttachmentSize
-	if not legacy then return end
-
-	if self.data.attachmentFootprint then
-		self.width, self.height = nil, nil
-	else
-		self.width, self.height = legacy[1], legacy[2]
-	end
+	if legacy and not data.attachmentFootprint then return legacy[1], legacy[2] end
 end
 
 function ITEM:GetDescription()

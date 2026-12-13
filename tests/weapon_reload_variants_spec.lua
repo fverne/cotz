@@ -471,7 +471,7 @@ weapon:Deploy()
 assert(weapon.animation == "draw_empty" and weapon.nextPrimaryFire == now + 0.4)
 assert(weapon.ReloadWait == now + 0.4 and weapon.drawEndsAt == now + 0.75)
 
-local playerFile = assert(io.open("gamemodes/helix/gamemode/core/meta/sh_player.lua", "r"))
+local playerFile = assert(io.open("gamemodes/ix_cotz/schema/meta/sv_player.lua", "r"))
 local playerSource = playerFile:read("*a")
 playerFile:close()
 local schemaFile = assert(io.open("gamemodes/ix_cotz/schema/sh_hooks.lua", "r"))
@@ -487,7 +487,7 @@ local player = {
 	IsRestricted = function() return false end,
 }
 local playerEnvironment = {
-	meta = player,
+	playerMeta = player,
 	Schema = {},
 	IsValid = environment.IsValid,
 	timer = {
@@ -495,7 +495,7 @@ local playerEnvironment = {
 		Remove = function() raiseTimer = nil end,
 	},
 }
-local setRaised = assert(playerSource:match("(function meta:SetWepRaised%b().-\n\tend)"))
+local setRaised = assert(playerSource:match("(function playerMeta:SetWepRaised%b().-\nend)"))
 assert(load(setRaised:gsub("!", "not "), nil, "t", playerEnvironment))()
 local switchRaised = assert(schemaSource:match("(local function getSwitchRaiseDelay.-\nend)\n\nfunction Schema:PlayerSwitchWeapon"))
 assert(load(switchRaised, nil, "t", playerEnvironment))()

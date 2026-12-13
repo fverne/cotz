@@ -624,7 +624,7 @@ end
 function PLUGIN:RegroupCombatActor(actor, leader)
 	if GetConVar("ai_disabled"):GetInt() ~= 0 then return end
 	if not actor.cotzHuman or actor.cotzSleeping or actor.cotzCombatPack.isolated or not leader
-		or leader.cotzSleeping or IsValid(actor:GetEnemy()) or actor.cotzCombatApproach then
+		or leader.cotzSleeping or IsValid(actor:GetEnemy()) or actor.cotzCombatApproach or targetBusy(actor) then
 		actor.cotzRegrouping = nil
 		return
 	end

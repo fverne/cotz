@@ -61,10 +61,23 @@ local originalData = {quality = 80}
 local newData = definition:PrepareInventoryItemData(originalData)
 assert(newData.attachmentFootprint and newData.quality == 80 and not originalData.attachmentFootprint,
 	"newly created attachments persist the new footprint without mutating caller data")
-local instance = setmetatable({data = originalData}, {__index = definition})
-instance:ApplyInventoryFootprint()
+
+-- Run the schema's ix.item.New detour over a stock Helix-style instance.
+local itemLibrary = assert(io.open("gamemodes/ix_cotz/schema/libs/sh_item.lua")):read("*a")
+local detour = assert(itemLibrary:match("\n(ix%.item%.cotzBaseNew = .-\nend)\n"))
+ix.item = {list = {attachment_scope = definition, plain = {width = 3, height = 2}}}
+function ix.item.New(uniqueID, id)
+	return setmetatable({id = id, data = {}}, {__index = ix.item.list[uniqueID]})
+end
+assert(load(detour, "@schema/libs/sh_item.lua"))()
+local instance = ix.item.New("attachment_scope", 1)
+instance.data = originalData
 assert(instance.width == 1 and instance.height == 1, "old saved cells remain safe")
 instance.data = newData
-instance:ApplyInventoryFootprint()
 assert(instance.width == 2 and instance.height == 1, "loading a resized attachment uses its definition")
+instance.data = {cotzAttachmentFootprint = {2, 2}}
+assert(instance.width == 2 and instance.height == 2, "migrated rows keep their recorded footprint")
+assert(instance.attachName == ITEM.attachName, "other keys still resolve through the definition")
+local plain = ix.item.New("plain", 2)
+assert(getmetatable(plain).__index == ix.item.list.plain and plain.width == 3, "other items are untouched")
 print("PASS: attachment install validation, mounted state and saved footprints")

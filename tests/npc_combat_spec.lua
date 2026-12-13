@@ -369,6 +369,10 @@ fixture.Reset()
 pack = manager:CreateCombatPack(Vector(0))
 bandit = actor("npc_human_bandit_pistolman", 0, pack)
 ally = actor("npc_human_bandit_rifleman", 900, pack)
+ally.PlayingAnimation = true
+manager:RegroupCombatActor(ally, bandit)
+check(not ally.cotzRegrouping and not ally.destination, "followers do not regroup while flinching")
+ally.PlayingAnimation = nil
 manager:RegroupCombatActor(ally, bandit)
 check(ally.cotzRegrouping and ally.destination == bandit:GetPos(), "idle followers physically regroup")
 fixture.SetTime(fixture.GetTime() + 1)
@@ -1213,17 +1217,17 @@ gunman.provokedBy = hunter
 check(not gunman:IsTargetUnaware(hunter), "a target that shot us has engaged us")
 gunman.provokedBy = nil
 
--- Flinches: a gesture picked by where the hit landed stuns the NPC, and another must wait until a second after.
+-- Flinches: a half-speed gesture picked by where the hit landed stuns the NPC in place, and another must wait
+-- until a second after.
 local flinchSequences = {}
 for index, name in ipairs({
-	"cotz_flinch_01", "cotz_flinch_02", "cotz_flinch_back_01", "cotz_flinch_head_01", "cotz_flinch_head_02",
-	"cotz_flinch_phys_01", "cotz_flinch_phys_02", "cotz_flinch_shoulder_l", "cotz_flinch_shoulder_r",
-	"cotz_flinch_stomach_01", "cotz_flinch_stomach_02",
+	"cotz_flinchhead", "cotz_flinch_head_02", "cotz_flinchgut", "cotz_flinchleft", "cotz_flinchright",
+	"cotz_flinchbig", "cotz_flinchsmall", "cotz_physflinch1", "cotz_physflinch2",
 }) do
 	flinchSequences[name] = index
 end
 local flincher = setmetatable(actor("npc_human_bandit_rifleman", 0), {__index = humanBase})
-local layers, gesture, resetActivity = {}, nil, nil
+local layers, layerRates, gesture, resetActivity, heldYaw = {}, {}, nil, nil, nil
 flincher.LookupSequence = function(_, name) return flinchSequences[name] or -1 end
 flincher.SequenceDuration = function() return 0.5 end
 flincher.AddGestureSequence = function(_, sequence)
@@ -1232,9 +1236,14 @@ flincher.AddGestureSequence = function(_, sequence)
 
 	return #layers
 end
+flincher.SetLayerPlaybackRate = function(_, layer, rate) layerRates[layer] = rate end
 flincher.IsValidLayer = function(_, layer) return layers[layer] == true end
 flincher.RemoveLayer = function(_, layer) layers[layer] = false end
 flincher.ResetIdealActivity = function(_, activity) resetActivity = activity end
+flincher.IsMoving = function(self) return self.moving == true end
+flincher.DoingEngineSchedule = function(self) return self.bDoingEngineSchedule end
+flincher.StopMoving = function(self) self.stopped, self.moving = true, nil end
+flincher.SetIdealYawAndUpdate = function(_, yaw) heldYaw = yaw end
 flincher.GetForward = function() return Vector(1, 0, 0) end
 flincher.FlinchChance = 1
 local shooter = targetPlayer(300)
@@ -1262,10 +1271,11 @@ hooks.ScaleNPCDamage(flincher, HITGROUP_HEAD)
 flincher.combatLayer, layers[1] = 1, true
 flincher.reloadAt, flincher.schedule = CurTime() + 1, SCHED_FORCED_GO_RUN
 flincher.combatMovement, flincher.firingMove = SCHED_FORCED_GO_RUN, true
-flincher.stopped = nil
+flincher.stopped, flincher.facing = nil, 30
 flincher:TryFlinch(hit)
-check(isGesture("cotz_flinch_head_01", "cotz_flinch_head_02") and flincher.flinchUntil == CurTime() + 0.5,
-	"a head shot plays a head flinch for the length of the gesture")
+check(isGesture("cotz_flinchhead", "cotz_flinch_head_02") and layerRates[#layers] == 0.5,
+	"a head shot plays a head flinch at half speed")
+check(flincher.flinchUntil == CurTime() + 1, "the stun lasts as long as the slowed gesture")
 check(flincher.PlayingAnimation == true and flincher.stopped and flincher.schedule == nil
 	and resetActivity == ACT_IDLE_ANGRY, "a flinch stops movement and holds the idle pose under the gesture")
 check(layers[1] == false and not flincher.reloadAt and not flincher.combatMovement,
@@ -1274,18 +1284,23 @@ check(manager:UpdateCombatSchedule(flincher) == nil and flincher.schedule == nil
 	"the combat controller does not schedule a flinching NPC")
 local acted = false
 flincher.GetEnemy = function() acted = true end
-check(humanBase.Think(flincher) == true and not acted, "a flinching NPC does nothing in Think")
+flincher.schedule, flincher.bDoingEngineSchedule, flincher.moving, flincher.facing = SCHED_CHASE_ENEMY, true, true, 90
+flincher.stopped = nil
+check(humanBase.Think(flincher) == true and not acted, "a flinching NPC does nothing else in Think")
+check(flincher.stopped and flincher.schedule == nil and not flincher.bDoingEngineSchedule and heldYaw == 30,
+	"a flinching NPC drops any schedule started during the flinch and keeps its facing")
+check(flincher.nextThink == CurTime() + 0.1, "a flinching NPC is held still at the normal think interval")
 flincher.SetSchedule = function() acted = true end
 humanBase.SelectSchedule(flincher)
 check(not acted, "a flinching NPC selects no schedule")
 check(not flinchAgain(0.3), "an NPC cannot flinch again while flinching")
-advance(0.3)
+advance(0.8)
 flincher.EndCombatMovement, flincher.FindEnemyDan = function() end, function() end
 humanBase.Think(flincher)
 check(acted and not flincher.flinchUntil and not flincher.PlayingAnimation, "the stun ends with the gesture")
 check(not flinchAgain(0.8), "an NPC cannot flinch again within a second of the last flinch ending")
 check(flinchAgain(0.3), "an NPC can flinch again once the cooldown passes")
-check(isGesture("cotz_flinch_01", "cotz_flinch_02"), "a hit group recorded on an earlier tick plays a generic flinch")
+check(isGesture("cotz_flinchbig", "cotz_flinchsmall"), "a hit group recorded on an earlier tick plays a generic flinch")
 local function flinchFor(hitGroup, attackerX, damageType)
 	flincher:STALKERNPCClearAnimation()
 	flincher.nextFlinch, gesture, hitType = nil, nil, damageType
@@ -1294,17 +1309,17 @@ local function flinchFor(hitGroup, attackerX, damageType)
 	flincher:TryFlinch(hit)
 end
 flinchFor(HITGROUP_STOMACH, 300)
-check(isGesture("cotz_flinch_stomach_01", "cotz_flinch_stomach_02"), "a stomach hit plays a stomach flinch")
+check(isGesture("cotz_flinchgut"), "a stomach hit plays the gut flinch")
 flinchFor(HITGROUP_LEFTARM, 300)
-check(isGesture("cotz_flinch_shoulder_l"), "a left arm hit plays the left shoulder flinch")
+check(isGesture("cotz_flinchleft"), "a left arm hit plays the left flinch")
 flinchFor(HITGROUP_RIGHTARM, 300)
-check(isGesture("cotz_flinch_shoulder_r"), "a right arm hit plays the right shoulder flinch")
+check(isGesture("cotz_flinchright"), "a right arm hit plays the right flinch")
 flinchFor(HITGROUP_CHEST, 300)
-check(isGesture("cotz_flinch_01", "cotz_flinch_02"), "a chest hit plays a generic flinch")
+check(isGesture("cotz_flinchbig", "cotz_flinchsmall"), "a chest hit plays a generic flinch")
 flinchFor(HITGROUP_HEAD, -300)
-check(isGesture("cotz_flinch_back_01"), "a hit from behind plays the back flinch")
+check(isGesture("cotz_flinchgut"), "a hit from behind plays the back flinch")
 flinchFor(nil, 300, DMG_BLAST)
-check(isGesture("cotz_flinch_phys_01", "cotz_flinch_phys_02"), "an explosion plays a physics flinch")
+check(isGesture("cotz_physflinch1", "cotz_physflinch2"), "an explosion plays a physics flinch")
 flincher:STALKERNPCClearAnimation()
 check(not flincher.flinchUntil and not flincher.PlayingAnimation and layers[#layers] == false,
 	"clearing the animation ends a flinch and removes its gesture")

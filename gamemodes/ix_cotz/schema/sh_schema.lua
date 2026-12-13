@@ -28,6 +28,7 @@ ix.util.Include("meta/sh_item.lua")
 ix.util.Include("meta/sh_itemstack.lua")
 ix.util.Include("meta/sh_inventory.lua")
 ix.util.Include("meta/sv_character.lua")
+ix.util.Include("meta/sv_player.lua")
 
 
 ix.flag.Add("1", "Trader.")

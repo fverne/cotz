@@ -41,7 +41,9 @@ local GROUND_PROBE_UP, GROUND_PROBE_DOWN = Vector(0, 0, 48), Vector(0, 0, 128)
 local ZOMBIE_STEP = 256
 local ZOMBIE_STOP_DISTANCE = 250
 local ZOMBIE_FORWARD_ARC = 30
--- Flinches stun for the length of the gesture; another flinch must wait until this long after it ends.
+-- Flinches play at half speed and stun for the slowed gesture's length; another flinch must wait until this long
+-- after it ends.
+local FLINCH_PLAYBACK_RATE = 0.5
 local FLINCH_COOLDOWN = 1
 -- Attackers within 60 degrees of straight behind the NPC hit it in the back.
 local FLINCH_BACK_DOT = -0.5
@@ -51,10 +53,10 @@ local HITGROUP_NECK = 8
 -- Per-hit flinch chance. Definitions may override it; 0 disables flinching.
 ENT.FlinchChance = 0.25
 
--- Additive m_anm gestures from the extra animation library (docs/human-npc-animations.md), by where the hit landed.
+-- Flinches from the extra animation library (docs/human-npc-animations.md), by where the hit landed.
 local FLINCH_GESTURES = {
-	[HITGROUP_HEAD] = {"cotz_flinchhead", "cotz_flinch_head_02"},
-	[HITGROUP_NECK] = {"cotz_flinchhead", "cotz_flinch_head_02"},
+	[HITGROUP_HEAD] = {"cotz_flinchhead"},
+	[HITGROUP_NECK] = {"cotz_flinchhead"},
 	[HITGROUP_STOMACH] = {"cotz_flinchgut"},
 	[HITGROUP_LEFTARM] = {"cotz_flinchleft"},
 	[HITGROUP_RIGHTARM] = {"cotz_flinchright"},
@@ -312,7 +314,7 @@ function ENT:STALKERNPCClearAnimation()
 	if self.combatLayer and self:IsValidLayer(self.combatLayer) then self:RemoveLayer(self.combatLayer) end
 	if self.flinchLayer and self:IsValidLayer(self.flinchLayer) then self:RemoveLayer(self.flinchLayer) end
 	self.combatLayer, self.reloadAt, self.swingAt, self.swingTarget = nil, nil, nil, nil
-	self.flinchLayer, self.flinchUntil, self.PlayingAnimation = nil, nil, nil
+	self.flinchLayer, self.flinchUntil, self.flinchYaw, self.PlayingAnimation = nil, nil, nil, nil
 	self.crouching, self.sneaking, self.raiseReadyAt, self.noticedUntil = nil, nil, nil, nil
 	if self.aimPitch then
 		self:SetPoseParameter("aim_pitch", 0)
@@ -537,8 +539,11 @@ function ENT:Think()
 	local now = CurTime()
 	self:NextThink(now + THINK_INTERVAL)
 	if self.flinchUntil then
-		if now < self.flinchUntil then return true end
-		self.flinchLayer, self.flinchUntil, self.PlayingAnimation = nil, nil, nil
+		if now < self.flinchUntil then
+			self:HoldFlinchStill()
+			return true
+		end
+		self.flinchLayer, self.flinchUntil, self.flinchYaw, self.PlayingAnimation = nil, nil, nil, nil
 	end
 	local controller = ix and ix.eventController
 	if controller then
@@ -632,9 +637,9 @@ function ENT:GetFlinchGestures(damage)
 	return FLINCH_GESTURES[self.flinchHitGroup] or FLINCH_GENERIC
 end
 
--- A flinch plays an additive gesture over the idle pose and stuns the NPC: it drops its movement, reload and
--- melee swing, Think and SelectSchedule do nothing, and the combat controller neither schedules nor retargets
--- an NPC that plays an animation.
+-- A flinch plays a gesture over the idle pose and stuns the NPC: it drops its movement, reload and melee swing,
+-- Think only holds it still, SelectSchedule does nothing, and the combat controller neither schedules, regroups
+-- nor retargets an NPC that plays an animation.
 function ENT:TryFlinch(damage)
 	local now = CurTime()
 	if self.flinchUntil or now < (self.nextFlinch or 0) or math.random() >= self.FlinchChance then return end
@@ -651,9 +656,22 @@ function ENT:TryFlinch(damage)
 	self:EngineScheduleFinish()
 	self:ResetIdealActivity(ACT_IDLE_ANGRY)
 	self.flinchLayer = self:AddGestureSequence(sequence, true)
-	self.flinchUntil = now + self:SequenceDuration(sequence)
+	self:SetLayerPlaybackRate(self.flinchLayer, FLINCH_PLAYBACK_RATE)
+	self.flinchUntil = now + self:SequenceDuration(sequence) / FLINCH_PLAYBACK_RATE
 	self.nextFlinch = self.flinchUntil + FLINCH_COOLDOWN
+	self.flinchYaw = self:GetAngles().y
 	self.PlayingAnimation = true
+end
+
+-- Undoes anything that starts moving or turning the NPC during a flinch, such as the engine reacting to new
+-- damage or conditions with a schedule of its own.
+function ENT:HoldFlinchStill()
+	if self:IsMoving() or self:DoingEngineSchedule() then
+		self:StopMoving()
+		self:ClearSchedule()
+		self:EngineScheduleFinish()
+	end
+	self:SetIdealYawAndUpdate(self.flinchYaw)
 end
 
 function ENT:StopSpeechSounds()

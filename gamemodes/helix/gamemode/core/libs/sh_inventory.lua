@@ -94,7 +94,6 @@ function ix.inventory.Restore(invID, width, height, callback)
 								if (data) then
 									item2.data = data
 								end
-								if item2.ApplyInventoryFootprint then item2:ApplyInventoryFootprint() end
 
 								item2.gridX = x
 								item2.gridY = y

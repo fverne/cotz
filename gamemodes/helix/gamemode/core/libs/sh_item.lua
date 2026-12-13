@@ -59,10 +59,6 @@ end
 function ix.item.Instance(index, uniqueID, itemData, x, y, callback, characterID, playerID)
 	if (!uniqueID or ix.item.list[uniqueID]) then
 		itemData = istable(itemData) and itemData or {}
-		local definition = uniqueID and ix.item.list[uniqueID]
-		if definition and definition.PrepareInventoryItemData then
-			itemData = definition:PrepareInventoryItemData(itemData)
-		end
 
 		local query = mysql:Insert("ix_items")
 			query:Insert("inventory_id", index)
@@ -363,7 +359,6 @@ do
 				if (v[5]) then
 					item.data = v[5]
 				end
-				if item.ApplyInventoryFootprint then item:ApplyInventoryFootprint() end
 
 				item.invID = item.invID or id
 				inventory.slots[x][y] = item
@@ -432,7 +427,6 @@ do
 					if (data) then
 						item.data = data
 					end
-					if item.ApplyInventoryFootprint then item:ApplyInventoryFootprint() end
 
 					inventory.slots[x] = inventory.slots[x] or {}
 					inventory.slots[x][y] = item
@@ -574,7 +568,6 @@ do
 								local item = ix.item.New(uniqueID, itemID)
 
 								item.data = data or {}
-								if item.ApplyInventoryFootprint then item:ApplyInventoryFootprint() end
 								item.invID = 0
 								item.characterID = characterID
 								item.playerID = (playerID == "" or playerID == "NULL") and nil or playerID

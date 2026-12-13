@@ -327,3 +327,40 @@ if SERVER then
 		end
 	end
 end
+
+-- Lets a definition adjust the data a new instance is saved with, such as a footprint marker.
+ix.item.cotzBaseInstance = ix.item.cotzBaseInstance or ix.item.Instance
+
+function ix.item.Instance(index, uniqueID, itemData, ...)
+	local definition = uniqueID and ix.item.list[uniqueID]
+	if definition and definition.PrepareInventoryItemData then
+		itemData = definition:PrepareInventoryItemData(istable(itemData) and itemData or {})
+	end
+
+	return ix.item.cotzBaseInstance(index, uniqueID, itemData, ...)
+end
+
+-- Definitions with GetInventoryFootprint size each instance from its saved data. Helix assigns item
+-- data in several load paths (inventory restore, client sync and set, LoadItemByID, saved world items),
+-- so width and height resolve on read instead of being applied after each assignment.
+ix.item.cotzBaseNew = ix.item.cotzBaseNew or ix.item.New
+
+function ix.item.New(uniqueID, id)
+	local item = ix.item.cotzBaseNew(uniqueID, id)
+	local definition = ix.item.list[uniqueID]
+	if not item or not definition or not definition.GetInventoryFootprint then return item end
+
+	local metatable = getmetatable(item)
+	if metatable.__index == definition then
+		metatable.__index = function(instance, key)
+			if key == "width" or key == "height" then
+				local width, height = definition.GetInventoryFootprint(instance)
+				if width then return key == "width" and width or height end
+			end
+
+			return definition[key]
+		end
+	end
+
+	return item
+end

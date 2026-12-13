@@ -84,12 +84,16 @@ For item descriptions and NPC prose, read the [writing guide](writing-guide.md) 
 [curated references](writing-references/README.md). Detailed examples live in the repository;
 NPC-specific voice notes remain in the existing [contact profiles](npc-overhaul/contacts/README.md).
 
-`gamemodes/helix` is kept identical to upstream Helix (NebulousCloud/helix `bb8bf869`, apart from Git
+`gamemodes/helix` is kept identical to upstream Helix (NebulousCloud/helix `992ac4e3`, apart from Git
 line-ending normalization), so it can be updated by replacing it. COTZ changes to framework behavior
 live in `ix_cotz` and load after the framework. Schema libraries and meta files redefine framework
 functions: `schema/libs/cl_ikon.lua` (icon renderer), `schema/libs/sv_mysql.lua` (`mysql:RawQuery` error
-text) and `schema/meta/sh_inventory.lua` (`Inventory:Iter()` yields multi-slot items once). A schema
-plugin with the same unique ID as a bundled plugin loads into the same `PLUGIN` table after it. It can
+text), `schema/meta/sh_inventory.lua` (`Inventory:Iter()` yields multi-slot items once) and
+`schema/meta/sv_player.lua` (`SetWepRaised` takes a `raiseDelay`; CW 2.0 switches pass `0`).
+`schema/libs/sh_item.lua` wraps `ix.item.Instance` so a definition's `PrepareInventoryItemData` can
+adjust new saved data, and `ix.item.New` so a definition's `GetInventoryFootprint` sizes each instance
+from its data when `width`/`height` are read. The attachment base uses both to keep saved footprints.
+A schema plugin with the same unique ID as a bundled plugin loads into the same `PLUGIN` table after it. It can
 replace methods, `net.Receive` handlers and `properties.Add` entries without editing the bundled file.
 COTZ does this in `plugins/mapscene.lua`, `plugins/typing.lua` and `plugins/persistence.lua`. Upstream
 iterates framework inventories with `Iter()`, which unlike `GetItems()` does not enter bag inventories.
