@@ -313,8 +313,8 @@ end
 function ENT:STALKERNPCClearAnimation()
 	if self.combatLayer and self:IsValidLayer(self.combatLayer) then self:RemoveLayer(self.combatLayer) end
 	if self.flinchLayer and self:IsValidLayer(self.flinchLayer) then self:RemoveLayer(self.flinchLayer) end
+	if self.flinchUntil then self:EndFlinch() end
 	self.combatLayer, self.reloadAt, self.swingAt, self.swingTarget = nil, nil, nil, nil
-	self.flinchLayer, self.flinchUntil, self.flinchYaw, self.PlayingAnimation = nil, nil, nil, nil
 	self.crouching, self.sneaking, self.raiseReadyAt, self.noticedUntil = nil, nil, nil, nil
 	if self.aimPitch then
 		self:SetPoseParameter("aim_pitch", 0)
@@ -543,7 +543,7 @@ function ENT:Think()
 			self:HoldFlinchStill()
 			return true
 		end
-		self.flinchLayer, self.flinchUntil, self.flinchYaw, self.PlayingAnimation = nil, nil, nil, nil
+		self:EndFlinch()
 	end
 	local controller = ix and ix.eventController
 	if controller then
@@ -638,8 +638,8 @@ function ENT:GetFlinchGestures(damage)
 end
 
 -- A flinch plays a gesture over the idle pose and stuns the NPC: it drops its movement, reload and melee swing,
--- Think only holds it still, SelectSchedule does nothing, and the combat controller neither schedules, regroups
--- nor retargets an NPC that plays an animation.
+-- the engine's NPC freeze holds it in place, Think only keeps it frozen, SelectSchedule does nothing, and the
+-- combat controller neither schedules, regroups nor retargets an NPC that plays an animation.
 function ENT:TryFlinch(damage)
 	local now = CurTime()
 	if self.flinchUntil or now < (self.nextFlinch or 0) or math.random() >= self.FlinchChance then return end
@@ -652,9 +652,8 @@ function ENT:TryFlinch(damage)
 	self.combatLayer, self.reloadAt, self.swingAt, self.swingTarget = nil, nil, nil, nil
 	self.combatMovement, self.firingMove, self.sneaking = nil, nil, nil
 	self:StopMoving()
-	self:ClearSchedule()
-	self:EngineScheduleFinish()
-	self:ResetIdealActivity(ACT_IDLE_ANGRY)
+	-- The schedule behind npc_freeze: no condition interrupts it, so the engine cannot move the NPC until it ends.
+	self:SetSchedule(SCHED_NPC_FREEZE)
 	self.flinchLayer = self:AddGestureSequence(sequence, true)
 	self:SetLayerPlaybackRate(self.flinchLayer, FLINCH_PLAYBACK_RATE)
 	self.flinchUntil = now + self:SequenceDuration(sequence) / FLINCH_PLAYBACK_RATE
@@ -663,15 +662,24 @@ function ENT:TryFlinch(damage)
 	self.PlayingAnimation = true
 end
 
--- Undoes anything that starts moving or turning the NPC during a flinch, such as the engine reacting to new
--- damage or conditions with a schedule of its own.
+-- Freezes the NPC again if other code replaced the freeze, and keeps the facing it had when it was hit.
 function ENT:HoldFlinchStill()
-	if self:IsMoving() or self:DoingEngineSchedule() then
+	if not self:IsCurrentSchedule(SCHED_NPC_FREEZE) then
 		self:StopMoving()
+		self:SetSchedule(SCHED_NPC_FREEZE)
+	end
+	self:SetIdealYawAndUpdate(self.flinchYaw)
+end
+
+-- The freeze pauses the base animation, so its playback rate is restored with the idle activity.
+function ENT:EndFlinch()
+	if self:IsCurrentSchedule(SCHED_NPC_FREEZE) then
 		self:ClearSchedule()
 		self:EngineScheduleFinish()
 	end
-	self:SetIdealYawAndUpdate(self.flinchYaw)
+	self:SetPlaybackRate(1)
+	self:ResetIdealActivity(ACT_IDLE_ANGRY)
+	self.flinchLayer, self.flinchUntil, self.flinchYaw, self.PlayingAnimation = nil, nil, nil, nil
 end
 
 function ENT:StopSpeechSounds()

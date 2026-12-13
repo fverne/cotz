@@ -43,7 +43,7 @@ on the hit:
 | --- | --- |
 | Explosion (`DMG_BLAST`) | `cotz_physflinch1`, `cotz_physflinch2` |
 | Attacker within 60° of straight behind | `cotz_flinchgut` |
-| Head or neck | `cotz_flinchhead`, `cotz_flinch_head_02` |
+| Head or neck | `cotz_flinchhead` |
 | Stomach (pelvis hitbox) | `cotz_flinchgut` |
 | Left arm, right arm | `cotz_flinchleft`, `cotz_flinchright` |
 | Chest, legs, and damage without a hit group | `cotz_flinchbig`, `cotz_flinchsmall` |
@@ -52,12 +52,14 @@ Only bullets report a hit group. A `ScaleNPCDamage` hook records it on the NPC i
 reaches `OnTakeDamage`.
 
 The flinch plays as a gesture layer at half speed, and the NPC is stunned for the slowed length: about 1.1–1.9 s.
-The NPC stops moving and loses its schedule, its reload, and a melee swing in progress. It holds the idle pose
-under the gesture. Until the flinch ends, `Think` only holds the NPC in place, every 0.1 s: it drops any
-schedule or movement that starts, and keeps the facing the NPC had when it was hit. `SelectSchedule` does
-nothing. The NPC sets `PlayingAnimation` while it flinches, so the combat controller neither schedules, regroups,
-nor retargets it. It cannot flinch again during the flinch or for 1 s after it. An interrupted reload starts again
-after the stun. A model without the library cannot play a flinch, so it is never stunned.
+The NPC stops moving and loses its reload and a melee swing in progress. It is frozen with `SCHED_NPC_FREEZE`, the
+engine schedule behind `npc_freeze`: no damage or condition interrupts it, and it sets the idle activity under the
+gesture and pauses the base animation. Until the flinch ends, `Think` only keeps the NPC frozen, every 0.1 s: it
+starts the freeze again if other code replaced it, and keeps the facing the NPC had when it was hit.
+`SelectSchedule` does nothing. When the stun ends, the freeze is cleared, the playback rate is set back to 1, and
+the idle activity restarts. The NPC sets `PlayingAnimation` while it flinches, so the combat controller neither
+schedules, regroups, nor retargets it. It cannot flinch again during the flinch or for 1 s after it. An interrupted
+reload starts again after the stun. A model without the library cannot play a flinch, so it is never stunned.
 
 ## Sequences
 

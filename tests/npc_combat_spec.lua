@@ -840,7 +840,7 @@ ACT_HL2MP_IDLE_AR2, ACT_HL2MP_IDLE_RPG, ACT_HL2MP_RUN_AR2, ACT_HL2MP_RUN_RPG = 1
 ACT_HL2MP_IDLE_CROUCH_RPG, ACT_HL2MP_WALK_CROUCH_RPG = 105, 106
 isstring = function(value) return type(value) == "string" end
 isnumber = function(value) return type(value) == "number" end
-SCHED_TAKE_COVER_FROM_ENEMY = 201
+SCHED_TAKE_COVER_FROM_ENEMY, SCHED_NPC_FREEZE = 201, 73
 local hooks = {}
 hook = {Add = function(event, _, callback) hooks[event] = callback end}
 ENT = {}
@@ -1240,9 +1240,9 @@ flincher.SetLayerPlaybackRate = function(_, layer, rate) layerRates[layer] = rat
 flincher.IsValidLayer = function(_, layer) return layers[layer] == true end
 flincher.RemoveLayer = function(_, layer) layers[layer] = false end
 flincher.ResetIdealActivity = function(_, activity) resetActivity = activity end
-flincher.IsMoving = function(self) return self.moving == true end
-flincher.DoingEngineSchedule = function(self) return self.bDoingEngineSchedule end
-flincher.StopMoving = function(self) self.stopped, self.moving = true, nil end
+flincher.StopMoving = function(self) self.stopped = true end
+flincher.EngineScheduleFinish = function(self) self.bDoingEngineSchedule = nil end
+flincher.SetPlaybackRate = function(self, rate) self.playbackRate = rate end
 flincher.SetIdealYawAndUpdate = function(_, yaw) heldYaw = yaw end
 flincher.GetForward = function() return Vector(1, 0, 0) end
 flincher.FlinchChance = 1
@@ -1276,28 +1276,33 @@ flincher:TryFlinch(hit)
 check(isGesture("cotz_flinchhead", "cotz_flinch_head_02") and layerRates[#layers] == 0.5,
 	"a head shot plays a head flinch at half speed")
 check(flincher.flinchUntil == CurTime() + 1, "the stun lasts as long as the slowed gesture")
-check(flincher.PlayingAnimation == true and flincher.stopped and flincher.schedule == nil
-	and resetActivity == ACT_IDLE_ANGRY, "a flinch stops movement and holds the idle pose under the gesture")
+check(flincher.PlayingAnimation == true and flincher.stopped and flincher.schedule == SCHED_NPC_FREEZE,
+	"a flinch stops movement and freezes the NPC with the engine's freeze schedule")
 check(layers[1] == false and not flincher.reloadAt and not flincher.combatMovement,
 	"a flinch interrupts the reload gesture and the firing move")
-check(manager:UpdateCombatSchedule(flincher) == nil and flincher.schedule == nil,
+check(manager:UpdateCombatSchedule(flincher) == nil and flincher.schedule == SCHED_NPC_FREEZE,
 	"the combat controller does not schedule a flinching NPC")
 local acted = false
 flincher.GetEnemy = function() acted = true end
-flincher.schedule, flincher.bDoingEngineSchedule, flincher.moving, flincher.facing = SCHED_CHASE_ENEMY, true, true, 90
-flincher.stopped = nil
-check(humanBase.Think(flincher) == true and not acted, "a flinching NPC does nothing else in Think")
-check(flincher.stopped and flincher.schedule == nil and not flincher.bDoingEngineSchedule and heldYaw == 30,
-	"a flinching NPC drops any schedule started during the flinch and keeps its facing")
+local scheduleCalls = flincher.scheduleCalls
+check(humanBase.Think(flincher) == true and not acted and flincher.scheduleCalls == scheduleCalls,
+	"a frozen NPC does nothing else in Think")
+flincher.schedule, flincher.facing, flincher.stopped = SCHED_CHASE_ENEMY, 90, nil
+humanBase.Think(flincher)
+check(flincher.stopped and flincher.schedule == SCHED_NPC_FREEZE and heldYaw == 30,
+	"a flinching NPC is frozen again if its freeze is replaced, and keeps its facing")
 check(flincher.nextThink == CurTime() + 0.1, "a flinching NPC is held still at the normal think interval")
-flincher.SetSchedule = function() acted = true end
+scheduleCalls = flincher.scheduleCalls
 humanBase.SelectSchedule(flincher)
-check(not acted, "a flinching NPC selects no schedule")
+check(flincher.scheduleCalls == scheduleCalls, "a flinching NPC selects no schedule")
 check(not flinchAgain(0.3), "an NPC cannot flinch again while flinching")
 advance(0.8)
 flincher.EndCombatMovement, flincher.FindEnemyDan = function() end, function() end
+flincher.bDoingEngineSchedule, flincher.playbackRate = true, 0
 humanBase.Think(flincher)
 check(acted and not flincher.flinchUntil and not flincher.PlayingAnimation, "the stun ends with the gesture")
+check(flincher.schedule == nil and not flincher.bDoingEngineSchedule and flincher.playbackRate == 1
+	and resetActivity == ACT_IDLE_ANGRY, "the freeze ends with the stun and the idle animation plays again")
 check(not flinchAgain(0.8), "an NPC cannot flinch again within a second of the last flinch ending")
 check(flinchAgain(0.3), "an NPC can flinch again once the cooldown passes")
 check(isGesture("cotz_flinchbig", "cotz_flinchsmall"), "a hit group recorded on an earlier tick plays a generic flinch")
@@ -1321,8 +1326,8 @@ check(isGesture("cotz_flinchgut"), "a hit from behind plays the back flinch")
 flinchFor(nil, 300, DMG_BLAST)
 check(isGesture("cotz_physflinch1", "cotz_physflinch2"), "an explosion plays a physics flinch")
 flincher:STALKERNPCClearAnimation()
-check(not flincher.flinchUntil and not flincher.PlayingAnimation and layers[#layers] == false,
-	"clearing the animation ends a flinch and removes its gesture")
+check(not flincher.flinchUntil and not flincher.PlayingAnimation and layers[#layers] == false
+	and flincher.schedule == nil, "clearing the animation ends a flinch, its freeze and its gesture")
 flincher.nextFlinch, flincher.FlinchChance = nil, 0
 check(not flinchAgain(0), "a flinch chance of 0 disables flinching")
 flincher.FlinchChance = 1
