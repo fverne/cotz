@@ -28,8 +28,9 @@ local CROUCH_CHANCE = 0.35
 local CROUCH_ROLL_INTERVAL = 4
 local CROUCH_MIN_DISTANCE = 400
 local CROUCH_MIN_SECONDS, CROUCH_MAX_SECONDS = 2.5, 6
--- Firing moves: shooters advance until this fraction of their range, strafe inside it, and back away inside
--- their role's retreat distance. Zombies only walk straight at the target until their stop distance.
+-- Firing moves: shooters walk forward until this fraction of their range, strafe inside it, and back away inside
+-- their role's retreat distance. Zombies only walk straight at the target until their stop distance. Firing moves
+-- always walk; chases, line-of-fire searches and the controller's pursuits and regroups still run.
 local ADVANCE_HOLD = 0.6
 local FIRE_MOVE_MIN, FIRE_MOVE_MAX = 128, 320
 local FIRE_MOVE_MIN_REACH = 64
@@ -41,9 +42,9 @@ local GROUND_PROBE_UP, GROUND_PROBE_DOWN = Vector(0, 0, 48), Vector(0, 0, 128)
 local ZOMBIE_STEP = 256
 local ZOMBIE_STOP_DISTANCE = 250
 local ZOMBIE_FORWARD_ARC = 30
--- Flinches play at half speed and stun for the slowed gesture's length; another flinch must wait until this long
--- after it ends.
-local FLINCH_PLAYBACK_RATE = 0.5
+-- Flinches play at 3/8 speed, a third longer than at half speed, and stun for the slowed sequence's length;
+-- another flinch must wait until this long after it ends.
+local FLINCH_PLAYBACK_RATE = 0.375
 local FLINCH_COOLDOWN = 1
 -- Attackers within 60 degrees of straight behind the NPC hit it in the back.
 local FLINCH_BACK_DOT = -0.5
@@ -54,7 +55,7 @@ local HITGROUP_NECK = 8
 ENT.FlinchChance = 0.25
 
 -- Flinches from the extra animation library (docs/human-npc-animations.md), by where the hit landed.
-local FLINCH_GESTURES = {
+local FLINCH_SEQUENCES = {
 	[HITGROUP_HEAD] = {"cotz_flinchhead"},
 	[HITGROUP_NECK] = {"cotz_flinchhead"},
 	[HITGROUP_STOMACH] = {"cotz_flinchgut"},
@@ -312,7 +313,6 @@ end
 
 function ENT:STALKERNPCClearAnimation()
 	if self.combatLayer and self:IsValidLayer(self.combatLayer) then self:RemoveLayer(self.combatLayer) end
-	if self.flinchLayer and self:IsValidLayer(self.flinchLayer) then self:RemoveLayer(self.flinchLayer) end
 	if self.flinchUntil then self:EndFlinch() end
 	self.combatLayer, self.reloadAt, self.swingAt, self.swingTarget = nil, nil, nil, nil
 	self.crouching, self.sneaking, self.raiseReadyAt, self.noticedUntil = nil, nil, nil, nil
@@ -400,23 +400,19 @@ function ENT:IsFiringMoveActive()
 	return self.firingMove == true and self:IsCurrentSchedule(self.combatMovement)
 end
 
--- Returns the move relative to the target (forward toward it, lateral to its right), its length and schedule.
+-- Returns the move relative to the target (forward toward it, lateral to its right) and its length.
 function ENT:GetFiringMove(distance)
-	if self.Undead then
-		return 1, 0, math.min(ZOMBIE_STEP, math.sqrt(distance) - ZOMBIE_STOP_DISTANCE), SCHED_FORCED_GO
-	end
+	if self.Undead then return 1, 0, math.min(ZOMBIE_STEP, math.sqrt(distance) - ZOMBIE_STOP_DISTANCE) end
 
 	local profile = self.combatProfile
 	local side = math.random(2) == 1 and -1 or 1
 	local length = math.Rand(FIRE_MOVE_MIN, FIRE_MOVE_MAX)
 	if profile.retreat and distance < profile.retreat ^ 2 then
-		return -1, side * math.Rand(0, FIRE_MOVE_DRIFT), length, SCHED_FORCED_GO_RUN
+		return -1, side * math.Rand(0, FIRE_MOVE_DRIFT), length
 	end
-	if distance > (profile.range * ADVANCE_HOLD) ^ 2 then
-		return 1, side * math.Rand(0, FIRE_MOVE_DRIFT), length, SCHED_FORCED_GO_RUN
-	end
+	if distance > (profile.range * ADVANCE_HOLD) ^ 2 then return 1, side * math.Rand(0, FIRE_MOVE_DRIFT), length end
 
-	return math.Rand(-STRAFE_DRIFT, STRAFE_DRIFT), side, length, SCHED_FORCED_GO
+	return math.Rand(-STRAFE_DRIFT, STRAFE_DRIFT), side, length
 end
 
 -- Shortens the move before walls and rejects goals without ground under them; pathfinding does the rest.
@@ -441,18 +437,18 @@ function ENT:FindFiringMoveGoal(enemy, forward, lateral, length)
 end
 
 -- Forced-go schedules are not interrupted by combat conditions, unlike chase or cover, so the move survives the
--- target being in sight and in range.
+-- target being in sight and in range. The walking forced go keeps shooters at a walk while they fire.
 function ENT:StartFiringMove(enemy, now, distance)
 	if now < (self.nextMovement or 0) then return end
 	self.nextMovement = now + MOVEMENT_RETRY
-	local forward, lateral, length, schedule = self:GetFiringMove(distance)
+	local forward, lateral, length = self:GetFiringMove(distance)
 	if length < FIRE_MOVE_MIN_REACH then return end
 	local goal = self:FindFiringMoveGoal(enemy, forward, lateral, length)
 	if not goal then return end
 
-	self.combatMovement, self.firingMove, self.sneaking = schedule, true, nil
+	self.combatMovement, self.firingMove, self.sneaking = SCHED_FORCED_GO, true, nil
 	self:SetLastPosition(goal)
-	self:SetSchedule(schedule)
+	self:SetSchedule(SCHED_FORCED_GO)
 end
 
 function ENT:UpdateFiringMovement(enemy, now, distance, sneaking)
@@ -540,7 +536,7 @@ function ENT:Think()
 	self:NextThink(now + THINK_INTERVAL)
 	if self.flinchUntil then
 		if now < self.flinchUntil then
-			self:HoldFlinchStill()
+			self:HoldFlinchStill(now)
 			return true
 		end
 		self:EndFlinch()
@@ -623,7 +619,7 @@ function ENT:OnTakeDamage(damage)
 	end
 end
 
-function ENT:GetFlinchGestures(damage)
+function ENT:GetFlinchSequences(damage)
 	if damage:IsDamageType(DMG_BLAST) then return FLINCH_BLAST end
 	local attacker = damage:GetAttacker()
 	if IsValid(attacker) and attacker ~= self then
@@ -634,52 +630,68 @@ function ENT:GetFlinchGestures(damage)
 	-- Only bullets report a hit group, so other damage, or a group left over from an earlier hit, is generic.
 	if self.flinchHitGroupAt ~= CurTime() then return FLINCH_GENERIC end
 
-	return FLINCH_GESTURES[self.flinchHitGroup] or FLINCH_GENERIC
+	return FLINCH_SEQUENCES[self.flinchHitGroup] or FLINCH_GENERIC
 end
 
--- A flinch plays a gesture over the idle pose and stuns the NPC: it drops its movement, reload and melee swing,
--- the engine's NPC freeze holds it in place, Think only keeps it frozen, SelectSchedule does nothing, and the
--- combat controller neither schedules, regroups nor retargets an NPC that plays an animation.
+-- A flinch replaces every other animation with a full-body sequence and stuns the NPC: it drops its gestures,
+-- movement, reload and melee swing, and the scripted NPC state and the do-not-disturb activity keep the engine's
+-- activity upkeep off the sequence. Think only holds it still, SelectSchedule does nothing, and the combat
+-- controller neither schedules, regroups nor retargets an NPC that plays an animation.
 function ENT:TryFlinch(damage)
 	local now = CurTime()
 	if self.flinchUntil or now < (self.nextFlinch or 0) or math.random() >= self.FlinchChance then return end
-	local gestures = self:GetFlinchGestures(damage)
-	local sequence = self:LookupSequence(gestures[math.random(#gestures)])
+	local sequences = self:GetFlinchSequences(damage)
+	local sequence = self:LookupSequence(sequences[math.random(#sequences)])
 	-- Models without the extra animation library cannot show a flinch, so they are not stunned either.
 	if sequence < 0 then return end
 
-	if self.combatLayer and self:IsValidLayer(self.combatLayer) then self:RemoveLayer(self.combatLayer) end
+	self:RemoveAllGestures()
 	self.combatLayer, self.reloadAt, self.swingAt, self.swingTarget = nil, nil, nil, nil
-	self.combatMovement, self.firingMove, self.sneaking = nil, nil, nil
-	self:StopMoving()
-	-- The schedule behind npc_freeze: no condition interrupts it, so the engine cannot move the NPC until it ends.
-	self:SetSchedule(SCHED_NPC_FREEZE)
-	self.flinchLayer = self:AddGestureSequence(sequence, true)
-	self:SetLayerPlaybackRate(self.flinchLayer, FLINCH_PLAYBACK_RATE)
-	self.flinchUntil = now + self:SequenceDuration(sequence) / FLINCH_PLAYBACK_RATE
+	self.combatMovement, self.firingMove, self.sneaking, self.crouching = nil, nil, nil, nil
+	self:StopFlinchMovement()
+	self.flinchState = self:GetNPCState()
+	self:SetNPCState(NPC_STATE_SCRIPT)
+	self:SetIdealActivity(ACT_DO_NOT_DISTURB)
+	self.flinchSequence = sequence
+	self.flinchLength = self:SequenceDuration(sequence) / FLINCH_PLAYBACK_RATE
+	self.flinchUntil = now + self.flinchLength
 	self.nextFlinch = self.flinchUntil + FLINCH_COOLDOWN
 	self.flinchYaw = self:GetAngles().y
 	self.PlayingAnimation = true
+	self:PlayFlinchSequence(0)
 end
 
--- Freezes the NPC again if other code replaced the freeze, and keeps the facing it had when it was hit.
-function ENT:HoldFlinchStill()
-	if not self:IsCurrentSchedule(SCHED_NPC_FREEZE) then
-		self:StopMoving()
-		self:SetSchedule(SCHED_NPC_FREEZE)
+function ENT:PlayFlinchSequence(cycle)
+	self:ResetSequence(self.flinchSequence)
+	self:SetCycle(cycle)
+	self:SetPlaybackRate(FLINCH_PLAYBACK_RATE)
+end
+
+-- A stopping path left on the navigator would keep setting the walk activity, so the goal is cleared as well.
+function ENT:StopFlinchMovement()
+	self:StopMoving(true)
+	self:ClearGoal()
+	self:ClearSchedule()
+	self:EngineScheduleFinish()
+end
+
+-- Stops any movement or schedule other code started during the stun, puts the flinch back at the point it had
+-- reached if the engine replaced it, and keeps the facing the NPC had when it was hit.
+function ENT:HoldFlinchStill(now)
+	if self:DoingEngineSchedule() or self:IsMoving() then self:StopFlinchMovement() end
+	if self:GetSequence() ~= self.flinchSequence then
+		self:PlayFlinchSequence(math.Clamp(1 - (self.flinchUntil - now) / self.flinchLength, 0, 1))
 	end
 	self:SetIdealYawAndUpdate(self.flinchYaw)
 end
 
--- The freeze pauses the base animation, so its playback rate is restored with the idle activity.
+-- Hands the animation back to the engine at normal speed, starting from the aimed idle.
 function ENT:EndFlinch()
-	if self:IsCurrentSchedule(SCHED_NPC_FREEZE) then
-		self:ClearSchedule()
-		self:EngineScheduleFinish()
-	end
+	self:SetNPCState(self.flinchState or NPC_STATE_COMBAT)
 	self:SetPlaybackRate(1)
 	self:ResetIdealActivity(ACT_IDLE_ANGRY)
-	self.flinchLayer, self.flinchUntil, self.flinchYaw, self.PlayingAnimation = nil, nil, nil, nil
+	self.flinchState, self.flinchSequence, self.flinchLength = nil, nil, nil
+	self.flinchUntil, self.flinchYaw, self.PlayingAnimation = nil, nil, nil
 end
 
 function ENT:StopSpeechSounds()

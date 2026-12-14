@@ -840,7 +840,7 @@ ACT_HL2MP_IDLE_AR2, ACT_HL2MP_IDLE_RPG, ACT_HL2MP_RUN_AR2, ACT_HL2MP_RUN_RPG = 1
 ACT_HL2MP_IDLE_CROUCH_RPG, ACT_HL2MP_WALK_CROUCH_RPG = 105, 106
 isstring = function(value) return type(value) == "string" end
 isnumber = function(value) return type(value) == "number" end
-SCHED_TAKE_COVER_FROM_ENEMY, SCHED_NPC_FREEZE = 201, 73
+SCHED_TAKE_COVER_FROM_ENEMY, NPC_STATE_COMBAT, NPC_STATE_SCRIPT, ACT_DO_NOT_DISTURB = 201, 3, 4, 1000
 local hooks = {}
 hook = {Add = function(event, _, callback) hooks[event] = callback end}
 ENT = {}
@@ -997,15 +997,15 @@ local function shoot(distance)
 
 	return shots > before
 end
-check(shoot(100) and mover.schedule == SCHED_FORCED_GO_RUN and mover.destination.x < 0
-	and mover.moveFireTarget == enemy, "a cornered shooter runs back from the target while it fires")
+check(shoot(100) and mover.schedule == SCHED_FORCED_GO and mover.destination.x < 0
+	and mover.moveFireTarget == enemy, "a cornered shooter walks back from the target while it fires")
 local goal = mover.destination
 mover.destination = nil
 check(shoot(100) and not mover.destination, "a running firing move is not restarted")
 mover.schedule, mover.combatMovement, mover.firingMove = SCHED_CHASE_ENEMY, SCHED_CHASE_ENEMY, nil
 mover.nextMovement = math.huge
-check(shoot(1500) and mover.schedule == SCHED_FORCED_GO_RUN and mover.destination.x > 0,
-	"a chase that reaches firing range keeps advancing as a firing move")
+check(shoot(1500) and mover.schedule == SCHED_FORCED_GO and mover.destination.x > 0,
+	"a chase that reaches firing range keeps advancing as a walking firing move")
 mover:ClearSchedule()
 check(shoot(1000) and mover.schedule == SCHED_FORCED_GO and math.abs(mover.destination.y) > 0,
 	"a shooter inside its holding distance strafes while it fires")
@@ -1217,35 +1217,44 @@ gunman.provokedBy = hunter
 check(not gunman:IsTargetUnaware(hunter), "a target that shot us has engaged us")
 gunman.provokedBy = nil
 
--- Flinches: a half-speed gesture picked by where the hit landed stuns the NPC in place, and another must wait
--- until a second after.
+-- Flinches: a slowed full-body sequence picked by where the hit landed replaces every other animation and
+-- stuns the NPC in place, and another must wait until a second after.
 local flinchSequences = {}
 for index, name in ipairs({
-	"cotz_flinchhead", "cotz_flinch_head_02", "cotz_flinchgut", "cotz_flinchleft", "cotz_flinchright",
+	"cotz_flinchhead", "cotz_flinchgut", "cotz_flinchleft", "cotz_flinchright",
 	"cotz_flinchbig", "cotz_flinchsmall", "cotz_physflinch1", "cotz_physflinch2",
 }) do
 	flinchSequences[name] = index
 end
 local flincher = setmetatable(actor("npc_human_bandit_rifleman", 0), {__index = humanBase})
-local layers, layerRates, gesture, resetActivity, heldYaw = {}, {}, nil, nil, nil
+local gesturesRemoved, gesture, resetActivity, heldYaw = false, nil, nil, nil
 flincher.LookupSequence = function(_, name) return flinchSequences[name] or -1 end
-flincher.SequenceDuration = function() return 0.5 end
-flincher.AddGestureSequence = function(_, sequence)
-	gesture = sequence
-	layers[#layers + 1] = true
-
-	return #layers
+flincher.SequenceDuration = function() return 0.375 end
+flincher.ResetSequence = function(self, sequence)
+	gesture, self.sequence = sequence, sequence
 end
-flincher.SetLayerPlaybackRate = function(_, layer, rate) layerRates[layer] = rate end
-flincher.IsValidLayer = function(_, layer) return layers[layer] == true end
-flincher.RemoveLayer = function(_, layer) layers[layer] = false end
-flincher.ResetIdealActivity = function(_, activity) resetActivity = activity end
+flincher.GetSequence = function(self) return self.sequence end
+flincher.SetIdealActivity = function(self, activity) self.idealActivity = activity end
+flincher.ClearGoal = function(self) self.goalCleared = true end
+flincher.SetCycle = function(self, cycle) self.cycle = cycle end
+flincher.RemoveAllGestures = function() gesturesRemoved = true end
+flincher.IsValidLayer = function() return true end
+flincher.RemoveLayer = function() end
+flincher.GetNPCState = function(self) return self.npcState end
+flincher.SetNPCState = function(self, state) self.npcState = state end
+flincher.ResetIdealActivity = function(self, activity)
+	resetActivity, self.idealActivity = activity, activity
+end
 flincher.StopMoving = function(self) self.stopped = true end
+flincher.IsMoving = function() return false end
+flincher.DoingEngineSchedule = function(self) return self.bDoingEngineSchedule end
 flincher.EngineScheduleFinish = function(self) self.bDoingEngineSchedule = nil end
 flincher.SetPlaybackRate = function(self, rate) self.playbackRate = rate end
+flincher.npcState = NPC_STATE_COMBAT
 flincher.SetIdealYawAndUpdate = function(_, yaw) heldYaw = yaw end
 flincher.GetForward = function() return Vector(1, 0, 0) end
 flincher.FlinchChance = 1
+math.Clamp = math.Clamp or function(value, low, high) return math.min(math.max(value, low), high) end
 local shooter = targetPlayer(300)
 local hitType
 local hit = {
@@ -1268,41 +1277,47 @@ local function flinchAgain(seconds)
 end
 check(hooks.ScaleNPCDamage, "bullet hit groups are recorded for flinches")
 hooks.ScaleNPCDamage(flincher, HITGROUP_HEAD)
-flincher.combatLayer, layers[1] = 1, true
-flincher.reloadAt, flincher.schedule = CurTime() + 1, SCHED_FORCED_GO_RUN
-flincher.combatMovement, flincher.firingMove = SCHED_FORCED_GO_RUN, true
+flincher.combatLayer, flincher.crouching = 1, true
+flincher.reloadAt, flincher.schedule, flincher.bDoingEngineSchedule = CurTime() + 1, SCHED_FORCED_GO, true
+flincher.combatMovement, flincher.firingMove = SCHED_FORCED_GO, true
 flincher.stopped, flincher.facing = nil, 30
 flincher:TryFlinch(hit)
-check(isGesture("cotz_flinchhead", "cotz_flinch_head_02") and layerRates[#layers] == 0.5,
-	"a head shot plays a head flinch at half speed")
-check(flincher.flinchUntil == CurTime() + 1, "the stun lasts as long as the slowed gesture")
-check(flincher.PlayingAnimation == true and flincher.stopped and flincher.schedule == SCHED_NPC_FREEZE,
-	"a flinch stops movement and freezes the NPC with the engine's freeze schedule")
-check(layers[1] == false and not flincher.reloadAt and not flincher.combatMovement,
-	"a flinch interrupts the reload gesture and the firing move")
-check(manager:UpdateCombatSchedule(flincher) == nil and flincher.schedule == SCHED_NPC_FREEZE,
+check(isGesture("cotz_flinchhead") and flincher.cycle == 0 and flincher.playbackRate == 0.375,
+	"a head shot plays the head flinch from its start at 3/8 speed")
+check(flincher.flinchUntil == CurTime() + 1, "the stun lasts as long as the slowed sequence")
+check(flincher.npcState == NPC_STATE_SCRIPT and flincher.idealActivity == ACT_DO_NOT_DISTURB,
+	"the engine leaves the flinch sequence alone while it plays")
+check(flincher.PlayingAnimation == true and flincher.stopped and flincher.goalCleared and flincher.schedule == nil
+	and not flincher.bDoingEngineSchedule, "a flinch stops movement, clears the navigation goal and the schedule")
+check(gesturesRemoved and not flincher.combatLayer and not flincher.reloadAt and not flincher.combatMovement
+	and not flincher.crouching, "a flinch stops the gestures, the reload, the firing move and the crouch")
+check(manager:UpdateCombatSchedule(flincher) == nil and flincher.schedule == nil,
 	"the combat controller does not schedule a flinching NPC")
 local acted = false
 flincher.GetEnemy = function() acted = true end
 local scheduleCalls = flincher.scheduleCalls
 check(humanBase.Think(flincher) == true and not acted and flincher.scheduleCalls == scheduleCalls,
-	"a frozen NPC does nothing else in Think")
-flincher.schedule, flincher.facing, flincher.stopped = SCHED_CHASE_ENEMY, 90, nil
+	"a flinching NPC does nothing else in Think")
+flincher.schedule, flincher.bDoingEngineSchedule, flincher.facing, flincher.stopped = SCHED_CHASE_ENEMY, true, 90, nil
 humanBase.Think(flincher)
-check(flincher.stopped and flincher.schedule == SCHED_NPC_FREEZE and heldYaw == 30,
-	"a flinching NPC is frozen again if its freeze is replaced, and keeps its facing")
+check(flincher.stopped and flincher.schedule == nil and heldYaw == 30,
+	"a schedule started during a flinch is stopped, and the NPC keeps its facing")
 check(flincher.nextThink == CurTime() + 0.1, "a flinching NPC is held still at the normal think interval")
+advance(0.25)
+flincher.sequence, flincher.cycle, flincher.playbackRate = 99, nil, 1
+humanBase.Think(flincher)
+check(isGesture("cotz_flinchhead") and math.abs(flincher.cycle - 0.25) < 0.001 and flincher.playbackRate == 0.375,
+	"a flinch replaced by the engine plays again from the point it had reached")
 scheduleCalls = flincher.scheduleCalls
 humanBase.SelectSchedule(flincher)
 check(flincher.scheduleCalls == scheduleCalls, "a flinching NPC selects no schedule")
 check(not flinchAgain(0.3), "an NPC cannot flinch again while flinching")
-advance(0.8)
+advance(0.55)
 flincher.EndCombatMovement, flincher.FindEnemyDan = function() end, function() end
-flincher.bDoingEngineSchedule, flincher.playbackRate = true, 0
 humanBase.Think(flincher)
-check(acted and not flincher.flinchUntil and not flincher.PlayingAnimation, "the stun ends with the gesture")
-check(flincher.schedule == nil and not flincher.bDoingEngineSchedule and flincher.playbackRate == 1
-	and resetActivity == ACT_IDLE_ANGRY, "the freeze ends with the stun and the idle animation plays again")
+check(acted and not flincher.flinchUntil and not flincher.PlayingAnimation, "the stun ends with the sequence")
+check(flincher.npcState == NPC_STATE_COMBAT and flincher.playbackRate == 1 and resetActivity == ACT_IDLE_ANGRY,
+	"the engine animates the NPC again at normal speed from its aimed idle")
 check(not flinchAgain(0.8), "an NPC cannot flinch again within a second of the last flinch ending")
 check(flinchAgain(0.3), "an NPC can flinch again once the cooldown passes")
 check(isGesture("cotz_flinchbig", "cotz_flinchsmall"), "a hit group recorded on an earlier tick plays a generic flinch")
@@ -1326,13 +1341,13 @@ check(isGesture("cotz_flinchgut"), "a hit from behind plays the back flinch")
 flinchFor(nil, 300, DMG_BLAST)
 check(isGesture("cotz_physflinch1", "cotz_physflinch2"), "an explosion plays a physics flinch")
 flincher:STALKERNPCClearAnimation()
-check(not flincher.flinchUntil and not flincher.PlayingAnimation and layers[#layers] == false
-	and flincher.schedule == nil, "clearing the animation ends a flinch, its freeze and its gesture")
+check(not flincher.flinchUntil and not flincher.PlayingAnimation and flincher.npcState == NPC_STATE_COMBAT,
+	"clearing the animation ends a flinch")
 flincher.nextFlinch, flincher.FlinchChance = nil, 0
 check(not flinchAgain(0), "a flinch chance of 0 disables flinching")
 flincher.FlinchChance = 1
 flincher.LookupSequence = function() return -1 end
-check(not flinchAgain(0) and not flincher.flinchUntil, "models without the flinch gestures are not stunned")
+check(not flinchAgain(0) and not flincher.flinchUntil, "models without the flinch sequences are not stunned")
 
 -- Weapon props sit on the right hand's attachment at the placement stored for their weapon.
 function Angle(pitch, yaw, roll) return {pitch = pitch, yaw = yaw, roll = roll} end

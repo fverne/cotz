@@ -51,15 +51,20 @@ on the hit:
 Only bullets report a hit group. A `ScaleNPCDamage` hook records it on the NPC in the same tick, before the damage
 reaches `OnTakeDamage`.
 
-The flinch plays as a gesture layer at half speed, and the NPC is stunned for the slowed length: about 1.1–1.9 s.
-The NPC stops moving and loses its reload and a melee swing in progress. It is frozen with `SCHED_NPC_FREEZE`, the
-engine schedule behind `npc_freeze`: no damage or condition interrupts it, and it sets the idle activity under the
-gesture and pauses the base animation. Until the flinch ends, `Think` only keeps the NPC frozen, every 0.1 s: it
-starts the freeze again if other code replaced it, and keeps the facing the NPC had when it was hit.
-`SelectSchedule` does nothing. When the stun ends, the freeze is cleared, the playback rate is set back to 1, and
-the idle activity restarts. The NPC sets `PlayingAnimation` while it flinches, so the combat controller neither
-schedules, regroups, nor retargets it. It cannot flinch again during the flinch or for 1 s after it. An interrupted
-reload starts again after the stun. A model without the library cannot play a flinch, so it is never stunned.
+The flinch replaces every other animation: it is a full-body sequence, never a layer over the aim, a run or a shot.
+Gesture layers such as the shot and the reload are removed, and the crouch ends. The sequence plays from its start
+at 3/8 speed, a third longer than half speed, and the NPC is stunned for the slowed length: about 1.4–2.6 s. The
+NPC stops moving immediately, and its navigation goal and schedule are cleared: a stopping path left on the
+navigator would keep setting the walk activity, and the NPC would walk on the spot. It loses its reload and a melee
+swing in progress. It is put in the scripted NPC state (`NPC_STATE_SCRIPT`) with the ideal activity
+`ACT_DO_NOT_DISTURB`, so the engine's activity upkeep leaves the sequence alone. Until the flinch ends, `Think`
+only holds the NPC still, every 0.1 s: it stops any movement or schedule that other code started, plays the flinch
+again from the point it had reached if something replaced it, and keeps the facing the NPC had when it was hit.
+`SelectSchedule` does nothing. When the stun ends, the NPC returns to its previous state, the playback rate is set
+back to 1, and the aimed idle restarts. The NPC sets `PlayingAnimation` while it flinches, so the combat controller
+neither schedules, regroups, nor retargets it. It cannot flinch again during the flinch or for 1 s after it. An
+interrupted reload starts again after the stun. A model without the library cannot play a flinch, so it is never
+stunned.
 
 ## Sequences
 
@@ -137,8 +142,9 @@ round trip of the compiled model. Check the following in multiplayer before you 
 
 - Each sequence plays on a bandit, a mercenary, a soldier, and a zombified model, including a model without eye
   bones.
-- Gesture flinches look right while the NPC runs, aims, or stands still.
-- Shots to the head, stomach, each arm, and the back, and an explosion, play the matching flinch at half speed.
+- A flinch fully replaces the running, aiming, shooting, or crouched pose, and the NPC blends back into its
+  aimed idle without a pop.
+- Shots to the head, stomach, each arm, and the back, and an explosion, play the matching flinch at 3/8 speed.
   The NPC stands still without turning, does not shoot or swing until the flinch ends, and then resumes its
   fight. A flinching NPC on a pursuit resumes the pursuit.
 - Blending between a STALKER sequence and a ported one does not pop or twist the body.

@@ -139,15 +139,17 @@ Think fires shots itself from the SWEP's `Primary` table, using `PLUGIN:GetHuman
 `cotzManagedHumanFire` so `EntityFireBullets` leaves that direction alone.
 
 Gunmen keep moving while they shoot at a target in range with a clear lane. Each firing move is a short
-`SCHED_FORCED_GO`/`SCHED_FORCED_GO_RUN` to a point picked around the target, because chase and cover schedules end
-as soon as the engine sees the target in range. Living humans run toward the target until they are within 60% of
-their range, strafe inside it and run back inside their role's `retreat` distance (riflemen and snipers). Moves are
-128-320 units, shortened before walls and dropped when there is no ground under the goal. Shooters still crouch
-now and then between moves, and sneaking NPCs stand to take their first shot. While firing, living humans keep
-their body on the target (`ENT:OverrideMoveFacing`) and the models' `move_x`/`move_y` blend plays the matching
-run, strafe or backpedal; the engine takes ground speed from that blend. Zombified humans only walk straight at
-the target, up to 256 units at a time and no closer than 250 units, face along their path and fire on the move
-only while it heads within 30 degrees of the target. Shot spread and fire rate are the same moving or standing.
+`SCHED_FORCED_GO` to a point picked around the target, because chase and cover schedules end as soon as the engine
+sees the target in range. Firing moves always walk: living humans walk toward the target until they are within 60%
+of their range, strafe inside it and walk back inside their role's `retreat` distance (riflemen and snipers).
+Relocating still runs: chasing a target out of range, finding a line of fire, and the controller's pursuits and
+regroups. Melee humans are not limited. Moves are 128-320 units, shortened before walls and dropped when there is
+no ground under the goal. Shooters still crouch now and then between moves, and sneaking NPCs stand to take their
+first shot. While firing, living humans keep their body on the target (`ENT:OverrideMoveFacing`) and the models'
+`move_x`/`move_y` blend plays the matching walk, strafe or backpedal; the engine takes ground speed from that
+blend. Zombified humans only walk straight at the target, up to 256 units at a time and no closer than 250 units,
+face along their path and fire on the move only while it heads within 30 degrees of the target. Shot spread and
+fire rate are the same moving or standing.
 
 Melee bandits swing low-damage `DMG_CLUB` weapons. They hit only if the target is still in reach with a clear lane
 when the swing lands. Zombified humans use the same base with `ENT.Undead`.
