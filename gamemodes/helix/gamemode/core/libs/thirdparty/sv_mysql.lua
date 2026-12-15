@@ -125,6 +125,10 @@ function QUERY_CLASS:WhereLTE(key, value)
 	self.whereList[#self.whereList + 1] = "`"..key.."` <= '"..self:Escape(value).."'"
 end
 
+function QUERY_CLASS:WhereIsNull(key)
+	self.whereList[#self.whereList + 1] = "`"..key.."` IS NULL"
+end
+
 function QUERY_CLASS:WhereIn(key, value)
 	value = istable(value) and value or {value}
 
