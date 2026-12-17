@@ -14,7 +14,7 @@ PLUGIN.firstTimeLoaded = false
 ix = ix or {}
 ix.crossserverchat = ix.crossserverchat or {}
 ix.crossserverchat.queue = ix.crossserverchat.queue or {}
-ix.crossserverchat.lastCallback
+ix.crossserverchat.lastCallback = ix.crossserverchat.lastCallback or nil
 
 local icon =  Material("vgui/icons/news.png")
 ix.chat.Register("gpdainternal", {
