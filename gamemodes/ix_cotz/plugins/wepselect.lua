@@ -145,6 +145,10 @@ if (CLIENT) then
 			self:OnIndexChanged(weapons[self.index])
 
 			return true
+		elseif (bind:find("attack2")) then
+			self.alpha = 0
+
+			return true
 		elseif (bind:find("attack") and self.alpha > 0) then
 			local weapon = weapons[self.index]
 
