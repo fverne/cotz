@@ -453,7 +453,7 @@ ITEM.functions.EquipUn = { -- sorry, for name order.
 	tip = "unequipTip",
 	icon = "cotz/gamma_icons/unequip.png",
 	OnRun = function(item)		
-		ix.util.PlayerPerformItemAction(item.player, item, "Taking off...", 6, function(ply)
+		ix.util.PlayerPerformItemAction(item.player, item, "Taking off...", ix.config.Get("suitTimings", 6), function(ply)
 			item:RemoveOutfit(ply)
 			ply:RecalculateResistances()
 			ply:ReevaluateOverlay()
@@ -516,7 +516,7 @@ ITEM.functions.Equip = {
 		end
 
 		
-		ix.util.PlayerPerformItemAction(item.player, item, "Putting on...", 6, function(ply)
+		ix.util.PlayerPerformItemAction(item.player, item, "Putting on...", ix.config.Get("suitTimings", 6), function(ply)
 			if item.invID != ply:GetCharacter():GetInventory():GetID() then return end
 
 			item:SetData("equip", true)

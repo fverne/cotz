@@ -255,7 +255,7 @@ function PLUGIN:StartSwap(client, inventory, index, incoming, outgoing)
 		if reason then client:Notify(reason) end
 		return
 	end
-	local duration = (incoming.isBodyArmor or outgoing.isBodyArmor) and 6 or 4
+	local duration = (incoming.isBodyArmor or outgoing.isBodyArmor) and ix.config.Get("suitTimings", 6) or ((incoming.isWeapon or outgoing.isWeapon) and ix.config.Get("weaponTimings", 4) or ix.config.Get("gearTimings", 4))
 	swap.expires = CurTime() + duration + 1
 	self.pending[client] = swap
 	timer.Simple(duration + 1, function()
