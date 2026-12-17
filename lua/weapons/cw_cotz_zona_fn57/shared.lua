@@ -22,7 +22,7 @@ include("cotz_weapons/firearm.lua")(SWEP, {
 		SpeedDec = 0,
 		Damage = 75,
 		Shots = 1,
-		FireDelay = 0.272727,
+		FireDelay = 0.10909,
 		Recoil = 1.55,
 		HipSpread = 0.06,
 		AimSpread = 0.015,
