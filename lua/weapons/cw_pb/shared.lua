@@ -12,7 +12,7 @@ SWEP.FireModes = {"semi"}
 SWEP.Primary.Automatic = false
 
 SWEP.Damage = 47
-SWEP.FireDelay = 0.1
+SWEP.FireDelay = 0.12
 SWEP.Recoil = 1.2
 SWEP.SpeedDec = 0
 SWEP.AimSpread = 0.025

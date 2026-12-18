@@ -211,7 +211,7 @@ ITEM.functions.EquipUn = { -- sorry, for name order.
 	tip = "unequipTip",
 	icon = "cotz/gamma_icons/unequip.png",
 	OnRun = function(item)
-		ix.util.PlayerPerformItemAction(item.player, item, "Taking off...", 4, function(ply)
+		ix.util.PlayerPerformItemAction(item.player, item, "Taking off...", ix.config.Get("gearTimings", 4), function(ply)
 			item:SetData("equip", false)
 			item:RemovePart(ply)
 			ply:RecalculateResistances()
@@ -263,7 +263,7 @@ ITEM.functions.Equip = {
 			end
 		end
 
-		ix.util.PlayerPerformItemAction(item.player, item, "Putting on...", 4, function(ply)
+		ix.util.PlayerPerformItemAction(item.player, item, "Putting on...", ix.config.Get("gearTimings", 4), function(ply)
 			if item.invID != ply:GetCharacter():GetInventory():GetID() then return end
 			item:SetData("equip", true)
 			ply:AddPart(item.uniqueID, item)

@@ -8,7 +8,7 @@ SWEP.CotzGammaHands = true
 SWEP.Primary.ClipSize = 22
 SWEP.Primary.DefaultClip = 0
 SWEP.Primary.Ammo = "9x21MM"
-SWEP.FireModes = {"semi","auto"}
+SWEP.FireModes = {"auto","semi"}
 SWEP.Primary.Automatic = true
 
 SWEP.Damage = 75

@@ -11,4 +11,5 @@ include("cotz_gamma/conversion.lua")(SWEP, "cw_cotz_zona_toz34_decor", {
 	velocitySensitivity = 8,
 	maxSpread = 0.06,
 	spreadPerShot = 0.01,
+	clumpSpread = 0.01,
 })

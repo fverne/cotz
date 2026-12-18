@@ -33,7 +33,7 @@ include("cotz_weapons/firearm.lua")(SWEP, {
 		DurabilityDamage = 0.01,
 		WearDamage = 0.33,
 		WearEffect = 0.005,
-		Chamberable = true,
+		Chamberable = false,
 		AmmoPerShot = 1,
 	},
 	primary = {

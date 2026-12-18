@@ -107,6 +107,10 @@ if (CLIENT) then
 			return
 		end
 
+		if client:KeyDown(IN_ATTACK2) then
+			return
+		end
+
 		local currentWeapon = client:GetActiveWeapon()
 		local bValid = IsValid(currentWeapon)
 		local bTool
@@ -143,6 +147,10 @@ if (CLIENT) then
 		elseif (bind:find("slot")) then
 			self.index = math.Clamp(tonumber(bind:match("slot(%d)")) or 1, 1, weptbllen)
 			self:OnIndexChanged(weapons[self.index])
+
+			return true
+		elseif (bind:find("attack2") and self.alpha > 0) then
+			self.alpha = 0
 
 			return true
 		elseif (bind:find("attack") and self.alpha > 0) then
