@@ -1,5 +1,6 @@
 AddCSLuaFile()
-include("weapons/cw_cotz_gamma_vz61/shared.lua")
+-- The ZONA vz.61 Improved model carries a top rail with fitted optics; the GAMMA vz61 has none.
+include("weapons/cw_cotz_zona_vz61_scorpion_m1/shared.lua")
 
 SWEP.PrintName = "Skorpion (9x19mm)"
 SWEP.Category = "STALKER Weapons"

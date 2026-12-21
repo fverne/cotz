@@ -475,6 +475,40 @@ return {
 		suppressedSound = "cotz/zona/eft_vsk94/fire_suppressed.wav",
 	},
 	cw_cotz_zona_fal_aus = {
+		-- ZONA's tactical kits, cut down to the scope and its mount (cotz_assets
+		-- work/2026-12-21-partial-reloads-and-attachments/scripts/kit_optics.py).
+		optics = {
+			{
+				id = "md_zona_acog",
+				model = "models/cotz/zona/attachments/c_zona_acog_kit_aus_tri_9859d16362.mdl",
+				pos = { -26.8639, -0.0526, 3.0374 },
+				angle = { 0, 0, 0 },
+				aimPos = { -2.8508, -2.2986, -0.0039 },
+				aimAng = { 0.0027, -0.003, 0.0021 },
+				lensMaterial = "models/cotz/zona/attachments/lense_rt",
+				align = "ZonaAcogAxisAlign",
+			},
+			{
+				id = "md_gamma_specter",
+				model = "models/cotz/zona/attachments/c_gamma_specter_kit_sa5x_spec_87ee712262.mdl",
+				pos = { -27.2891, -0.0905, 2.8873 },
+				angle = { 0, 0, 0 },
+				aimPos = { -2.8129, -2.097, 0.1462 },
+				aimAng = { 0.0027, -0.003, 0.0021 },
+				lensMaterial = "models/cotz/zona/attachments/lense_rt",
+				align = "GammaSpecterAxisAlign",
+			},
+			{
+				id = "md_gamma_leupold",
+				model = "models/cotz/zona/attachments/c_gamma_leupold_kit_fal_leup_1900716d5a.mdl",
+				pos = { -27.2815, -0.0554, 3.0996 },
+				angle = { 0, 0, 0 },
+				aimPos = { -2.8481, -0.915, -0.0662 },
+				aimAng = { 0.0027, -0.003, 0.0021 },
+				lensMaterial = "models/cotz/zona/attachments/lense_rt",
+				align = "GammaLeupoldAxisAlign",
+			},
+		},
 		suppressors = {
 			{
 				id = "md_gamma_sil_aac762",

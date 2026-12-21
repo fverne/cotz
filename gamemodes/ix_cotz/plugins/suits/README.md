@@ -114,6 +114,9 @@ Self-inflicted artifact injuries (stabbing, shaking and pickup burns) never wear
 or mask. Protection still reduces the injury, and other players caught in a discharge take normal wear.
 An artifact marks such damage with `SetDamageCustom(ix.suits.DAMAGE_NO_WEAR)`.
 
+Flash and Moonlight discharges skip other players unless `ix.suits.CanPlayerHarmPlayer` allows the hit:
+both players in the arena, or `disablePVP` turned off. The user, mutants and NPCs are still hit.
+
 Drag a matching cartridge from the main backpack onto a mask in the backpack or onto its equipped
 card or icon, including any linked helmet/backpack card for integrated equipment. The mask can stay
 equipped. Its **Install Filter** context-menu action appears only when a matching backpack cartridge is available.

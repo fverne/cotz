@@ -1,13 +1,13 @@
 ITEM.name = "Skorpion (9x21mm)"
 ITEM.description = "A compact submachine gun converted to 9x21mm."
 ITEM.longdesc = "The small Skorpion frame carries a barrel and magazine fitted for the 9x21mm round. The folding stock keeps it short enough to carry under a coat."
-ITEM.model = "models/cotz/gamma/world/w_vz61.mdl"
+ITEM.model = "models/cotz/zona/vz61_scorpion_m1/w_vz61_scorpion_m1.mdl"
 ITEM.class = "cw_gepardpdw"
 ITEM.exRender = true
 ITEM.weaponCategory = "primary"
 ITEM.width = 3
 ITEM.price = 14500
-ITEM.height = 2
+ITEM.height = 1
 
 ITEM.bulletweight = 0.010555556
 ITEM.unloadedweight = 2.0
@@ -20,9 +20,9 @@ function ITEM:GetWeight()
 end
 
 ITEM.iconCam = {
-	pos = Vector(5.01607, -242.92094, 1.84332),
+	pos = Vector(2.33156, -204.32003, 0.48252),
 	ang = Angle(0, 90, 0),
-	fov = 4.052,
+	fov = 6.856,
 }
 
 ITEM.pacData = {
@@ -34,13 +34,13 @@ ITEM.pacData = {
 					["children"] = {
 					},
 					["self"] = {
-						["Angles"] = Angle(6.329, -179.248, -178.796),
-						["Model"] = "models/cotz/gamma/world/w_vz61.mdl",
+						["Angles"] = Angle(6.327, -179.251, -178.795),
+						["Model"] = "models/cotz/zona/vz61_scorpion_m1/w_vz61_scorpion_m1.mdl",
 						["ClassName"] = "model",
-						["Position"] = Vector(9.623, -5.177, -2.472),
+						["Position"] = Vector(7.101, -4.841, -4.128),
 						["UniqueID"] = "4618312921",
 						["Bone"] = "spine 2",
-						["Name"] = "vz61",
+						["Name"] = "vz61_scorpion_m1",
 					},
 				},
 			},

@@ -90,6 +90,17 @@ assert(profiles.ResolveAttachmentID("md_eotech", "cw_cotz_gamma_howa20") == "md_
 assert(profiles.ResolveAttachmentID("md_eotech", "cw_unknown") == "md_cotz_e0t2")
 assert(profiles.ResolveAttachmentID("md_saker", "cw_cotz_zona_akm") == "md_saker")
 
+-- The Skorpions use the vz.61 Improved model for its top rail, and the SA-58 AUS mounts its kits' sights.
+for _, class in ipairs({"cw_skorpion", "cw_skorpion_9x19", "cw_gepardpdw"}) do
+	local model = "models/cotz/zona/vz61_scorpion_m1/w_vz61_scorpion_m1.mdl"
+	assert(profiles.GetSourceClass(class, model) == "cw_cotz_zona_vz61_scorpion_m1", class .. " uses the vz.61 Improved")
+	assert(table.HasValue(profiles.GetSights(class, model), "md_cotz_rmr"), class .. " mounts rail sights")
+end
+local kitSights = profiles.GetSights("cw_cotz_zona_fal_aus", "models/cotz/zona/fal_aus/w_fal_aus.mdl")
+for _, id in ipairs({"md_cotz_acog", "md_cotz_specter", "md_cotz_leupold"}) do
+	assert(table.HasValue(kitSights, id), "the SA-58 AUS mounts " .. id)
+end
+
 -- A restaged weapon can supply a fitted section the snapshot did not include for that class.
 weapons = {GetStored = function()
 	return {

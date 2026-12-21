@@ -161,6 +161,18 @@ local blocked = {
 }
 PLUGIN:EntityTakeDamage(client, blocked)
 check(helmet.data.durability == saved, "Disabled PVP cannot wear equipment")
+-- Area artifacts such as Flash and Moonlight spare players this rule protects.
+local function arenaPlayer(inArena)
+	return {GetLocalVar = function(_, key, default) if key == "inArena" then return inArena end return default end}
+end
+local outsider, fighter, rival = arenaPlayer(false), arenaPlayer(true), arenaPlayer(true)
+check(ix.suits.CanPlayerHarmPlayer(outsider, outsider), "Artifact users still harm themselves")
+check(not ix.suits.CanPlayerHarmPlayer(outsider, fighter), "Friendly players are protected with PVP disabled")
+check(ix.suits.CanPlayerHarmPlayer(fighter, rival), "Arena opponents may still be harmed")
+local originalGet = ix.config.Get
+ix.config.Get = function(key, default) if key == "disablePVP" then return false end return default end
+check(ix.suits.CanPlayerHarmPlayer(outsider, fighter), "Enabled PVP permits player harm")
+ix.config.Get = originalGet
 setmetatable(client, {__index = playerMeta})
 items = {helmet, backpack}
 helmet.data.durability = 40

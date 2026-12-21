@@ -15,6 +15,14 @@ ix.config.Add("disablePVP", true, "If true, disables player versus player damage
 	category = "pvp",
 })
 
+-- Whether one player may hurt another: always themselves, otherwise only both in the arena or with PVP enabled.
+function ix.suits.CanPlayerHarmPlayer(attacker, target)
+	if attacker == target then return true end
+	if attacker:GetLocalVar("inArena", false) and target:GetLocalVar("inArena", false) then return true end
+
+	return not ix.config.Get("disablePVP", true)
+end
+
 function PLUGIN:EntityTakeDamage(target, dmginfo)
 	if hook.Run("ShouldBlockSafeZoneDamage", target, dmginfo) then
 		dmginfo:SetDamage(0)
@@ -34,7 +42,7 @@ function PLUGIN:EntityTakeDamage(target, dmginfo)
 		end
 
 		-- ScalePlayerDamage only blocks traced hits; melee such as knives arrives here directly.
-		if ix.config.Get("disablePVP", true) then
+		if not ix.suits.CanPlayerHarmPlayer(attacker, target) then
 			dmginfo:SetDamage(0)
 
 			return true
