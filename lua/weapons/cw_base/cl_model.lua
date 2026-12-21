@@ -47,6 +47,8 @@ local GetBonePosition = reg.Entity.GetBonePosition
 -- since these are often-called functions (and somewhat expensive), we make local references to them to reduce the overhead as much as possible
 local ManipulateBonePosition, ManipulateBoneAngles = reg.Entity.ManipulateBonePosition, reg.Entity.ManipulateBoneAngles
 
+local FOLDED_IRONS_BONE = "irons_off"
+
 -- default GMod LerpVector/LerpAngle generate a new vector/angle object every time they're called (wtf garry ???), so I wrote my own to keep garbage generation low
 local function LerpVectorCW20(delta, start, finish)
 	delta = delta > 1 and 1 or delta
@@ -674,6 +676,14 @@ function SWEP:createCustomVM(mdl)
 	local skin = self:GetCotzViewModelSkin()
 	if skin then self.CW_VM:SetSkin(skin) end
 	self.CW_VM:SetNoDraw(true)
+
+	-- 3DSS viewmodels skin folded flip-up sights to this bone, the option SightBGs.none shows under an optic.
+	-- Hiding it removes the iron sights there instead of folding them.
+	local foldedIrons = self.SightBGs and self.CW_VM:LookupBone(FOLDED_IRONS_BONE)
+	if foldedIrons then
+		self.CW_VM:ManipulateBoneScale(foldedIrons, vector_origin)
+	end
+
 	self.CW_VM:SetupBones()
 
 	if self.ViewModelFlip then

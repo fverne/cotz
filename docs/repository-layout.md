@@ -302,7 +302,8 @@ guns whose world mesh bakes a detachable suppressor or optic into the gun (the M
 and others listed in the tool's `VIEW_WORLD`) get world models made from their viewmodels. Viewmodels that drew a
 detachable suppressor all the time have it stripped, so only fixed suppressors and fixed scopes stay on by default. Viewmodels with 3DSS iron sights carry an `irons` bodygroup: option 0 shows the
 sights, option 1 the folded sights or none. Their config's `ironsBodygroup` makes `cotz_weapons/firearm.lua` and
-`smg.lua` set `SWEP.SightBGs`, so CW switches it while an optic is attached. Each GAMMA item's `ITEM.pacData` draws
+`smg.lua` set `SWEP.SightBGs`, so CW switches it while an optic is attached. Folded sights are skinned to the
+`irons_off` bone, which `cw_base/cl_model.lua` scales to zero on those viewmodels, so an optic hides the sights. Each GAMMA item's `ITEM.pacData` draws
 the holstered weapon on the player at its slot's shared anchor (back, hip, thigh or chest). The asset tool
 `tools/gamma_world/gamma_world.sh` generates these models and values; rerun it after rebuilding a GAMMA gun.
 GAMMA shots register at sound level 105 like COTZ's other weapons (suppressed 95), and `firearm.lua` gives the
