@@ -80,11 +80,11 @@ hands model ships twice, with the same name, skins and materials:
 - `models/cotz/gamma/hands_standard/`: the older rig. `PlayerSetHandsModel` and `RefreshHands` put this on the
   player's hands entity, so it is what every weapon draws unless a script replaces it.
 - `models/cotz/gamma/hands/`: GAMMA's rig. The server sends its path in the player's `cotz/gamma/hands` network
-  string and the skin in the `cotz/gamma/hands-skin` network int. `lua/weapons/cw_cotz_gamma_pm/cl_hands.lua`
-  swaps it onto the hands entity for GAMMA guns and restores the server's model before the next standard
-  viewmodel draws. It sets the GAMMA skin only for the draw itself, so the entity otherwise keeps the skin
-  the server sent. For the sweater and other playermodels the string is empty, and GAMMA guns use
-  `pm_no_outfit.mdl`.
+  string and the skin in the `cotz/gamma/hands-skin` network int. While a GAMMA gun is drawn,
+  `lua/weapons/cw_cotz_gamma_pm/cl_hands.lua` draws it on a client-only model bonemerged to the gun in place
+  of the hands entity. The hands entity always keeps the server's model and skin. Swapping its model instead
+  left the next standard viewmodel, such as the fists, with mangled arms. For the sweater and other
+  playermodels the string is empty, and GAMMA guns use `pm_no_outfit.mdl`.
 
 Hand rigs with the same mesh share one model, with each texture set as a skin (46 models, 102 rigs, plus the
 sweater arms in `hands_standard`). All of them and their materials under `materials/models/cotz/gamma/hands/`

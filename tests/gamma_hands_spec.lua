@@ -8,92 +8,143 @@ end
 local DEFAULT = "models/cotz/gamma/hands/pm_no_outfit.mdl"
 local SUIT = "models/cotz/gamma/hands/military_berill.mdl"
 local OTHER = "models/cotz/gamma/hands/freedom_wind.mdl"
-local SLEEVES = "models/cotz/sleeves/a.mdl"
+local SLEEVES = "models/cotz/gamma/hands_standard/military_berill.mdl"
+
+RENDERGROUP_VIEWMODEL, EF_BONEMERGE = 9, 1
+MATERIAL_CULLMODE_CCW, MATERIAL_CULLMODE_CW = 0, 1
+local cullMode = MATERIAL_CULLMODE_CCW
+render = {CullMode = function(mode) cullMode = mode end}
 
 local hooks = {}
 hook = {Add = function(name, _, callback) hooks[name] = callback end}
-function IsValid(value) return value ~= nil end
+function IsValid(value) return value ~= nil and value.valid ~= false end
 local missing = {}
 file = {Exists = function(path) return not missing[path] end}
+
+local function entity(model, skin)
+	local object = {model = model, skin = skin or 0, modelWrites = 0, draws = 0, effects = 0}
+	function object:GetModel() return self.model end
+	function object:SetModel(value)
+		self.model = value
+		self.modelWrites = self.modelWrites + 1
+	end
+	function object:GetSkin() return self.skin end
+	function object:SetSkin(value) self.skin = value end
+	function object:GetParent() return self.parent end
+	function object:SetParent(value) self.parent = value end
+	function object:AddEffects(value) self.effects = value end
+	function object:InvalidateBoneCache() end
+	function object:SetNoDraw(value) self.noDraw = value end
+	function object:DrawModel()
+		self.draws = self.draws + 1
+		self.drawnCull = cullMode
+	end
+
+	return object
+end
+
+local created = {}
+function ClientsideModel(model, group)
+	local object = entity(model)
+	object.group = group
+	created[#created + 1] = object
+
+	return object
+end
+
 dofile("lua/weapons/cw_cotz_gamma_pm/cl_hands.lua")
 
-local hands = {model = SLEEVES, skin = 7, writes = 0}
-function hands:GetModel() return self.model end
-function hands:GetSkin() return self.skin end
-function hands:SetSkin(skin) self.skin = skin end
-function hands:SetModel(model)
-	self.model = model
-	self.writes = self.writes + 1
-end
-function hands:InvalidateBoneCache() end
+-- The player's networked hands entity, as the server set it.
+local hands = entity(SLEEVES, 7)
+local engineViewModel, customViewModel = {}, {}
 
 local networked, networkedSkin = "", 0
 local client = {
 	GetHands = function() return hands end,
 	GetNWString = function() return networked end,
 	GetNWInt = function() return networkedSkin end,
+	GetPlayerColor = function() return "colour" end,
 }
-local function weapon(class, flag)
-	return {CotzGammaHands = flag, GetClass = function() return class end}
+function LocalPlayer() return client end
+
+local function weapon(class, flag, cw)
+	return {
+		CotzGammaHands = flag,
+		CW20Weapon = cw,
+		CW_VM = cw and customViewModel or nil,
+		GetClass = function() return class end,
+	}
 end
-local gamma, listed, other = weapon("cw_cotz_gamma_ak", true), weapon("cw_cotz_gamma_pm"), weapon("cw_ak74")
-local drawnSkin
+local gamma = weapon("cw_cotz_gamma_ak", true, true)
+local listed = weapon("cw_cotz_gamma_pm", nil, true)
+local fists, other = weapon("ix_hands"), weapon("cw_ak74", nil, true)
+
+local function proxy()
+	return created[#created]
+end
+
+-- Returns whether the engine still draws the player's own hands entity.
 local function draw(held)
-	check(hooks.PreDrawPlayerHands(hands, nil, client, held) == nil, "the hook never blocks the hands from drawing")
-	drawnSkin = hands.skin
-	check(hooks.PostDrawPlayerHands(hands, nil, client, held) == nil, "the restore hook returns nothing")
-
-	return hands.model
+	return hooks.PreDrawPlayerHands(hands, engineViewModel, client, held) == nil
 end
 
-check(draw(other) == SLEEVES and hands.writes == 0, "other guns leave the suit hands alone")
-check(draw(gamma) == DEFAULT, "an empty selection uses the sweater arms")
-check(draw(other) == SLEEVES, "switching away restores the suit hands")
+local function serverHandsKept()
+	return hands.model == SLEEVES and hands.skin == 7 and hands.modelWrites == 0 and hands.parent == nil
+end
 
-networked = SUIT
-check(draw(listed) == SUIT, "listed GAMMA guns wear the suit's hands")
-local writes = hands.writes
-check(draw(gamma) == SUIT and hands.writes == writes, "unchanged hands are not set again")
-networked = OTHER
-check(draw(gamma) == OTHER, "a repaint while a GAMMA gun is held changes the hands")
-check(draw(other) == SLEEVES, "the original suit hands survive a repaint")
+check(hooks.PreDrawViewModel == nil and hooks.PostDrawPlayerHands == nil,
+	"nothing needs restoring outside the GAMMA draw")
+check(draw(other) and #created == 0, "other guns draw the server's hands")
+check(draw(fists) and #created == 0, "ix_hands draws the server's hands")
 
-networkedSkin = 3
-draw(gamma)
-check(drawnSkin == 3 and hands.skin == 7, "the GAMMA skin lasts only while the hands draw")
+check(not draw(gamma), "a GAMMA gun replaces the engine's draw of the hands entity")
+local gammaHands = proxy()
+check(#created == 1 and gammaHands.model == DEFAULT and gammaHands.skin == 0,
+	"an empty selection uses the sweater arms")
+check(gammaHands.group == RENDERGROUP_VIEWMODEL and gammaHands.noDraw and gammaHands.draws == 1,
+	"the GAMMA hands are drawn only from the hands hook")
+check(gammaHands.parent == customViewModel and gammaHands.effects == EF_BONEMERGE,
+	"CW guns bonemerge the GAMMA hands onto their custom viewmodel")
+check(gammaHands:GetPlayerColor() == "colour", "the GAMMA hands take the player's colour")
+check(serverHandsKept(), "the player's hands entity is left as the server set it")
+
+check(draw(fists) and gammaHands.draws == 1, "switching to ix_hands draws the server's hands again")
+check(serverHandsKept(), "ix_hands inherits no GAMMA model, skin or parent")
+
+networked, networkedSkin = SUIT, 3
+check(not draw(listed) and gammaHands.model == SUIT and gammaHands.skin == 3,
+	"listed GAMMA guns wear the suit's hands and finish")
+local writes = gammaHands.modelWrites
 networkedSkin = 5
-writes = hands.writes
 draw(gamma)
-check(drawnSkin == 5 and hands.writes == writes, "finishes sharing a model change only the skin")
--- The server repaints the suit hands to the number the GAMMA skin happens to use.
-hands.skin = 5
+check(gammaHands.modelWrites == writes and gammaHands.skin == 5, "finishes sharing a model change only the skin")
+networked = OTHER
 draw(gamma)
-draw(other)
-check(drawnSkin == 5 and hands.skin == 5, "a repaint made while a GAMMA gun is held is kept")
+check(gammaHands.model == OTHER and #created == 1, "a repaint changes the GAMMA hands model")
+check(serverHandsKept(), "repaints never touch the player's hands entity")
 
-hands.skin = 9
-hooks.PreDrawPlayerHands(hands, nil, client, gamma)
-draw(other)
-check(hands.skin == 9, "a skipped restore is repaired on the next draw")
-
+local melee = weapon("cw_cotz_zona_knife", true)
+draw(melee)
+check(gammaHands.parent == engineViewModel, "non-CW GAMMA weapons bonemerge onto the engine viewmodel")
+gamma.CW_VM = nil
 draw(gamma)
-hands.model = "models/cotz/sleeves/b.mdl"
-check(draw(gamma) == OTHER, "hands the server replaces are swapped again")
-check(draw(other) == "models/cotz/sleeves/b.mdl", "the server's newest hands are restored")
+check(gammaHands.parent == engineViewModel, "a CW gun without its custom viewmodel uses the engine one")
+gamma.CW_VM = customViewModel
 
+gamma.ViewModelFlip = true
 draw(gamma)
-hands.model = "models/cotz/sleeves/c.mdl"
-check(draw(other) == "models/cotz/sleeves/c.mdl", "server hands set during a switch are kept")
+check(gammaHands.drawnCull == MATERIAL_CULLMODE_CW and cullMode == MATERIAL_CULLMODE_CCW,
+	"flipped viewmodels cull the GAMMA hands clockwise for the draw only")
+gamma.ViewModelFlip = nil
 
 local absent = "models/cotz/gamma/hands/loner_seva.mdl"
 networked, missing[absent] = absent, true
-check(draw(gamma) == DEFAULT and drawnSkin == 0, "a client without the suit's model keeps the sweater arms")
+draw(gamma)
+check(gammaHands.model == DEFAULT and gammaHands.skin == 0, "a client without the suit's model keeps the sweater arms")
 
-hooks.PreDrawPlayerHands(hands, nil, client, gamma)
-hooks.PreDrawViewModel(nil, client, gamma)
-check(hands.model == DEFAULT and hands.skin == 0, "the current GAMMA pass keeps its rig and skin")
-hooks.PreDrawViewModel(nil, client, weapon("ix_hands"))
-check(hands.model == "models/cotz/sleeves/c.mdl" and hands.skin == 9,
-	"the standard rig and skin are restored before the engine draws ix_hands")
+gammaHands.valid = false
+networked = SUIT
+check(not draw(gamma) and #created == 2 and proxy().model == SUIT, "removed GAMMA hands are created again")
+check(serverHandsKept(), "the player's hands entity is never changed")
 
 print("GAMMA hands: " .. checks .. " checks passed")
