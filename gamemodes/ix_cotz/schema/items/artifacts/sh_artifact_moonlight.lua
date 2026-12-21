@@ -35,6 +35,7 @@ ITEM.functions.use = {
                 TEMP_TargetDamage:SetDamage(dmg)
                 TEMP_TargetDamage:SetAttacker(attacker)
                 TEMP_TargetDamage:SetDamageType(DMG_SHOCK)
+                if v == item.player then TEMP_TargetDamage:SetDamageCustom(ix.suits.DAMAGE_NO_WEAR) end
                 TEMP_TargetDamage:SetInflictor(attacker)
                 TEMP_TargetDamage:SetDamagePosition(v:NearestPoint(v:GetPos()))
                 TEMP_TargetDamage:SetDamageForce(v:GetForward()*10000)
@@ -48,6 +49,7 @@ ITEM.functions.use = {
             TEMP_TargetDamage:SetDamage(item.operatorDamage)
             TEMP_TargetDamage:SetAttacker(item.player)
             TEMP_TargetDamage:SetDamageType(DMG_SHOCK)
+            TEMP_TargetDamage:SetDamageCustom(ix.suits.DAMAGE_NO_WEAR)
             TEMP_TargetDamage:SetInflictor(item.player)
             TEMP_TargetDamage:SetDamagePosition(item.player:NearestPoint(item.player:GetPos()))
             TEMP_TargetDamage:SetDamageForce(item.player:GetForward()*10000)

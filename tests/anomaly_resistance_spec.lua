@@ -174,6 +174,7 @@ local function damageInfo(damageType, amount)
 	function info:GetDamage() return self.amount end
 	function info:SetDamage(value) self.amount = value end
 	function info:GetDamageType() return damageType end
+	function info:GetDamageCustom() return 0 end
 	function info:IsDamageType(flag) return math.floor(damageType / flag) % 2 == 1 end
 	function info:GetAttacker() return world end
 

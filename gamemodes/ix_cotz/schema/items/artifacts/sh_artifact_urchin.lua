@@ -26,6 +26,7 @@ ITEM.functions.use = {
             TEMP_TargetDamage:SetDamage(item.contactDamage)
 			TEMP_TargetDamage:SetAttacker(player)
 			TEMP_TargetDamage:SetDamageType(DMG_BULLET)
+			TEMP_TargetDamage:SetDamageCustom(ix.suits.DAMAGE_NO_WEAR)
 			TEMP_TargetDamage:SetInflictor(player)
 			TEMP_TargetDamage:SetDamagePosition(player:GetPos())
 			player:TakeDamageInfo(TEMP_TargetDamage)

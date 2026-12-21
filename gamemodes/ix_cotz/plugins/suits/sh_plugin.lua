@@ -130,7 +130,7 @@ function PLUGIN:EntityTakeDamage(target, dmginfo)
 		dmginfo:SetDamage(mitigatedDamage)
 	end
 
-	if suitWear > 0 and ix.util.CanWearSuit(suit) then
+	if suitWear > 0 and not ix.suits.IsWearExempt(dmginfo) and ix.util.CanWearSuit(suit) then
 		suit:SetData("durability", math.Clamp(suit:GetData("durability", 100) - suitWear, 0, 100))
 	end
 end

@@ -78,6 +78,7 @@ local client = {
 	GetCharacter = function() return character end,
 	RecalculateResistances = function(self) self.recalculations = (self.recalculations or 0) + 1 end,
 	IsPlayer = function() return true end,
+	GetLocalVar = function(_, _, default) return default end,
 	GetNWFloat = function() return 1 end,
 	GetNWInt = function() return 0 end,
 	getPercentageRadResist = function() return 1 end,
@@ -90,6 +91,7 @@ local function hit(damageType, amount, attacker)
 	function info:GetDamageType() return self.damageType end
 	function info:GetDamage() return self.damage end
 	function info:GetAttacker() return attacker or world end
+	function info:GetDamageCustom() return 0 end
 	ix.util.DamageHeadgear(client, info)
 end
 
@@ -100,24 +102,27 @@ check(helmet.data.durability == 99 and mask.data.durability == 99, "Combat wears
 check(combined.data.durability == 99, "Combined headgear wears once per hit")
 check(suit.data.durability == 100 and backpack.data.durability == 100, "Other equipment is unaffected")
 check(spare.data.durability == 100 and unlimited.data.durability == 100, "Only vulnerable equipped gear wears")
-for _, damageType in ipairs({DMG_BURN, DMG_ACID, DMG_RADIATION, DMG_SONIC, DMG_AIRBOAT}) do
+for _, damageType in ipairs({DMG_BURN, DMG_ACID, DMG_SONIC, DMG_AIRBOAT}) do
 	hit(damageType, 100)
 end
-check(helmet.data.durability == 94, "Environmental damage wears headgear faster")
+check(helmet.data.durability == 95, "Environmental damage wears headgear faster")
+hit(DMG_RADIATION, 100)
+hit(DMG_RADIATION + DMG_BURN, 100)
+check(helmet.data.durability == 95 and mask.data.durability == 95, "Radiation never wears headgear")
 hit(DMG_SHOCK + DMG_BURN, 100)
-check(helmet.data.durability == 93, "Combined environmental flags wear only once")
+check(helmet.data.durability == 94, "Combined environmental flags wear only once")
 hit(DMG_FALL, 100)
 hit(DMG_FALL + DMG_BURN, 100)
 hit(DMG_BULLET, 0)
 hit(DMG_BULLET, -100)
-check(helmet.data.durability == 93, "Falling and nonpositive damage do not wear gear")
+check(helmet.data.durability == 94, "Falling and nonpositive damage do not wear gear")
 hit(DMG_GENERIC, 100, client)
-check(helmet.data.durability == 92.75, "Generic punches use combat wear")
+check(helmet.data.durability == 93.75, "Generic punches use combat wear")
 hit(DMG_GENERIC, 100)
-check(helmet.data.durability == 91.75, "Generic environmental effects use environmental wear")
+check(helmet.data.durability == 92.75, "Generic environmental effects use environmental wear")
 ix.temp.Corpses[client] = {}
 hit(DMG_BULLET, 100)
-check(helmet.data.durability == 91.75, "Protected corpses do not wear headgear")
+check(helmet.data.durability == 92.75, "Protected corpses do not wear headgear")
 ix.temp.Corpses[client] = nil
 helmet.data.durability = nil
 hit(DMG_BULLET, 100)
@@ -149,7 +154,10 @@ client.GetNWInt = function() return 0 end
 client.getEquippedBodyArmor = function() return nil end
 local saved = helmet.data.durability
 local blocked = {
-	GetAttacker = function() return {IsPlayer = function() return true end} end,
+	GetAttacker = function()
+		return {IsPlayer = function() return true end, GetLocalVar = function(_, _, default) return default end}
+	end,
+	SetDamage = function() end,
 }
 PLUGIN:EntityTakeDamage(client, blocked)
 check(helmet.data.durability == saved, "Disabled PVP cannot wear equipment")
@@ -166,6 +174,7 @@ local function overrideDamage(damageType)
 		GetDamage = function(self) return self.value end,
 		SetDamage = function(self, value) self.value = value end,
 		GetDamageType = function() return damageType end,
+		GetDamageCustom = function(self) return self.custom or 0 end,
 		IsDamageType = function(_, flag) return damageType == flag end,
 		GetAttacker = function() return world end,
 	}
@@ -184,12 +193,12 @@ helmet.data.durability = 100
 local radiation = overrideDamage(DMG_RADIATION)
 suitsPlugin:EntityTakeDamage(client, radiation)
 PLUGIN:EntityTakeDamage(client, radiation)
-check(helmet.data.durability == 99 and radiation.value == 0, "Radiation wears gear before zeroing health damage")
+check(helmet.data.durability == 100 and radiation.value == 0, "Radiation never wears gear")
 helmet.data.durability = 100
 radiation.value = 100
 PLUGIN:EntityTakeDamage(client, radiation)
 suitsPlugin:EntityTakeDamage(client, radiation)
-check(helmet.data.durability == 99, "Radiation wear is independent of hook order")
+check(helmet.data.durability == 100, "Radiation immunity is independent of hook order")
 PLUGIN = {}
 loadMethod("gamemodes/ix_cotz/plugins/psyhealth/sh_plugin.lua", "function PLUGIN:EntityTakeDamage(", _G)
 client.DamagePsyHealth = function() end
@@ -218,6 +227,15 @@ for _, damageType in ipairs({DMG_BULLET, DMG_SLASH, DMG_BURN, DMG_ACID, DMG_CRUS
 	local ratio = combat and 0.45 or 0.5
 	check(suitWear > 0 and math.abs(headgearWear / suitWear - ratio) < 0.000001,
 		"Headgear wears slower than suits after protection: " .. damageType)
+end
+-- An artifact's cost to its own user is still mitigated, but wears nothing.
+for _, damageType in ipairs({DMG_BULLET, DMG_BURN, DMG_SHOCK}) do
+	helmet.data.durability, suit.data.durability = 100, 100
+	local damage = overrideDamage(damageType)
+	damage.custom = ix.suits.DAMAGE_NO_WEAR
+	suitsPlugin:EntityTakeDamage(client, damage)
+	check(damage.value == (damageType == DMG_BULLET and 10 or 18), "Protection still reduces artifact self-harm")
+	check(helmet.data.durability == 100 and suit.data.durability == 100, "Artifact self-harm wears nothing")
 end
 suit.isAirTank = true
 function suit:GetFilterCondition() return self:GetData("filterCondition", 100) end
