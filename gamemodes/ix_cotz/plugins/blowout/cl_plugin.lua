@@ -77,8 +77,11 @@ net.Receive("BlowoutPlaySound", function()
 	local sndtoplay = net.ReadUInt(8)
 
 	local File = ix.blowout.BlowoutSounds[sndtoplay] or ""	--Play the sound
-	if (File != "") then
-		LocalPlayer():EmitSound(File, 500, 100)
+	local client = LocalPlayer()
+
+	-- Broadcasts also reach clients still joining, before their player entity exists.
+	if (File != "" and IsValid(client)) then
+		client:EmitSound(File, 500, 100)
 	end
 
 	if sndtoplay >= 11 and sndtoplay <= 13 then
