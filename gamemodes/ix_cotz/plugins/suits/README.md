@@ -108,7 +108,14 @@ Protection uses the condition at the start of the hit, before filter wear and th
 Safe-zone damage blocking, corpse protection and `unlimitedDurability` preserve filter condition.
 Town NPC radiation protection (`buff_townradprotect`) also pauses filter wear, including its existing
 grace period after leaving the protected area. Wear resumes when the buff expires.
-Radiation no longer wears ordinary durability on filter-dependent headgear. Other headgear wear remains.
+Radiation never wears the ordinary durability of any headgear, with or without a filter socket.
+
+Self-inflicted artifact injuries (stabbing, shaking and pickup burns) never wear the user's suit, helmet
+or mask. Protection still reduces the injury, and other players caught in a discharge take normal wear.
+An artifact marks such damage with `SetDamageCustom(ix.suits.DAMAGE_NO_WEAR)`.
+
+Flash and Moonlight discharges skip other players unless `ix.suits.CanPlayerHarmPlayer` allows the hit:
+both players in the arena, or `disablePVP` turned off. The user, mutants and NPCs are still hit.
 
 Drag a matching cartridge from the main backpack onto a mask in the backpack or onto its equipped
 card or icon, including any linked helmet/backpack card for integrated equipment. The mask can stay

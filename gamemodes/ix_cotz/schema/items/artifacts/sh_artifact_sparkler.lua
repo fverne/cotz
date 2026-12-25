@@ -24,6 +24,7 @@ ITEM.functions.use = {
             TEMP_TargetDamage:SetDamage(item.contactDamage)
             TEMP_TargetDamage:SetAttacker(item.player)
             TEMP_TargetDamage:SetDamageType(DMG_SHOCK)
+            TEMP_TargetDamage:SetDamageCustom(ix.suits.DAMAGE_NO_WEAR)
             TEMP_TargetDamage:SetInflictor(item.player)
             TEMP_TargetDamage:SetDamagePosition(item.player:NearestPoint(item.player:GetPos()))
             TEMP_TargetDamage:SetDamageForce(item.player:GetForward()*10000)

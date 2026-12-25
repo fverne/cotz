@@ -23,23 +23,23 @@ ITEM.functions.use = {
         if  item.player and ( item:GetData("cooldown",0) < os.time() ) then
             item:SetData("cooldown", os.time() + 0.4 )
             for k, v in pairs(ents.FindInSphere(item.player:GetPos(), item.dischargeRadius)) do
-                local dmg = item.dischargeDamage
-                local attacker = item.player
-                if(v:IsPlayer()) then 
-                    dmg = item.dischargePlayerDamage
-                    attacker = v
-                end
+                -- Friendly players are spared; the user and permitted PVP targets still take the player discharge.
+                if not v:IsPlayer() or ix.suits.CanPlayerHarmPlayer(item.player, v) then
+                    local dmg = v:IsPlayer() and item.dischargePlayerDamage or item.dischargeDamage
+                    local attacker = item.player
 
-                local TEMP_TargetDamage = DamageInfo()
+                    local TEMP_TargetDamage = DamageInfo()
                         
-                TEMP_TargetDamage:SetDamage(dmg)
-                TEMP_TargetDamage:SetAttacker(attacker)
-                TEMP_TargetDamage:SetDamageType(DMG_SHOCK)
-                TEMP_TargetDamage:SetInflictor(attacker)
-                TEMP_TargetDamage:SetDamagePosition(v:NearestPoint(v:GetPos()))
-                TEMP_TargetDamage:SetDamageForce(v:GetForward()*10000)
+                    TEMP_TargetDamage:SetDamage(dmg)
+                    TEMP_TargetDamage:SetAttacker(attacker)
+                    TEMP_TargetDamage:SetDamageType(DMG_SHOCK)
+                    if v == item.player then TEMP_TargetDamage:SetDamageCustom(ix.suits.DAMAGE_NO_WEAR) end
+                    TEMP_TargetDamage:SetInflictor(attacker)
+                    TEMP_TargetDamage:SetDamagePosition(v:NearestPoint(v:GetPos()))
+                    TEMP_TargetDamage:SetDamageForce(v:GetForward()*10000)
 
-                v:TakeDamageInfo(TEMP_TargetDamage)
+                    v:TakeDamageInfo(TEMP_TargetDamage)
+                end
             end
 
             -- Invoking player takes double damage
@@ -48,6 +48,7 @@ ITEM.functions.use = {
             TEMP_TargetDamage:SetDamage(item.operatorDamage)
             TEMP_TargetDamage:SetAttacker(item.player)
             TEMP_TargetDamage:SetDamageType(DMG_SHOCK)
+            TEMP_TargetDamage:SetDamageCustom(ix.suits.DAMAGE_NO_WEAR)
             TEMP_TargetDamage:SetInflictor(item.player)
             TEMP_TargetDamage:SetDamagePosition(item.player:NearestPoint(item.player:GetPos()))
             TEMP_TargetDamage:SetDamageForce(item.player:GetForward()*10000)

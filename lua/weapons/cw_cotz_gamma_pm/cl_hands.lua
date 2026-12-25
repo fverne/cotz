@@ -6,6 +6,7 @@ local GAMMA_WEAPONS = {
 	cw_cotz_gamma_vityaz = true,
 }
 local installedModels = {}
+local gammaHands
 
 -- Viewmodels animate GAMMA's hand rig; the hands the server sets use the older c_arms bone frames and distort
 -- when bonemerged onto it.
@@ -31,63 +32,49 @@ local function getGammaHands(client)
 	return model, client:GetNWInt("cotz/gamma/hands-skin", 0)
 end
 
-local function setHandsModel(hands, model)
-	hands:SetModel(model)
+local function getPlayerColor()
+	return LocalPlayer():GetPlayerColor()
+end
+
+-- A client-only model wears the GAMMA rig, so the player's networked hands entity always keeps the model and
+-- skin the server set. Swapping that entity's model in and out left the next standard viewmodel, such as
+-- ix_hands, with mangled arms.
+local function getHandsModel(model)
+	if not IsValid(gammaHands) then
+		gammaHands = ClientsideModel(model, RENDERGROUP_VIEWMODEL)
+		if not IsValid(gammaHands) then return end
+
+		gammaHands:SetNoDraw(true)
+		gammaHands.GetPlayerColor = getPlayerColor
+	elseif gammaHands:GetModel() ~= model then
+		gammaHands:SetModel(model)
+	end
+
+	return gammaHands
+end
+
+-- Draws the GAMMA rig in place of the player's hands. Returning true skips the engine's draw of the hands
+-- entity and any later hooks for it; the PostDrawPlayerHands hooks still run.
+hook.Add("PreDrawPlayerHands", "cotz/gamma-pm/hands", function(_, viewModel, client, weapon)
+	if not usesGammaHands(weapon) then return end
+
+	local model, skin = getGammaHands(client)
+	local hands = getHandsModel(model)
+	if not hands then return end
+
+	local parent = weapon.CW20Weapon and IsValid(weapon.CW_VM) and weapon.CW_VM or viewModel
+	if hands:GetParent() ~= parent then
+		hands:SetParent(parent)
+		hands:AddEffects(EF_BONEMERGE)
+	end
+	-- The GAMMA rigs have a single body, so only the skin follows the suit finish.
+	hands:SetSkin(skin)
+	-- CW has already posed its custom viewmodel for this pass.
 	hands:InvalidateBoneCache()
-end
 
--- The GAMMA skin is only set while the hands draw. Outside that the entity keeps the skin the server sent, so
--- a repaint made while a GAMMA gun is held is never overwritten by a remembered value.
-local function restoreSuitSkin(hands)
-	if hands.cotzSuitSkin == nil then return end
+	if weapon.ViewModelFlip then render.CullMode(MATERIAL_CULLMODE_CW) end
+	hands:DrawModel()
+	render.CullMode(MATERIAL_CULLMODE_CCW)
 
-	hands:SetSkin(hands.cotzSuitSkin)
-	hands.cotzSuitSkin = nil
-end
-
-local function restoreHandsModel(hands)
-	local swap = hands.cotzGammaSwap
-	hands.cotzGammaSwap = nil
-	if swap and hands:GetModel() == swap.applied then
-		setHandsModel(hands, swap.original)
-	end
-end
-
-hook.Add("PreDrawViewModel", "cotz/gamma-pm/restore-hands-rig", function(_, client, weapon)
-	if usesGammaHands(weapon) then return end
-
-	local hands = client:GetHands()
-	if not IsValid(hands) or not hands.cotzGammaSwap then return end
-
-	restoreSuitSkin(hands)
-	restoreHandsModel(hands)
-end)
-
--- The GAMMA rigs have a single body, so the engine draws it for any bodygroup value the suit hands use.
-hook.Add("PreDrawPlayerHands", "cotz/gamma-pm/hands", function(hands, _, client, weapon)
-	restoreSuitSkin(hands)
-
-	local model = hands:GetModel()
-	local swap = hands.cotzGammaSwap
-	-- A different model means the server has set new hands since the last swap.
-	local isSwapped = swap ~= nil and swap.applied == model
-
-	if usesGammaHands(weapon) then
-		local target, skin = getGammaHands(client)
-		if model ~= target then
-			hands.cotzGammaSwap = {original = isSwapped and swap.original or model, applied = target}
-			setHandsModel(hands, target)
-		end
-
-		hands.cotzSuitSkin = hands:GetSkin()
-		hands:SetSkin(skin)
-
-		return
-	end
-
-	restoreHandsModel(hands)
-end)
-
-hook.Add("PostDrawPlayerHands", "cotz/gamma-pm/suit-skin", function(hands)
-	restoreSuitSkin(hands)
+	return true
 end)

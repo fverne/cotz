@@ -183,10 +183,10 @@ return function(weapon, config)
 		weapon.CotzFixedScope = table.Merge(table.Copy(config.scope), {renderTarget = true})
 	end
 	if config.ironsBodygroup then
-		-- 3DSS iron sights: CW switches the bodygroup to 1 (folded or no sights) while an optic is attached.
+		-- 3DSS iron sights: CW switches the bodygroup to 1 (hidden by cw_base) while an optic is attached.
 		weapon.SightBGs = {main = config.ironsBodygroup, none = 1}
 	end
-	-- The viewmodel animates GAMMA's hand rig, so cw_cotz_gamma_pm/cl_hands.lua swaps in matching c_hands.
+	-- The viewmodel animates GAMMA's hand rig, so cw_cotz_gamma_pm/cl_hands.lua draws matching c_hands.
 	weapon.CotzGammaHands = true
 	weapon.SpeedDec = config.tuning.SpeedDec or 0
 	weapon.LuaViewmodelRecoil = false

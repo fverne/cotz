@@ -4,20 +4,24 @@ function ix.util.CanWearSuit(item)
 	return true
 end
 
+-- Artifacts mark the injury they cause their own user: protection still reduces it, but no equipment wears.
+ix.suits.DAMAGE_NO_WEAR = 7001
+
+function ix.suits.IsWearExempt(damageInfo)
+	return damageInfo:GetDamageCustom() == ix.suits.DAMAGE_NO_WEAR
+end
+
 local COMBAT_WEAR_RATE = 1 / 400
 local ENVIRONMENT_WEAR_RATE = 1 / 100
 local ENVIRONMENT_DAMAGE_TYPES = {
 	DMG_SHOCK, DMG_BURN, DMG_ACID, DMG_DROWN, DMG_POISON,
-	DMG_NERVEGAS, DMG_SLOWBURN, DMG_RADIATION, DMG_SONIC, DMG_AIRBOAT,
+	DMG_NERVEGAS, DMG_SLOWBURN, DMG_SONIC, DMG_AIRBOAT,
 }
 
 local function getProtectedDamage(client, damageInfo, environmental)
 	local damage = damageInfo:GetDamage()
 	local resistance
-	if damageInfo:IsDamageType(DMG_RADIATION) then
-		-- Radiation's flat protection is measured after converting damage into radiation points.
-		return math.max(damage * client:getPercentageRadResist() - client:getFlatRadResist() * 10, 0)
-	elseif damageInfo:IsDamageType(DMG_SONIC) then
+	if damageInfo:IsDamageType(DMG_SONIC) then
 		resistance = "psy"
 	elseif damageInfo:IsDamageType(DMG_BULLET) then
 		resistance = "bullet"
@@ -40,6 +44,8 @@ end
 
 function ix.util.DamageHeadgear(client, damageInfo)
 	if not SERVER or damageInfo:IsDamageType(DMG_FALL) or not client:Alive() then return end
+	-- Radiation only drains gasmask filters, never condition.
+	if damageInfo:IsDamageType(DMG_RADIATION) or ix.suits.IsWearExempt(damageInfo) then return end
 	local character = client:GetCharacter()
 	if not character or IsValid(ix.temp.Corpses[client]) then return end
 	if damageInfo:GetDamage() <= 0 then return end
@@ -62,8 +68,7 @@ function ix.util.DamageHeadgear(client, damageInfo)
 
 	for _, item in pairs(character:GetInventory():GetItems(true)) do
 		local headgear = not item.isBodyArmor and (item.isHelmet or item.isGasmask)
-		local filterWear = item.filterType and damageInfo:IsDamageType(DMG_RADIATION)
-		if headgear and not filterWear and item:GetData("equip") and not item:GetData("unlimitedDurability", false) then
+		if headgear and item:GetData("equip") and not item:GetData("unlimitedDurability", false) then
 			local durability = item:GetData("durability", 100)
 			local remaining = math.Clamp(durability - damage * wearRate, 0, 100)
 			if remaining ~= durability then

@@ -270,6 +270,7 @@ local function damage(amount, kind)
 	return {
 		GetDamage = function() return amount end,
 		GetDamageType = function() return kind end,
+		GetDamageCustom = function() return 0 end,
 		IsDamageType = function(_, flag) return kind == flag end,
 		GetAttacker = function() return client end,
 	}
@@ -692,6 +693,7 @@ local info = {value = 120, IsDamageType = function(_, kind) return kind == DMG_R
 function info:GetDamage() return self.value end
 function info:SetDamage(value) self.value = value end
 function info:GetDamageType() return DMG_RADIATION end
+function info:GetDamageCustom() return 0 end
 function info:GetAttacker() return client end
 PLUGIN:EntityTakeDamage(client, info)
 near(client.receivedRadiation, 12 * 0.6 - 0.01, "radiation uses pre-wear protection")

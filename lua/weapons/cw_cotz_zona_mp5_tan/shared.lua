@@ -54,7 +54,7 @@ include("cotz_weapons/firearm.lua")(SWEP, {
 	cues = {"draw", "holster", "reload", "reload_empty"},
 	deploy = 0.6,
 	holster = 0.533333,
-	reload = 2.36667,
+	reload = 1.83333,
 	emptyReload = 2.43333,
 	readyTimes = {draw = 0.383333},
 })

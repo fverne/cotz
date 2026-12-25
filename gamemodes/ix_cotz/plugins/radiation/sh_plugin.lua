@@ -122,7 +122,6 @@ function PLUGIN:EntityTakeDamage(entity, dmgInfo)
 	end
 	if entity:IsPlayer() and entity:Alive() and entity:GetCharacter()
 		and dmgInfo:IsDamageType(DMG_RADIATION) and entity:GetMoveType() ~= MOVETYPE_NOCLIP then
-		ix.util.DamageHeadgear(entity, dmgInfo)
 		local radAmount = (dmgInfo:GetDamage()/10)
 		local percentageRadResist = entity:getPercentageRadResist()
 		local flatRadResist = entity:getFlatRadResist()

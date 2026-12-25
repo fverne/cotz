@@ -33,7 +33,7 @@ return function(weapon, config)
 	weapon.ViewModelFOV = config.fov
 	weapon.AimViewModelFOV = config.fov
 	weapon.ViewModelFlip = false
-	-- The viewmodel animates GAMMA's hand rig, so cotz_gamma_pm swaps in the matching c_hands.
+	-- The viewmodel animates GAMMA's hand rig, so cotz_gamma_pm draws the matching c_hands.
 	weapon.CotzGammaHands = true
 	weapon.DeployTime = config.deploy
 	weapon.HolsterTime = config.holster
