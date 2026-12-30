@@ -66,6 +66,15 @@ function ix.progression.GetRequirementUnitSize(progressionID, itemID, character)
 	return selection and selection.unitSizes and selection.unitSizes[itemID] or 1
 end
 
+-- Saves only keep a category name that differs from its pool's current name.
+local function selectionName(selection)
+	local pool = (ix.progression.itemPools or {})[selection.pool]
+	local name = selection.name or pool and (pool.name or selection.pool) or "Eligible supplies"
+
+	-- Category names were saved with the old region label; keep their choices and counters intact.
+	return (name:gsub("%f[%a]Marsh%f[%A]", "Swamps"))
+end
+
 function ix.progression.GetRequirementLabel(progressionID, itemID, character)
 	local names = {}
 	for _, choice in ipairs(ix.progression.GetRequirementChoices(progressionID, itemID, character)) do
@@ -74,13 +83,8 @@ function ix.progression.GetRequirementLabel(progressionID, itemID, character)
 		names[#names + 1] = size > 1 and (name .. " x" .. size) or name
 	end
 	local selection = savedSelection(character, progressionID, itemID)
-	-- Category names were saved with the old region label; keep their choices and counters intact.
-	local categoryName = selection and selection.name and selection.name:gsub("%f[%a]Marsh%f[%A]", "Swamps")
-	if selection and selection.unitSizes then
-		return categoryName .. " (any mix: " .. table.concat(names, ", ") .. ")"
-	end
-	if selection and selection.mode == "any" then
-		return categoryName .. " (any mix: " .. table.concat(names, ", ") .. ")"
+	if selection and (selection.unitSizes or selection.mode == "any") then
+		return selectionName(selection) .. " (any mix: " .. table.concat(names, ", ") .. ")"
 	end
 
 	return table.concat(names, " or ")

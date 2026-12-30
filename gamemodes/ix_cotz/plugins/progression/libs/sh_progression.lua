@@ -17,12 +17,38 @@ function ix.progression.GetKnownActiveProgressions(character, npc)
 end
 
 if SERVER then
+	-- Completed topics only prove the contact was spoken to, so one remaining topic per contact is enough.
+	local function pruneKnownTopics(character, known)
+		local lines = ix.progression.GetCharacterProgression(character).lines
+		local remembered, completed = {}, {}
+		for id in pairs(known) do
+			local definition = ix.progression.definitions[id]
+			if definition and lines[id] and lines[id].completed then
+				completed[#completed + 1] = id
+			elseif definition then
+				remembered[definition.keyNpc] = true
+			end
+		end
+		table.sort(completed)
+		local changed = false
+		for _, id in ipairs(completed) do
+			local npc = ix.progression.definitions[id].keyNpc
+			if remembered[npc] then
+				known[id], changed = nil, true
+			end
+			remembered[npc] = true
+		end
+
+		return changed
+	end
+
 	function ix.progression.DiscoverTopics(character, npc)
 		local known = table.Copy(character:GetData("knownProgressionTopics", {}))
 		local changed = false
 		for _, id in ipairs(ix.progression.GetActiveProgressions(character, npc)) do
 			if not known[id] then known[id], changed = true, true end
 		end
+		changed = pruneKnownTopics(character, known) or changed
 		if not changed then return end
 		character:SetData("knownProgressionTopics", known)
 		character:Save()

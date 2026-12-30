@@ -205,6 +205,13 @@ restored.data = copy(a.data)
 restored.vars = copy(a.vars)
 check(shop:GetStock("apple", restored) == 3, "stock survives character restoration")
 check(vendor():GetStock("apple", a) == 3, "NPC respawns do not reset personal stock")
+local reloaded, fullShelf = character(), character()
+reloaded.vars.vendorStock = ix.vendorStock.GetSavedStock(a:GetVendorStock())
+check(shop:GetStock("apple", reloaded) == 3, "partial shelves survive the trimmed save")
+fullShelf.vars.vendorStock = {["marsh/Trader"] = {apple = {maximum = 10}}}
+check(shop:GetStock("apple", fullShelf) == 10, "a shelf saved as its maximum alone reloads full")
+shop:TakeStock("apple", 1, fullShelf)
+check(shop:GetStock("apple", fullShelf) == 9, "buying from a reloaded full shelf starts a new refill timer")
 currentMap = "pripyat"
 check(shop:GetStock("apple", a) == 5, "different maps have separate vendor stock")
 currentMap = "marsh"

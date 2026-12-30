@@ -57,6 +57,9 @@ local function getLine(character, vendor, uniqueID)
 			updated = now, maximum = catalog[VENDOR_MAXSTOCK] }
 		data[key][uniqueID] = line
 	end
+	-- Full shelves are saved as their maximum alone.
+	line.count = line.count or line.maximum
+	line.updated = line.updated or now
 	local previousMaximum = line.maximum or catalog[VENDOR_MAXSTOCK]
 	local refillMaximum = math.min(previousMaximum, maximum)
 	line.count = math.Clamp(line.count, 0, refillMaximum)

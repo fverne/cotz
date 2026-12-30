@@ -13,6 +13,44 @@ Vendor stock and restock claims use `bNoNetworking`; vendor menus receive separa
 Jobs retain their existing visibility and `GetJobs`/`SetJobs` API. Shared world unlocks stay in plugin data.
 STALKERnet reads the separate progression var/column for favourite-contact statistics.
 
+### What a save writes
+
+`schema/meta/sv_character.lua` overrides Helix's `CHAR:Save`. Table columns are written only when their
+contents changed since the last write the database confirmed; scalar columns are always written because
+hideout and squad queries also update them directly. A failed write is never treated as confirmed.
+A character var can define `GetSaveData(value, character)` to store a trimmed copy. The live table and
+its networking are unaffected.
+
+- `progression`: completed requests keep their completion, payout and benefit markers, nonzero counters
+  and any queued rewards. Their rolled items, contributions and paid credit are dropped. Unpaid credit
+  and `milestoneGroup` stages are kept. Open requests omit unit sizes of 1 and category names that match
+  their pool. Town requests the player has not discovered or contributed to are drawn again on load.
+- `vendorStock`: a full shelf is stored as `{maximum = n}`. Other shelves keep count, timer and credit.
+- `knownProgressionTopics`: opening a progression conversation forgets completed topics, leaving at
+  least one per contact so the contact stays known.
+
+Existing rows shrink the next time each character saves. The dropped history cannot be restored, and
+older code cannot read the shortened stock entries, so update every map server sharing the database together.
+Run `tests/run.sh character_save vendor_stock`.
+
+### Leftover world loot
+
+Helix keeps `ix_items` rows when a server shuts down, but loot flagged `bTemporary` is never restored. The
+`saveitems` plugin therefore records each map's temporary loot in its `temporaryitems` data file and deletes
+those rows the next time the map loads. Rows are only deleted while they are still in the world, still
+flagged temporary and not stored on a hideout floor (`cotzHideout`). Loot spawned after the last periodic save
+before a crash is not recorded. Run `tests/run.sh leftover_loot`.
+
+Rows left behind before this cleanup existed need a one-time delete. Back up the database and stop **every**
+map server first, because loot currently lying on another map looks the same:
+
+```sql
+DELETE FROM ix_items
+WHERE inventory_id = 0
+  AND data LIKE '%"bTemporary":true%'
+  AND data NOT LIKE '%"cotzHideout"%';
+```
+
 SQL column capacity does not increase Garry's Mod's roughly 64 KB net message limit. Initial owner
 character snapshots and progression setter updates therefore use the schema's compressed, chunked
 character transport. It uses Helix's bundled pON serializer to preserve numeric keys and engine value

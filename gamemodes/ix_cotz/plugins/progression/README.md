@@ -25,7 +25,7 @@ remain saved. Deploy matching code across map servers; no FTS or save reset is r
 The [town progression overhaul](../../../../docs/npc-overhaul/progression-overhaul.md) uses 25 finite
 contacts, 52 branches and 631 milestones (595 hand-ins and 36 hideout installation objectives) (including 212 stock intermissions). Town compilation scales new quantities
 by the contact's effort multiplier. Fresh `v3/` IDs do not inherit old completion permissions; old
-requests and contributions remain saved history. Inventory, money and paid hideout assets are retained.
+completions and unpaid credit remain saved. Inventory, money and paid hideout assets are retained.
 Ballast's bank service is retired with its data preserved. Suture provides paid suit conversions;
 Technut retains painting. Mute's existing STALKERnet features have explicit service gates.
 Technut's initial anorak stock step and eleven intermediate stock-preparation steps are retired.
@@ -136,7 +136,9 @@ Run `luatex --luaonly tests/progression_requirement_modes_spec.lua` for mixed de
 legacy conversion, isolation, failed-removal and duplicate-payment coverage.
 
 libs/sh_storage.lua exposes character-owned snapshots. Server mutations commit through the setter;
-clients only read replicated state. Requirements are assigned once by the server. Policy 4 converts outstanding ineligible/out-of-region
+clients only read replicated state. The database copy is trimmed by `GetSavedRecord`; see
+[what a save writes](../../../../docs/database/README.md#what-a-save-writes). Requirements are assigned once by the
+server and stay fixed from discovery or the first contribution; unseen town requests may be drawn again on load. Policy 4 converts outstanding ineligible/out-of-region
 town inputs once while preserving fulfilled contributions and eligible saved requests. Hand-ins validate
 character, NPC, access, map, inventory and remaining units.
 Whole-stack removal must succeed before progress/rewards are granted.
